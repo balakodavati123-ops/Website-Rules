@@ -47,6 +47,7 @@ import ema_vwap_live as EV  # noqa: E402
 import fno_view as FV       # noqa: E402
 import broker as BR         # noqa: E402
 import macro as MAC         # noqa: E402
+import events as EVT        # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -300,7 +301,8 @@ def run() -> None:
     pulse_at, pulse_thread, px_now = [0.0], [None], {}
     live_at, orders_lock = [0.0], threading.Lock()                                                    # the order desk (backend/executor.py): your approval on every order
     macro_at, macro_thread = [0.0], [None]                              # world markets, crude, the rupee, breadth, news themes: the live all-factor call
-    mac = {"world": None, "daily": None, "model": MAC.load_models(ROOT / "docs" / "models"), "state": load("macro_state.json", {}), "india": {}, "last": {}}
+    mac = {"world": None, "daily": None, "model": MAC.load_models(ROOT / "docs" / "models"), "state": load("macro_state.json", {}), "india": {}, "last": {},
+           "events": EVT.load(ROOT / "docs" / "models" / "events.json"), "study": EVT.load(ROOT / "docs" / "models" / "event_study.json")}       # big scheduled days
     inbox_at, inbox_thread = [0.0], [None]
     try:                                                              # the straddle desk's trained playbook (backend/straddle_lab.py, retrained weekly)
         playbook = json.loads((ROOT / "docs" / "models" / "straddle_playbook.json").read_text())
@@ -707,7 +709,22 @@ def run() -> None:
                     mac["daily"] = d2
             model, intr = mac["model"]
             ind_ = dict(mac["india"])
-            out = MAC.build(now, mac["world"], mac["daily"], ind_, load("news_feed.json", []), model, intr, mac["state"])
+            nf_ = load("news_feed.json", [])
+            out = MAC.build(now, mac["world"], mac["daily"], ind_, nf_, model, intr, mac["state"])
+            try:                                                             # big scheduled days: countdown, result headlines, reaction
+                evs = EVT.build(now, mac["events"], mac["state"].setdefault("events", {}), nf_, ind_, mac["study"])
+                out["events"] = evs
+                out["call"] = EVT.adjust_call(out.get("call"), mac["events"], now)
+                td_ = [e for e in evs if e["status"] in ("today", "just out") or (e["status"] == "out" and e["hits_day"] == now.date().isoformat())]
+                soon_ = [e for e in evs if e["status"] == "upcoming" and (datetime.fromisoformat(e["at"]).date() - now.date()).days <= 3]
+                extra = [f"Big day today: {e['title']} ({e['when_text']}). Expected: {e['expected'].split('. ')[0]}." for e in td_[:2]] + \
+                        [f"Coming up {e['when_text']}: {e['title']}." for e in soon_[:2]]
+                out["reasons"] = (out.get("reasons") or [])[:1] + extra + (out.get("reasons") or [])[1:]
+                if 6 <= now.hour <= 23:
+                    for ti_, bo_ in EVT.alerts(evs, mac["events"], mac["state"]["events"], now)[:3]:
+                        N.push(ti_, bo_, 4, "calendar")
+            except Exception as e:
+                status["desks"]["events"] = f"error: {str(e)[:100]}"
             mac["last"] = out
             save("macro.json", out)
             new_ = MAC.pop_new(mac["state"])
@@ -1084,8 +1101,9 @@ def run() -> None:
                         cond = D.straddle_conditions({**fv0, **morn_, "vix_now": round(vixq, 2)}, news_) if fv0 else {"go": False, "lean": 0, "reasons": ["today's VIX and gap are not known yet"], "go_signals": [], "skip_signals": []}
                         cond["news"] = news_
                         vin_ = {"feats": {**fv0, **morn_}, "cond": cond, "news": news_}
-                        ctx["straddle"] = {"ok": True, "mode": "ceo", "quant": True, "trail": False, "expiry": exps[0], "entry": "10:00", "stop": 0.35, "target": 0.5, "conditions": cond,
-                                           "rule": {"entry": "10:00, after watching the first 45 minutes", "expiry": "this week", "strike": "chosen by the quant", "filter": "movement days: VIX rising, a big gap or strong news (the CEO's rule)"},
+                        ent_, ent_why = EVT.entry_time(mac["events"], now)                  # an RBI decision at 10:00 moves the entry to 10:15
+                        ctx["straddle"] = {"ok": True, "mode": "ceo", "quant": True, "trail": False, "expiry": exps[0], "entry": ent_, "stop": 0.35, "target": 0.5, "conditions": cond,
+                                           "rule": {"entry": f"{ent_}, " + (ent_why if ent_why else "after watching the first 45 minutes"), "expiry": "this week", "strike": "chosen by the quant", "filter": "movement days: VIX rising, a big gap or strong news (the CEO's rule)"},
                                            "trained": sdl.get("view"), "backtest_note": cr_.get("note", "")}
                         sh_ = xb.get("straddle_sheet") or {}
                         mine_ = [t for t in xb["trades"] + list(archive.values()) if t.get("desk") == "FNO" and t.get("strategy") == "long_straddle" and t.get("status") in ("WIN", "LOSS")]

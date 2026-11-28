@@ -1,0 +1,125 @@
+{
+ "note": "Big scheduled days for Indian markets. Times are IST. 'expected' quotes published forecasts with their source; nothing here is the desk's own guess. Add a new event by adding an entry; the engine picks it up at its next run.",
+ "updated": "2026-11-28",
+ "events": [
+  {
+   "id": "msci-2026-11",
+   "at": "2026-11-30T15:30",
+   "title": "MSCI rebalancing: LIC, Coforge, Adani Green and Meesho join; PI Industries leaves",
+   "country": "IN",
+   "kind": "flows",
+   "in_session": true,
+   "hits": "Monday's closing session: foreign index funds buy or sell at the close",
+   "expected": "Estimated passive inflows: Coforge $653M, LIC $498M, Adani Green $300M, Meesho $254M (Moneycontrol, 11 Nov). India's weight in MSCI's emerging-markets index rises to about 13.1%. Weights cut: NTPC, Eicher, Grasim, REC, HAL, Cipla, GAIL, MRF, Siemens.",
+   "sources": ["https://www.moneycontrol.com/news/business/msci-november-rejig-lic-adani-green-coforge-and-meesho-added-pi-industries-excluded-14077462.html", "https://www.reuters.com/world/india/msci-adds-four-indian-stocks-key-global-index-part-november-review-2026-11-12/"],
+   "sectors": "Stock-specific: the four additions see heavy buying in the closing minutes; PI Industries and the nine stocks with cut weights see selling. Little effect on NIFTY's direction.",
+   "scenarios": [
+    {"if": "Normal rebalance", "then": "Big volumes at 15:20-15:30 in the named stocks; added stocks often rise into the date and give some of it back after"}
+   ],
+   "watch": ["LICI", "COFORGE", "ADANIGREEN", "MEESHO", "PIIND", "NTPC", "EICHERMOT", "GRASIM", "RECLTD", "HAL", "CIPLA", "GAIL", "MRF", "SIEMENS"],
+   "keywords": ["MSCI"],
+   "playbook": "No change to the NIFTY trades: the flows are in single stocks at the close."
+  },
+  {
+   "id": "in-gdp-2026-q2",
+   "at": "2026-11-30T16:00",
+   "title": "India GDP, July-September quarter",
+   "country": "IN",
+   "kind": "growth",
+   "in_session": false,
+   "hits": "Tuesday 1 Dec session (released after the close)",
+   "expected": "7.6% (Reuters poll of 43 economists); SBI Research 7.8%, ICRA 7.5%, finance ministry nowcast 7.35%, RBI's projection 7.2%. Last quarter: 7.8%.",
+   "consensus": 7.6,
+   "unit": "%",
+   "sources": ["https://www.news18.com/business/economy/indias-q2-gdp-data-will-be-released-on-november-30-know-what-analysts-expect-10437368.html", "https://cfo.economictimes.indiatimes.com/news/economy/indias-q2-gdp-growth-seen-at-7-6-pc-led-by-investments-ind-ra/136208120"],
+   "sectors": "Above 8%: supports banks, capital goods, autos and consumer stocks, but strengthens the case for more RBI hikes. Below 7.2%: growth worries; rate-sensitive stocks may hold up on hopes of a smaller hike.",
+   "scenarios": [
+    {"if": "Above 8.0%", "then": "Positive for cyclicals; bond yields may rise on bigger-hike bets"},
+    {"if": "7.2% to 8.0%", "then": "In line: little effect"},
+    {"if": "Below 7.2%", "then": "Growth worries; NIFTY pressure, but a smaller RBI hike becomes likelier"}
+   ],
+   "keywords": ["GDP"],
+   "playbook": "The reaction shows in Tuesday's opening gap; the desk's 10:00 call already follows the morning's move."
+  },
+  {
+   "id": "rbi-2026-12",
+   "at": "2026-12-04T10:00",
+   "title": "RBI policy decision (repo rate now 5.50%)",
+   "country": "IN",
+   "kind": "rates",
+   "in_session": true,
+   "hits": "Live, inside Friday's session",
+   "expected": "+0.25% to 5.75%: all 14 economists in Moneycontrol's poll, over 90% in Reuters' poll; SBI Research also 0.25%. Nomura (60% odds) and Deutsche Bank expect +0.50% to 6.00%. October inflation was 6.09%, above RBI's 6% limit.",
+   "consensus": 5.75,
+   "unit": "% repo",
+   "sources": ["https://www.moneycontrol.com/news/business/banks/rbi-mpc-poll-economists-unanimously-expect-25-bps-december-rate-hike-as-inflation-tops-6-14087139.html", "https://m.economictimes.com/markets/stocks/news/rbi-may-surprise-markets-with-50-bps-rate-hike-in-december-as-inflation-risks-mount-nomura/articleshow/136217780.cms", "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742"],
+   "sectors": "Banks, NBFCs, realty and autos react most; the rupee and bond yields move at once.",
+   "scenarios": [
+    {"if": "+0.25% with a softer tone", "then": "Relief: banks, NBFCs, autos and realty up"},
+    {"if": "+0.25% with a hawkish tone (more hikes signalled)", "then": "Rate-sensitive stocks slip; little relief"},
+    {"if": "+0.50%", "then": "Surprise: banks, NBFCs, realty and autos fall; the rupee firms"},
+    {"if": "Pause", "then": "Surprise rally in rate-sensitive stocks; the rupee may weaken"}
+   ],
+   "keywords": ["RBI", "repo", "MPC", "Malhotra"],
+   "measured": "rbi_day",
+   "delay_entry_to": "10:15",
+   "playbook": "The decision lands at the desk's usual 10:00 entry. On this day the desk waits for the first 15 minutes of reaction and enters at 10:15, so its call or put tilt follows the market's answer to the decision."
+  },
+  {
+   "id": "us-nfp-2026-11",
+   "at": "2026-12-04T19:00",
+   "title": "US jobs report for November",
+   "country": "US",
+   "kind": "jobs",
+   "in_session": false,
+   "hits": "Monday 7 Dec session (released after the close)",
+   "expected": "+90,000 jobs, unemployment 4.1%, wages +0.3% for the month (Reuters and Investing.com polls). October: +165,000.",
+   "consensus": 90,
+   "unit": "thousand jobs",
+   "sources": ["https://money.usnews.com/investing/news/articles/2026-11-27/take-five-a-december-to-remember", "https://admiralmarkets.com/analytics/traders-blog/nonfarm-payrolls-december-4-2026-preview"],
+   "sectors": "A strong report lifts US yields and the dollar: foreign money tends to leave India, IT can gain on a weaker rupee. A weak one eases rate fears.",
+   "scenarios": [
+    {"if": "Well above 90,000 with firm wages", "then": "More Fed hikes priced: dollar up, pressure on NIFTY at Monday's open"},
+    {"if": "Near 90,000", "then": "Little change"},
+    {"if": "Well below 90,000", "then": "Fewer hikes priced: relief for emerging markets"}
+   ],
+   "keywords": ["payroll", "jobs report", "nonfarm", "unemployment rate"],
+   "playbook": "The reaction shows in Monday's opening gap; the macro read counts the overnight move in US futures and the dollar."
+  },
+  {
+   "id": "fed-2026-12",
+   "at": "2026-12-10T00:30",
+   "title": "US Fed decision (rate now 3.75-4.00%)",
+   "country": "US",
+   "kind": "rates",
+   "in_session": false,
+   "hits": "Thursday 10 Dec session (announced 14:00 New York on 9 Dec, 00:30 IST)",
+   "expected": "+0.25% to 4.00-4.25% is about 99% priced (CME FedWatch). The surprise risk is in the new projections for 2027 and Chair Warsh's press conference; Governor Waller has floated +0.50%.",
+   "sources": ["https://www.fxstreet.com/analysis/gold-and-silver-rally-even-as-a-december-fed-hike-is-all-but-certain-202611271710", "https://intellectia.ai/blog/december-2026-stock-market-outlook-key-dates-fed-cpi-quad-witching"],
+   "sectors": "A hawkish surprise lifts the dollar and US yields: foreign selling in banks and large caps; gold falls. Fewer 2027 hikes: relief rally.",
+   "scenarios": [
+    {"if": "+0.25%, projections show fewer 2027 hikes", "then": "Relief for emerging markets and gold"},
+    {"if": "+0.25%, projections show two or more 2027 hikes", "then": "Dollar up, mild pressure on NIFTY"},
+    {"if": "+0.50%", "then": "Surprise: sharp risk-off, rupee weaker, NIFTY gap down"}
+   ],
+   "keywords": ["Fed", "FOMC", "Warsh", "Federal Reserve"],
+   "measured": "fed_next_session",
+   "playbook": "The reaction shows in Thursday's opening gap."
+  },
+  {
+   "id": "us-cpi-2026-11",
+   "at": "2026-12-10T19:00",
+   "title": "US consumer prices for November",
+   "country": "US",
+   "kind": "inflation",
+   "in_session": false,
+   "hits": "Friday 11 Dec session (released after the close)",
+   "expected": "No published consensus yet; it follows the Fed decision by a day and shapes bets on January.",
+   "sources": ["https://intellectia.ai/blog/december-2026-stock-market-outlook-key-dates-fed-cpi-quad-witching"],
+   "sectors": "Hot inflation: more Fed hikes priced, pressure on emerging markets.",
+   "scenarios": [],
+   "keywords": ["US CPI", "U.S. CPI", "US consumer prices", "U.S. consumer prices", "US inflation"],
+   "playbook": "The reaction shows in Friday's opening gap."
+  }
+ ]
+}

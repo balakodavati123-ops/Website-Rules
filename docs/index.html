@@ -121,8 +121,13 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:rad
 .tv-ch{width:100%;height:110px;display:block;margin:8px 0 6px}.tv-desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .tv-desk{border:1px solid #1d2f52;border-radius:10px;padding:8px 10px;background:rgba(13,26,51,.6);border-top:3px solid var(--c,#4f8cff)}.tv-desk .n{font-size:11.5px;color:var(--mut)}.tv-desk .v{font:700 18px var(--mono);margin-top:2px}.tv-desk .s{font-size:11px;color:var(--mut)}
 .tv-it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid #1a2a48}.tv-it:first-child{animation:tvin .6s ease-out}@keyframes tvin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.tv-tg{font-size:9.5px;font-weight:800;letter-spacing:1px;padding:2px 6px;border-radius:4px;background:#1b2f57;color:#9cc2ff;align-self:start;margin-top:2px}.tv-tg.alert{background:#5c1020;color:#ffb3bf}.tv-tg.call{background:#123e33;color:#7df0c8}.tv-tg.move{background:#4a3a10;color:#ffd27a}
+.tv-tg{font-size:9.5px;font-weight:800;letter-spacing:1px;padding:2px 6px;border-radius:4px;background:#1b2f57;color:#9cc2ff;align-self:start;margin-top:2px}.tv-tg.alert{background:#5c1020;color:#ffb3bf}.tv-tg.event{background:#5a4510;color:#ffd27a}.tv-tg.call{background:#123e33;color:#7df0c8}.tv-tg.move{background:#4a3a10;color:#ffd27a}
 .tv-it b{font-size:13px;font-weight:600;line-height:1.35}.tv-it .q{grid-column:2;font-size:11.5px;color:var(--mut);line-height:1.4}
+.tv-ev{padding:12px 16px;border-top:1px solid #1a2a48;background:rgba(255,207,90,.03)}.tv-k.gold{color:#ffcf5a}.tv-evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;align-items:start}
+.tv-e{border:1px solid #2a3a5c;border-radius:10px;padding:10px 12px;background:rgba(13,26,51,.7);cursor:pointer;min-width:0}.tv-e.today{border-color:#ffcf5a;box-shadow:0 0 0 1px rgba(255,207,90,.25)}.tv-e.out{border-color:#2a5c4a}
+.tv-e .w{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut)}.tv-e .st{font-weight:800;letter-spacing:.8px;font-size:10px;padding:1px 6px;border-radius:4px;background:#1b2f57;color:#9cc2ff;white-space:nowrap}
+.tv-e .st.today{background:#5a4510;color:#ffd27a}.tv-e .st.out{background:#123e33;color:#7df0c8}.tv-e b{display:block;font-size:13px;margin:5px 0 3px;line-height:1.35}.tv-e .x{font-size:11.5px;color:var(--mut);line-height:1.45}.tv-e .rs{font-size:12px;margin-top:5px;line-height:1.4;text-align:left}
+.tv-e .more{display:none;margin-top:8px;border-top:1px solid #1d2f52;padding-top:6px;font-size:11.5px;line-height:1.5;color:#cbd6ea}.tv-e.open .more{display:block}.tv-e .more ul{margin:4px 0 4px 16px;padding:0}.tv-e .more a{color:#8fb4ff}
 .tv-coo{padding:12px 16px;border-top:1px solid #1a2a48;background:rgba(10,20,40,.7)}.tv-dec{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #16243f}.tv-dec .t{flex:1 1 280px;min-width:0;font-size:12.5px;line-height:1.45}.tv-dec .ctl{display:flex;gap:6px;flex-wrap:wrap}
 .tv-crawl{display:flex;align-items:stretch;background:#d7263d;color:#fff;overflow:hidden}.tv-tag{font-weight:800;font-size:11px;letter-spacing:1.5px;padding:8px 12px;background:#9d1428;white-space:nowrap;z-index:1}.tv-crawl-w{overflow:hidden;flex:1;background:#0b1730;color:#e8eef9}
 .tv-crawl-in{display:inline-flex;gap:30px;white-space:nowrap;padding:8px 0;animation:tkr var(--tv-d,90s) linear infinite;font-size:12.5px}.tv-crawl-in .u{color:#7df0c8}.tv-crawl-in .d{color:#ff9aa8}
@@ -219,6 +224,7 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
   </div>
   <div class="tv-att"><div class="tv-k red">Attention · what can move Indian markets</div><div id="tv-att"></div></div>
  </div>
+ <div class="tv-ev"><div class="tv-k gold">Big days ahead · what can move NIFTY and Sensex</div><div class="tv-evs" id="tv-evs"></div></div>
  <div class="tv-coo"><div class="tv-k">COO desk · your decisions</div><div id="tv-coo"></div></div>
  <div class="tv-crawl"><span class="tv-tag">BREAKING</span><div class="tv-crawl-w"><div class="tv-crawl-in" id="tv-crawl"></div></div></div>
 </div>
@@ -1034,13 +1040,27 @@ function drawTicker(){const box=$('tkr');if(!box)return;const news=(S.news||[]).
 /* Desk TV: the company's P&L, the Attention panel (world moves, alerts and headlines that can move Indian markets), your decisions and a crawl */
 const TV_WATCH=new Set(['mcx','intel','lab','news']);
 function tvAtt(){const M=S.macro||{},out=[],now=Date.now(),hm=(t)=>String(t||'').slice(0,5);
+ (M.events||[]).filter((e)=>e.status==='today'||e.status==='just out'||(e.status==='out'&&e.hits_day===today())).forEach((e)=>{const rx=e.reaction,h=(e.headlines||[])[0];
+  out.push({tg:'event',h:(e.status==='today'?`${e.countdown[0].toUpperCase()+e.countdown.slice(1)}: `:'Out: ')+e.title,q:e.status==='today'?'Expected: '+String(e.expected||'').split('. ')[0]+'.':(h?h.headline:'Waiting for the first headline')+(rx?` · NIFTY ${pc(rx.nifty_pct)} ${rx.basis}`:'')})});
  const c=M.call;if(c&&M.day===today())out.push({tg:'call',h:`NIFTY live call: ${({UP:'▲ up',DOWN:'▼ down',SIDEWAYS:'no clear direction'})[c.direction]||'—'}`,q:`${c.basis||''}. ${c.measured||''}`});
  (M.alerts||[]).filter(()=>M.day===today()).slice(0,4).forEach((a)=>out.push({tg:'alert',t:a.at,h:a.title,q:a.body}));
  const mv=(M.factors||[]).filter((f)=>f.chg_pct!=null&&!f.stale&&(Math.abs(f.effect_pts||0)>=5||(['brent','wti','gold','copper','silver','natgas','mcx_crude','usdinr'].includes(f.key)&&Math.abs(f.chg_pct)>=1))).sort((a,b)=>Math.abs(b.effect_pts||b.chg_pct)-Math.abs(a.effect_pts||a.chg_pct)).slice(0,4);
  mv.forEach((f)=>out.push({tg:'move',h:`${f.name} ${f.chg_pct>0?'+':''}${f.chg_pct.toFixed(2)}%`+(f.effect_pts!=null?` → about ${f.effect_pts>0?'+':''}${fnum(f.effect_pts)} NIFTY points`:''),q:f.why}));
  (M.themes||[]).slice(0,3).forEach((t)=>out.push({tg:'news',h:`${t.label[0].toUpperCase()+t.label.slice(1)}: ${t.count} headline${t.count>1?'s':''} today`+(t.neg||t.pos?` · ${t.neg} bad, ${t.pos} good`:''),q:t.latest.headline+(t.latest.source?' · '+t.latest.source:'')}));
  if(!out.length)(S.news||[]).slice(-5).reverse().forEach((n)=>out.push({tg:'news',h:String(n.headline||''),q:(n.source||'')+' · '+(n.time||'')}));return out.slice(0,9)}
-function drawTV(){if($('t-co').hidden||!$('tv'))return;const co=S.co||{},P=co.pnl||{},cm=co.company||{},pnl=P.today_rs!=null?P.today_rs:cm.pnl_today;
+const TV_EV_OPEN=new Set();
+function drawEvents(){const box=$('tv-evs');if(!box)return;const L=((S.macro||{}).events||[]).filter((e)=>e.status!=='out'||e.hits_day>=today());
+ box.replaceChildren(...(L.length?L.map((e)=>{const d=E('div','tv-e'+(e.status==='today'||e.status==='just out'?' today':e.status==='out'?' out':'')+(TV_EV_OPEN.has(e.id)?' open':''));
+  const st=e.status==='upcoming'?e.countdown:e.status==='today'?'TODAY · '+e.countdown:e.status==='just out'?'JUST OUT':'OUT',w=E('div','w');w.append(E('span','',(e.country==='IN'?'🇮🇳 ':'🇺🇸 ')+e.when_text),E('span','st'+(e.status==='upcoming'?'':e.status==='out'||e.status==='just out'?' out':' today'),st));
+  d.append(w,E('b','',e.title),E('div','x','Expected: '+String(e.expected||'').split('. ').slice(0,2).join('. ')),E('div','x','Hits NIFTY: '+(e.hits||'')));
+  if(e.status==='out'||e.status==='just out'){const h=(e.headlines||[])[0],rx=e.reaction;d.appendChild(E('div','rs',h?`📰 ${h.headline}${h.source?' · '+h.source:''}`:'Waiting for the first headline in the feed'));
+   if(rx)d.appendChild(E('div','rs '+cl(rx.nifty_pct),`NIFTY ${pc(rx.nifty_pct)} ${rx.basis}`+(rx.gap_pct!=null?` (opened ${pc(rx.gap_pct)})`:'')+(rx.banknifty_pct!=null?` · Bank Nifty ${pc(rx.banknifty_pct)}`:'')));
+   if(e.stocks&&e.stocks.length)d.appendChild(E('div','rs',e.stocks.slice(0,6).map((x)=>`${x.symbol} ${pc(x.chg_pct)}`).join(' · ')))}
+  const m=E('div','more');if(e.sectors)m.appendChild(E('div','','Sectors: '+e.sectors));if((e.scenarios||[]).length){const ul=E('ul');e.scenarios.forEach((x)=>ul.appendChild(E('li','',`${x.if}: ${x.then}`)));m.appendChild(ul)}
+  if(e.measured)m.appendChild(E('div','','Measured: '+e.measured));if(e.playbook)m.appendChild(E('div','','Desk: '+e.playbook));
+  if((e.sources||[]).length){const sdv=E('div','','Sources: ');e.sources.forEach((u,i)=>{const a=E('a','',(()=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(_){return 'link'}})());a.href=u;a.target='_blank';a.rel='noopener';if(i)sdv.appendChild(document.createTextNode(' · '));sdv.appendChild(a)});m.appendChild(sdv)}
+  d.appendChild(m);d.onclick=(ev)=>{if(ev.target.closest('a'))return;if(TV_EV_OPEN.has(e.id))TV_EV_OPEN.delete(e.id);else TV_EV_OPEN.add(e.id);d.classList.toggle('open')};return d}):[E('div','empty','No big scheduled day in the next three weeks.')]))}
+function drawTV(){if($('t-co').hidden||!$('tv'))return;drawEvents();const co=S.co||{},P=co.pnl||{},cm=co.company||{},pnl=P.today_rs!=null?P.today_rs:cm.pnl_today;
  const big=$('tv-pnl');big.textContent=pnl==null?'—':sg(Math.round(pnl));big.className='tv-big '+cl(pnl||0);
  $('tv-pnl-sub').textContent=pnl==null?'waiting for the desks':`booked ${sg(Math.round(P.closed_rs||0))} · open ${sg(Math.round(P.open_rs||0))} · ${P.trades||0} trades today, ${P.open||0} open`+(cm.nifty_chg!=null&&cm.equity?` · company ${pc((pnl||0)/cm.equity*100)} vs NIFTY ${pc(cm.nifty_chg)}`:'');
  const B=S.broker,L=S.lo||{},acc=[];if(B&&B.ok)acc.push(E('div','',`Broker wallet `),E('b','',inr((B.wallet||{}).available)),E('div','',`positions today ${sg(Math.round(B.positions_pnl||0))}`));
@@ -1050,7 +1070,7 @@ function drawTV(){if($('t-co').hidden||!$('tv'))return;const co=S.co||{},P=co.pn
   $('tv-area').setAttribute('d',d+`L640 ${y(0)}L0 ${y(0)}Z`);$('tv-area').setAttribute('fill',up?'rgba(45,227,165,.10)':'rgba(255,95,117,.10)');$('tv-zero').setAttribute('y1',y(0));$('tv-zero').setAttribute('y2',y(0))}
  $('tv-desks').replaceChildren(...(co.teams||[]).filter((t)=>!TV_WATCH.has(t.id)).map((t)=>{const d=E('div','tv-desk');d.style.setProperty('--c',t.color||'#4f8cff');const v=t.today||{};
   d.append(E('div','n',t.name),E('div','v '+cl(v.pnl||0),sg(Math.round(v.pnl||0))),E('div','s',`${v.trades||0} trades · ${v.open||0} open · ${t.status}`));return d}));
- const it=tvAtt();$('tv-att').replaceChildren(...(it.length?it.map((x)=>{const d=E('div','tv-it');d.append(E('span','tv-tg '+x.tg,x.tg==='call'?'CALL':x.tg==='alert'?(x.t?x.t:'ALERT'):x.tg==='move'?'MOVE':'NEWS'),E('b','',x.h),E('div','q',x.q||''));return d}):[E('div','empty','Waiting for the global news desk')]));
+ const it=tvAtt();$('tv-att').replaceChildren(...(it.length?it.map((x)=>{const d=E('div','tv-it');d.append(E('span','tv-tg '+x.tg,x.tg==='call'?'CALL':x.tg==='event'?'EVENT':x.tg==='alert'?(x.t?x.t:'ALERT'):x.tg==='move'?'MOVE':'NEWS'),E('b','',x.h),E('div','q',x.q||''));return d}):[E('div','empty','Waiting for the global news desk')]));
  const reqs=((co.coo||{}).requests||[]).filter((r)=>r.status==='pending'),tks=Object.values(L.tickets||{}).filter((t)=>t.status==='AWAITING'),rows=[];
  reqs.forEach((r)=>{const d=E('div','tv-dec'),c=E('div','ctl'),a=E('a','btn','Approve'),b=E('a','btn ghost','Reject');a.href=ask('CEO APPROVE '+r.id,'Approved from Desk TV.');b.href=ask('CEO REJECT '+r.id,'Rejected from Desk TV.');[a,b].forEach((x)=>{x.style.textDecoration='none';x.style.padding='4px 14px'});c.append(a,b);d.append(E('div','t',`COO asks (${r.created}): ${r.text}`),c);rows.push(d)});
  tks.forEach((t)=>{const d=E('div','tv-dec'),c=E('div','ctl'),a=E('a','btn','Approve order'),b=E('a','btn ghost','Reject');a.href=ask('CEO APPROVE ORDER '+t.id,'Approve order ticket '+t.id+'.');b.href=ask('CEO REJECT ORDER '+t.id,'Reject order ticket '+t.id+'.');[a,b].forEach((x)=>{x.style.textDecoration='none';x.style.padding='4px 14px'});c.append(a,b);
@@ -1060,6 +1080,7 @@ function drawTV(){if($('t-co').hidden||!$('tv'))return;const co=S.co||{},P=co.pn
 function drawCrawl(){const box=$('tv-crawl');if(!box||$('t-co').hidden)return;const M=S.macro||{},ix=(S.prices&&S.prices.indices)||{},parts=[];
  ['Nifty 50','Sensex','Bank Nifty','India VIX'].forEach((k)=>{const x=ix[k];if(x&&x.last!=null)parts.push([`${k} ${num(x.last,2)} ${x.chg_pct==null?'':pc(x.chg_pct)}`,x.chg_pct]) });
  (M.factors||[]).filter((f)=>['brent','usdinr','dxy','es','gold','n225','hsi'].includes(f.key)&&f.last!=null).forEach((f)=>parts.push([`${f.name} ${fnum(f.last,2)} ${f.chg_pct==null?'':pc(f.chg_pct)}`,(['brent','usdinr','dxy'].includes(f.key)?-1:1)*(f.chg_pct||0)]));
+ (M.events||[]).filter((e)=>e.status!=='out').slice(0,4).forEach((e)=>parts.unshift([`📅 ${e.when_text}: ${e.title}`,null]));
  (S.news||[]).slice(-12).reverse().forEach((n)=>parts.push([String(n.headline||'').replace(/ - [^-]{2,40}$/,''),null]));const sig=parts.map((p)=>p[0]).join('|');if(box._s===sig)return;box._s=sig;
  const mk=()=>parts.map(([t,v])=>{const sp=E('span',v==null?'':v>=0?'u':'d',t);return sp});box.replaceChildren(...mk(),...mk());box.style.setProperty('--tv-d',Math.max(60,parts.length*6)+'s')}
 setInterval(()=>{if(!$('t-co').hidden&&$('tv-clock')){const d=new Date(),ist=new Date(d.getTime()+(d.getTimezoneOffset()+330)*60000);$('tv-clock').textContent=ist.toLocaleTimeString('en-GB')+' IST';const ss=(S.status||{}).sessions||{};$('tv-ses').textContent=ss.equity||ss.fno?'Market open':'Market closed'}},1000);

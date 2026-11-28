@@ -16,7 +16,7 @@ An algorithmic trading desk for **NSE Equity and NIFTY F&O**, run by AI agents o
 
 | Tab | What it shows |
 |---|---|
-| **Company floor** (front page) | **Desk TV** at the top, like a news channel: the company's P&L today with its line through the day and a tile per trading desk; **Attention**, the world moves, alerts and headlines that can move Indian markets; **COO desk**, the decisions waiting for you with Approve / Reject right there; and a breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor with every team (section 1b). |
+| **Company floor** (front page) | **Desk TV** at the top, like a news channel: the company's P&L today with its line through the day and a tile per trading desk; **Attention**, the world moves, alerts and headlines that can move Indian markets; **Big days ahead**, scheduled events with countdowns, expectations and results (section 4c); **COO desk**, the decisions waiting for you with Approve / Reject right there; and a breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor with every team (section 1b). |
 | **Overview** | **Broker account**: wallet, holdings and today's positions from your Upstox account, refreshed every minute; the paper account until a broker token is connected. **Live trading**: the mode (Off / Practice / LIVE), your wallet, order tickets waiting for your **Approve / Reject**, the strategies allowed to ask, and today's orders (section 3). **NIFTY right now · all factors**: the live call and the main reasons (see section 4b). Also today's P/L, NIFTY today, agent ranking, open positions and **Close now** buttons. |
 | **Equity** | Equity desk P/L, open positions and trades (Open / Today / All days); top gainers, losers and most active; headlines; results filed; world markets; **Fundamentals** for any stock from TradingView (financials and a daily chart, BSE listing). |
 | **F&O** | **EPM** on the option chain: each strike's target and stop if NIFTY makes its expected move (section 4). **What's moving NIFTY and Sensex now** (section 4b): the live call, what world markets point to in NIFTY points, each factor's move and effect, breadth, heavyweights, sectors, India VIX, Bank Nifty, today's headline themes and alerts. **NIFTY today**: the mode (Quiet / Volatile / Highly volatile, from India VIX), the live all-factor call, the desk's own 10:00 trade tilt, the likely range, today's trade, the reasons in plain words. The NIFTY chart with the call drawn on it, the **live option chain** (21 strikes, best buyer and seller with quantities, volume, open contracts, a five-level order book), open trades by Today / Weekly / Monthly, and trade history per book. |
@@ -287,6 +287,46 @@ Before 27 Nov 2026 the F&O call was only the morning's move from the open, decid
   - World markets point to a NIFTY move of 0.5%+.
   - The live call turns Up or Down.
 - **The desk's 10:00 trade is unchanged.** It still follows its own tested rule. The dashboard shows its tilt next to the live call. Changing what the desk trades on would need its own backtest and your approval.
+
+## 4c. Big days: scheduled events that move NIFTY and Sensex
+
+The desk follows a calendar of big scheduled days (`docs/models/events.json`). Each entry quotes published forecasts with their source, never the desk's own guess.
+
+| When (IST) | Event | Expected (source) | Hits NIFTY |
+|---|---|---|---|
+| Mon 30 Nov, at the close | MSCI rebalance: LIC, Coforge, Adani Green, Meesho in; PI Industries out | About $1.7 bn of passive buying in the four (Moneycontrol); nine stocks' weights cut | Monday's closing minutes, stock by stock |
+| Mon 30 Nov, 16:00 | India GDP, Jul–Sep | 7.6% (Reuters poll of 43); SBI 7.8%, ICRA 7.5%, RBI 7.2%; last quarter 7.8% | Tuesday 1 Dec |
+| Fri 4 Dec, 10:00 | RBI policy (repo 5.50%) | +0.25% to 5.75% (all 14 in Moneycontrol's poll; SBI too); Nomura and Deutsche Bank +0.50% | Live, inside the session |
+| Fri 4 Dec, 19:00 | US jobs report | +90,000 jobs, unemployment 4.1% | Monday 7 Dec |
+| Thu 10 Dec, 00:30 | US Fed decision (3.75–4.00%) | +0.25% about 99% priced; the risk is in the 2027 projections | Thursday 10 Dec |
+| Thu 10 Dec, 19:00 | US consumer prices | no consensus yet | Friday 11 Dec |
+
+**On Desk TV (Company floor):**
+- **"Big days ahead":** a card per event with a countdown, the expectation and the session it hits. Tap a card for the scenarios, the sectors exposed, the desk's plan, the measured history and the sources.
+- **When a result is out:**
+  - the card shows the first matching headlines as published;
+  - it shows NIFTY's and Bank Nifty's move since the release (same-session events) or on the session it hits (gap and move);
+  - for the MSCI rebalance, it shows the named stocks' moves.
+- **On the day itself,** the event moves to the top of **Attention**, and the crawl shows what is coming.
+- **Phone alerts:** the evening before (18:00), 30 minutes before a same-session event, and once the result is out.
+
+**What the desk does on these days:**
+- **RBI day:** the decision lands at 10:00, the F&O desk's usual entry. On that day the desk enters at **10:15**, so its call or put tilt follows the market's first answer to the decision.
+- **The live NIFTY call:** it is flagged before the event, and held at "no clear direction" for 15 minutes after the release.
+- **Overnight results** (GDP, US jobs, the Fed, US prices): these show in the next session's opening gap. The macro read and the morning-move rule already count that gap.
+
+**Measured, 2022–26 (`quant/run_event_study.py`, daily NIFTY and India VIX):**
+
+| | Days | NIFTY average move | Rose on | India VIX fell on |
+|---|---|---|---|---|
+| RBI policy days | 30 | 0.73% | 50% | 67% |
+| Session after a Fed decision | 39 | 0.70% (opening gap 0.51%) | 51% | 69% |
+| Normal days | 1,140 | 0.63% (gap 0.38%) | 53% | 52% |
+
+- **Big days move NIFTY only a little more than normal days**, and the direction is a coin toss before the result.
+- **Option prices usually fall once the news is out** (India VIX dropped on two-thirds of these days). Buying calls or puts *before* the result means paying for a move that usually doesn't come; trading the reaction after the result is the better use of these days.
+
+**To add an event,** add an entry to `docs/models/events.json`: date and time, what is expected with a source, keywords to find its headlines, and whether it lands inside the session. The engine reads the file when it starts.
 
 ## 5. Strategies traders teach, where they fail, and the fix
 
