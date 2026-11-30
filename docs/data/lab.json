@@ -141,6 +141,63 @@
    "lessons": []
   },
   {
+   "strategy": "long_straddle",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "BUILT",
+   "closed": 7,
+   "open": 0,
+   "net_rs": 16291.25,
+   "win_rate": 71.4,
+   "since": "2026-11-19",
+   "passed": 4,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "7 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": true,
+     "value": "\u20b916,291",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": true,
+     "value": "\u20b915,731",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": null,
+     "value": "needs 10 trades",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": true,
+     "value": "5 of 7 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 2",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": []
+  },
+  {
    "strategy": "mcx_pullback",
    "team": null,
    "desk": "COMMODITY",
@@ -186,63 +243,6 @@
      "name": "Profitable on most days",
      "ok": false,
      "value": "2 of 5 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 2",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": []
-  },
-  {
-   "strategy": "long_straddle",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "BUILT",
-   "closed": 6,
-   "open": 1,
-   "net_rs": 10934.0,
-   "win_rate": 66.7,
-   "since": "2026-11-19",
-   "passed": 4,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "6 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": true,
-     "value": "\u20b910,934",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": true,
-     "value": "\u20b910,454",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": null,
-     "value": "needs 10 trades",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": true,
-     "value": "4 of 6 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1582,47 +1582,47 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "TESTED",
-   "closed": 10,
+   "closed": 12,
    "open": 0,
-   "net_rs": -539.08,
-   "win_rate": 20.0,
+   "net_rs": -669.63,
+   "win_rate": 16.7,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "10 closed",
+     "value": "12 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-539",
+     "value": "\u20b9-670",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-739",
+     "value": "\u20b9-910",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-45 on the latest 3",
+     "value": "\u20b9-295 on the latest 4",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 2 vs 4.6 by chance (z -1.63)",
+     "value": "targets 2 vs 5.5 by chance (z -2.01)",
      "need": "z of 1.0 or more"
     },
     {
      "name": "Profitable on most days",
      "ok": null,
-     "value": "1 of 2 days",
+     "value": "0 of 2 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1633,8 +1633,8 @@
     }
    ],
    "lessons": [
-    "6 of 10 trades ended at the time.",
-    "Average win \u20b9157 against average loss \u20b9107."
+    "8 of 12 trades ended at the time.",
+    "Average win \u20b9157 against average loss \u20b998."
    ]
   },
   {
@@ -1714,15 +1714,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-11-27",
-  "time": "27 Nov 16:21",
-  "text": "What worked\nThe F&O desk made Rs 1,451.35 net. The NIFTY long straddle returned Rs 2,988 on a time exit, while the NIFTY 25,800 PE lost Rs 1,536.65 after an EMA9 breach. Company P&L was Rs 906.64.\n\nWhat did not\nThe scalping desk lost Rs 544.71 over 4 trades with no wins: JPL and KEI shorts hit stops, INDIGO and VEDL timed out. The COO notes its targets hit 2 times against 13.9 expected by chance, so no edge so far. The crypto desk shows a similar pattern. The gateway refused 4 scalping orders on weak reward to risk, and 3 trades were skipped on margin.\n\nWhat I am changing tomorrow\nI will keep doubting signals that lack specific news or price confirmation, such as vague filings and routine resignations. Dev (Quant) is reviewing stop and size rules. Paper results are not proof of an edge.\n\nWatch tomorrow\nSebi's review of the Tata Steel-APL Apollo deal, IT stocks after the 764-point Sensex fall, the Nifty near 25,700, and the 13 open swing positions.",
+  "day": "2026-11-30",
+  "time": "30 Nov 16:21",
+  "text": "What worked\nThe NIFTY long straddle made Rs 5,357.25 and carried the company to +Rs 2,312.84 for the day. The intraday desk ended +Rs 2,437.76 on 3 trades, with 1 win.\n\nWhat did not\nThe scalping desk lost Rs 124.92, with 2 wins from 8 trades; 6 of the losses were time exits. Targets hit 4 times against 17.5 expected by chance (z -4.24), so the COO sees no edge so far. The NIFTY 25,850 CE lost Rs 2,286.51 (stop, a fakeout) and the 25,800 PE lost Rs 632.98 on an EMA9 breach. ema_vwap_cross is -Rs 3,647.73 over 7 trades in the lab.\n\nWhat I am changing tomorrow\nI will keep trusting the straddle only as paper evidence (+Rs 16,291.25 over 7 trades), not proof of an edge. The gateway refused 8 scalping orders because the target was under 1.2 times the risk; Dev is reviewing stops and size.\n\nWatch tomorrow\nWhether the rally holds after a 12% month, HDFC Bank near its 2-1/2-year low, and Nvidia's testimony.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "30 Nov 10:22",
+  "last": "30 Nov 16:21",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

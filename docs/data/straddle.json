@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-11-30T11:08:28+05:30",
+ "updated_at": "2026-11-30T15:30:56+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,802",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,462",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1802.2,
-   "win_rate": 12.5,
+   "avg_rs": -1461.5,
+   "win_rate": 20.0,
    "dates": [
-    "2025-01-07",
     "2024-06-12",
-    "2024-10-10",
-    "2024-10-09",
-    "2024-01-23"
+    "2025-01-07",
+    "2025-01-08",
+    "2024-01-23",
+    "2024-10-09"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 73.4,
    "rv_iv": 1.28,
    "gap": 0.7,
-   "vix_chg": -3.87,
+   "vix_chg": -1.81,
    "dte": 1,
    "prev_close": 25607.2
   },
-  "strike": 25850,
+  "strike": 26150,
   "expiry": "2026-12-01",
   "entry": "10:00",
   "target": 0.4,
@@ -52,33 +52,35 @@
    "win_rate": 15.9,
    "pf": 0.22
   },
-  "at": "11:08",
+  "at": "15:30",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": 1,
   "steps": 2,
-  "basis": "the morning's move from the open (+0.25%)",
+  "basis": "the morning's move from the open (+1.41%)",
   "confidence": "High",
   "news_support": 2,
   "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.53% (high to low): the market is moving",
-   "market-wide news today: Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth; Tokyo's core CPI hits 2.9%, strengthening case for BOJ rate hike in December"
+   "the first 45 minutes covered 1.64% (high to low): the market is moving",
+   "NIFTY is +1.41% from its open by 10:00",
+   "market-wide news today: Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff; Did Tech Mahindra shares crash 50% today? Here's what's behind the fall | Buy, sell or hol"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.53% (high to low): the market is moving",
-   "market-wide news today: Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth; Tokyo's core CPI hits 2.9%, strengthening case for BOJ rate hike in December"
+   "the first 45 minutes covered 1.64% (high to low): the market is moving",
+   "NIFTY is +1.41% from its open by 10:00",
+   "market-wide news today: Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff; Did Tech Mahindra shares crash 50% today? Here's what's behind the fall | Buy, sell or hol"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 0,
-   "net": 0,
+   "strong": 1,
+   "net": 1,
    "macro": [
-    "Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth",
-    "Tokyo's core CPI hits 2.9%, strengthening case for BOJ rate hike in December",
-    "Stock Market Highlights: Bears tighten grip; Sensex plunges 989 pts, Nifty slips below 25,"
+    "Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff",
+    "Did Tech Mahindra shares crash 50% today? Here's what's behind the fall | Buy, sell or hol",
+    "Indian Rupee: RBI rate hike in focus as equity inflows return - MUFG - FXStreet"
    ],
    "mood": "bullish",
    "fc": 0.43
@@ -207,9 +209,9 @@
   }
  },
  "live": {
-  "n": 6,
-  "wins": 4,
-  "total_rs": 10934,
+  "n": 7,
+  "wins": 5,
+  "total_rs": 16291,
   "trades": [
    {
     "id": "F261119-37",
@@ -257,6 +259,14 @@
     "label": "NIFTY long straddle \u00b7 12-01",
     "status": "WIN",
     "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
     "why": "time"
    }
   ]
