@@ -1,48 +1,91 @@
 {
- "at": "15:30:54",
- "day": "2026-11-27",
+ "at": "11:08:28",
+ "day": "2026-11-30",
  "mode": {
   "code": "MODE_2_VOLATILE",
   "name": "Volatile",
   "plain": "a normal, lively market",
-  "vix": 16.55
+  "vix": 15.91
  },
- "status": "Live read",
- "final": false,
+ "status": "Decided at 10:00 with NIFTY at 25,806",
+ "final": true,
  "prediction": {
-  "direction": "DOWN",
-  "headline": "NIFTY is more likely to fall than rise today",
-  "confidence": "High",
-  "spot": 25607.2,
+  "direction": "UP",
+  "headline": "More likely to rise than fall for the rest of today",
+  "confidence": "low",
+  "spot": 25849.1,
   "day_range": [
-   25570,
-   26109
+   25527,
+   26044
   ],
-  "close_range": null
+  "close_range": [
+   25633,
+   26066
+  ],
+  "basis": "World markets and NIFTY's own move point the same way",
+  "measured": "In tests on 140 similar days (at 10:15), this was right 50 times in 100.",
+  "hit": 50.0,
+  "source": "all factors",
+  "desk_lean": "UP"
  },
  "why": [
-  "NIFTY is at 25,607, down 277 points (-1.07%) from yesterday's close of 25,884.",
-  "This morning it opened 45 points lower than yesterday's close and has fallen 232 points since.",
-  "India VIX, the market's 'fear gauge', is 16.6. That points to a normal, lively market: NIFTY could move about 269 points up or down over the whole day.",
-  "Big news for the whole market today: Is a US Fed rate hike confirmed in Dec meet? How will it impact Sensex, Nifty, Gold as US .",
-  "Also: our forecast team's view is positive and the morning news brief reads the mood as bearish.",
-  "The desk follows the move since this morning's open, which is falling, so it expects more of the same today. Some of the news points the other way."
+  "NIFTY is at 25,849, up 242 points (+0.94%) from yesterday's close of 25,607.",
+  "Live call, all factors: more likely to rise than fall for the rest of today. World markets and NIFTY's own move point the same way. In tests on 140 similar days (at 10:15), this was right 50 times in 100.",
+  "Big day today: MSCI rebalancing: LIC, Coforge, Adani Green and Meesho join; PI Industries leaves (Mon 30 Nov, 15:30 IST). Expected: Estimated passive inflows: Coforge $653M, LIC $498M, Adani Green $300M, Meesho $254M (Moneycontrol, 11 Nov).",
+  "Big day today: India GDP, July-September quarter (Mon 30 Nov, 16:00 IST). Expected: 7.6% (Reuters poll of 43 economists); SBI Research 7.8%, ICRA 7.5%, finance ministry nowcast 7.35%, RBI's projection 7.2%.",
+  "Nikkei 225 is up 2.1% since NIFTY's last close: on past days that has meant about +73 NIFTY points. On the 60 days since 2022 with a move this big, NIFTY fell on 25% of them.",
+  "S&P 500 futures is up 1.6% since NIFTY's last close: on past days that has meant about +63 NIFTY points. On the 51 days since 2022 with a move this big, NIFTY fell on 35% of them.",
+  "The rupee is 0.26% stronger (92.74 per dollar) since NIFTY's last close: on past days that has meant about +23 NIFTY points.",
+  "This morning it opened 178 points higher than yesterday's close and has risen 63 points since.",
+  "India VIX, the market's 'fear gauge', is 15.9 (down 4% since yesterday: traders expect smaller moves than before). That points to a normal, lively market: NIFTY could move about 258 points up or down over the whole day.",
+  "Big news for the whole market today: Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth.",
+  "Also: our forecast team's view is positive and the morning news brief reads the mood as bullish.",
+  "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts toward a rise."
  ],
- "plan": "At 10:00 the desk buys two contracts on NIFTY for this week: a call, which makes money if NIFTY rises, and a put, which makes money if it falls. A big enough move either way pays more than the two cost together. It tilts the pair toward a fall, so a fall pays more than a rise. It takes profit at +50%, cuts the loss at -35%, and closes everything by 15:15. All trades are on paper.",
- "trade": null,
+ "plan": "At 10:00 the desk buys two contracts on NIFTY for this week: a call, which makes money if NIFTY rises, and a put, which makes money if it falls. A big enough move either way pays more than the two cost together. It tilts the pair toward a rise, so a rise pays more than a fall. It takes profit at +50%, cuts the loss at -35%, and closes everything by 15:15. All trades are on paper.",
+ "trade": {
+  "id": "F261130-119",
+  "label": "NIFTY long straddle \u00b7 12-01",
+  "status": "OPEN",
+  "pnl_rs": 251.5,
+  "opened": "10:00:01",
+  "closed": "",
+  "why": ""
+ },
  "chart": {
   "levels": [
    {
-    "px": 25884.5,
+    "px": 25607.2,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25839.25,
+    "px": 25785.7,
     "label": "Today's open",
+    "kind": "ref"
+   },
+   {
+    "px": 25805.8,
+    "label": "Desk decided here (10:00)",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1796032800,
+    "px": 26065.65,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1796032800,
+    "px": 25632.55,
+    "label": "Likely low by close"
+   },
+   {
+    "t": 1796031900,
+    "px": 25957.37,
+    "label": "Live call: up"
+   }
+  ]
  }
 }

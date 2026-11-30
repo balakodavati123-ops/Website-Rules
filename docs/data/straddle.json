@@ -1,6 +1,266 @@
 {
- "updated_at": "2026-11-29T17:53:31+05:30",
- "today": {},
+ "updated_at": "2026-11-30T11:08:28+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,802",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1802.2,
+   "win_rate": 12.5,
+   "dates": [
+    "2025-01-07",
+    "2024-06-12",
+    "2024-10-10",
+    "2024-10-09",
+    "2024-01-23"
+   ]
+  },
+  "features": {
+   "vix": 16.55,
+   "vix_pct": 73.4,
+   "rv_iv": 1.28,
+   "gap": 0.7,
+   "vix_chg": -3.87,
+   "dte": 1,
+   "prev_close": 25607.2
+  },
+  "strike": 25850,
+  "expiry": "2026-12-01",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 471,
+   "avg_rs": -1653.4,
+   "win_rate": 15.9,
+   "pf": 0.22
+  },
+  "at": "11:08",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.25%)",
+  "confidence": "High",
+  "news_support": 2,
+  "news_against": 0,
+  "reasons": [
+   "the first 45 minutes covered 0.53% (high to low): the market is moving",
+   "market-wide news today: Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth; Tokyo's core CPI hits 2.9%, strengthening case for BOJ rate hike in December"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.53% (high to low): the market is moving",
+   "market-wide news today: Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth; Tokyo's core CPI hits 2.9%, strengthening case for BOJ rate hike in December"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 0,
+   "net": 0,
+   "macro": [
+    "Stock market crash explained: Why Sensex tanked 989 points despite positive market breadth",
+    "Tokyo's core CPI hits 2.9%, strengthening case for BOJ rate hike in December",
+    "Stock Market Highlights: Bears tighten grip; Sensex plunges 989 pts, Nifty slips below 25,"
+   ],
+   "mood": "bullish",
+   "fc": 0.43
+  }
+ },
+ "sheet": {
+  "day": "2026-11-30",
+  "at": "10:00",
+  "expiry": "2026-12-01",
+  "spot": 25805.8,
+  "sheet": [
+   {
+    "strike": 25700.0,
+    "cost": 249.75,
+    "call": 183.45,
+    "put": 66.3,
+    "be_up": 25950,
+    "be_dn": 25450,
+    "need_up_pct": 0.56,
+    "need_dn_pct": 1.38,
+    "net_delta": 0.31,
+    "spread_pct": 0.3,
+    "oi": 5865210,
+    "pop_expiry": 38.5,
+    "cost_vs_move": 0.94,
+    "score": 2.074,
+    "chosen": true
+   },
+   {
+    "strike": 25750.0,
+    "cost": 237.35,
+    "call": 152.0,
+    "put": 85.35,
+    "be_up": 25987,
+    "be_dn": 25513,
+    "need_up_pct": 0.7,
+    "need_dn_pct": 1.14,
+    "net_delta": 0.18,
+    "spread_pct": 0.3,
+    "oi": 5077020,
+    "pop_expiry": 38.3,
+    "cost_vs_move": 0.89,
+    "score": 0.971,
+    "chosen": false
+   },
+   {
+    "strike": 25800.0,
+    "cost": 232.5,
+    "call": 124.45,
+    "put": 108.05,
+    "be_up": 26032,
+    "be_dn": 25568,
+    "need_up_pct": 0.88,
+    "need_dn_pct": 0.92,
+    "net_delta": 0.05,
+    "spread_pct": 0.3,
+    "oi": 17987515,
+    "pop_expiry": 38.3,
+    "cost_vs_move": 0.87,
+    "score": 0.889,
+    "chosen": false
+   },
+   {
+    "strike": 25850.0,
+    "cost": 234.65,
+    "call": 100.95,
+    "put": 133.7,
+    "be_up": 26085,
+    "be_dn": 25615,
+    "need_up_pct": 1.08,
+    "need_dn_pct": 0.74,
+    "net_delta": -0.09,
+    "spread_pct": 0.2,
+    "oi": 7886320,
+    "pop_expiry": 38.5,
+    "cost_vs_move": 0.88,
+    "score": 1.945,
+    "chosen": false
+   },
+   {
+    "strike": 25900.0,
+    "cost": 245.0,
+    "call": 80.6,
+    "put": 164.4,
+    "be_up": 26145,
+    "be_dn": 25655,
+    "need_up_pct": 1.31,
+    "need_dn_pct": 0.58,
+    "net_delta": -0.22,
+    "spread_pct": 0.3,
+    "oi": 5759650,
+    "pop_expiry": 38.7,
+    "cost_vs_move": 0.92,
+    "score": 2.045,
+    "chosen": false
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": 1,
+   "steps": 2,
+   "basis": "the move since yesterday's close (+0.78%)",
+   "confidence": "High",
+   "news_support": 2,
+   "news_against": 0,
+   "reasons": [
+    "the first 45 minutes covered 0.53% (high to low): the market is moving",
+    "market-wide news today: India should push for 10-15% US tariff, not settle for 17%: ICRIER's Arpita Mukherjee; India swaps, treasury bills signal possibility of outsized RBI rate hike next week"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.53% (high to low): the market is moving",
+    "market-wide news today: India should push for 10-15% US tariff, not settle for 17%: ICRIER's Arpita Mukherjee; India swaps, treasury bills signal possibility of outsized RBI rate hike next week"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 0,
+    "net": 0,
+    "macro": [
+     "India should push for 10-15% US tariff, not settle for 17%: ICRIER's Arpita Mukherjee",
+     "India swaps, treasury bills signal possibility of outsized RBI rate hike next week",
+     "GAIL share price: UBS sees positive impact from proposed gas pipeline tariff reforms"
+    ],
+    "mood": "bullish",
+    "fc": 0.43
+   }
+  }
+ },
+ "live": {
+  "n": 6,
+  "wins": 4,
+  "total_rs": 10934,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-11-28 19:03",
   "data": {
