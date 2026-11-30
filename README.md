@@ -14,15 +14,29 @@ An algorithmic trading desk for **NSE Equity and NIFTY F&O**, run by AI agents o
 - **Status chips:** whether prices are live, and whether each market is open.
 - **⚡ Live prices on this device:** paste a read-only Upstox token to get tick-by-tick prices in your own browser. The token stays on your device.
 
+Your main index is **NIFTY**. The desk is your brain; you are its hands: it reads the market, shows the move and its size, and you place the trade on INDmoney.
+
 | Tab | What it shows |
 |---|---|
-| **Company floor** (front page) | **Desk TV** at the top, like a news channel: the company's P&L today with its line through the day and a tile per trading desk; **Attention**, the world moves, alerts and headlines that can move Indian markets; **Big days ahead**, scheduled events with countdowns, expectations and results (section 4c); **COO desk**, the decisions waiting for you with Approve / Reject right there; and a breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor with every team (section 1b). |
-| **Overview** | **Broker account**: wallet, holdings and today's positions from your Upstox account, refreshed every minute; the paper account until a broker token is connected. **Live trading**: the mode (Off / Practice / LIVE), your wallet, order tickets waiting for your **Approve / Reject**, the strategies allowed to ask, and today's orders (section 3). **NIFTY right now · all factors**: the live call and the main reasons (see section 4b). Also today's P/L, NIFTY today, agent ranking, open positions and **Close now** buttons. |
-| **Equity** | Equity desk P/L, open positions and trades (Open / Today / All days); top gainers, losers and most active; headlines; results filed; world markets; **Fundamentals** for any stock from TradingView (financials and a daily chart, BSE listing). |
-| **F&O** | **EPM** on the option chain: each strike's target and stop if NIFTY makes its expected move (section 4). **What's moving NIFTY and Sensex now** (section 4b): the live call, what world markets point to in NIFTY points, each factor's move and effect, breadth, heavyweights, sectors, India VIX, Bank Nifty, today's headline themes and alerts. **NIFTY today**: the mode (Quiet / Volatile / Highly volatile, from India VIX), the live all-factor call, the desk's own 10:00 trade tilt, the likely range, today's trade, the reasons in plain words. The NIFTY chart with the call drawn on it, the **live option chain** (21 strikes, best buyer and seller with quantities, volume, open contracts, a five-level order book), open trades by Today / Weekly / Monthly, and trade history per book. |
-| **Charts** | Live 1-minute charts for F&O and Equity with EMA 20/50, VWAP, opening range, entries, stops, targets, expected exits and the order book; plus a chart for any NSE stock with your trades on it. |
-| **Backtest** | The **strategy research** results and the **approval queue**; the **backtester** (any of the strategies, any years, your own settings, exits that protect profit, the search for settings, patterns by day / week / month); the **NIFTY 1-minute database** (download). |
-| **Audit** | Every Equity and F&O trade with its planned **risk** (₹ to the stop), **reward** (₹ to the target), **R:R**, capital, order route (paper / practice / live), status and P/L. Filter by desk, status, period or text; tap a row for the trade's full reasoning. |
+| **Desk TV** (front page) | The company's P&L today with its line through the day and a tile per desk. The **NIFTY heartbeat**: 100 possible paths for NIFTY from now to 15:30 (or the next session), redrawn many times a second. How it works is described under the table. **Attention**: world moves, alerts and headlines that can move Indian markets. **Big days ahead** (section 4c). **COO desk**: decisions waiting for you, with Approve / Reject. A breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor. |
+| **Overview** | **INDmoney · your account**: F&O buying power, today's P/L (booked and open), positions and charges, read from INDmoney every minute (setup in section 2). **Your next move**: the call or put the desk is in today, or the live lean. Each card shows the price, **how many lots your buying power allows** (at most 2), the EPM target and stop, and the desk's paper record for that strategy. It shows **WAIT** when there is no edge. **Open positions · INDmoney**: your real positions with Upstox prices and each one's EPM target and stop. **NIFTY right now · all factors**. **Orders today · INDmoney**. |
+| **NIFTY Today** | **The golden words**: one big CALLS ▲ / PUTS ▼ / WAIT, then the expected range, the resistance and support from option open interest, the put-call ratio, the option to buy with its EPM target and stop, what world markets point to, India VIX, and any big day. The NIFTY chart with those levels drawn on it, the factors, the desk's 10:00 view, open trades and the trade history. |
+| **Option chain** | The live NIFTY option chain (21 strikes, order book, open contracts) with **EPM** for the rest of today, one session or to expiry (section 4). |
+| **World** | A ring chart of how many NIFTY points each world market adds or takes away right now. Lists of what is **good** and **bad for Indian shares**. Caution chips for big moves, stale feeds and events within hours. A card per market (currency, energy, US, Asia, Europe, metals) with a 12-hour sparkline against NIFTY's last close. |
+| **Backtest** | **Autonomous lab**: the lab's best multi-day strategies replayed on the last 45 sessions of NIFTY, rotating every 9 seconds. Each shows ▲▼ entries, ● exits, the dashed stop, and a gold cone for the move expected from the entry. Below it are the research results, the approval queue, the backtester and the 1-minute database. |
+| **Masters** | India's best-known option traders, fact-checked against SEBI orders and studies, and their styles tested on real NIFTY option prices (section 4d). |
+| **Audit** | **Where the money came from**: closed paper trades by instrument (ring chart), and P/L by instrument, by day and by strategy. **Your INDmoney trades**: every filled order since INDmoney was connected, kept by the engine. Then every trade with its risk, reward, R:R, route and outcome. |
+| **Live trading** | The Upstox order desk (section 3), kept on its own page until the agentic setup is built. |
+
+**The NIFTY heartbeat, honestly:**
+- **Spread of the paths:** set by the options' own implied volatility (ATM IV from the chain, or India VIX).
+- **Lean of the paths:** comes from the live call's measured hit rate. A call that is right 55 times in 100 tilts the paths only slightly.
+- **Colours:**
+  - green paths end higher and red paths end lower;
+  - bold paths keep today's trend;
+  - the gold band is ±1 and ±2 standard deviations;
+  - every path flashes amber when a new alert or headline lands.
+- **It is a picture of uncertainty, not a forecast line.** NIFTY ends inside the ±1 band about two times in three.
 
 ## 1b. The teams on the floor
 
@@ -41,7 +55,7 @@ An algorithmic trading desk for **NSE Equity and NIFTY F&O**, run by AI agents o
 - The **IPO desk's** people now run the Global news desk.
 - The commodities desk no longer trades.
 
-## 2. Connectors: only three are needed
+## 2. Connectors
 
 They are stored as GitHub secrets: repository **Settings → Secrets and variables → Actions → New repository secret**.
 
@@ -50,8 +64,14 @@ They are stored as GitHub secrets: repository **Settings → Secrets and variabl
 | `UPSTOX_TOKEN` | Upstox **Analytics** token (read-only, long-lived) | All market data: prices, candles, option chains, the 1-minute database. *Already set.* |
 | `UPSTOX_EXEC_TOKEN` | Upstox **trading** access token for your own account (from the Upstox developer app; it expires daily at 03:30 IST) | Your wallet, holdings and positions on the Overview. Orders too, but only once live trading is switched on, from your static IP, with your approval on each order (section 3). |
 | `CLAUDE_CODE_OAUTH_TOKEN` | From `claude setup-token` on your Claude plan (no API bill) | The AI market brief, the plain-words thesis and the analyst rounds. |
+| `INDMONEY_CLIENT_ID`, `INDMONEY_MPIN`, `INDMONEY_TOTP_SECRET` | From INDstocks: **API trading → Access tokens → set up TOTP**. Scan the QR code with your authenticator app, and keep the Client ID and the secret it shows once. | Your F&O buying power, positions and orders on the Overview and Audit, and the desk's sizing. The engine makes a fresh INDmoney token itself every morning after 07:00 IST, **until you change or delete these secrets**. |
 
-GitHub itself is the fourth piece. It is already in place: it hosts the dashboard, runs the engine every market day, and carries your decisions. **Approve from the dashboard:** tap **🔑 Approve from here** (top of the page) once per device and paste a GitHub key that can only open issues on this repository. From then on every Approve, Reject, Allow, Close now and "Message the COO" works inside the dashboard: it shows **Sent**, then the COO's reply, usually within 20 seconds in market hours. The key stays in that browser. Without it, the buttons fall back to opening GitHub. The engine obeys only you, the repository owner.
+- **INDmoney, the simple alternative:** paste a day's access token as `INDSTOCKS_TOKEN` instead. It expires at 07:00 IST the next morning.
+- **Your MPIN and TOTP secret are as sensitive as your trading password.** They live only in GitHub secrets: never in the code, the dashboard or the published data.
+- **One token at a time:** INDmoney allows one live token. Generating one elsewhere (another app) signs the engine out until its next try.
+- **Why GitHub and not the browser:** INDmoney's API does not accept calls from web pages, so the dashboard can't hold the connection itself.
+
+GitHub itself is the fourth piece. It is already in place: it hosts the dashboard, runs the engine every market day, and carries your decisions. **Approve from the dashboard:** tap **🔑 Approve from here** (top of the page) once per device and paste a GitHub key that can only open issues on this repository. From then on every Approve, Reject, Allow and Close now works inside the dashboard: it shows **Sent**, then the COO's reply, usually within 20 seconds in market hours. The key stays in that browser. Without it, the buttons fall back to opening GitHub. The engine obeys only you, the repository owner.
 
 ## 3. From research to real money: switching on live trading
 
@@ -327,6 +347,40 @@ The desk follows a calendar of big scheduled days (`docs/models/events.json`). E
 - **Option prices usually fall once the news is out** (India VIX dropped on two-thirds of these days). Buying calls or puts *before* the result means paying for a move that usually doesn't come; trading the reaction after the result is the better use of these days.
 
 **To add an event,** add an entry to `docs/models/events.json`: date and time, what is expected with a source, keywords to find its headlines, and whether it lands inside the session. The engine reads the file when it starts.
+
+## 4d. Masters of the options universe: who is trading and who is selling courses
+
+**The method:**
+- **Public record only:** SEBI orders, settlements and studies, each with its source (`docs/models/masters.json`).
+- **Status of each order is stated:** whether it is interim, under appeal or a settlement (a settlement is not a finding of guilt).
+- **Styles, not private trades:** each style a name is known for was tested on **real NIFTY weekly option prices** (Upstox 1-minute candles, Oct 2024 to Nov 2026, 1 lot, full costs and slippage). No one's private trades were used (`quant/run_masters.py` → `quant/results/masters.json`).
+
+**The market:**
+- 91% of individual F&O traders lost money in FY25–FY26 (SEBI, Aug 2026).
+- Individual traders lost Rs 1,05,603 crore in FY25 alone.
+
+| Name | Public record | What the style earned in our test |
+|---|---|---|
+| Jane Street | SEBI interim order (Jul 2025): about Rs 32,681 crore earned on Indian index options; Rs 4,843 crore impounded as alleged manipulation (the firm disputes it) | Expiry-day straddle selling: **+Rs 41,827**, PF 1.28 (the only style with an edge) |
+| P R Sundar | SEBI settlement (May 2023): over Rs 6 crore paid, one year away from the market, over unregistered advice | Selling the straddle 3+ days to expiry: −Rs 25,964, PF 0.94, wins 60% of days |
+| Avadhut Sathe Trading Academy | SEBI final order (Oct 2026): refund Rs 546 crore of course fees plus interest; Rs 601 crore collected | Course-style buying in the morning's direction: −Rs 66,939, PF 0.89 |
+| Asmita Patel | SEBI interim order (Feb 2025, under appeal): Rs 53.67 crore impounded | The same buyer style: −Rs 66,939 |
+| "Baap of Chart" | SEBI order (Oct 2023): refund about Rs 17.2 crore; promised 20–30% a month | Hero-zero on expiry afternoons: −Rs 12,209; 82% of buys went to near zero |
+| Verified-P&L sellers | Broker-verified records, mostly option sellers with strict risk rules | Expiry-day selling, as above |
+
+**The verdict:**
+- **The big money went to two places:**
+  - firms selling time value at scale on expiry days;
+  - course sellers, whose money came from fees, not from trading results.
+- **The styles taught to retail buyers lost after costs.**
+
+**What our agents now follow:**
+- **No same-day-expiry options:** on expiry day the desk buys next week's contract. This is wired into the engine for the 10:00 trade and the EMA9 / VWAP book.
+- **Exits at the EPM target and stop**, never on hope.
+- **Size from your INDmoney F&O buying power:** at most 2 lots, and never more than 90% of it.
+- **No out-of-the-money buys on expiry afternoons.**
+- **A direction call alone is not a reason to buy.**
+- **No naked option selling:** you trade the calls and puts you buy.
 
 ## 5. Strategies traders teach, where they fail, and the fix
 

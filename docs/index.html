@@ -180,8 +180,16 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <header><div class="logo"></div><div><h1>Balaji's Trading Desk</h1><small>Algorithmic desk · Equity &amp; F&amp;O · NSE</small></div>
 <div class="sp"><button class="btn ghost" id="live-btn" type="button" style="padding:3px 12px;font-size:11.5px">⚡ Live prices on this device</button><button class="btn ghost" id="ceo-btn" type="button" style="padding:3px 12px;font-size:11.5px">🔑 Approve from here</button><span class="chip wait" id="chip"><i></i><span>connecting…</span></span><span class="chip" id="s-eq">Equities</span><span class="chip" id="s-fno">F&amp;O</span><span class="chip" id="s-mcx">MCX</span><span class="chip" id="s-cry">Crypto</span></div></header>
 <div class="ticks" id="ticks"></div><div class="tkr" id="tkr-box"><div class="tkr-in" id="tkr"></div></div>
-<nav class="nav" id="nav"><button data-t="co" class="on">Company floor</button><button data-t="over">Overview</button><button data-t="eq">Equity</button><button data-t="fno">F&amp;O</button><button data-t="chart">Charts</button><button data-t="bt">Backtest</button><button data-t="audit">Audit</button></nav>
-<section id="t-over" hidden><div class="hero3">
+<nav class="nav" id="nav"><button data-t="co" class="on">Desk TV</button><button data-t="over">Overview</button><button data-t="fno">NIFTY Today</button><button data-t="oc">Option chain</button><button data-t="world">World</button><button data-t="bt">Backtest</button><button data-t="masters">Masters</button><button data-t="audit">Audit</button><button data-t="live">Live trading</button></nav>
+<section id="t-over" hidden>
+<div class="ov2">
+ <div class="card im" id="im-card"><h2>INDmoney · your account <em id="im-note">—</em></h2><div class="kpis" id="im-k"></div><div class="im-msg" id="im-msg"></div></div>
+ <div class="card brain" id="ai-card"><h2>Your next move <em id="ai-note">AI is the brain · you are the hands</em></h2><div id="ai-moves"></div></div>
+</div>
+<div class="card" id="im-pos-card"><h2>Open positions · INDmoney <em id="im-pos-note">—</em></h2><div class="tw"><table id="im-pos"><thead><tr><th>Position</th><th class="r">Qty</th><th class="r">Avg</th><th class="r">Now</th><th class="r">P/L</th><th class="r">EPM target</th><th class="r">EPM stop</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card mx" id="mx-over"><h2>NIFTY right now · all factors <em id="mxo-note">—</em></h2><div class="kpis fv-k" id="mxo-k"></div><ul class="fv-why" id="mxo-why"></ul></div>
+<div class="card" id="im-ord-card"><h2>Orders today · INDmoney <em id="im-ord-note">—</em></h2><div class="tw"><table id="im-ord"><thead><tr><th>Time</th><th>Order</th><th>Side</th><th class="r">Qty</th><th class="r">Filled</th><th class="r">Price</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+<div hidden id="ov-legacy"><div class="hero3">
  <div class="card" id="acct"><h2>Paper account <em>one pool of money for every desk</em></h2>
   <div><span class="acct-big" id="a-eq">—</span></div><div class="mut" id="a-sub" style="margin-top:2px">—</div>
   <div class="acct-rows"><div><small>Cash available</small><b id="a-cash">—</b></div><div><small>Invested / margin in use</small><b id="a-use">—</b></div><div><small>Booked profit</small><b id="a-real">—</b></div><div><small>Open profit</small><b id="a-unr">—</b></div></div>
@@ -197,20 +205,14 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <div class="card" id="brk-card"><h2>Broker account <em id="brk-note">—</em></h2><div class="kpis" id="brk-k"></div>
  <div class="g2o" style="margin-top:8px"><div><h3 class="co-h">Holdings</h3><div class="tw"><table id="brk-h"><thead><tr><th>Stock</th><th class="r">Qty</th><th class="r">Avg</th><th class="r">Last</th><th class="r">Value</th><th class="r">P/L</th></tr></thead><tbody></tbody></table></div></div>
  <div><h3 class="co-h">Positions today</h3><div class="tw"><table id="brk-p"><thead><tr><th>Instrument</th><th class="r">Qty</th><th class="r">Avg</th><th class="r">Last</th><th class="r">P/L</th></tr></thead><tbody></tbody></table></div></div></div></div>
-<div class="card" id="lv-card"><h2>Live trading · your approval on every order <em id="lv-note">—</em></h2>
- <div class="kpis" id="lv-k"></div>
- <p class="q" id="lv-msg" style="margin:8px 0 0;color:var(--mut);font-size:12px"></p>
- <div id="lv-tks"></div>
- <div class="bt-2" style="margin-top:8px">
-  <div><h3 class="co-h">Strategies allowed to ask</h3><div class="tw"><table id="lv-s"><thead><tr><th>Strategy</th><th class="r">Paper trades</th><th class="r">Win rate</th><th class="r">Paper P/L</th><th>Record</th><th></th></tr></thead><tbody></tbody></table></div></div>
-  <div><h3 class="co-h">Orders and decisions today</h3><div class="tw"><table id="lv-o"><thead><tr><th>Time</th><th>Ticket</th><th>What</th><th>Status</th></tr></thead><tbody></tbody></table></div></div></div></div>
-<div class="card mx" id="mx-over"><h2>NIFTY right now · all factors <em id="mxo-note">—</em></h2><div class="kpis fv-k" id="mxo-k"></div><ul class="fv-why" id="mxo-why"></ul></div>
+
 <div class="card" hidden><h2>Today's forecast for our indexes <em id="fc-over-note">built before the open</em></h2><div class="fcg" id="fc-over-g"><div class="empty">The forecast is built at 08:45 IST on trading days.</div></div></div>
 <div class="kpis" id="kpis" style="margin:0 0 12px"></div>
 <div class="g2o"><div class="card"><h2>Top performing agents <em>each strategy is run by its own desk; ranked by profit, closed and open</em></h2>
  <div class="tw"><table class="lb"><thead><tr><th>#</th><th>Agent desk</th><th>Market</th><th class="r">Trades</th><th class="r">Win rate</th><th class="r">Closed P/L</th><th class="r">Open P/L</th><th>Profit</th><th>Verdict</th></tr></thead><tbody id="lb"></tbody></table></div>
  <p class="rc" style="margin-top:8px">COLLECTING: under 20 closed trades, no judgement yet. PAUSED: a strategy that loses over 30 trades stops opening trades by itself. READY FOR REVIEW: 100+ closed trades with 98% confidence the average is above zero; it still needs your decision before any real money. <b id="gate"></b></p></div>
 <div class="card"><h2>Open positions <em>largest profit or loss first · tap Today's trades for charts</em></h2><div class="tw"><table id="op"><thead><tr><th>Instrument</th><th>Market</th><th class="r">Qty</th><th class="r">Invested</th><th class="r">P/L</th><th class="r">P/L %</th></tr></thead></table></div></div><div class="card ovr" id="ovr-over"><h2>Manual override · close a trade now <em>you decide; the desk follows</em></h2><div class="ovr-list"></div><p class="rc" style="margin-top:8px">Tap <b>Close now</b>: GitHub opens with the instruction already written; tap <b>Submit new issue</b>. In market hours the COO closes the trade within about a minute at its latest marked price (after charges), frees its margin, replies on GitHub, and the desk does not open the same strategy again today. Paper trades only: this does not touch your INDmoney account.</p></div></div>
+</div>
 </section>
 <section id="t-co">
 <div class="card tv" id="tv">
@@ -219,6 +221,7 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
   <div class="tv-main">
    <div class="tv-k">Company P&amp;L today · paper desks</div>
    <div class="tv-row"><div><div class="tv-big" id="tv-pnl">—</div><div class="tv-sub" id="tv-pnl-sub">—</div></div><div class="tv-side-k" id="tv-acc"></div></div>
+   <div class="hb" id="hb"><canvas id="hb-cv"></canvas><div class="hb-top" id="hb-top"></div><div class="hb-leg" id="hb-leg"></div></div>
    <svg class="tv-ch" id="tv-ch" viewBox="0 0 640 120" preserveAspectRatio="none"><line id="tv-zero" x1="0" x2="640" y1="60" y2="60" stroke="#2a3d60" stroke-dasharray="4 4"/><path id="tv-line" fill="none" stroke="#2de3a5" stroke-width="2.5"/><path id="tv-area" stroke="none"/></svg>
    <div class="tv-desks" id="tv-desks"></div>
   </div>
@@ -231,7 +234,7 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <div class="card" id="co-card"><h2>Balaji Trading Desk · live floor <em id="co-note">live</em><button class="btn ghost" id="co-fs" type="button" style="padding:2px 10px;font-size:11px">⛶ Full screen</button></h2>
  <div id="co-floor"></div>
  <p class="rc" style="margin-top:8px">One row per team: the analysts at their desks and the manager (the trader) at the end of the row. Couriers carry data from the sources at the dock to the analysts, setups to the managers, orders and reports to the COO, and the COO's reports to your desk at the far end, which shows green while you are on the dashboard. Drag to move, pinch or scroll to zoom, tap anyone to see what they are doing. Designations follow the record: Associate (new), Senior Associate (a profitable record of their own work), Manager (trader), COO. When a desk finds more setups than it can take, the COO hires an extra Associate for the day.</p></div>
-<div class="g2o"><div class="card" id="co-inbox"><h2>CEO inbox <em>requests from the COO need your answer</em></h2><div id="co-req"></div>
+<div hidden id="co-legacy"><div class="g2o"><div class="card" id="co-inbox"><h2>CEO inbox <em>requests from the COO need your answer</em></h2><div id="co-req"></div>
   <h2 style="margin:14px 0 8px">Messages to you</h2><div id="co-msg"></div>
   <a class="btn ghost" id="co-write" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:4px 14px;font-size:12px;text-decoration:none">Write to the COO</a>
   <p class="rc" style="margin-top:8px">Your answers open a pre-filled GitHub issue; submit it and the COO acts within about five minutes, replies there and closes it. Only you, the owner of the repository, can instruct the company.</p></div>
@@ -239,6 +242,7 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <div class="card" id="co-coo"><h2>COO desk · Raghav <em>monitoring, corrections, kill switch with your approval</em></h2></div>
 <div class="smgrid" id="co-teams"></div>
 <div class="card" id="ag-card"><h2>Research agents · strategy factory <em id="ag-note">—</em></h2><div class="ag-grid" id="ag-grid"></div></div>
+</div>
 </section>
 <section id="t-lc" hidden>
 </section>
@@ -255,6 +259,8 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <div class="card"><h2>AI analysts <em>Claude models and the spending cap</em></h2><div id="lab-ai"></div></div>
 </section>
 <section id="t-bt" hidden>
+<div class="card lab" id="lab-card"><h2>Autonomous lab · always testing <em id="lab2-note">—</em></h2>
+ <div class="lab-head" id="lab-head"></div><div class="lab-cvw"><canvas id="lab-cv"></canvas></div><div class="lab-strip" id="lab-strip"></div></div>
 <div class="card" id="rs-card"><h2>Strategy research · approval queue <em id="rs-note">—</em></h2>
  <div class="rs-fun" id="rs-fun"></div>
  <h3 class="co-h">Awaiting your approval · real option prices, 2 lots, from ₹1,00,000 <em id="rs-opt-note"></em></h3>
@@ -339,6 +345,11 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
  <div class="tv-2"><div class="tv-box" id="tv-fin"></div><div class="tv-box" id="tv-ch"></div></div></div>
 </section>
 <section id="t-fno" hidden>
+<div class="card gw" id="gw-card"><h2>NIFTY today · the golden words <em id="gw-note">—</em></h2><div class="gw-call" id="gw-call"></div><ol class="gw-list" id="gw-list"></ol></div>
+<div class="card" id="fc-card"><h2>NIFTY chart with the desk's call <em id="fcc-note">—</em></h2>
+ <div id="fc-box" class="fc-box"></div>
+ <p class="rc" style="margin-top:6px">Dashed lines from the latest price: <b>Likely high / low by close</b> show where NIFTY is expected to be by 15:30 (about two days in three it ends between them); <b>Desk's call</b> is the direction the desk expects. Flat lines: yesterday's close, today's open and where the desk decided.</p></div>
+
 <div class="card mx" id="mx-card"><h2>What's moving NIFTY and Sensex now <em id="mx-note">—</em></h2>
  <div class="kpis fv-k" id="mx-k"></div>
  <ul class="fv-why" id="mx-why"></ul>
@@ -352,16 +363,6 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
  <div class="kpis fv-k" id="fv-k"></div>
  <h3 class="co-h">Why, in plain words</h3><ul class="fv-why" id="fv-why"></ul>
  <p class="fv-plan" id="fv-plan"></p></div>
-<div class="card" id="fc-card"><h2>NIFTY chart with the desk's call <em id="fc-note">—</em></h2>
- <div id="fc-box" class="fc-box"></div>
- <p class="rc" style="margin-top:6px">Dashed lines from the latest price: <b>Likely high / low by close</b> show where NIFTY is expected to be by 15:30 (about two days in three it ends between them); <b>Desk's call</b> is the direction the desk expects. Flat lines: yesterday's close, today's open and where the desk decided.</p></div>
-<div class="card" id="oc-card"><h2>NIFTY option chain <em id="oc-note">—</em></h2>
- <div class="ctl" id="oc-mode"><button type="button" data-m="book" class="on">Order book</button><button type="button" data-m="today">EPM · rest of today</button><button type="button" data-m="session">EPM · one session</button><button type="button" data-m="expiry">EPM · to expiry</button></div>
- <div class="oc-epm" id="oc-epm" hidden></div>
- <div class="tw"><table id="oc-t" class="oc"><thead><tr class="oc-g"><th colspan="6" class="oc-ce">Calls · make money if NIFTY rises</th><th></th><th colspan="6" class="oc-pe">Puts · make money if NIFTY falls</th></tr>
- <tr><th class="r">Open<br>contracts</th><th class="r">Change<br>today</th><th class="r">Traded<br>today</th><th class="r">Buyers<br>(qty)</th><th class="r">Sellers<br>(qty)</th><th class="r">Last</th><th class="oc-k">Strike</th><th class="r">Last</th><th class="r">Buyers<br>(qty)</th><th class="r">Sellers<br>(qty)</th><th class="r">Traded<br>today</th><th class="r">Change<br>today</th><th class="r">Open<br>contracts</th></tr></thead><tbody></tbody></table></div>
- <div class="oc-dp" id="oc-depth"></div>
- <p class="rc" id="oc-help" style="margin-top:6px">Buyers / sellers: the best price someone is waiting to buy or sell at, and how many units. A wide gap between them, or few units, means the strike is hard to trade (shown faded). The bar under "Traded today" shows where the trading is. Tap a strike to see five levels of its order book.</p></div>
 <div class="card" id="ot-card"><h2>Open trades <em id="ot-note">paper trades · live P/L after charges</em></h2>
  <div class="kpis" id="ot-k" style="margin-bottom:8px"></div>
  <h3 class="co-h">Today's</h3><div class="tw"><table id="ot-d" class="ot"><tbody></tbody></table></div>
@@ -371,6 +372,37 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
  <div class="kpis" id="th-k" style="margin-bottom:8px"></div>
  <div class="tw"><table id="th-t"><thead><tr><th>Date</th><th>Book</th><th>Trade</th><th>In → out</th><th class="r">Money put in</th><th class="r">P/L after charges</th><th>Why it closed</th></tr></thead><tbody></tbody></table></div>
  <div class="ctl" style="margin-top:8px"><button id="th-more" class="btn ghost" type="button">Show all</button></div></div></section>
+<section id="t-oc" hidden>
+<div class="card" id="oc-card"><h2>NIFTY option chain <em id="oc-note">—</em></h2>
+ <div class="ctl" id="oc-mode"><button type="button" data-m="book" class="on">Order book</button><button type="button" data-m="today">EPM · rest of today</button><button type="button" data-m="session">EPM · one session</button><button type="button" data-m="expiry">EPM · to expiry</button></div>
+ <div class="oc-epm" id="oc-epm" hidden></div>
+ <div class="tw"><table id="oc-t" class="oc"><thead><tr class="oc-g"><th colspan="6" class="oc-ce">Calls · make money if NIFTY rises</th><th></th><th colspan="6" class="oc-pe">Puts · make money if NIFTY falls</th></tr>
+ <tr><th class="r">Open<br>contracts</th><th class="r">Change<br>today</th><th class="r">Traded<br>today</th><th class="r">Buyers<br>(qty)</th><th class="r">Sellers<br>(qty)</th><th class="r">Last</th><th class="oc-k">Strike</th><th class="r">Last</th><th class="r">Buyers<br>(qty)</th><th class="r">Sellers<br>(qty)</th><th class="r">Traded<br>today</th><th class="r">Change<br>today</th><th class="r">Open<br>contracts</th></tr></thead><tbody></tbody></table></div>
+ <div class="oc-dp" id="oc-depth"></div>
+ <p class="rc" id="oc-help" style="margin-top:6px">Buyers / sellers: the best price someone is waiting to buy or sell at, and how many units. A wide gap between them, or few units, means the strike is hard to trade (shown faded). The bar under "Traded today" shows where the trading is. Tap a strike to see five levels of its order book.</p></div>
+</section>
+<section id="t-world" hidden>
+<div class="card wv" id="w-card"><h2>World · what moves India right now <em id="w-note">—</em></h2>
+ <div class="w-top"><div class="w-donut" id="w-donut"></div><div class="w-gb" id="w-gb"></div></div>
+ <div class="w-caut" id="w-caut"></div>
+ <div class="w-grid" id="w-grid"></div></div>
+</section>
+<section id="t-masters" hidden>
+<div class="card ms" id="ms-card"><h2>Masters of the options universe · fact-checked <em id="ms-note">—</em></h2>
+ <div class="ms-market" id="ms-market"></div>
+ <div class="ms-tests" id="ms-tests"></div>
+ <div class="ms-grid" id="ms-grid"></div>
+ <h3 class="co-h" style="margin-top:14px">What our agents learned · and now follow</h3><div class="ms-lessons" id="ms-lessons"></div></div>
+</section>
+<section id="t-live" hidden>
+<div class="card" id="lv-card"><h2>Live trading · your approval on every order <em id="lv-note">—</em></h2>
+ <div class="kpis" id="lv-k"></div>
+ <p class="q" id="lv-msg" style="margin:8px 0 0;color:var(--mut);font-size:12px"></p>
+ <div id="lv-tks"></div>
+ <div class="bt-2" style="margin-top:8px">
+  <div><h3 class="co-h">Strategies allowed to ask</h3><div class="tw"><table id="lv-s"><thead><tr><th>Strategy</th><th class="r">Paper trades</th><th class="r">Win rate</th><th class="r">Paper P/L</th><th>Record</th><th></th></tr></thead><tbody></tbody></table></div></div>
+  <div><h3 class="co-h">Orders and decisions today</h3><div class="tw"><table id="lv-o"><thead><tr><th>Time</th><th>Ticket</th><th>What</th><th>Status</th></tr></thead><tbody></tbody></table></div></div></div></div>
+</section>
 <section id="t-comm" hidden>
 <div class="card"><h2>Commodities desk <em id="comm-note">MCX futures, intraday, each checked against real margin</em></h2>
  <div class="kpis" id="comm-k" style="margin-bottom:10px"></div><div class="mk3" id="comm-m"></div>
@@ -393,6 +425,8 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
  <div class="tw"><table id="c-rel"><thead><tr><th>Trade</th><th>Status</th><th class="r">Entry</th><th class="r">P/L</th><th>Why</th></tr></thead></table></div></div>
 </section>
 <section id="t-audit" hidden>
+<div class="card" id="au2-card"><h2>Where the money came from <em id="au2-note">—</em></h2><div class="au2" id="au2"></div></div>
+<div class="card" id="rt-card"><h2>Your INDmoney trades <em id="rt-note">—</em></h2><div class="tw"><table id="rt-t"><thead><tr><th>Day</th><th>Time</th><th>Order</th><th>Side</th><th class="r">Qty</th><th class="r">Price</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
 <div class="card" id="au-card"><h2>Audit · every trade, its risk and its outcome <em id="au-note">—</em></h2>
  <div class="kpis" id="au-k" style="margin-bottom:10px"></div>
  <div class="bt-row"><label>Desk<select id="au-d"><option value="">Equity + F&amp;O</option><option value="EQUITY">Equity</option><option value="FNO">F&amp;O</option></select></label>
@@ -884,7 +918,7 @@ function drawFV(){const V=FV;if(!V)return;const old=V.day!==today(),M=V.mode||{}
 function drawFC(){if(!window.LiveCharts||!S.lc)return;const c=(S.lc.charts||[]).find((x)=>x.id==='fno');if(!c)return;const V=FV&&FV.day===today()?FV:null,P=(V&&V.prediction)||{},X=(V&&V.chart)||{};
  const ch=Object.assign({},c,{id:'fnoP',label:'NIFTY 50'+(V?(P.source?' · live call: ':" · desk's call: ")+(P.direction==='SIDEWAYS'?'no clear direction':String(P.direction||'').toLowerCase()):''),levels:[...(c.levels||[]),...(X.levels||[])],
   trade:Object.assign({},c.trade||{},{forecast:[...((c.trade&&c.trade.forecast)||[]),...(X.forecast||[])]})}),data={updated_at:S.lc.updated_at,charts:[ch]};
- if(!FCH)FCH=window.LiveCharts.mount($('fc-box'),{initial:'fnoP',data});else FCH.update(data);$('fc-note').textContent='1-minute candles · updated '+String(S.lc.updated_at||'').slice(11,16)+' IST'}
+ if(!FCH)FCH=window.LiveCharts.mount($('fc-box'),{initial:'fnoP',data});else FCH.update(data);$('fcc-note').textContent='1-minute candles · updated '+String(S.lc.updated_at||'').slice(11,16)+' IST'}
 function ocSide(o){const f=o&&o.key&&FULL[o.key],x=Object.assign({},o||{});if(f){if(f.ltp)x.ltp=f.ltp;if(f.b&&f.b[0]){x.bq=f.b[0][0];x.bid=f.b[0][1]}if(f.a&&f.a[0]){x.aq=f.a[0][0];x.ask=f.a[0][1]}if(f.vtt)x.vol=f.vtt;if(f.oi){if(x.oi!=null&&x.doi!=null)x.doi=x.doi+(f.oi-x.oi);x.oi=f.oi}}return x}
 let OCm='book';document.querySelectorAll('#oc-mode button').forEach((b)=>b.onclick=()=>{OCm=b.dataset.m;document.querySelectorAll('#oc-mode button').forEach((x)=>x.classList.toggle('on',x===b));OCprev={};drawOC();drawDepth()});
 const OC_HB=['Open<br>contracts','Change<br>today','Traded<br>today','Buyers<br>(qty)','Sellers<br>(qty)','Last'],OC_HE=['IV','Risk<br>₹/lot','Reward<br>₹/lot','Stop<br>(EPM)','Target<br>(EPM)','Now'];
@@ -893,7 +927,7 @@ function ocEpm(C){const box=$('oc-epm'),M=C.epm||{};box.hidden=OCm==='book';if(O
  if(!M.ok||mv==null){box.textContent=M.ok?'This horizon is not available now (the session has ended): pick one session or to expiry.':'EPM is not available: '+(M.why||'no prices yet');return false}
  box.replaceChildren(document.createTextNode('Expected NIFTY move '+({today:'for the rest of today',session:'over one session',expiry:'to expiry'})[OCm]+': '),E('b','','±'+fnum(mv)+' points'),
   document.createTextNode(` (${fnum(rg[0])} – ${fnum(rg[1])}, about two times in three) · ATM IV ${M.atm_iv}% · Target: the premium if NIFTY moves that much in the option's favour; Stop: that much against · ₹ per lot of ${M.lot}`));return true}
-function drawOC(){const C=OC;if(!C||!C.rows||$('t-fno').hidden)return;ocHead();if(OCm!=='book'){const ok=ocEpm(C);drawOCepm(C,ok);return}$('oc-epm').hidden=true;const live=WS&&WS.readyState===1&&Object.keys(FULL).length;
+function drawOC(){const C=OC;if(!C||!C.rows||$('t-oc').hidden)return;ocHead();if(OCm!=='book'){const ok=ocEpm(C);drawOCepm(C,ok);return}$('oc-epm').hidden=true;const live=WS&&WS.readyState===1&&Object.keys(FULL).length;
  $('oc-note').textContent=`expiry ${C.expiry} · NIFTY ${fnum(C.spot,1)} · lot ${C.lot} units · `+(C.day!==today()?`last session (${C.day})`:live?'live ticks from Upstox on this device':'refreshes about every 15 seconds · tap ⚡ Live prices (top) for tick by tick')+' · '+String(C.at||'').slice(0,8);
  const rows=C.rows.map((r)=>({k:r.k,ce:ocSide(r.ce),pe:ocSide(r.pe)})),vmax=Math.max(1,...rows.flatMap((r)=>[+r.ce.vol||0,+r.pe.vol||0])),prev=OCprev;OCprev={};
  const td=(txt,cls,fk)=>{const x=E('td','r num'+(cls?' '+cls:''));if(txt instanceof Node)x.appendChild(txt);else x.textContent=txt;if(fk){OCprev[fk]=x.textContent;if(prev[fk]!==undefined&&prev[fk]!==x.textContent)x.classList.add('fl')}return x};
@@ -913,7 +947,7 @@ function drawOCepm(C,ok){$('oc-note').textContent=`expiry ${C.expiry} · NIFTY $
 function epmBox(C,r,k){const w=E('div','epm-box');w.appendChild(E('h3','co-h',`${fnum(k)} · EPM: where each premium should be`));const t=E('table'),h=E('tr');['','Now','Rest of today','One session','To expiry'].forEach((x)=>h.appendChild(E('th',x?'r':'',x)));t.appendChild(h);
  [['ce','Call'],['pe','Put']].forEach(([s_,nm])=>{const o=r[s_]||{},e=o.epm;if(!e)return;[['target','target','up'],['stop','stop','down']].forEach(([f,lab,c])=>{const tr=E('tr');tr.append(E('td','',`${nm} ${lab}`),E('td','r num',f==='target'?fnum(e.px,2):''),...['today','session','expiry'].map((hz)=>E('td','r num '+c,e[hz]?`${fnum(e[hz][f],2)} (${f==='target'?'+':'−'}${inr(e[hz][f==='target'?'gain_rs':'loss_rs'])})`:'—')));t.appendChild(tr)})});
  const tw=E('div','tw');tw.appendChild(t);w.appendChild(tw);w.appendChild(E('div','rc',`Per lot of ${C.lot}. Expected NIFTY move: ${Object.entries((C.epm||{}).moves||{}).map(([h,m])=>({today:'today',session:'one session',expiry:'to expiry'})[h]+' ±'+fnum(m)).join(' · ')}`));return w}
-function drawDepth(){const C=OC;if(!C||!C.rows||$('t-fno').hidden)return;const k=OCsel==null?C.atm:OCsel,r=C.rows.find((x)=>x.k===k);if(!r)return;
+function drawDepth(){const C=OC;if(!C||!C.rows||$('t-oc').hidden)return;const k=OCsel==null?C.atm:OCsel,r=C.rows.find((x)=>x.k===k);if(!r)return;
  if(OCm!=='book'){$('oc-depth').replaceChildren(epmBox(C,r,k));return}
  $('oc-depth').replaceChildren(...[['ce','call'],['pe','put']].map(([s,nm])=>{const o=r[s]||{},f=o.key&&FULL[o.key],D=f&&f.b&&f.b.length?{buy:f.b.map((x)=>[x[1],x[0]]),sell:(f.a||[]).map((x)=>[x[1],x[0]]),tbq:f.tbq,tsq:f.tsq}:(C.depth||{})[o.key],w=E('div','');
   w.appendChild(E('h3','co-h',`${fnum(k)} ${nm} · order book${f&&f.b?' · live':''}`));
@@ -938,7 +972,7 @@ function drawTH(){if($('t-fno').hidden)return;const L=(S.trades||[]).filter((t)=
    tr.append(E('td','num',t.day),E('td','',BOOK(t)),a,E('td','num',`${String(t.opened).slice(0,5)} → ${String(t.closed||'').slice(0,5)||'expiry'}`),E('td','r num',invested(t)?inr(invested(t)):'—'),E('td','r num '+cl(+t.pnl_rs||0),t.status==='VOID'?'void':sg(Math.round(+t.pnl_rs||0))),E('td','rc',t.why||''));return tr}):[(()=>{const r=E('tr'),x=E('td','empty','No closed F&O trade yet.');x.colSpan=7;r.appendChild(x);return r})()]));
  $('th-more').hidden=L.length<=25;$('th-more').textContent=THall?'Show fewer':`Show all ${L.length}`}
 $('th-more').onclick=()=>{THall=!THall;drawTH()};
-async function fnoLoad(full){const [v,c,lc]=await Promise.all(['fno_view','fno_chain',full?'candles':null].map((f)=>f?get(f):null));if(v)FV=v;if(c){OC=c;if(OCsel==null||!c.rows.some((r)=>r.k===OCsel))OCsel=c.atm;wsSub()}if(lc)S.lc=lc;if($('t-fno').hidden)return;drawFV();if(lc)drawFC();drawOC();drawDepth()}
+async function fnoLoad(full){const [v,c,lc]=await Promise.all(['fno_view','fno_chain',full?'candles':null].map((f)=>f?get(f):null));if(v)FV=v;if(c){OC=c;if(OCsel==null||!c.rows.some((r)=>r.k===OCsel))OCsel=c.atm;wsSub()}if(lc)S.lc=lc;drawOC();drawDepth();if($('t-fno').hidden)return;drawFV();if(lc)drawFC()}
 function feedFullOf(u8){const o={};let any=false;for(const [f,v] of pbf(u8)){if(f!==2)continue;let key,val;for(const [g,x] of pbf(v)){if(g===1)key=new TextDecoder().decode(x);if(g===2)val=x}if(!key||!val)continue;
  for(const [h,y] of pbf(val)){if(h!==2)continue;for(const [a,z] of pbf(y)){if(a!==1)continue;const r={};for(const [m,w] of pbf(z)){
   if(m===1){for(const [p,q] of pbf(w)){if(p===1)r.ltp=q;if(p===4)r.cp=q}}else if(m===2){const b=[],s=[];for(const [p,q] of pbf(w)){if(p!==1)continue;let bq=0,bp=0,aq=0,ap=0;for(const [u,t] of pbf(q)){if(u===1)bq=t;if(u===2)bp=t;if(u===3)aq=t;if(u===4)ap=t}if(bp)b.push([bq,bp]);if(ap)s.push([aq,ap])}r.b=b.slice(0,5);r.a=s.slice(0,5)}
@@ -1075,8 +1109,8 @@ function drawTV(){if($('t-co').hidden||!$('tv'))return;drawEvents();const co=S.c
  reqs.forEach((r)=>{const d=E('div','tv-dec'),c=E('div','ctl'),a=E('a','btn','Approve'),b=E('a','btn ghost','Reject');a.href=ask('CEO APPROVE '+r.id,'Approved from Desk TV.');b.href=ask('CEO REJECT '+r.id,'Rejected from Desk TV.');[a,b].forEach((x)=>{x.style.textDecoration='none';x.style.padding='4px 14px'});c.append(a,b);d.append(E('div','t',`COO asks (${r.created}): ${r.text}`),c);rows.push(d)});
  tks.forEach((t)=>{const d=E('div','tv-dec'),c=E('div','ctl'),a=E('a','btn','Approve order'),b=E('a','btn ghost','Reject');a.href=ask('CEO APPROVE ORDER '+t.id,'Approve order ticket '+t.id+'.');b.href=ask('CEO REJECT ORDER '+t.id,'Reject order ticket '+t.id+'.');[a,b].forEach((x)=>{x.style.textDecoration='none';x.style.padding='4px 14px'});c.append(a,b);
   d.append(E('div','t',`${t.mode==='live'?'REAL MONEY':'Practice'} order ${t.id}: ${t.label}, ${t.n} ${t.unit_name}, up to ${inr(t.cost)} · expires ${String(t.expires).slice(11,16)}`),c);rows.push(d)});
- const last=((co.messages||[]).find((m)=>/COO/.test(m.who||m.from||''))||{});const w=E('div','tv-dec'),c=E('div','ctl'),m=E('a','btn ghost','Message the COO');m.href=ask('CEO ','');m.style.textDecoration='none';c.appendChild(m);
- w.append(E('div','t',rows.length?`${rows.length} decision${rows.length>1?'s':''} waiting for you.`:'Nothing waiting for you.'+(last.text?' Latest from the COO: '+String(last.text).slice(0,160):'')),c);$('tv-coo').replaceChildren(...rows,w);ceoMark()}
+ const last=((co.messages||[]).find((m)=>/COO/.test(m.who||m.from||''))||{});const w=E('div','tv-dec');
+ w.append(E('div','t',rows.length?`${rows.length} decision${rows.length>1?'s':''} waiting for you.`:'Nothing waiting for you.'+(last.text?' Latest from the COO: '+String(last.text).slice(0,160):'')));$('tv-coo').replaceChildren(...rows,w);ceoMark()}
 function drawCrawl(){const box=$('tv-crawl');if(!box||$('t-co').hidden)return;const M=S.macro||{},ix=(S.prices&&S.prices.indices)||{},parts=[];
  ['Nifty 50','Sensex','Bank Nifty','India VIX'].forEach((k)=>{const x=ix[k];if(x&&x.last!=null)parts.push([`${k} ${num(x.last,2)} ${x.chg_pct==null?'':pc(x.chg_pct)}`,x.chg_pct]) });
  (M.factors||[]).filter((f)=>['brent','usdinr','dxy','es','gold','n225','hsi'].includes(f.key)&&f.last!=null).forEach((f)=>parts.push([`${f.name} ${fnum(f.last,2)} ${f.chg_pct==null?'':pc(f.chg_pct)}`,(['brent','usdinr','dxy'].includes(f.key)?-1:1)*(f.chg_pct||0)]));
@@ -1125,7 +1159,7 @@ document.addEventListener('click',(e)=>{const a=e.target.closest&&e.target.close
 $('ceo-btn').onclick=()=>ceoConnect();ceoBtn();setInterval(ceoMark,800);
 /* live trading (backend/executor.py): every order waits for your approval and fits your wallet */
 async function lvLoad(){const [o,ap]=await Promise.all([get('live_orders'),get('approvals')]);if(o)S.lo=o;if(ap)S.ap=ap;drawLive();drawTV()}
-function drawLive(){if(!$('lv-k')||$('t-over').hidden)return;const O=S.lo||{mode:'off',tickets:{},orders:[],held:[]},W=O.wallet||{},Sm=O.summary||{},d=today(),mode=O.mode||'off';
+function drawLive(){if(!$('lv-k')||$('t-live').hidden)return;const O=S.lo||{mode:'off',tickets:{},orders:[],held:[]},W=O.wallet||{},Sm=O.summary||{},d=today(),mode=O.mode||'off';
  $('lv-note').textContent=(O.updated_at?'checked '+String(O.updated_at).slice(11,19):'not running yet');
  const mtxt={off:'Off',sandbox:'Practice',live:'LIVE'}[mode]||mode,mk=kv2('Mode',mtxt,mode==='live'?'real money, your approval on each order':mode==='sandbox'?'Upstox practice exchange, no money':'paper only; see README section 3');
  if(mode==='live')mk.querySelector('.v').classList.add('lv-live');if(mode==='sandbox')mk.querySelector('.v').classList.add('lv-pr');
@@ -1231,11 +1265,11 @@ document.querySelectorAll('#nav button').forEach((b)=>b.onclick=()=>setTab(b.dat
 document.querySelectorAll('#t-today .ctl button[data-m]').forEach((b)=>b.onclick=()=>{TM=b.dataset.m;document.querySelectorAll('#t-today .ctl button[data-m]').forEach((x)=>x.classList.toggle('on',x===b));drawToday()});
 let busy=false,tick2=0;
 async function core(){if(busy)return;busy=true;try{const [t,s,se,st,ac,pl,eo,eh]=await Promise.all(['all_trades','live_status','pnl_series','strategy_stats','account','intraday_plan','eod','eod_history'].map(get));if(pl)S.plan=pl;if(eo)S.eod=eo;if(eh)S.eodHist=eh;if(t){S.trades=t;S.stats=st||[]}if(s){S.status=s}drawStatus();drawAccount(ac);if(t){drawNumbers();drawLedger();drawToday();drawPicks();drawOpenPos();drawOverride();drawOT();drawTH();drawAudit();drawBroker();if(!$('t-intra').hidden)drawIntra();if(!$('t-summary').hidden)drawSummary();Object.keys(DT).forEach((k)=>{if(!$('t-'+k).hidden)drawDeskTab(k)})}drawSeries(se);drawTV()}finally{busy=false}}
-async function mid(){const ex=await get('executions');if(ex)S.exec=ex;const gj=await get('gateway');if(gj){S.gw=gj;if(!$('t-exec').hidden)drawExec()}if(!$('t-fno').hidden)fnoLoad(true);const pj=await get('news_pulse');if(pj){S.pulse=pj;if(!$('t-intra').hidden)drawPulse()}const cj=await get('company');if(cj){S.co=cj;if(!$('t-co').hidden){drawCompany()}}if(!$('t-lc').hidden)lcLoad();const q=await get('quotes');if(q&&q.q){S.quotes=q.q;drawToday();if(!$('t-chart').hidden)drawChart()}if(tick2++%4===0){const [i,th,fc,sm,vi,lb,ip,nd]=await Promise.all(['intraday','theses','forecast','smart_money','viability','lab','ipo','news_digest'].map(get));if(lb){S.lab=lb;if(!$('t-lab').hidden)drawLab()}if(ip){S.ipo=ip;if(!$('t-ipo').hidden)drawIPO()}if(nd){S.nd=nd;drawND()}if(i){S.intra=i;drawToday()}if(th)S.theses=th;if(fc)S.fc=fc;if(sm)S.sm=sm;if(vi)S.via=vi;drawForecast();drawSmart();drawVia();if(th&&!$('t-summary').hidden)drawSummary()}}
-async function fast(){if(!$('t-fno').hidden)fnoLoad(false);const p=await get('prices');drawPrices(p);drawTicker();fcLive();lcTick(p);if(p){const n=(p.indices||{})['Nifty 50'];if(n){const b=$('nf-k');mcard(b,'n','Now',num(n.last,2),n.last,pc(n.chg_pct),n.chg_pct);mcard(b,'h','Day high',num(n.high,2),n.high,'',null);mcard(b,'l','Day low',num(n.low,2),n.low,'',null)}Object.keys(DT).forEach((k)=>{if(!$('t-'+k).hidden)deskMarket(k)})}}
+async function mid(){const ex=await get('executions');if(ex)S.exec=ex;const gj=await get('gateway');if(gj){S.gw=gj;if(!$('t-exec').hidden)drawExec()}if(!$('t-fno').hidden||!$('t-oc').hidden)fnoLoad(true);const pj=await get('news_pulse');if(pj){S.pulse=pj;if(!$('t-intra').hidden)drawPulse()}const cj=await get('company');if(cj){S.co=cj;if(!$('t-co').hidden){drawCompany()}}if(!$('t-lc').hidden)lcLoad();const q=await get('quotes');if(q&&q.q){S.quotes=q.q;drawToday();if(!$('t-chart').hidden)drawChart()}if(tick2++%4===0){const [i,th,fc,sm,vi,lb,ip,nd]=await Promise.all(['intraday','theses','forecast','smart_money','viability','lab','ipo','news_digest'].map(get));if(lb){S.lab=lb;if(!$('t-lab').hidden)drawLab()}if(ip){S.ipo=ip;if(!$('t-ipo').hidden)drawIPO()}if(nd){S.nd=nd;drawND()}if(i){S.intra=i;drawToday()}if(th)S.theses=th;if(fc)S.fc=fc;if(sm)S.sm=sm;if(vi)S.via=vi;drawForecast();drawSmart();drawVia();if(th&&!$('t-summary').hidden)drawSummary()}}
+async function fast(){if(!$('t-fno').hidden||!$('t-oc').hidden)fnoLoad(false);const p=await get('prices');drawPrices(p);drawTicker();fcLive();lcTick(p);if(p){const n=(p.indices||{})['Nifty 50'];if(n){const b=$('nf-k');mcard(b,'n','Now',num(n.last,2),n.last,pc(n.chg_pct),n.chg_pct);mcard(b,'h','Day high',num(n.high,2),n.high,'',null);mcard(b,'l','Day low',num(n.low,2),n.low,'',null)}Object.keys(DT).forEach((k)=>{if(!$('t-'+k).hidden)deskMarket(k)})}}
 $('f-day').onchange=(e)=>{S.day=e.target.value;drawLedger()};$('f-st').onchange=drawLedger;$('f-q').oninput=drawLedger;
 const fd=$('f-desk');['ALL',...Object.keys(DESK)].forEach((k)=>{const b=E('button',k==='ALL'?'on':'',k==='ALL'?'All markets':DESK[k]);b.onclick=()=>{S.desk=k;[...fd.children].forEach((x)=>x.classList.toggle('on',x===b));drawLedger()};fd.appendChild(b)});fd.style.display='contents';
 loadSyms();startStream();fast();core();mid();slow();setInterval(fast,4000);setInterval(brLoad,30000);brLoad();setInterval(mvLoad,30000);mvLoad();setInterval(lvLoad,10000);lvLoad();rsLoad();setInterval(core,8000);setInterval(mid,15000);setInterval(slow,120000);setInterval(drawStatus,1000);
-const h0=(location.hash||'').slice(1),H0={lc:'chart',today:'audit',ledger:'audit',intra:'eq',summary:'over',exec:'audit',lab:'bt',view:'over'}[h0]||h0;setTab(['co','over','eq','fno','chart','bt','audit'].includes(H0)?H0:'co');
+const h0=(location.hash||'').slice(1),H0={lc:'chart',today:'audit',ledger:'audit',intra:'eq',summary:'over',exec:'audit',lab:'bt',view:'over'}[h0]||h0;setTab(['co','over','eq','fno','chart','bt','audit','oc','world','masters','live'].includes(H0)?H0:'co');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastAct=Date.now();fast();core();mid()}if(FLOOR)FLOOR.setLive(ceoLive())});
-</script></body></html>
+</script><script src="brain.js"></script></body></html>

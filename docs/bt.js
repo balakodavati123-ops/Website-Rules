@@ -313,7 +313,7 @@
     var X = { A: K.A || (K.A = atr(B, 14)), S: K.S || (K.S = session(B, 15)), K: K, B: B }, f = FAMILIES[spec.family], x = spec.exits || {}, fl = spec.filters || {}, M = Object.assign({}, MODES.futures.defaults, opts.money || {});
     var dayOf = new Array(B.n); B.days.forEach(function (d) { for (var i = d.a; i < d.b; i++) dayOf[i] = d.day; });
     var ad = fl.adxMin ? (K.adx || (K.adx = adx(B, 14))) : null, T = [], pos = null, d0 = opts.start || '0000', d1 = opts.end || '9999';
-    function close(i, px, why, mExact) { var tr = { day: pos.day, exitDay: dayOf[i], side: pos.side, entry: pos.entry, exit: px, pts: pos.side * (px - pos.entry), why: why, bars: i - pos.i, inT: hhmm(pos.m), outT: hhmm(mExact || B.m[i]), holdMin: (i - pos.i) * tf, dow: pos.dow };
+    function close(i, px, why, mExact) { var tr = { day: pos.day, exitDay: dayOf[i], side: pos.side, entry: pos.entry, exit: px, pts: pos.side * (px - pos.entry), why: why, bars: i - pos.i, inT: hhmm(pos.m), outT: hhmm(mExact || B.m[i]), holdMin: (i - pos.i) * tf, dow: pos.dow, i0: pos.i, i1: i, stop0: pos.stop0, stopEnd: pos.stop };
       tr.mfe = Math.max(pos.side * (pos.best - pos.entry), tr.pts, 0); tr.net = money(tr, 'futures', M); T.push(tr); pos = null; }
     for (var i = 30; i < B.n - 1; i++) {
       if (pos) {
@@ -330,6 +330,7 @@
       if (ad && ad[i] < fl.adxMin) continue;
       var e = B.o[i + 1], dd = B.days[X.S.di[i + 1]];
       pos = { side: sig, entry: e, i: i + 1, m: B.m[i + 1], day: dayOf[i + 1], dow: dd ? dd.dow : 0, best: e, atr: X.A[i], stop: x.stopAtr ? e - sig * x.stopAtr * X.A[i] : null };
+      pos.stop0 = pos.stop;
     }
     if (pos) close(B.n - 1, B.c[B.n - 1], 'still open');
     return { strategy: spec.id, mode: 'futures', unit: '₹', trades: T, stats: stats(T, B.days.filter(function (d) { return d.day >= d0 && d.day <= d1; }).length) };
