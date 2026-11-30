@@ -388,7 +388,8 @@ def build(now: datetime, world: dict, daily: dict | None, india: dict | None, ne
         rows.append({"key": key, "name": name, "symbol": sym, "last": round(last, 4 if key == "usdinr" else 2), "chg_pct": round(chg, 2) if chg is not None else None,
                      "as_of": datetime.fromtimestamp(last_t, IST).strftime("%d %b %H:%M"), "weighted": bool(beta_key), "beta": beta,
                      "effect_pct": round(eff, 3) if eff is not None else None, "effect_pts": round(eff / 100 * nprev, 1) if eff is not None and nprev else None,
-                     "why": why, "note": note, "stale": stale and not via, "via": via})
+                     "why": why, "note": note, "stale": stale and not via, "via": via,
+                     "spark": [round(c_, 4) for _, c_ in bars[-48:]], "ref": round(ref, 4)})
         if stale and not via and beta_key:
             missing.append(name + " (not updating)")
     mc = india.get("mcx_crude") or {}

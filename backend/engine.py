@@ -46,6 +46,7 @@ import straddle_lab as SL   # noqa: E402
 import ema_vwap_live as EV  # noqa: E402
 import fno_view as FV       # noqa: E402
 import broker as BR         # noqa: E402
+import indmoney as IM       # noqa: E402
 import macro as MAC         # noqa: E402
 import events as EVT        # noqa: E402
 
@@ -267,6 +268,8 @@ def run() -> None:
     M = MG.Margin(token) if token else None
     ind_token = os.environ.get("INDSTOCKS_TOKEN", "").strip()
     ind = IND.Client(ind_token) if ind_token else None                 # INDstocks: reads only unless the gateway is switched to live on a whitelisted host
+    ind_auth = IM.Auth(os.environ)                                      # your INDmoney account: pasted token, or one made daily from your authenticator secret
+    imc = IND.Client("")                                                # reads your funds, positions and orders (the token is set each minute, never saved)
     master = IND.Master()
     scalp_bars: dict = {}
     headlines: dict = {}
@@ -926,7 +929,32 @@ def run() -> None:
             except Exception as e:                                    # unknown: fall back to weekdays and market hours, try again in 5 minutes
                 status["desks"]["holiday"] = f"holiday check failed: {str(e)[:80]}"
         today, hhmm, ses = now.strftime("%Y-%m-%d"), now.strftime("%H:%M"), sessions(now)
-        if time.time() - nonlocal_state.get("broker_at", 0) >= 60:          # your broker account (read-only), once a minute
+        if time.time() - nonlocal_state.get("broker_at", 0) >= 60 and (ind_auth.auto or ind_auth.manual):     # your INDmoney account, once a minute
+            nonlocal_state["broker_at"] = time.time()
+            try:
+                tok_ = ind_auth.ensure(now)
+                if tok_:
+                    imc.token = tok_
+
+                    def ltp_of(r_):                                   # live option prices from the NIFTY chains the F&O desk already reads
+                        rows_ = (nonlocal_state.get("chains") or {}).get(r_.get("expiry")) or []
+                        side_ = "call_options" if r_.get("kind") == "CE" else "put_options"
+                        x_ = next((x for x in rows_ if r_.get("strike") and abs(float(x["strike_price"]) - float(r_["strike"])) < 0.01), None)
+                        return ((x_ or {}).get(side_) or {}).get("market_data", {}).get("ltp") if x_ and r_.get("symbol") == "NIFTY" else None
+                    bs_ = IM.snapshot(imc, now, ltp_of)
+                    if bs_.get("code") in (401, 403):
+                        ind_auth.expired()
+                    bs_["token_status"] = ind_auth.status
+                    if bs_.get("ok"):
+                        nonlocal_state["ind_bp"] = bs_.get("buying_power")
+                        save("real_trades.json", IM.ledger_add(load("real_trades.json", []), bs_, today))
+                else:
+                    bs_ = {"ok": False, "broker": "INDmoney", "at": now.isoformat(timespec="seconds"), "reason": ind_auth.status}
+                save("broker.json", bs_)
+                status["desks"]["broker"] = ("INDmoney connected, F&O buying power " + str(bs_.get("buying_power"))) if bs_.get("ok") else f"INDmoney not connected: {bs_.get('reason')}"
+            except Exception as e:
+                status["desks"]["broker"] = f"error: {str(e)[:80]}"
+        elif time.time() - nonlocal_state.get("broker_at", 0) >= 60:          # no INDmoney: the Upstox account, read-only
             nonlocal_state["broker_at"] = time.time()
             try:
                 bs_ = BR.snapshot(os.environ.get("UPSTOX_EXEC_TOKEN", "").strip(), now.isoformat(timespec="seconds"))
@@ -951,6 +979,10 @@ def run() -> None:
             b_ = next((t["bucket"] for t in CO.TEAMS if t["id"] == tm_), None)
             if b_ in rm:
                 rm[b_] = [0.0]
+        if nonlocal_state.get("ind_bp"):              # the F&O desk sizes from your INDmoney F&O buying power (90%), less what its open trades hold
+            used_ = sum(float(t.get("margin_rs") or 0) for t in xb["trades"] if t.get("desk") == "FNO" and t.get("status") == "OPEN")
+            own_ = max(0.0, float(nonlocal_state["ind_bp"]) * 0.9 - used_)
+            rm["FNO"] = A.Room(own_, [own_])
         for b_ in FOCUS_OFF:                            # the CEO's focus is Equity and F&O: no new commodity or crypto trades
             if b_ in rm:
                 rm[b_] = [0.0]
@@ -1053,7 +1085,11 @@ def run() -> None:
                 open_exp = {t["expiry"] for t in xb["trades"] if t["desk"] == "FNO" and t["status"] == "OPEN" and t.get("underlying", "NIFTY") == "NIFTY" and t.get("horizon", "daily") == "daily"}
                 rule_ = playbook.get("rule") or {}
                 sx_ = exps[1] if rule_.get("expiry") == "next week" and len(exps) > 1 else exps[0]
+                bx_ = exps[1] if exps[0] == today and len(exps) > 1 else exps[0]    # lesson from the masters study: never buy options that expire today
+                if bx_ != exps[0]:
+                    sx_ = bx_
                 chains = {e: get_chain("NIFTY", e, 5) for e in sorted(open_exp | {exps[0], sx_}) if e >= today or e in open_exp}
+                nonlocal_state["chains"] = chains
                 prev_n = (spot - n["net_change"]) if spot and n.get("net_change") is not None else None
                 env = make_env()
                 vixq = (q_idx.get(IDX["vix"]) or {}).get("last_price")
@@ -1102,7 +1138,7 @@ def run() -> None:
                         cond["news"] = news_
                         vin_ = {"feats": {**fv0, **morn_}, "cond": cond, "news": news_}
                         ent_, ent_why = EVT.entry_time(mac["events"], now)                  # an RBI decision at 10:00 moves the entry to 10:15
-                        ctx["straddle"] = {"ok": True, "mode": "ceo", "quant": True, "trail": False, "expiry": exps[0], "entry": ent_, "stop": 0.35, "target": 0.5, "conditions": cond,
+                        ctx["straddle"] = {"ok": True, "mode": "ceo", "quant": True, "trail": False, "expiry": bx_, "entry": ent_, "stop": 0.35, "target": 0.5, "conditions": cond,
                                            "rule": {"entry": f"{ent_}, " + (ent_why if ent_why else "after watching the first 45 minutes"), "expiry": "this week", "strike": "chosen by the quant", "filter": "movement days: VIX rising, a big gap or strong news (the CEO's rule)"},
                                            "trained": sdl.get("view"), "backtest_note": cr_.get("note", "")}
                         sh_ = xb.get("straddle_sheet") or {}
@@ -1140,7 +1176,7 @@ def run() -> None:
                         if time.time() - ev_["at"] >= 20:
                             ev_["bars"], ev_["at"] = U.intraday(token, ev_["key"], 1), time.time()
                         EV.tick(xb, now, U.quotes([ev_["key"]], token).get(ev_["key"]))      # live-quote bars, used when Upstox serves no candles
-                        view_ = EV.step(xb, now, {"bars1": ev_["bars"], "ema0": ev_["ema0"], "chains": chains, "expiry": exps[0], "lot": ctx["lot"], "spot": spot, "room": rm["FNO"],
+                        view_ = EV.step(xb, now, {"bars1": ev_["bars"], "ema0": ev_["ema0"], "chains": chains, "expiry": bx_, "lot": ctx["lot"], "spot": spot, "room": rm["FNO"],
                                                   "vix": vixq, "fut": ev_["name"]}, paused)
                         all_ = xb["trades"] + [t for t in archive.values() if t["id"] not in {x["id"] for x in xb["trades"]}]
                         save("ema_vwap.json", {"updated_at": now.isoformat(timespec="seconds"), "today": view_, "paused": EV.STRATEGY in paused,

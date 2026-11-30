@@ -36,7 +36,7 @@ jobs:
       - name: Resume the live books from the data branch
         run: |
           if git fetch -q --depth=1 origin data 2>/dev/null; then
-            for f in live_orders live_book desk_book trade_archive strategy_stats forecast_history participants forecast gateway company llm_usage news_digest day_review ipo ipo_state lab news_wire news_pulse_state; do git show FETCH_HEAD:$f.json > /tmp/r.json 2>/dev/null && mv /tmp/r.json docs/data/$f.json || true; done
+            for f in real_trades live_orders live_book desk_book trade_archive strategy_stats forecast_history participants forecast gateway company llm_usage news_digest day_review ipo ipo_state lab news_wire news_pulse_state; do git show FETCH_HEAD:$f.json > /tmp/r.json 2>/dev/null && mv /tmp/r.json docs/data/$f.json || true; done
           fi
       - name: Run the desks
         env:
@@ -47,7 +47,10 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # optional: from `claude setup-token` on your own Claude plan; no API billing
           LLM_CALLS_5H: ${{ vars.LLM_CALLS_5H }}
           LLM_CALLS_DAY: ${{ vars.LLM_CALLS_DAY }}
-          INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}          # optional, read-only use here: funds, margin and charges for the dry-run; orders cannot be sent from GitHub (no static IP)
+          INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}
+          INDMONEY_CLIENT_ID: ${{ secrets.INDMONEY_CLIENT_ID }}          # INDmoney, set once: the engine makes a fresh token every morning from these
+          INDMONEY_MPIN: ${{ secrets.INDMONEY_MPIN }}
+          INDMONEY_TOTP_SECRET: ${{ secrets.INDMONEY_TOTP_SECRET }}          # optional, read-only use here: funds, margin and charges for the dry-run; orders cannot be sent from GitHub (no static IP)
           # the order desk (backend/executor.py): off unless EXEC_MODE is sandbox or live; every order waits for your approval
           EXEC_MODE: ${{ vars.EXEC_MODE }}
           EXEC_LIVE_CONFIRM: ${{ secrets.EXEC_LIVE_CONFIRM }}
