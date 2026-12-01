@@ -20,23 +20,28 @@ Your main index is **NIFTY**. The desk is your brain; you are its hands: it read
 |---|---|
 | **Desk TV** (front page) | The company's P&L today with its line through the day and a tile per desk. The **NIFTY heartbeat**: 100 possible paths for NIFTY from now to 15:30 (or the next session), redrawn many times a second. How it works is described under the table. **Attention**: world moves, alerts and headlines that can move Indian markets. **Big days ahead** (section 4c). **COO desk**: decisions waiting for you, with Approve / Reject. A breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor. |
 | **Overview** | **INDmoney · your account**: F&O buying power, today's P/L (booked and open), positions and charges, read from INDmoney every minute (setup in section 2). **Your next move**: the call or put the desk is in today, or the live lean. Each card shows the price, **how many lots your buying power allows** (at most 2), the EPM target and stop, and the desk's paper record for that strategy. It shows **WAIT** when there is no edge. **Open positions · INDmoney**: your real positions with Upstox prices and each one's EPM target and stop. **NIFTY right now · all factors**. **Orders today · INDmoney**. |
-| **NIFTY Today** | **The golden words**: one big CALLS ▲ / PUTS ▼ / WAIT, then the expected range, the resistance and support from option open interest, the put-call ratio, the option to buy with its EPM target and stop, what world markets point to, India VIX, and any big day. The NIFTY chart with those levels drawn on it, the factors, the desk's 10:00 view, open trades and the trade history. |
+| **NIFTY Today** | **Big money**: what FIIs did with NIFTY futures each day (30 sessions), today's lean, what our test found, and NIFTY in every December since 2015. **The golden words**: one big CALLS ▲ / PUTS ▼ / WAIT, then the expected range, the resistance and support from option open interest, the put-call ratio, the option to buy with its EPM target and stop, what world markets point to, India VIX, and any big day. The NIFTY chart with those levels drawn on it, the factors, the desk's 10:00 view, open trades and the trade history. |
 | **Option chain** | The live NIFTY option chain (21 strikes, order book, open contracts) with **EPM** for the rest of today, one session or to expiry (section 4). |
 | **World** | A ring chart of how many NIFTY points each world market adds or takes away right now. Lists of what is **good** and **bad for Indian shares**. Caution chips for big moves, stale feeds and events within hours. A card per market (currency, energy, US, Asia, Europe, metals) with a 12-hour sparkline against NIFTY's last close. |
-| **Backtest** | **Autonomous lab**: the lab's best multi-day strategies replayed on the last 45 sessions of NIFTY, rotating every 9 seconds. Each shows ▲▼ entries, ● exits, the dashed stop, and a gold cone for the move expected from the entry. Below it are the research results, the approval queue, the backtester and the 1-minute database. |
-| **Masters** | India's best-known option traders, fact-checked against SEBI orders and studies, and their styles tested on real NIFTY option prices (section 4d). |
+| **Backtest** | **Autonomous lab**: the lab's best multi-day strategies replayed on the last 45 sessions of NIFTY, one every 12 seconds. The chart explains itself: the strategy's rule in plain words at the top, its own indicator lines, every trade labelled BUY / SELL at the entry and OUT ±points ✓/✗ at the exit, the stop with its level, dates along the bottom, and the score (last 45 sessions and since 2022) on the chart. Below it are the research results, the approval queue, the backtester and the 1-minute database. |
+| **Masters** | Retail playbooks that follow the big money, each tested on real NIFTY option prices; then the best-known names, fact-checked against SEBI orders (section 4d). |
 | **Audit** | **Where the money came from**: closed paper trades by instrument (ring chart), and P/L by instrument, by day and by strategy. **Your INDmoney trades**: every filled order since INDmoney was connected, kept by the engine. Then every trade with its risk, reward, R:R, route and outcome. |
 | **Live trading** | The Upstox order desk (section 3), kept on its own page until the agentic setup is built. |
 
 **The NIFTY heartbeat, honestly:**
-- **Spread of the paths:** set by the options' own implied volatility (ATM IV from the chain, or India VIX).
-- **Lean of the paths:** comes from the live call's measured hit rate. A call that is right 55 times in 100 tilts the paths only slightly.
-- **Colours:**
-  - green paths end higher and red paths end lower;
-  - bold paths keep today's trend;
-  - the gold band is ±1 and ±2 standard deviations;
-  - every path flashes amber when a new alert or headline lands.
-- **It is a picture of uncertainty, not a forecast line.** NIFTY ends inside the ±1 band about two times in three.
+- **Today's line:** the day's 1-minute closes, then every live tick on your device (with ⚡ live prices on). It glows green above the open and red below, with the open, high and low marked.
+- **The glowing line ahead:** the desk's predicted path to 15:30 (or the next session), with a pulse running along it. It is built from four inputs, each shown in points under the chart:
+  - the live call, weighted by its measured hit rate;
+  - the last 30 minutes' trend, fading over about 20 minutes;
+  - the news tone;
+  - before the open, what world markets point to.
+
+  It bends at the option walls, where a rally or a fall usually stalls. It moves whenever the price, the news or the call changes.
+- **Around it:**
+  - the ±1 and ±2 standard-deviation bands (from the options' implied volatility);
+  - a faint cloud of 100 possible paths;
+  - a NEWS mark on the day's line whenever a headline or alert lands.
+- **It is the desk's lean, not a promise:** the live call is right about 55 times in 100, and NIFTY ends inside the ±1 band about two times in three.
 
 ## 1b. The teams on the floor
 
@@ -63,6 +68,7 @@ They are stored as GitHub secrets: repository **Settings → Secrets and variabl
 |---|---|---|
 | `UPSTOX_TOKEN` | Upstox **Analytics** token (read-only, long-lived) | All market data: prices, candles, option chains, the 1-minute database. *Already set.* |
 | `UPSTOX_EXEC_TOKEN` | Upstox **trading** access token for your own account (from the Upstox developer app; it expires daily at 03:30 IST) | Your wallet, holdings and positions on the Overview. Orders too, but only once live trading is switched on, from your static IP, with your approval on each order (section 3). |
+| `NTFY_TOPIC` | Any long random name you make up, e.g. `balaji-desk-7q2x9` (keep it private) | **A phone alert for every option buy and every sell** (strike, price, lots, stop, result), plus exits and big-day alerts. Install the free **ntfy** app and subscribe to the same name. The Overview shows whether alerts are on and how many went out today. |
 | `CLAUDE_CODE_OAUTH_TOKEN` | From `claude setup-token` on your Claude plan (no API bill) | The AI market brief, the plain-words thesis and the analyst rounds. |
 | `INDMONEY_CLIENT_ID`, `INDMONEY_MPIN`, `INDMONEY_TOTP_SECRET` | From INDstocks: **API trading → Access tokens → set up TOTP**. Scan the QR code with your authenticator app, and keep the Client ID and the secret it shows once. | Your F&O buying power, positions and orders on the Overview and Audit, and the desk's sizing. The engine makes a fresh INDmoney token itself every morning after 07:00 IST, **until you change or delete these secrets**. |
 
@@ -374,9 +380,36 @@ The desk follows a calendar of big scheduled days (`docs/models/events.json`). E
   - course sellers, whose money came from fees, not from trading results.
 - **The styles taught to retail buyers lost after costs.**
 
+**Retail playbooks that follow the big money** (`quant/run_flows.py` → `quant/results/flows.json`):
+- **The test:**
+  - the signal is NSE's participant data on what FIIs did with NIFTY futures each day, used the next session;
+  - prices are real NIFTY weekly options, Oct 2024 to Nov 2026, 1 lot, after all costs;
+  - it compares at-the-money options and the strike priced just under Rs 100, entries at 09:20 and at 09:45 (once the first 30 minutes agree), and four exits.
+
+| Playbook | Profit factor | Net |
+|---|---|---|
+| Buy puts the day after FIIs add shorts (calls after longs), 09:45 confirmed | 0.72 | −Rs 28,383 (104 trades) |
+| Same, strike under Rs 100, 09:20 | 0.91 | −Rs 8,980 (196) |
+| FIIs extremely positioned (≤10% or ≥25% long), 09:45 confirmed, exit near the day's low/high | 1.16 | +Rs 10,308 (88): unproven |
+| The market's own first 30 minutes, exit near the day's low/high | 0.98 | −Rs 11,842 (524) |
+| Up to 5 trades a day, re-entering on each new high/low | 0.91 | −Rs 68,896 (935) |
+| Exit fast on a 5-minute trend flip | 0.76 | −Rs 75,072 (524) |
+| Coin-flip direction (the control) | 0.71 | −Rs 61,525 (250) |
+
+**What the test found:**
+- **The FII futures change on its own is a coin toss for the next day:** the next session went the FIIs' way on 49.8% of 534 days. Only the 39 days with changes of 30,000+ contracts leaned 61.5% their way, too few to trade on.
+- **Exit near the day's low or high beat both alternatives:** selling once NIFTY comes back 0.25% from its best since entry beat waiting for a +50% target and jumping out on every 5-minute wiggle.
+- **More trades a day added costs, not edge.**
+
+**December, measured** (`quant/run_december.py`):
+- **NIFTY rose in 6 of the 11 Decembers since 2015,** +1.42% on average (all months: +0.98%).
+- **In each December since 2022, NIFTY went the way FIIs built their futures over the month** (4 of 4: a small sample).
+- **A slow-inflow December is not automatically a falling one.**
+
 **What our agents now follow:**
 - **No same-day-expiry options:** on expiry day the desk buys next week's contract. This is wired into the engine for the 10:00 trade and the EMA9 / VWAP book.
-- **Exits at the EPM target and stop**, never on hope.
+- **Exit once the move is clearly over** (NIFTY back 0.25% from its best since entry), not on every wiggle and not only at a big target.
+- **FII positions are context on the dashboard (NIFTY Today → Big money), never a trade on their own.**
 - **Size from your INDmoney F&O buying power:** at most 2 lots, and never more than 90% of it.
 - **No out-of-the-money buys on expiry afternoons.**
 - **A direction call alone is not a reason to buy.**

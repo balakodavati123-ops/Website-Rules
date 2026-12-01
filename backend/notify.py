@@ -6,6 +6,11 @@ import os
 import urllib.request
 
 
+def enabled() -> bool:
+    """True when phone alerts are configured (the NTFY_TOPIC secret is set)."""
+    return bool(os.environ.get("NTFY_TOPIC", "").strip())
+
+
 def push(title: str, body: str, priority: int = 3, tags: str = "", links: list[tuple[str, str]] | None = None) -> bool:
     """links: up to three (label, url) buttons on the alert, e.g. Approve / Reject (they open the URL; nothing is approved by the tap alone)."""
     topic = os.environ.get("NTFY_TOPIC", "").strip()
@@ -35,3 +40,40 @@ def ticket(t: dict) -> tuple[str, str]:
     if t.get("horizon") == "scalp":
         return f"SCALP {side}: {t['label'].rsplit(' ', 1)[0]}", f"Qty {t['qty']} at about {t['entry']}, product INTRADAY. Stop-loss {t.get('stop')}, target {t.get('target_px')}. Out within {t.get('hold_min')} minutes at the latest.\n{t.get('reason', '')}"
     return f"{side}: {t['label'].rsplit(' ', 1)[0]}", f"Qty {t['qty']} at about {t['entry']} (use a limit order a hair through the market). Stop {t.get('stop')}. Exit by 15:10.\n{t.get('reason', '')}"
+
+
+def _n(x) -> str:
+    return f"{float(x):,.2f}".rstrip("0").rstrip(".") if x is not None else "?"
+
+
+def option_buy(t: dict) -> tuple[str, str]:
+    """The desk bought (or opened) an options position: each leg as you would key it into INDmoney."""
+    u, lot, q = t.get("underlying", "NIFTY"), t.get("lot") or 65, t.get("qty") or 1
+    legs = t.get("legs") or []
+    head = " + ".join(f"{'SELL' if l['side'] == 'S' else 'BUY'} {u} {int(float(l['strike'])):,} {l['kind']}" for l in legs) or t.get("label", "")
+    px = " + ".join(_n(l.get("entry")) for l in legs)
+    cost = sum(float(l.get("entry") or 0) * lot * q * (-1 if l["side"] == "S" else 1) for l in legs)
+    one = len(legs) == 1 and legs[0]["side"] == "B"
+    e0 = float(legs[0].get("entry") or 0) if one else 0.0            # stop_u / target_u are premium points away from the entry
+    stop = f" Stop {_n(e0 - float(t['stop_u']))}." if one and t.get("stop_u") and float(t["stop_u"]) < e0 else ""
+    tgt = f" Target {_n(e0 + float(t['target_u']))}." if one and t.get("target_u") else ""
+    ex = f" Expiry {t['expiry']}." if t.get("expiry") else ""
+    return (f"{head} @ {px}", f"{q} lot{'s' if q > 1 else ''} of {lot} · {'cost' if cost >= 0 else 'credit'} Rs {abs(cost):,.0f}.{tgt}{stop}{ex} "
+            f"{t.get('book_name') or t.get('strategy', '')}: {t.get('reason', '')}")
+
+
+def option_sell(t: dict) -> tuple[str, str]:
+    """The desk closed an options position: the exit price of each leg, the % move and the result after charges."""
+    u, legs = t.get("underlying", "NIFTY"), t.get("legs") or []
+    parts = []
+    for l in legs:
+        e, x = float(l.get("entry") or 0), l.get("exit") if l.get("exit") is not None else l.get("last")
+        if x is None and len(legs) == 1:
+            x = t.get("exit_premium")
+        ch = f" ({(float(x) / e - 1) * 100:+.1f}%)" if x is not None and e else ""
+        parts.append(f"{'BUY BACK' if l['side'] == 'S' else 'SELL'} {u} {int(float(l['strike'])):,} {l['kind']}" + (f" @ {_n(x)}{ch}" if x is not None else ""))
+    pnl = float(t.get("pnl_rs") or 0)
+    o, c = str(t.get("opened") or ""), str(t.get("closed") or "")
+    held = f" Held {o[:5]} to {c[:5]}." if o[2:3] == ":" and c[2:3] == ":" else ""
+    return (" + ".join(parts) or f"EXIT {t.get('label', '')}", f"{'Profit' if pnl > 0 else 'Loss'} Rs {pnl:+,.0f} after charges. Why: {t.get('why', '')}.{held} "
+            "Close yours on INDmoney if you took it.")

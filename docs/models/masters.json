@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "note": "Public record only: regulators' orders, settlements and studies, quoted with their source. Where an order is interim or under appeal it says so; a settlement is not a finding of guilt. We test the trading STYLE each name is publicly known for on real NIFTY option prices, never any person's private trades.",
  "market": {
   "headline": "91% of individual F&O traders lost money",
@@ -7,23 +7,12 @@
    "SEBI's study of FY25-FY26 (Aug 2026): 111.6 lakh of 122.6 lakh individual equity-derivatives traders (91.0%) made net losses.",
    "FY25 alone: individual traders' net loss was Rs 1,05,603 crore after costs, 41% more than FY24 (SEBI, July 2025)."
   ],
-  "sources": ["https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf", "https://www.business-standard.com/markets/news/net-losses-of-traders-in-fo-widens-in-fy25-sebi-study-125070701221_1.html"]
+  "sources": [
+   "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+   "https://www.business-standard.com/markets/news/net-losses-of-traders-in-fo-widens-in-fy25-sebi-study-125070701221_1.html"
+  ]
  },
  "traders": [
-  {
-   "id": "jane_street",
-   "name": "Jane Street (global proprietary trading firm)",
-   "type": "Institution",
-   "verdict": "Trading, at huge scale; SEBI alleges manipulation",
-   "badge": "warn",
-   "claimed": "No public claims: a trading firm.",
-   "record": "SEBI interim order (July 2025): about Rs 32,681 crore earned in Indian index options; Rs 4,843 crore from strategies SEBI calls manipulative, impounded. The firm disputes the findings.",
-   "style": "Expiry-day index options, mostly short straddles (selling the call and put) on Bank Nifty, alongside large buying and selling of the index's stocks and futures that SEBI says moved the index toward its options' best payoff.",
-   "drivers_profit": "Selling options on expiry days, when time value melts fastest; size large enough to move prices (alleged).",
-   "drivers_loss": "Stock and futures legs lost money on the days SEBI examined (about $7.5M on one day) while options made about $89M.",
-   "tested": "seller_expiry",
-   "sources": ["https://www.sebi.gov.in/enforcement/orders/jul-2025/interim-order-in-the-matter-of-index-manipulation-by-jane-street-group_95040.html", "https://www.fticonsulting.com/insights/articles/when-algorithmic-trading-meets-allegations-market-manipulation", "https://tradinghub.com/insights/an-analysis-of-sebis-jane-street-order-part-1"]
-  },
   {
    "id": "pr_sundar",
    "name": "P R Sundar",
@@ -36,7 +25,10 @@
    "drivers_profit": "Options lose time value every day; most days NIFTY moves less than option prices imply.",
    "drivers_loss": "Rare big days: a short straddle loses fast when NIFTY runs.",
    "tested": "seller_straddle",
-   "sources": ["https://www.livemint.com/market/stock-market-news/pr-sundar-settles-sebi-advisory-case-to-not-deal-with-securities-for-a-year-check-details-11685113868529.html", "https://www.oquilia.com/news/sebi-settles-unregistered-investment-advice-case-p-r-sundar-mansun"]
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/pr-sundar-settles-sebi-advisory-case-to-not-deal-with-securities-for-a-year-check-details-11685113868529.html",
+    "https://www.oquilia.com/news/sebi-settles-unregistered-investment-advice-case-p-r-sundar-mansun"
+   ]
   },
   {
    "id": "avadhut_sathe",
@@ -50,7 +42,10 @@
    "drivers_profit": "Course fees, not trading results, per SEBI's order.",
    "drivers_loss": "Participants trading on calls.",
    "tested": "buyer_momentum",
-   "sources": ["https://www.ndtv.com/india-news/market-regulator-orders-avadhut-sathe-trading-academy-to-refund-rs-546-crore-12231336", "https://www.livemint.com/market/stock-market-news/big-action-who-is-avadhut-sathe-why-sebi-ordered-avadhut-sathe-trading-academy-to-refund-rs-546-cr-what-he-did-11792848745624.html"]
+   "sources": [
+    "https://www.ndtv.com/india-news/market-regulator-orders-avadhut-sathe-trading-academy-to-refund-rs-546-crore-12231336",
+    "https://www.livemint.com/market/stock-market-news/big-action-who-is-avadhut-sathe-why-sebi-ordered-avadhut-sathe-trading-academy-to-refund-rs-546-cr-what-he-did-11792848745624.html"
+   ]
   },
   {
    "id": "asmita_patel",
@@ -64,7 +59,10 @@
    "drivers_profit": "Course fees (Rs 104.6 crore proposed for disgorgement).",
    "drivers_loss": "Participants trading on calls.",
    "tested": "buyer_momentum",
-   "sources": ["https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/Asmita_Patel_Global_School_of_Trading_Private_Limited.pdf", "https://www.thehindu.com/business/markets/sebi-bans-financial-influencer-asmita-patel-five-others-from-market-impound-illegal-gains-of-more-than-53-crore/article69195471.ece"]
+   "sources": [
+    "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/Asmita_Patel_Global_School_of_Trading_Private_Limited.pdf",
+    "https://www.thehindu.com/business/markets/sebi-bans-financial-influencer-asmita-patel-five-others-from-market-impound-illegal-gains-of-more-than-53-crore/article69195471.ece"
+   ]
   },
   {
    "id": "baap_of_chart",
@@ -78,7 +76,10 @@
    "drivers_profit": "Fees for calls and courses, per SEBI.",
    "drivers_loss": "Followers trading on calls.",
    "tested": "hero_zero",
-   "sources": ["https://www.ndtvprofit.com/india/sebi-bars-baap-of-chart-finfluencer-orders-rs-17-crore-refund-10046487", "https://www.facebook.com/BusinessToday/posts/-market-today-retail-investors-in-india-lost-over-105-lakh-crore-in-the-fo-segme/1188698076637902/"]
+   "sources": [
+    "https://www.ndtvprofit.com/india/sebi-bars-baap-of-chart-finfluencer-orders-rs-17-crore-refund-10046487",
+    "https://www.facebook.com/BusinessToday/posts/-market-today-retail-investors-in-india-lost-over-105-lakh-crore-in-the-fo-segme/1188698076637902/"
+   ]
   },
   {
    "id": "verified_sellers",
@@ -92,23 +93,151 @@
    "drivers_profit": "Time decay; discipline; size small enough to survive the bad days.",
    "drivers_loss": "Tail days; over-sizing.",
    "tested": "seller_expiry",
-   "sources": ["https://sensibull.com/", "https://www.reddit.com/r/IndianStockMarket/comments/1o0wn7b/my_8year_journey_as_a_successful_options_seller/"]
+   "sources": [
+    "https://sensibull.com/",
+    "https://www.reddit.com/r/IndianStockMarket/comments/1o0wn7b/my_8year_journey_as_a_successful_options_seller/"
+   ]
+  },
+  {
+   "id": "jane_street",
+   "name": "Jane Street (global proprietary trading firm)",
+   "type": "Institution (context only: not a model for a small account)",
+   "verdict": "Trading, at huge scale; SEBI alleges manipulation",
+   "badge": "warn",
+   "claimed": "No public claims: a trading firm.",
+   "record": "SEBI interim order (July 2025): about Rs 32,681 crore earned in Indian index options; Rs 4,843 crore from strategies SEBI calls manipulative, impounded. The firm disputes the findings.",
+   "style": "Expiry-day index options, mostly short straddles (selling the call and put) on Bank Nifty, alongside large buying and selling of the index's stocks and futures that SEBI says moved the index toward its options' best payoff.",
+   "drivers_profit": "Selling options on expiry days, when time value melts fastest; size large enough to move prices (alleged).",
+   "drivers_loss": "Stock and futures legs lost money on the days SEBI examined (about $7.5M on one day) while options made about $89M.",
+   "tested": "seller_expiry",
+   "sources": [
+    "https://www.sebi.gov.in/enforcement/orders/jul-2025/interim-order-in-the-matter-of-index-manipulation-by-jane-street-group_95040.html",
+    "https://www.fticonsulting.com/insights/articles/when-algorithmic-trading-meets-allegations-market-manipulation",
+    "https://tradinghub.com/insights/an-analysis-of-sebis-jane-street-order-part-1"
+   ]
   }
  ],
  "tests": {
-  "seller_straddle": {"name": "Option seller: sell the ATM straddle at 10:00, stop at -25%, out 15:15 (3+ days to expiry)"},
-  "seller_ironfly": {"name": "Protected seller: the same with wings 200 points out"},
-  "seller_expiry": {"name": "Expiry-day seller: sell the ATM straddle at 10:00 on expiry day, stop -25%"},
-  "buyer_momentum": {"name": "Course-style buyer: buy ATM in the morning-move direction at 10:00, +50% / -35%"},
-  "hero_zero": {"name": "Hero-zero: buy 200 points out of the money at 13:30 on expiry day, hold for 3x or 15:20"}
+  "seller_straddle": {
+   "name": "Option seller: sell the ATM straddle at 10:00, stop at -25%, out 15:15 (3+ days to expiry)"
+  },
+  "seller_ironfly": {
+   "name": "Protected seller: the same with wings 200 points out"
+  },
+  "seller_expiry": {
+   "name": "Expiry-day seller: sell the ATM straddle at 10:00 on expiry day, stop -25%"
+  },
+  "buyer_momentum": {
+   "name": "Course-style buyer: buy ATM in the morning-move direction at 10:00, +50% / -35%"
+  },
+  "hero_zero": {
+   "name": "Hero-zero: buy 200 points out of the money at 13:30 on expiry day, hold for 3x or 15:20"
+  }
  },
  "lessons": [
-  {"kind": "good", "from": "Expiry-day sellers (incl. Jane Street's days)", "lesson": "Time value melts fastest on expiry day: selling it there was the only playbook with a real edge in our tests (PF 1.28).", "rule": "Our buyers never buy same-day-expiry options: on expiry day the desk buys next week's contracts."},
-  {"kind": "good", "from": "Option sellers", "lesson": "Most days NIFTY moves less than option prices expect (it reached the full expected move on 11-13% of days per side).", "rule": "Our buyers take profit at the EPM target and cut at the EPM stop instead of hoping."},
-  {"kind": "good", "from": "Verified-P&L traders", "lesson": "Small size against capital is what lets them survive bad days.", "rule": "Size from your INDmoney F&O buying power: at most 2 lots, never more than 90% of it."},
-  {"kind": "bad", "from": "Hero-zero (social media)", "lesson": "82% of expiry-afternoon out-of-the-money buys went to near zero; 10% won.", "rule": "No out-of-the-money buys on expiry afternoons."},
-  {"kind": "bad", "from": "Course-style price action", "lesson": "Buying in the morning's direction lost after costs (PF 0.89) on 332 days.", "rule": "A direction call alone is not a reason to buy: our desk waits for the live call AND a move the options have not priced."},
-  {"kind": "bad", "from": "Course sellers (SEBI orders)", "lesson": "The biggest names' money came from course fees (Rs 601 crore at one academy), not from trading results.", "rule": "We trust only measured results on real prices, never screenshots or promised returns."},
-  {"kind": "bad", "from": "Unprotected sellers", "lesson": "A short straddle wins 60% of days but its worst day (-Rs 12,842 a lot) wipes out weeks.", "rule": "We do not sell naked options; you trade calls and puts you buy."}
- ]
+  {
+   "kind": "good",
+   "from": "Option buyers who survive",
+   "lesson": "Time value melts fastest on expiry day, against the buyer.",
+   "rule": "Our buyers never buy same-day-expiry options: on expiry day the desk buys next week's contracts."
+  },
+  {
+   "kind": "good",
+   "from": "Tested exits",
+   "lesson": "Getting out near the day's low or high (once NIFTY turns 0.25% from its best) beat both a fixed +50% target and a quick 5-minute exit.",
+   "rule": "Trail the move, exit when it is clearly over: not on every wiggle, not only at a big target."
+  },
+  {
+   "kind": "good",
+   "from": "Verified-P&L traders",
+   "lesson": "Small size against capital is what lets them survive bad days.",
+   "rule": "Size from your INDmoney F&O buying power: at most 2 lots, never more than 90% of it."
+  },
+  {
+   "kind": "bad",
+   "from": "Big-money followers",
+   "lesson": "Yesterday's FII futures change called today's direction 49.8% of the time; buying options on it lost after costs.",
+   "rule": "FII positions are context on the dashboard, never a trade on their own."
+  },
+  {
+   "kind": "bad",
+   "from": "Five-a-day traders",
+   "lesson": "More trades multiplied costs and whipsaws (935 trades, net loss).",
+   "rule": "A trade needs an edge, not a quota."
+  },
+  {
+   "kind": "bad",
+   "from": "Hero-zero (social media)",
+   "lesson": "82% of expiry-afternoon out-of-the-money buys went to near zero; 10% won.",
+   "rule": "No out-of-the-money buys on expiry afternoons."
+  },
+  {
+   "kind": "bad",
+   "from": "Course sellers (SEBI orders)",
+   "lesson": "The biggest names' money came from course fees (Rs 601 crore at one academy), not from trading results.",
+   "rule": "We trust only measured results on real prices, never screenshots or promised returns."
+  }
+ ],
+ "retail": {
+  "headline": "Retail playbooks that follow the big money, tested on real NIFTY option prices",
+  "note": "Each is a style retail traders and advisers teach. We test the style, never a person's trades. Period, prices and costs: quant/run_flows.py (Oct 2024 to Nov 2026, 1 lot, after all costs). A profit factor above 1 makes money; below 1 loses.",
+  "plays": [
+   {
+    "name": "Follow FII futures: buy puts the day after FIIs add shorts, calls after they add longs",
+    "key": "fii|atm|09:45c|trail",
+    "alt": "fii|~100|09:20|trail",
+    "verdict": "Loses",
+    "badge": "bad",
+    "why": "FIIs' futures change called the next day's direction 49.8% of the time: a coin toss. Their futures are often hedges for share portfolios, and the file comes out after the close, so the move is old news by 09:15."
+   },
+   {
+    "name": "Follow FIIs when they are extremely positioned (10% or less long, or 25%+ long), only once the first 30 minutes agree",
+    "key": "fii_level|~100|09:45c|bottom",
+    "alt": "fii_level|atm|09:45c|trend",
+    "verdict": "Slightly positive, unproven",
+    "badge": "warn",
+    "why": "Profit factor 1.05 to 1.16, but on only 88 trades in two years, picked from 70 tested combinations: that can happen by luck. Worth watching on paper, not worth money yet."
+   },
+   {
+    "name": "Buy in the direction of the market's own first 30 minutes (no FII input)",
+    "key": "morning|atm|09:45c|bottom",
+    "alt": "morning|~100|09:45c|bottom",
+    "verdict": "Close to break-even, still loses",
+    "badge": "warn",
+    "why": "The market's own early move is a better guide than yesterday's FII file, but option costs and time decay still eat the edge."
+   },
+   {
+    "name": "Up to 5 trades a day: re-enter each time NIFTY breaks the day's high or low again",
+    "key": "morning|atm|multi5|trail",
+    "alt": "fii|atm|multi5|trail",
+    "verdict": "Loses",
+    "badge": "bad",
+    "why": "More trades mean more costs and more whipsaws: 935 trades lost Rs 68,896. Frequency does not create an edge."
+   },
+   {
+    "name": "Exit fast: sell as soon as the 5-minute trend turns",
+    "key": "morning|atm|09:45c|trend",
+    "alt": "open5|atm|09:20|trend",
+    "verdict": "Worst exit",
+    "badge": "bad",
+    "why": "Short-term reversals are mostly noise: exiting on every wiggle cut the winners (average win Rs 1,534) while costs stayed the same."
+   },
+   {
+    "name": "Exit near the day's low (puts) or high (calls): sell once NIFTY comes back 0.25% from its best since entry",
+    "key": "morning|~100|09:45c|bottom",
+    "alt": "open5|~100|09:20|bottom",
+    "verdict": "Best exit tested",
+    "badge": "good",
+    "why": "It lets a trend day run and gets out once the move is clearly over. With the market's own direction it came closest to profit (profit factor 0.98)."
+   },
+   {
+    "name": "Coin-flip direction, same exits (the control)",
+    "key": "coin|atm|09:45c|trail",
+    "alt": "coin|~100|09:20|trail",
+    "verdict": "The cost of no edge",
+    "badge": "bad",
+    "why": "Buying options in a random direction lost money with every exit style (profit factor 0.56 to 0.93): that is the bar every idea must clear."
+   }
+  ]
+ }
 }

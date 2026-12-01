@@ -405,7 +405,7 @@ def run() -> None:
             if exps_:
                 rows = get_chain(u, exps_[0], 120)
                 ch[u] = {**SM.chain_stats(rows), "expiry": exps_[0], "spot": rows[0].get("underlying_spot_price") if rows else None}
-        sm = {"updated_at": at.isoformat(timespec="seconds"), **dg, "chains": ch, "explain": SM.EXPLAIN, "who": SM.WHO, "summary": SM.overall(dg, ch)}
+        sm = {"updated_at": at.isoformat(timespec="seconds"), **dg, "chains": ch, "explain": SM.EXPLAIN, "who": SM.WHO, "summary": SM.overall(dg, ch), "flow": SM.flow(parts)}
         save("smart_money.json", sm)
 
     REF = [("CRUDEOIL", "Crude oil (100 barrels)"), ("CRUDEOILM", "Crude oil mini (10 barrels)"), ("NATURALGAS", "Natural gas (1,250 mmBtu)"), ("NATGASMINI", "Natural gas mini (250 mmBtu)"),
@@ -1294,16 +1294,42 @@ def run() -> None:
                     eod_hist = [x for x in eod_hist if x["day"] != today] + [{k: e[k] for k in ("day", "trades", "closed", "wins", "win_rate", "pnl", "equity")}]
                     save("eod_history.json", eod_hist[-60:])
                     N.push("End of day", e["notes"][0] if e["notes"] else "No trades today.", 3, "chart_with_upwards_trend")
-                # alerts: each trade the desks open or close today, as a ticket you can key into the Upstox app
+                # alerts: every trade the desks open or close today; for options, one alert for each buy and each sell
+                al_ = told.setdefault("stats", {})
+                if al_.get("day") != today:
+                    al_.update({"day": today, "sent": 0, "failed": 0})
+                def _al(ti, bo, pr, tag):
+                    if not N.enabled():
+                        return False
+                    ok_ = N.push(ti, bo, pr, tag)
+                    al_["sent" if ok_ else "failed"] += 1
+                    if ok_:
+                        al_["last"] = f"{hhmm} {ti}"[:120]
+                    return ok_
                 for t in unify_equity(eq) + xb["trades"]:
-                    if t["desk"] in ("EQUITY", "FNO") and t["day"] == today:
-                        if t["status"] == "OPEN" and t["id"] not in told["open"]:
-                            ti, bo = N.ticket(t)
-                            if N.push(ti, bo, 4, "arrow_up" if t["side"] == "LONG" else "arrow_down"):
-                                told["open"].append(t["id"])
-                        elif t["status"] in ("WIN", "LOSS") and t["id"] in told["open"] and t["id"] not in told["closed"]:
-                            if N.push(f"EXIT: {t['label']}", f"Closed at {t.get('exit')} ({t.get('why')}). Result {t['pnl_rs']:+,.0f} rupees. Close your position if you took the trade.", 4, "stop_sign"):
+                    if t["desk"] not in ("EQUITY", "FNO") or t["day"] != today:
+                        continue
+                    fno_ = t["desk"] == "FNO"
+                    if t["status"] == "OPEN" and t["id"] not in told["open"]:
+                        ti, bo = N.option_buy(t) if fno_ else N.ticket(t)
+                        if _al(ti, bo, 4, "chart_with_upwards_trend" if fno_ else "arrow_up" if t["side"] == "LONG" else "arrow_down"):
+                            told["open"].append(t["id"])
+                    elif t["status"] in ("WIN", "LOSS") and t["id"] not in told["closed"]:
+                        recent_ = str(t.get("closed") or "99")[:5] >= (now - timedelta(minutes=30)).strftime("%H:%M")
+                        if t["id"] not in told["open"]:
+                            if not (fno_ and recent_):          # an old trade (or a restart): do not replay it
                                 told["closed"].append(t["id"])
+                                continue
+                            ti, bo = N.option_buy(t)            # opened and closed between two checks: the buy first
+                            if _al(ti, bo, 4, "chart_with_upwards_trend"):
+                                told["open"].append(t["id"])
+                        if fno_:
+                            ti, bo = N.option_sell(t)
+                        else:
+                            ti, bo = f"EXIT: {t['label']}", f"Closed at {t.get('exit')} ({t.get('why')}). Result {t['pnl_rs']:+,.0f} rupees. Close your position if you took the trade."
+                        if _al(ti, bo, 4, ("moneybag" if t["status"] == "WIN" else "stop_sign")):
+                            told["closed"].append(t["id"])
+                status["alerts"] = {"on": N.enabled(), "sent_today": al_.get("sent", 0), "failed_today": al_.get("failed", 0), "last": al_.get("last", "")}
                 save("notified.json", {**told, "open": told["open"][-300:], "closed": told["closed"][-300:]})
             except Exception as e:
                 info["plan"] = f"error: {str(e)[:100]}"

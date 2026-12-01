@@ -16,7 +16,7 @@ const css = `
 .mv .rw div{background:var(--panel2);border-radius:8px;padding:6px 8px}.mv .rw small{display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.mv .rw b{font:600 14px var(--mono)}
 .mv .why{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.45}
 .hb{position:relative;margin:10px 0 4px;border:1px solid #1d2f52;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#061022,#040a15)}
-.hb canvas{display:block;width:100%;height:290px}@media(max-width:600px){.hb canvas{height:250px}.hb-top{font-size:11px}}
+.hb canvas{display:block;width:100%;height:300px}@media(max-width:600px){.hb canvas{height:300px}.hb-top{font-size:11px}}
 .hb-top{position:absolute;left:10px;top:8px;right:10px;font-size:12px;color:#cfe0ff;pointer-events:none;line-height:1.45;text-shadow:0 1px 3px #000}.hb-top b{font-family:var(--mono)}
 .hb-leg{display:flex;gap:8px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid #12223f;font-size:11px;color:var(--mut)}.hb-leg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .gw{background:radial-gradient(700px 200px at 10% -30%,rgba(255,207,90,.14),transparent),var(--panel)}.gw-call{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
@@ -34,10 +34,13 @@ const css = `
 .ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.mc{border:1px solid #1d2f52;border-radius:12px;padding:12px;background:rgba(13,26,51,.6)}
 .mc h4{margin:0;font-size:14px}.mc .bd{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:2px 8px;border-radius:5px;margin:6px 0}.bd.good{background:#123e33;color:#7df0c8}.bd.warn{background:#4a3a10;color:#ffd27a}.bd.bad{background:#5c1020;color:#ffb3bf}
 .mc p{margin:4px 0;font-size:12px;line-height:1.5;color:#cbd6ea}.mc p b{color:var(--mut);font-weight:600}.mc .src{font-size:11px}.mc .src a{color:#8fb4ff;margin-right:8px}
-.ms-lessons{display:grid;gap:8px}.ml{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:8px;background:var(--panel2)}.ml .rl{color:#ffe7a3;margin-top:2px}
+.ms-lessons{display:grid;gap:8px}.ms-note2{font-size:12px;color:var(--mut);margin:-4px 0 10px}.ms-rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin-bottom:12px}.mr{border:1px solid #1d2f52;border-radius:12px;padding:12px;background:rgba(13,26,51,.6)}.mr-h{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.mr-h b{font-size:13px;line-height:1.4}.mr-h .bd{margin:0;flex:none}.mr-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px}.mr-k div{background:var(--panel2);border-radius:8px;padding:5px 7px}.mr-k small{display:block;font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.mr-k b{font:600 13px var(--mono)}.mr p{margin:4px 0;font-size:12px;line-height:1.5;color:#cbd6ea}.mr-alt{color:var(--mut)!important;font-size:11.5px!important}@media(max-width:600px){.mr-k{grid-template-columns:repeat(2,minmax(0,1fr))}}.ml{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:8px;background:var(--panel2)}.ml .rl{color:#ffe7a3;margin-top:2px}
 .lab-head{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;color:var(--mut);margin-bottom:6px}.lab-head b{color:var(--fg);font-size:14px}
-.lab-cvw{border:1px solid #1d2f52;border-radius:12px;overflow:hidden;background:#050c19}.lab-cvw canvas{display:block;width:100%;height:320px}@media(max-width:600px){.lab-cvw canvas{height:220px}}
+.lab-cvw{border:1px solid #1d2f52;border-radius:12px;overflow:hidden;background:#050c19}.lab-cvw canvas{display:block;width:100%;height:400px}@media(max-width:600px){.lab-cvw canvas{height:340px}}
 .lab-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lab-strip button{font:inherit;font-size:11.5px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:4px 10px;cursor:pointer}.lab-strip button.on{color:#fff;border-color:var(--blue);background:#12295a}
+.bm-h{margin:14px 0 6px;font-size:12px;letter-spacing:.4px;color:var(--mut);font-weight:600}.bm-svg{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.bm-ax{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);margin-top:4px}.bm-l{margin:0;padding-left:18px;font-size:13px;line-height:1.55}.bm-l li{margin:4px 0}
+.bm-dec{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;text-align:center;font-size:10.5px}.bm-dec div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:96px}.bm-dec i{display:block;width:70%;border-radius:3px 3px 0 0}.bm-dec b{font-family:var(--mono);font-size:10px;margin-top:2px}.bm-dec span{color:var(--mut)}.bm-dec em{font-style:normal;font-size:9.5px}
+.al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
 `;
@@ -143,18 +146,45 @@ function drawMoves() {
   $('ai-note').textContent = bp() ? `sized from your ${inr(bp())} F&O buying power · at most 2 lots · place it on INDmoney` : 'connect INDmoney to size from your buying power';
 }
 
-/* ---------------- Desk TV heartbeat: 100 possible NIFTY paths ahead ---------------- */
-const HB = { N: 100, inc: [], seed: 7, key: '', flash: 0, flashTxt: '', lastNews: '', raf: 0, t0: 0 };
+/* ---------------- Desk TV heartbeat: the desk's glowing predicted path + 100 possible paths, live ---------------- */
+const HB = { N: 100, inc: [], seed: 7, key: '', flash: 0, flashTxt: '', lastNews: '', raf: 0, t0: 0, ticks: [], lastLive: 0, marks: [], day: '' };
 function rnd() { HB.seed = (HB.seed * 16807) % 2147483647; return HB.seed / 2147483647; }
 function gauss() { let u = 0, v = 0; while (u === 0) u = rnd(); while (v === 0) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 function invN(p) { p = Math.min(0.99, Math.max(0.01, p)); const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572], q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+const mOf = (epoch) => Math.floor(((epoch + 19800) % 86400) / 60);
+function hbDay() {
+  /* today's line: 1-minute candle closes, then every live tick after the last candle; [minute of day (fractional), price] */
+  const cs = candles(), dOf = (c) => new Date((c[0] + 19800) * 1000).toISOString().slice(0, 10), last = cs.length ? dOf(cs[cs.length - 1]) : '';
+  const pts = cs.filter((c) => dOf(c) === last).map((c) => [mOf(c[0]) + 1, c[4], c[2], c[3], c[1]]);
+  if (HB.day !== last) { HB.day = last; HB.ticks = []; HB.marks = []; }
+  const lv = (typeof LIVE !== 'undefined' && LIVE['Nifty 50']);
+  if (lv && typeof liveAt !== 'undefined' && liveAt && liveAt !== HB.lastLive && Date.now() - liveAt < 15000 && open_()) { HB.lastLive = liveAt; const d = IST(); HB.ticks.push([d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60, lv[0]]); if (HB.ticks.length > 4000) HB.ticks.splice(0, 1000); }
+  const tEnd = pts.length ? pts[pts.length - 1][0] : 0;
+  HB.ticks.filter((x) => x[0] > tEnd).forEach((x) => pts.push([x[0], x[1], x[1], x[1], x[1]]));
+  return { pts, date: last };
+}
 function hbModel() {
   const s0 = spot(); if (!s0) return null;
   const ivp = (OC && OC.epm && OC.epm.atm_iv) || ((S.prices && S.prices.indices || {})['India VIX'] || {}).last || 14, live = open_();
-  const mins = live ? Math.max(15, 930 - hm()) : 375, K = Math.max(12, Math.min(75, Math.round(mins / 5))), sdStep = s0 * ivp / 100 * Math.sqrt(mins / K / 375 / 252), sdT = sdStep * Math.sqrt(K);
+  const mins = live ? Math.max(15, 930 - hm()) : 375, K = Math.max(12, Math.min(75, Math.round(mins / 5))), stepMin = mins / K, sdStep = s0 * ivp / 100 * Math.sqrt(stepMin / 375 / 252), sdT = sdStep * Math.sqrt(K);
   const c = callOf(), hit = c && c.hit && (c.direction === 'UP' || c.direction === 'DOWN') ? c.hit / 100 : 0.5, z = invN(hit) * (c && c.direction === 'DOWN' ? -1 : 1);
-  const M = S.macro || {}, tone = M.news_tone || {}, trend = ((M.nifty || {}).chg_pct || 0);
-  return { s0, ivp, mins, K, sdStep, sdT, drift: z * sdT / K, call: c, tone, trend, live };
+  const M = S.macro || {}, tone = M.news_tone || {}, D = hbDay(), P = D.pts;
+  /* the desk's lean, in NIFTY points, from four inputs: the live call, the last 30 minutes' trend (fading), the news tone, and (before the open) world markets */
+  let slope = 0;
+  if (live && P.length > 10) { const a = P.slice(-30), n = a.length, mx = a.reduce((s, x) => s + x[0], 0) / n, my = a.reduce((s, x) => s + x[1], 0) / n; let sxy = 0, sxx = 0; a.forEach((x) => { sxy += (x[0] - mx) * (x[1] - my); sxx += (x[0] - mx) ** 2; }); slope = sxx ? sxy / sxx : 0; }
+  const tau = 20, rawT = slope * tau * (1 - Math.exp(-mins / tau)), momT = Math.max(-0.6 * sdT, Math.min(0.6 * sdT, rawT)), mScale = rawT ? momT / rawT : 0;
+  const g_ = tone.good || 0, b_ = tone.bad || 0, newsT = (g_ - b_) / (g_ + b_ + 3) * 0.25 * sdT;
+  const I = M.implied || {}, worldT = !live && M.day === today() && I.nifty_pts != null ? Math.max(-sdT, Math.min(sdT, I.nifty_pts)) : 0;
+  const callT = z * sdT, W = walls();
+  const pred = [s0];
+  for (let k = 1; k <= K; k++) {
+    const t = k * stepMin, f = k / K;
+    let v = s0 + callT * f + slope * tau * (1 - Math.exp(-t / tau)) * mScale + newsT * f + worldT * Math.min(1, f * 4);
+    if (W && W.res && v > W.res && s0 < W.res) v = W.res + (v - W.res) * 0.4;      // the call wall usually caps a rally
+    if (W && W.sup && v < W.sup && s0 > W.sup) v = W.sup - (W.sup - v) * 0.4;      // the put wall usually holds a fall
+    pred.push(v);
+  }
+  return { s0, ivp, mins, K, stepMin, sdStep, sdT, call: c, tone, live, P, pred, parts: { trend: momT, call: callT, news: newsT, world: worldT }, walls: W };
 }
 function hbEnsure(m) {
   const key = m.K + '|' + Math.round(m.sdStep * 10);
@@ -162,6 +192,7 @@ function hbEnsure(m) {
   HB.key = key; HB.inc = [];
   for (let i = 0; i < HB.N; i++) { const a = new Float32Array(m.K); for (let k = 0; k < m.K; k++) a[k] = gauss(); HB.inc.push(a); }
 }
+function glowLine(g, xy, col, w, blur) { g.save(); g.shadowColor = col; g.shadowBlur = blur; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); xy.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore(); }
 function hbFrame(ts) {
   HB.raf = 0;
   if ($('t-co').hidden || document.hidden) return;
@@ -171,47 +202,63 @@ function hbFrame(ts) {
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   if (!m) { g.fillStyle = '#8ea3c4'; g.font = '13px Inter,sans-serif'; g.fillText('Waiting for NIFTY prices…', 14, H / 2); HB.raf = requestAnimationFrame(hbFrame); return; }
   hbEnsure(m);
-  for (let i = 0; i < HB.N; i++) { const a = HB.inc[i]; for (let j = 0; j < 2; j++) { const k = (rnd() * m.K) | 0; a[k] = a[k] * 0.94 + gauss() * 0.34; } }    // the heartbeat: every path keeps breathing
-  const cs = candles(), dOf = (c) => new Date((c[0] + 19800) * 1000).toISOString().slice(0, 10), last = cs.length ? dOf(cs[cs.length - 1]) : '';
-  const hist = cs.filter((c) => dOf(c) === last).map((c) => c[4]);
-  const H0 = hist.length ? hist : [m.s0];
+  for (let i = 0; i < HB.N; i++) { const a = HB.inc[i]; for (let j = 0; j < 2; j++) { const k = (rnd() * m.K) | 0; a[k] = a[k] * 0.94 + gauss() * 0.34; } }    // the cloud keeps breathing
+  const P = m.P.length ? m.P : [[hm(), m.s0, m.s0, m.s0, m.s0]], op = P[0][4], dHi = Math.max(...P.map((x) => x[2])), dLo = Math.min(...P.map((x) => x[3]));
   const ends = [], paths = [];
-  for (let i = 0; i < HB.N; i++) { let x = m.s0; const p = [x]; for (let k = 0; k < m.K; k++) { x += m.drift + HB.inc[i][k] * m.sdStep; p.push(x); } paths.push(p); ends.push(x); }
-  let lo = Math.min(...H0, m.s0 - 2.2 * m.sdT), hi = Math.max(...H0, m.s0 + 2.2 * m.sdT); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-  const top = W < 600 ? 56 : 36, xNow = W * 0.46, y = (v) => H - 26 - (v - lo) / (hi - lo) * (H - 26 - top), xf = (k) => xNow + (W - 58 - xNow) * k / m.K, xh = (i) => 10 + (xNow - 10) * i / Math.max(1, H0.length - 1);
-  g.strokeStyle = 'rgba(79,140,255,.08)'; g.lineWidth = 1; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, i * H / 6); g.lineTo(W, i * H / 6); g.stroke(); }
-  [[2, 'rgba(255,207,90,.10)'], [1, 'rgba(255,207,90,.18)']].forEach(([n, c]) => { g.fillStyle = c; g.beginPath(); g.moveTo(xNow, y(m.s0)); for (let k = 1; k <= m.K; k++) g.lineTo(xf(k), y(m.s0 + m.drift * k + n * m.sdStep * Math.sqrt(k))); for (let k = m.K; k >= 1; k--) g.lineTo(xf(k), y(m.s0 + m.drift * k - n * m.sdStep * Math.sqrt(k))); g.closePath(); g.fill(); });
-  const bad = (m.tone.bad || 0) - (m.tone.good || 0), tsign = Math.sign(m.trend), fl = HB.flash > ts ? (HB.flash - ts) / 2500 : 0;
-  for (let i = 0; i < HB.N; i++) {
-    const p = paths[i], up = p[p.length - 1] >= m.s0, tr = tsign && Math.sign(p[Math.max(1, (m.K / 3) | 0)] - m.s0) === tsign;
-    let a = 0.13 + (tr ? 0.12 : 0) + (up ? (bad < 0 ? 0.05 : 0) : (bad > 0 ? 0.05 : 0));
-    g.strokeStyle = fl ? `rgba(255,190,80,${0.12 + fl * 0.4})` : up ? `rgba(45,227,165,${a})` : `rgba(255,95,117,${a})`; g.lineWidth = tr ? 1.3 : 0.8;
-    g.beginPath(); g.moveTo(xf(0), y(p[0])); for (let k = 1; k < p.length; k++) g.lineTo(xf(k), y(p[k])); g.stroke();
+  for (let i = 0; i < HB.N; i++) { let nz = 0; const p = [m.s0]; for (let k = 0; k < m.K; k++) { nz += HB.inc[i][k] * m.sdStep; p.push(m.pred[k + 1] + nz); } paths.push(p); ends.push(p[m.K]); }
+  let lo = Math.min(dLo, ...m.pred, m.s0 - 2 * m.sdT), hi = Math.max(dHi, ...m.pred, m.s0 + 2 * m.sdT); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const top = W < 600 ? 92 : 48, xNow = W * (W < 600 ? 0.42 : 0.5), y = (v) => H - 24 - (v - lo) / (hi - lo) * (H - 24 - top), xf = (k) => xNow + (W - 60 - xNow) * k / m.K;
+  const t0 = 555, t1 = m.live ? Math.max(P[P.length - 1][0], 556) : 930, xh = (t) => 8 + (xNow - 8) * (t - t0) / Math.max(1, t1 - t0);
+  g.strokeStyle = 'rgba(79,140,255,.07)'; g.lineWidth = 1; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, top - 10 + i * (H - top) / 6); g.lineTo(W, top - 10 + i * (H - top) / 6); g.stroke(); }
+  /* the day's move: the open, the high and the low */
+  g.setLineDash([3, 4]); g.strokeStyle = 'rgba(200,215,240,.35)'; g.beginPath(); g.moveTo(8, y(op)); g.lineTo(xNow, y(op)); g.stroke(); g.setLineDash([]);
+  g.font = '10.5px JetBrains Mono,monospace'; g.fillStyle = '#8ea3c4'; g.textAlign = 'right'; g.fillText('open ' + fnum(op), xNow - 16, y(op) + 13); g.textAlign = 'left';
+  const iH = P.findIndex((x) => x[2] === dHi), iL = P.findIndex((x) => x[3] === dLo);
+  if (iH >= 0) { g.fillStyle = '#2de3a5'; g.fillText('▲ high ' + fnum(dHi), Math.min(xNow - 110, Math.max(8, xh(P[iH][0]) - 40)), y(dHi) - 6); }
+  if (iL >= 0) { g.fillStyle = '#ff5f75'; g.fillText('▼ low ' + fnum(dLo), Math.min(xNow - 100, Math.max(8, xh(P[iL][0]) - 36)), y(dLo) + 14); }
+  /* 1 and 2 standard-deviation bands around the predicted path */
+  [[2, 'rgba(255,207,90,.07)'], [1, 'rgba(255,207,90,.13)']].forEach(([n, c]) => { g.fillStyle = c; g.beginPath(); g.moveTo(xNow, y(m.s0)); for (let k = 1; k <= m.K; k++) g.lineTo(xf(k), y(m.pred[k] + n * m.sdStep * Math.sqrt(k))); for (let k = m.K; k >= 1; k--) g.lineTo(xf(k), y(m.pred[k] - n * m.sdStep * Math.sqrt(k))); g.closePath(); g.fill(); });
+  const fl = HB.flash > ts ? (HB.flash - ts) / 2500 : 0;
+  for (let i = 0; i < HB.N; i++) {                                          // the faint cloud: 100 possible paths
+    const p = paths[i], up = p[m.K] >= m.s0;
+    g.strokeStyle = fl ? `rgba(255,190,80,${0.05 + fl * 0.25})` : up ? 'rgba(45,227,165,.07)' : 'rgba(255,95,117,.07)'; g.lineWidth = 0.8;
+    g.beginPath(); g.moveTo(xf(0), y(p[0])); for (let k = 1; k <= m.K; k++) g.lineTo(xf(k), y(p[k])); g.stroke();
   }
-  const med = [...ends].sort((a, b) => a - b)[HB.N >> 1];
-  g.setLineDash([5, 5]); g.strokeStyle = '#ffcf5a'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(xNow, y(m.s0)); g.lineTo(xf(m.K), y(med)); g.stroke(); g.setLineDash([]);
-  g.strokeStyle = '#4f8cff'; g.lineWidth = 2; g.beginPath(); H0.forEach((v, i) => { i ? g.lineTo(xh(i), y(v)) : g.moveTo(xh(i), y(v)); }); g.lineTo(xNow, y(m.s0)); g.stroke();
+  /* today's line: green above the open, red below, glowing */
+  const day = P.map((x) => [xh(x[0]), y(x[1])]).concat([[xNow, y(m.s0)]]);
+  g.save(); g.beginPath(); g.rect(0, 0, W, y(op)); g.clip(); glowLine(g, day, '#2de3a5', 2.2, 10); g.restore();
+  g.save(); g.beginPath(); g.rect(0, y(op), W, H); g.clip(); glowLine(g, day, '#ff5f75', 2.2, 10); g.restore();
+  HB.marks.forEach((k) => { const x = xh(k.t); g.strokeStyle = 'rgba(255,190,80,.55)'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, top - 6); g.lineTo(x, H - 24); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffcf5a'; g.font = '9.5px Inter,sans-serif'; g.fillText('NEWS', x + 2, top + 2); });
+  /* the desk's predicted path: one glowing line with a pulse running along it */
+  const end = m.pred[m.K], col = end - m.s0 > 0.1 * m.sdT ? '#5ff0b9' : end - m.s0 < -0.1 * m.sdT ? '#ff8fa3' : '#ffd27a', pxy = m.pred.map((v, k) => [xf(k), y(v)]);
   const ph = ((ts - HB.t0) % 1100) / 1100, beat = ph < 0.12 ? Math.sin(ph / 0.12 * Math.PI) : ph > 0.22 && ph < 0.34 ? 0.6 * Math.sin((ph - 0.22) / 0.12 * Math.PI) : 0;
-  g.fillStyle = 'rgba(45,227,165,' + (0.25 + 0.5 * beat) + ')'; g.beginPath(); g.arc(xNow, y(m.s0), 5 + 9 * beat, 0, 2 * Math.PI); g.fill(); g.fillStyle = '#e8eef9'; g.beginPath(); g.arc(xNow, y(m.s0), 3.5, 0, 2 * Math.PI); g.fill();
+  glowLine(g, pxy, col, 2.6 + 1.2 * beat, 14 + 16 * beat);
+  const u = ((ts - HB.t0) % 2400) / 2400, kf = u * m.K, k0 = Math.floor(kf), fr = kf - k0, k1 = Math.min(m.K, k0 + 1), px_ = pxy[k0][0] + (pxy[k1][0] - pxy[k0][0]) * fr, py_ = pxy[k0][1] + (pxy[k1][1] - pxy[k0][1]) * fr;
+  const rg = g.createRadialGradient(px_, py_, 0, px_, py_, 14); rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(0.3, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.beginPath(); g.arc(px_, py_, 14, 0, 2 * Math.PI); g.fill();
+  g.fillStyle = col; g.font = '700 11.5px JetBrains Mono,monospace'; g.fillText(fnum(end), Math.min(W - 58, xf(m.K) - 30), y(end) - 9);
+  g.fillStyle = 'rgba(45,227,165,' + (0.25 + 0.5 * beat) + ')'; g.beginPath(); g.arc(xNow, y(m.s0), 5 + 10 * beat, 0, 2 * Math.PI); g.fill(); g.fillStyle = '#e8eef9'; g.beginPath(); g.arc(xNow, y(m.s0), 3.5, 0, 2 * Math.PI); g.fill();
   g.fillStyle = '#8ea3c4'; g.font = '11px JetBrains Mono,monospace'; [hi - pad, (hi + lo) / 2, lo + pad].forEach((v) => g.fillText(fnum(v), W - 54, y(v) + 4));
-  g.fillText(m.live ? 'now' : 'last', xNow - 12, H - 8); g.fillText(m.live ? '15:30' : 'next session', W - (m.live ? 44 : 86), H - 8);
-  const above = ends.filter((v) => v >= m.s0).length, c = m.call;
+  g.fillText('09:15', 8, H - 8); g.fillText(m.live ? 'now' : '15:30', xNow - 14, H - 8); g.fillText(m.live ? '15:30' : 'next session', W - (m.live ? 44 : 86), H - 8);
   if (!HB.tx || ts - HB.tx > 400) {
     HB.tx = ts;
-    $('hb-top').innerHTML = `NIFTY <b>${fnum(m.s0, 1)}</b> · <b>${above}</b> of 100 possible paths end above it ${m.live ? 'by 15:30' : 'next session'} · expected range <b>±${fnum(m.sdT)}</b>` +
-      (c && c.direction ? ` · live call <b>${{ UP: '▲ up', DOWN: '▼ down', SIDEWAYS: '◆ no clear direction' }[c.direction] || ''}</b>${c.hit ? ` (right ${Math.round(c.hit)} in 100 in tests)` : ''}` : '') + (fl ? `<br><b style="color:#ffd27a">NEWS · ${HB.flashTxt}</b>` : '');
+    const dm = m.s0 - op, above = ends.filter((v) => v >= m.s0).length, pr = m.parts, f = (v) => (v >= 0 ? '+' : '−') + fnum(Math.abs(v));
+    $('hb-top').innerHTML = `NIFTY <b>${fnum(m.s0, 1)}</b> · today <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / op * 100)})</b> · desk's path ${m.live ? 'to 15:30' : 'for the next session'}: <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>` +
+      `<br><span style="color:#8ea3c4">why: ${m.live ? 'live' : 'latest'} call ${f(pr.call)} · trend ${f(pr.trend)} · news ${f(pr.news)}${m.live ? '' : ' · world ' + f(pr.world)} · ${above} of 100 paths end higher · range ±${fnum(m.sdT)}</span>` + (fl ? `<br><b style="color:#ffd27a">NEWS · ${HB.flashTxt}</b>` : '');
   }
   HB.raf = requestAnimationFrame(hbFrame);
 }
 function hbNews() {
   const M = S.macro || {}, a = (M.alerts || [])[0], n = (S.news || [])[S.news ? S.news.length - 1 : 0], key = (a ? a.key : '') + '|' + (n ? n.headline : '');
-  if (HB.lastNews && key !== HB.lastNews) { HB.flash = performance.now() + 2500; HB.flashTxt = a && a.key === key.split('|')[0] ? a.title : (n ? String(n.headline).slice(0, 90) : ''); }
+  if (HB.lastNews && key !== HB.lastNews) {
+    HB.flash = performance.now() + 2500; HB.flashTxt = a && a.key === key.split('|')[0] ? a.title : (n ? String(n.headline).slice(0, 90) : '');
+    if (open_()) { const d = IST(); HB.marks.push({ t: d.getHours() * 60 + d.getMinutes(), txt: HB.flashTxt }); HB.marks = HB.marks.slice(-12); }
+  }
   HB.lastNews = key;
 }
 function hbStart() {
   if (!$('hb-cv')) return;
   if (!$('hb-leg').childElementCount) {
-    $('hb-leg').replaceChildren(...[['#4f8cff', 'today so far'], ['rgba(45,227,165,.8)', 'paths ending higher'], ['rgba(255,95,117,.8)', 'paths ending lower'], ['#ffcf5a', 'middle path'], ['rgba(255,207,90,.4)', '1 and 2 standard deviations'], ['rgba(255,190,80,.9)', 'flash: news'], ['#cfe0ff', 'bold: paths that keep today\'s trend']].map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
+    $('hb-leg').replaceChildren(...[['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the desk\'s predicted path (the pulse runs along it)'], ['rgba(255,207,90,.4)', '1 and 2 standard deviations'], ['rgba(140,160,190,.6)', 'faint: 100 possible paths'], ['#ffcf5a', 'NEWS: a headline or alert landed']].map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
   }
   if (!HB.t0) HB.t0 = performance.now();
   if (!HB.raf) HB.raf = requestAnimationFrame(hbFrame);
@@ -241,7 +288,8 @@ function gwDraw() {
   const I = M.implied || {}; if (I.nifty_pts != null && M.day === today()) lines.push(`World markets point to <b>${I.nifty_pts > 0 ? '+' : ''}${fnum(I.nifty_pts)}</b> NIFTY points since the last close; ${Math.abs(I.nifty_pts) < 20 ? 'a small push either way' : I.nifty_pts > 0 ? 'a tailwind for calls' : 'a headwind for calls'}.`);
   const vx = (S.prices && S.prices.indices || {})['India VIX']; if (vx && vx.last) lines.push(`India VIX <b>${fnum(vx.last, 2)}</b> (${pc(vx.chg_pct || 0)}): ${(vx.chg_pct || 0) > 3 ? 'traders expect bigger moves; take profits quickly' : (vx.chg_pct || 0) < -3 ? 'options are getting cheaper; time decay hurts buyers more' : 'calm: buyers need a real move to win'}.`);
   const ev = (M.events || []).filter((e) => e.status === 'today' || e.status === 'just out')[0]; if (ev) lines.push(`Big day: <b>${ev.title}</b> (${ev.when_text}). ${ev.playbook || ''}`);
-  lines.push('Never buy options that expire today; exit at the EPM target or stop, not on hope (lessons from the masters study).');
+  const FW = (S.sm || {}).flow; if (FW && FW.day) lines.push(`Big money: FIIs ${FW.chg < 0 ? 'added' : 'cut'} <b>${fnum(Math.abs(FW.chg))}</b> net ${FW.chg < 0 ? 'short' : 'long'} NIFTY-futures contracts (${FW.day}); they are <b>${FW.long_pct}%</b> long. Context only: on its own this called the next day right 49.8% of the time.`);
+  lines.push('Never buy options that expire today. Exit when NIFTY turns 0.25% back from its best since your entry: our tests beat both waiting for a big target and jumping out on every wiggle.');
   $('gw-list').innerHTML = lines.map((x) => `<li>${x}</li>`).join('');
   $('gw-note').textContent = 'rebuilt ' + new Date().toTimeString().slice(0, 5);
 }
@@ -257,6 +305,50 @@ window.drawFC = drawFC = function () {
   $('fcc-note').textContent = '1-minute candles · walls, expected range and the call drawn in · updated ' + String(S.lc.updated_at || '').slice(11, 16) + ' IST';
 };
 setInterval(() => { if (!$('t-fno').hidden) { gwDraw(); drawFC(); } }, 15000);
+
+/* ---------------- Big money: FII positions in NIFTY futures, December, and what our tests found ---------------- */
+let FLW = null, DEC = null;
+async function bmLoad() { if (!FLW) [FLW, DEC] = await Promise.all([jfetch(RAWQ + 'flows.json'), jfetch(RAWQ + 'december.json')]); bmDraw(); }
+function bmDraw() {
+  const box = $('bm'); if (!box || $('t-fno').hidden) return;
+  const F = (S.sm || {}).flow || {}, ser = (F.series || []).filter((x) => x.chg != null), out = [];
+  $('bm-note').textContent = F.day ? 'NSE participant data for ' + F.day : 'waiting for NSE\'s participant file';
+  if (F.day) {
+    const lean = { PUTS: ['PUTS ▼', 'down'], CALLS: ['CALLS ▲', 'up'] }[F.lean] || ['NO LEAN', 'side'];
+    out.push(`<div class="gw-call"><span class="big ${lean[1]}" style="font-size:20px">${lean[0]}</span><span>${F.text}</span></div>`);
+  }
+  if (ser.length > 2) {
+    const mx = Math.max(1, ...ser.map((x) => Math.abs(x.chg))), w = 100 / ser.length, lp = ser.map((x) => x.long_pct), lmax = Math.max(...lp, 30), lmin = Math.min(...lp, 0);
+    out.push(`<h4 class="bm-h">Each day's change in FII net NIFTY futures (green: added longs, red: added shorts) · line: % of their futures that are long</h4><svg class="bm-svg" viewBox="0 0 100 40" preserveAspectRatio="none">` +
+      `<line x1="0" x2="100" y1="20" y2="20" stroke="#2a3d60" stroke-width=".2"/>` +
+      ser.map((x, i) => { const h = Math.abs(x.chg) / mx * 18; return `<rect x="${i * w + w * 0.15}" y="${x.chg >= 0 ? 20 - h : 20}" width="${w * 0.7}" height="${Math.max(0.3, h)}" fill="${x.chg >= 0 ? '#2de3a5' : '#ff5f75'}" opacity="${Math.abs(x.chg) >= 9000 ? 1 : 0.45}"><title>${x.day}: ${x.chg >= 0 ? '+' : ''}${fnum(x.chg)} contracts; ${x.long_pct}% long</title></rect>`; }).join('') +
+      `<polyline fill="none" stroke="#ffcf5a" stroke-width=".5" points="${ser.map((x, i) => `${i * w + w / 2},${(38 - (x.long_pct - lmin) / Math.max(1, lmax - lmin) * 36).toFixed(2)}`).join(' ')}"/></svg>` +
+      `<div class="bm-ax"><span>${ser[0].day.slice(5)}</span><span>bright bars: changes of 9,000+ contracts (a "big" day)</span><span>${ser[ser.length - 1].day.slice(5)}</span></div>`);
+  }
+  const R = (FLW && FLW.results) || {}, P = (FLW && FLW.fii_predicts_next_session) || {}, a0 = P.abs_change_ge_0 || {}, a3 = P.abs_change_ge_30000 || {};
+  const pf = (k) => (R[k] && R[k].profit_factor != null ? R[k].profit_factor : '—'), nt = (k) => (R[k] ? sg(R[k].net_rs) : '—');
+  if (FLW) {
+    out.push(`<h4 class="bm-h">Tested on real NIFTY option prices, ${FLW.period} (1 lot, after costs)</h4><ul class="bm-l">` +
+      `<li>The next session moved the way FIIs had leaned (up after they added longs, down after they added shorts) on <b>${a0.same_direction_pct}%</b> of ${a0.days} days. <b>On its own, the FII futures change is a coin toss for the next day.</b>${a3.days ? ` Only the rare huge days (30,000+ contracts, ${a3.days} days) leaned ${a3.same_direction_pct}% the FIIs' way: too few to trade on.` : ''}</li>` +
+      `<li>Buying the option the FIIs' way at 09:45 once the first 30 minutes agreed: profit factor <b>${pf('fii|atm|09:45c|trail')}</b> (${nt('fii|atm|09:45c|trail')}). Buying in the direction of the market's own first 30 minutes: <b>${pf('morning|atm|09:45c|trail')}</b> (${nt('morning|atm|09:45c|trail')}).</li>` +
+      `<li>A coin-flip direction with the same exits: profit factor <b>${pf('coin|atm|09:45c|trail')}</b>. That is the cost of buying options without an edge.</li></ul>`);
+  }
+  if (DEC && DEC.decembers) {
+    const d = DEC.decembers, mx = Math.max(...d.map((x) => Math.abs(x.return_pct)));
+    out.push(`<h4 class="bm-h">December, measured: NIFTY rose in ${DEC.december_up} of ${DEC.december_count} Decembers since 2015, ${DEC.december_avg_pct > 0 ? '+' : ''}${DEC.december_avg_pct}% on average (all months: +${DEC.all_months_avg_pct}%)</h4><div class="bm-dec">` +
+      d.map((x) => `<div title="${x.year}: ${x.return_pct}%${x.fii_futures_net_change != null ? ' · FII futures ' + fnum(x.fii_futures_net_change) : ''}"><i style="height:${Math.abs(x.return_pct) / mx * 44 + 2}px;background:${x.return_pct >= 0 ? '#2de3a5' : '#ff5f75'}"></i><b class="${x.return_pct >= 0 ? 'up' : 'down'}">${x.return_pct > 0 ? '+' : ''}${x.return_pct}%</b><span>${x.year}</span>${x.fii_futures_net_change != null ? `<em class="${x.fii_futures_net_change >= 0 ? 'up' : 'down'}">FII ${x.fii_futures_net_change >= 0 ? '+' : '−'}${fnum(Math.abs(x.fii_futures_net_change / 1000))}k</em>` : ''}</div>`).join('') +
+      `</div><div class="bm-ax"><span>In every December since 2022, NIFTY went the way FIIs built their futures over the month (4 of 4: a small sample). A slow-inflow December is not automatically a falling one.</span></div>`);
+  }
+  box.innerHTML = out.join('') || '<div class="empty">Waiting for data</div>';
+}
+setInterval(() => { if (!$('t-fno').hidden) bmDraw(); }, 30000);
+function alDraw() {
+  const box = $('al-row'); if (!box) return; const A = (S.status || {}).alerts;
+  if (!A) { box.textContent = ''; return; }
+  if (A.on) { box.innerHTML = `🔔 Phone alerts on · ${A.sent_today} sent today${A.failed_today ? ` · <span class="down">${A.failed_today} failed</span>` : ''}${A.last ? ' · last: ' + A.last : ''}`; return; }
+  box.innerHTML = '🔕 <b>Phone alerts are off.</b> Every option buy and sell is sent to your phone once you add a GitHub secret <code>NTFY_TOPIC</code> (any long random name, e.g. balaji-desk-7q2x9) at <a href="https://github.com/balakodavati123-ops/Website-Rules/settings/secrets/actions/new" target="_blank" rel="noopener">repository secrets</a>, install the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app and subscribe to the same name.';
+}
+setInterval(alDraw, 10000);
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
@@ -300,11 +392,15 @@ setInterval(drawWorld, 30000);
 
 /* ---------------- Masters ---------------- */
 let MS = null, MR = null;
-async function msLoad() { if (!MS) [MS, MR] = await Promise.all([jfetch(RAWM + 'masters.json'), jfetch(RAWQ + 'masters.json')]); drawMasters(); }
+async function msLoad() { if (!MS) [MS, MR] = await Promise.all([jfetch(RAWM + 'masters.json'), jfetch(RAWQ + 'masters.json')]); if (!FLW) FLW = await jfetch(RAWQ + 'flows.json'); drawMasters(); }
 function drawMasters() {
   if (!MS || $('t-masters').hidden) return;
   $('ms-note').textContent = 'public record and our own tests on real option prices · updated ' + (MS.updated || '');
   $('ms-market').innerHTML = `<div class="big">91%</div><div><b style="font-size:15px">${MS.market.headline}</b><div style="font-size:12.5px;color:#cbd6ea;margin-top:4px">${MS.market.facts.join(' ')}</div></div>`;
+  const RT = MS.retail, FR = (FLW && FLW.results) || {};
+  $('ms-retail').innerHTML = RT ? `<h3 class="co-h">${RT.headline}</h3><div class="ms-note2">${RT.note}</div><div class="ms-rgrid">` + RT.plays.map((p) => { const r = FR[p.key] || {}, a = FR[p.alt] || {};
+    return `<div class="mr"><div class="mr-h"><span class="bd ${p.badge}">${p.verdict}</span><b>${p.name}</b></div><div class="mr-k"><div><small>Profit factor</small><b class="${(r.profit_factor || 0) >= 1 ? 'up' : 'down'}">${r.profit_factor ?? '—'}</b></div><div><small>Won</small><b>${r.win_rate ?? '—'}%</b></div><div><small>Net, ${r.trades ?? '—'} trades</small><b class="${(r.net_rs || 0) >= 0 ? 'up' : 'down'}">${r.net_rs != null ? sg(r.net_rs) : '—'}</b></div><div><small>Avg win / loss</small><b>${r.avg_win_rs != null ? inr(r.avg_win_rs) + ' / ' + inr(r.avg_loss_rs) : '—'}</b></div></div>` +
+      `<p>${p.why}</p>${a.trades ? `<p class="mr-alt">Variant (${p.alt.split('|').slice(1).join(', ').replace('~100', 'premium under Rs 100').replace('atm', 'at the money').replace('09:45c', '09:45 confirmed')}): profit factor ${a.profit_factor}, ${sg(a.net_rs)}.</p>` : ''}</div>`; }).join('') + '</div><h3 class="co-h">The styles the big names are known for</h3>' : '';
   const R = (MR && MR.results) || {}, T = MS.tests || {}, mx = Math.max(1, ...Object.values(R).map((x) => Math.abs(x.net_rs || 0)));
   $('ms-tests').innerHTML = '<div style="font-size:12px;color:var(--mut)">Each style tested on ' + ((MR && MR.period) || 'real NIFTY option prices') + ', 1 lot, after all costs:</div>' + Object.entries(T).map(([k, t]) => { const r = R[k] || {}, w = Math.abs(r.net_rs || 0) / mx * 50, pos = (r.net_rs || 0) >= 0;
     return `<div class="mt"><span>${t.name}</span><div class="bar"><i style="left:${pos ? 50 : 50 - w}%;width:${w}%;background:${pos ? '#2de3a5' : '#ff5f75'}"></i></div><b class="${pos ? 'up' : 'down'}">${r.net_rs != null ? sg(r.net_rs) : '—'}<br><span style="font-size:10.5px;color:var(--mut)">PF ${r.profit_factor ?? '—'} · ${r.win_rate ?? '—'}% won</span></b></div>`; }).join('');
@@ -315,7 +411,7 @@ function drawMasters() {
 }
 
 /* ---------------- Autonomous lab: strategies replayed on NIFTY ---------------- */
-const LAB = { D: null, i: 0, timer: 0, specs: [], loading: false };
+const LAB = { D: null, i: 0, timer: 0, specs: [], loading: false, raf: 0, anim: null };
 async function labStart() {
   if (LAB.loading || $('t-bt').hidden) return;
   if (!LAB.D) {
@@ -332,30 +428,86 @@ async function labStart() {
   $('lab-strip').replaceChildren(...LAB.specs.map((x, i) => { const b = E('button', i === LAB.i ? 'on' : '', '#' + (i + 1) + ' ' + x.label.split(' · ')[0]); b.title = x.label; b.onclick = () => { LAB.i = i; labDraw(); labRotate(); }; return b; }));
   labDraw(); labRotate();
 }
-function labRotate() { clearInterval(LAB.timer); LAB.timer = setInterval(() => { if ($('t-bt').hidden) { clearInterval(LAB.timer); return; } LAB.i = (LAB.i + 1) % LAB.specs.length; labDraw(); }, 9000); }
+function labRotate() { clearInterval(LAB.timer); LAB.timer = setInterval(() => { if ($('t-bt').hidden) { clearInterval(LAB.timer); return; } LAB.i = (LAB.i + 1) % LAB.specs.length; labDraw(); }, 12000); }
+function labPlain(sp) {
+  /* the strategy in plain words: what makes it buy or sell, and how it gets out */
+  const e = sp.entry || {}, x = sp.exits || {}, tf = sp.tf || 60, f = sp.family;
+  const T = { ema_cross: [`Moving-average crossover, ${tf}-minute candles`, `BUY when the ${e.fast}-candle average (yellow line) crosses above the ${e.slow}-candle average (purple line); SELL short when it crosses below.`],
+    st_flip: [`Supertrend (${e.n}, ${e.m}), ${tf}-minute candles`, 'BUY when the Supertrend line (purple) flips below the price; SELL short when it flips above.'],
+    macd_cross: [`MACD crossover, ${tf}-minute candles`, 'BUY when MACD (the 12 vs 26 average gap) crosses above its signal line; SELL short when it crosses below.'],
+    rsi_revert: [`RSI ${e.n} bounce, ${tf}-minute candles`, `BUY when RSI climbs back above ${e.lo} (oversold); SELL short when it falls back below ${100 - e.lo}.`],
+    rsi_momo: [`RSI ${e.n} momentum, ${tf}-minute candles`, `BUY when RSI rises above ${50 + e.t}; SELL short when it falls below ${50 - e.t}.`],
+    vwap_cross: [`VWAP cross, ${tf}-minute candles`, 'BUY when NIFTY closes above the day\'s average traded price (VWAP); SELL short when it closes below.'],
+    bb_break: [`Bollinger breakout, ${tf}-minute candles`, `BUY on a close above the upper band (${e.k} standard deviations); SELL short below the lower band.`],
+    orb: [`Opening-range breakout (${e.m} min)`, `BUY when NIFTY breaks above the first ${e.m} minutes' high; SELL short below its low.`],
+    pdhl: ['Yesterday\'s high/low breakout', 'BUY above yesterday\'s high; SELL short below yesterday\'s low.'],
+    first5: ['First-5-minute breakout', 'BUY above the first 5 minutes\' high; SELL short below their low.'] }[f] || [sp.label || f, ''];
+  const out = [x.stopAtr ? `stop ${x.stopAtr}× the average candle range from the entry` : '', x.trail ? `once ${x.trailAfter || 0}× in profit, the stop trails ${x.trail}× behind the best price` : '', 'or out on the opposite signal'].filter(Boolean).join('; ');
+  return { title: T[0] + (sp.fade ? ' (faded)' : ''), rule: T[1] + ' Exit: ' + out + '.' };
+}
 function labDraw() {
   const x = LAB.specs[LAB.i]; if (!x || !LAB.D) return;
   [...$('lab-strip').children].forEach((b, i) => b.classList.toggle('on', i === LAB.i));
   let R; try { R = BT.runSwing(LAB.D, x.spec, {}); } catch (e) { $('lab2-note').textContent = 'replay failed: ' + e.message; return; }
-  const B = LAB.D._bars[x.spec.tf || 60], A = (B._x || {}).A || [], N = B.n || B.c.length, from = Math.max(0, N - 6 * 45), cv = $('lab-cv'), W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
-  cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const T = R.trades.filter((t) => t.i1 >= from), cl_ = B.c.slice(from); let lo = Math.min(...cl_), hi = Math.max(...cl_);
-  T.forEach((t) => { if (t.stop0) { lo = Math.min(lo, t.stop0); hi = Math.max(hi, t.stop0); } }); const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
-  const X = (i) => 8 + (W - 66) * (i - from) / Math.max(1, N - 1 - from), Y = (v) => H - 20 - (v - lo) / (hi - lo) * (H - 36);
-  g.strokeStyle = 'rgba(79,140,255,.08)'; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(0, k * H / 5); g.lineTo(W, k * H / 5); g.stroke(); }
-  g.strokeStyle = '#4f8cff'; g.lineWidth = 1.4; g.beginPath(); for (let i = from; i < N; i++) { i === from ? g.moveTo(X(i), Y(B.c[i])) : g.lineTo(X(i), Y(B.c[i])); } g.stroke();
-  T.forEach((t) => {
-    const i0 = Math.max(from, t.i0), i1 = Math.min(N - 1, t.i1), win = t.net > 0, col = win ? '#2de3a5' : '#ff5f75', s = t.side;
-    if (t.i0 >= from && A[t.i0 - 1]) { const a = A[t.i0 - 1], n = Math.max(2, t.i1 - t.i0); g.fillStyle = 'rgba(255,207,90,.08)'; g.beginPath(); g.moveTo(X(i0), Y(t.entry)); for (let k = 1; k <= n; k++) g.lineTo(X(Math.min(N - 1, t.i0 + k)), Y(t.entry + s * 0.25 * a * k + a * Math.sqrt(k))); for (let k = n; k >= 1; k--) g.lineTo(X(Math.min(N - 1, t.i0 + k)), Y(t.entry + s * 0.25 * a * k - a * Math.sqrt(k))); g.closePath(); g.fill(); }
-    if (t.stop0) { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(255,95,117,.7)'; g.beginPath(); g.moveTo(X(i0), Y(t.stop0)); g.lineTo(X(i1), Y(t.stop0)); g.stroke(); g.setLineDash([]); }
-    g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(X(i0), Y(t.entry)); g.lineTo(X(i1), Y(t.exit)); g.stroke();
-    g.fillStyle = s > 0 ? '#2de3a5' : '#ff5f75'; g.beginPath(); const ex = X(i0), ey = Y(t.entry); if (s > 0) { g.moveTo(ex, ey - 8); g.lineTo(ex - 6, ey + 3); g.lineTo(ex + 6, ey + 3); } else { g.moveTo(ex, ey + 8); g.lineTo(ex - 6, ey - 3); g.lineTo(ex + 6, ey - 3); } g.fill();
-    g.fillStyle = col; g.beginPath(); g.arc(X(i1), Y(t.exit), 4, 0, 2 * Math.PI); g.fill();
-  });
-  g.fillStyle = '#8ea3c4'; g.font = '11px JetBrains Mono,monospace'; [hi - pad, (hi + lo) / 2, lo + pad].forEach((v) => g.fillText(fnum(v), W - 54, Y(v) + 4));
-  const S_ = R.stats || {}, w = T.filter((t) => t.net > 0).length;
-  $('lab2-note').innerHTML = `<b style="color:var(--fg)">${x.label}</b> · last 45 sessions: ${T.length} trades, ${w} won · whole history: ${S_.trades} trades, PF ${S_.profitFactor == null ? '—' : S_.profitFactor === Infinity ? '∞' : S_.profitFactor.toFixed(2)}, ${S_.winRate == null ? '—' : S_.winRate.toFixed(0)}% won · ▲▼ entry · ● exit · dashed: stop · gold cone: expected move from entry`;
+  const B = LAB.D._bars[x.spec.tf || 60], N = B.n || B.c.length, from = B.days.length > 45 ? B.days[B.days.length - 45].a : 0;
+  const ind = [];
+  if (x.spec.family === 'ema_cross') { ind.push([BT.ema(B.c, x.spec.entry.fast), '#ffcf5a'], [BT.ema(B.c, x.spec.entry.slow), '#a78bfa']); }
+  if (x.spec.family === 'st_flip') { ind.push([BT.supertrend(B, x.spec.entry.n, x.spec.entry.m, BT.atr(B, x.spec.entry.n)).line, '#a78bfa']); }
+  const dayAt = new Array(N); B.days.forEach((d) => { for (let i = d.a; i < d.b; i++) dayAt[i] = d.day; });
+  const S_ = R.stats || {}, P = labPlain(x.spec);
+  $('lab2-note').textContent = `#${LAB.i + 1} of ${LAB.specs.length} · replaying the last 45 sessions`;
+  LAB.anim = { x, R, B, N, from, ind, dayAt, S_, P, t0: performance.now() };
+  if (!LAB.raf) LAB.raf = requestAnimationFrame(labFrame);
 }
+function tag(g, x, y, txt, fg, bg, placed, dir) { g.font = '600 11px Inter,sans-serif'; const w = g.measureText(txt).width + 10;
+  if (placed) { for (let n = 0; n < 8 && placed.some((r) => Math.abs(r[0] - x) < (r[2] + w) / 2 + 2 && Math.abs(r[1] - y) < 19); n++) y += (dir || 1) * 19; placed.push([x, y, w]); }
+  g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - 9, w, 17, 4) : g.rect(x - w / 2, y - 9, w, 17); g.fill(); g.fillStyle = fg; g.textAlign = 'center'; g.fillText(txt, x, y + 3.5); g.textAlign = 'left'; }
+function labFrame(ts) {
+  LAB.raf = 0; const a = LAB.anim; if (!a || $('t-bt').hidden || document.hidden) return;
+  const { x, R, B, N, from, ind, dayAt, S_, P } = a, cv = $('lab-cv'), W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const prog = Math.min(1, (ts - a.t0) / 8000), ic = Math.max(from + 1, Math.round(from + (N - 1 - from) * prog));
+  const T = R.trades.filter((t) => t.i1 >= from && t.i0 <= ic), cl_ = B.c.slice(from, N); let lo = Math.min(...cl_), hi = Math.max(...cl_);
+  R.trades.filter((t) => t.i1 >= from).forEach((t) => { if (t.stop0) { lo = Math.min(lo, t.stop0); hi = Math.max(hi, t.stop0); } });
+  const narrow = W < 600, top = narrow ? 70 : 58, bot = 40, pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const X = (i) => 8 + (W - 66) * (i - from) / Math.max(1, N - 1 - from), Y = (v) => H - bot - (v - lo) / (hi - lo) * (H - bot - top);
+  g.strokeStyle = 'rgba(79,140,255,.07)'; for (let k = 0; k < 5; k++) { const yy = top + k * (H - bot - top) / 4; g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); }
+  /* date ticks */
+  g.fillStyle = '#6f84a8'; g.font = '10px JetBrains Mono,monospace'; let lastD = '', nT = 0; const every = narrow ? 12 : 6;
+  for (let i = from; i < N; i++) { if (dayAt[i] !== lastD) { lastD = dayAt[i]; if (nT++ % every === 0) { const d = new Date(lastD + 'T00:00:00Z'); g.fillText(d.getUTCDate() + ' ' + 'JanFebMarAprMayJunJulAugSepOctNovDec'.substr(d.getUTCMonth() * 3, 3), X(i), H - bot + 16); g.fillStyle = 'rgba(79,140,255,.10)'; g.fillRect(X(i), top, 1, H - bot - top); g.fillStyle = '#6f84a8'; } } }
+  /* trade periods shaded */
+  T.forEach((t) => { const i0 = Math.max(from, t.i0), i1 = Math.min(ic, t.i1), done = t.i1 <= ic; g.fillStyle = !done ? 'rgba(255,207,90,.06)' : t.net > 0 ? 'rgba(45,227,165,.07)' : 'rgba(255,95,117,.07)'; g.fillRect(X(i0), top, Math.max(1, X(i1) - X(i0)), H - bot - top); });
+  /* price and the strategy's own lines */
+  ind.forEach(([arr, c]) => { g.strokeStyle = c; g.globalAlpha = 0.85; g.lineWidth = 1.2; g.beginPath(); for (let i = from; i <= ic; i++) { i === from ? g.moveTo(X(i), Y(arr[i])) : g.lineTo(X(i), Y(arr[i])); } g.stroke(); g.globalAlpha = 1; });
+  g.strokeStyle = '#4f8cff'; g.lineWidth = 1.6; g.beginPath(); for (let i = from; i <= ic; i++) { i === from ? g.moveTo(X(i), Y(B.c[i])) : g.lineTo(X(i), Y(B.c[i])); } g.stroke();
+  /* each trade: entry tag, stop line, result tag */
+  let won = 0, pts = 0, rs = 0, k = 0; const placed = [];
+  T.forEach((t) => {
+    const i0 = Math.max(from, t.i0), done = t.i1 <= ic, i1 = done ? t.i1 : ic, s = t.side, up = s > 0, col = !done ? '#ffd27a' : t.net > 0 ? '#2de3a5' : '#ff5f75';
+    if (t.stop0) { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(255,95,117,.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(i0), Y(t.stop0)); g.lineTo(X(i1), Y(t.stop0)); g.stroke(); g.setLineDash([]); if (!narrow) { g.fillStyle = 'rgba(255,143,163,.9)'; g.font = '10px Inter,sans-serif'; g.fillText('stop ' + fnum(t.stop0), X(i0) + 3, Y(t.stop0) + (up ? 12 : -4)); } }
+    const ex = X(i0), ey = Y(t.entry); g.fillStyle = up ? '#2de3a5' : '#ff5f75'; g.beginPath(); if (up) { g.moveTo(ex, ey - 7); g.lineTo(ex - 6, ey + 4); g.lineTo(ex + 6, ey + 4); } else { g.moveTo(ex, ey + 7); g.lineTo(ex - 6, ey - 4); g.lineTo(ex + 6, ey - 4); } g.fill();
+    tag(g, ex, ey + (up ? 20 : -20), (up ? 'BUY ' : 'SELL ') + fnum(t.entry), '#06101f', up ? '#2de3a5' : '#ff8fa3', placed, up ? 1 : -1);
+    if (done) {
+      const px = X(t.i1), py = Y(t.exit); g.strokeStyle = col; g.lineWidth = 1.5; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(ex, ey); g.lineTo(px, py); g.stroke(); g.setLineDash([]);
+      g.fillStyle = col; g.beginPath(); g.arc(px, py, 4.5, 0, 2 * Math.PI); g.fill();
+      const dn = (k++ % 2) ? 1 : -1; tag(g, Math.min(W - 70, Math.max(40, px)), py + dn * 22, `OUT ${t.pts >= 0 ? '+' : '−'}${fnum(Math.abs(t.pts))} pts ${t.net > 0 ? '✓' : '✗'}`, '#06101f', col, placed, dn);
+      if (t.net > 0) won++; pts += t.pts; rs += t.net;
+    } else { tag(g, Math.min(W - 70, X(ic)), Y(B.c[ic]) - 22, `OPEN ${s * (B.c[ic] - t.entry) >= 0 ? '+' : '−'}${fnum(Math.abs(B.c[ic] - t.entry))} pts`, '#06101f', '#ffd27a'); }
+  });
+  /* replay cursor */
+  if (prog < 1) { g.strokeStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(X(ic), top); g.lineTo(X(ic), H - bot); g.stroke(); g.fillStyle = '#e8eef9'; g.font = '11px JetBrains Mono,monospace'; g.fillText('replaying ' + (dayAt[ic] || ''), Math.min(W - 160, X(ic) + 6), top + 12); }
+  g.fillStyle = '#8ea3c4'; g.font = '11px JetBrains Mono,monospace'; [hi - pad, (hi + lo) / 2, lo + pad].forEach((v) => g.fillText(fnum(v), W - 54, Y(v) + 4));
+  /* plain-words header and the scoreboard, on the chart itself */
+  g.fillStyle = '#e8eef9'; g.font = `700 ${narrow ? 12.5 : 14}px Inter,sans-serif`; g.fillText(`#${LAB.i + 1}  ${P.title}`, 10, 20);
+  g.fillStyle = '#a9b8d3'; g.font = `${narrow ? 10.5 : 11.5}px Inter,sans-serif`; wrap(g, P.rule, 10, 37, W - 20, narrow ? 13 : 15, narrow ? 3 : 2);
+  const done = T.filter((t) => t.i1 <= ic).length, pf = S_.profitFactor == null ? '—' : S_.profitFactor === Infinity ? '∞' : S_.profitFactor.toFixed(2);
+  g.fillStyle = 'rgba(6,12,25,.85)'; g.fillRect(0, H - 20, W, 20); g.font = '600 11px Inter,sans-serif'; g.fillStyle = rs >= 0 ? '#5ff0b9' : '#ff8fa3';
+  g.fillText(`Last 45 sessions: ${done} trades, ${won} won, ${pts >= 0 ? '+' : '−'}${fnum(Math.abs(pts))} NIFTY points (${sg(Math.round(rs))} on 1 futures lot after costs)`, 10, H - 6);
+  if (!narrow) { g.fillStyle = '#8ea3c4'; g.textAlign = 'right'; g.fillText(`Since 2022: ${S_.trades} trades · ${S_.winRate == null ? '—' : S_.winRate.toFixed(0)}% won · profit factor ${pf}`, W - 10, H - 6); g.textAlign = 'left'; }
+  if (prog < 1 || ts - a.t0 < 8600) LAB.raf = requestAnimationFrame(labFrame);
+}
+function wrap(g, txt, x, y, w, lh, max) { const ws = String(txt).split(' '); let line = '', n = 0; for (let i = 0; i < ws.length; i++) { const t = line ? line + ' ' + ws[i] : ws[i]; if (g.measureText(t).width > w && line) { if (++n >= max) { g.fillText(line + '…', x, y); return; } g.fillText(line, x, y); y += lh; line = ws[i]; } else line = t; } g.fillText(line, x, y); }
 
 /* ---------------- Audit: where the money came from ---------------- */
 function bars(rows, title, fmt) {
@@ -386,9 +538,9 @@ window.setTab = setTab = function (t) {
   _setTab(t);
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
-  if (t === 'over') { drawOv(); }
+  if (t === 'over') { drawOv(); alDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { gwDraw(); }
+  if (t === 'fno') { gwDraw(); bmLoad(); }
   if (t === 'oc') { fnoLoad(true); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }

@@ -30,18 +30,45 @@ def _fetch(d: date) -> dict | None:
     return out or None
 
 
-def history(today: date, have: dict | None = None, sessions: int = 6) -> dict:
-    """{date: {participant: {column: contracts}}} for the last sessions that have a file; reuses what is already stored."""
+def history(today: date, have: dict | None = None, sessions: int = 30, fetch=None) -> dict:
+    """{date: {participant: {column: contracts}}} for the last sessions that have a file; reuses what is already stored and always looks for
+    days newer than the newest one stored (NSE publishes each day's file after the close)."""
+    fetch = fetch or _fetch
     rows = dict(have or {})
+    newest = max(rows) if rows else ""
     d, tries = today, 0
-    while len([k for k in rows if k <= today.isoformat()]) < sessions and tries < 16:
+    while tries < 20:
+        k = d.isoformat()
+        if k <= newest and len([x for x in rows if x <= today.isoformat()]) >= sessions:
+            break
         tries += 1
-        if d.weekday() < 5 and d.isoformat() not in rows:
-            got = _fetch(d)
+        if d.weekday() < 5 and k not in rows:
+            got = fetch(d)
             if got:
-                rows[d.isoformat()] = got
+                rows[k] = got
         d -= timedelta(days=1)
     return dict(sorted(rows.items())[-sessions:])
+
+
+BIG = 9000          # contracts: a day's change in FII net index futures this large happens on about 40% of days (Oct 2024 to Nov 2026)
+
+
+def flow(parts: dict) -> dict:
+    """What foreign institutions did with NIFTY futures on the latest day, and the lean it gives for the next session."""
+    days = sorted(d for d in parts if "FII" in parts[d])
+    if len(days) < 2:
+        return {}
+    f = lambda d: parts[d]["FII"]
+    net = lambda d: _g(f(d), "Future Index Long") - _g(f(d), "Future Index Short")
+    lp = lambda d: round(100 * _g(f(d), "Future Index Long") / max(1, _g(f(d), "Future Index Long") + _g(f(d), "Future Index Short")), 1)
+    last, prev = days[-1], days[-2]
+    chg = net(last) - net(prev)
+    lean = "PUTS" if chg <= -BIG else "CALLS" if chg >= BIG else "NONE"
+    five = net(last) - net(days[max(0, len(days) - 6)])
+    txt = (f"FIIs {'added' if abs(chg) >= 1 else 'kept'} {abs(chg):,} net {'short' if chg < 0 else 'long'} NIFTY-futures contracts on {last}; they are now {lp(last)}% long."
+           + (f" A change this big leans the next session {'down: the desk looks for puts' if chg < 0 else 'up: the desk looks for calls'}, once the first 30 minutes agree." if lean != "NONE" else " Not a big enough change to lean on."))
+    return {"day": last, "net": net(last), "chg": chg, "chg_5d": five, "long_pct": lp(last), "lean": lean, "text": txt,
+            "series": [{"day": d, "net": net(d), "long_pct": lp(d), "chg": (net(d) - net(days[i - 1])) if i else None} for i, d in enumerate(days)][-30:]}
 
 
 def _g(p: dict, k: str) -> int:
@@ -81,7 +108,7 @@ def reading(who: str, now: dict, then: dict) -> list[str]:
 
 def digest(parts: dict) -> dict:
     """Latest day, the change over the window, and a plain reading for each participant."""
-    days = sorted(parts)
+    days = sorted(parts)[-6:]                       # the last week: the window the readings describe
     if not days:
         return {}
     last, first = days[-1], days[0]
