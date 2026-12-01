@@ -1,6 +1,107 @@
 {
- "intents": {},
+ "intents": {
+  "K261201-128": {
+   "id": "K261201-128",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "LT",
+   "label": "LT long",
+   "side": "BUY",
+   "qty": 9,
+   "entry": 4186.5371,
+   "stop": 4175.55,
+   "target": 4199.7,
+   "created": "09:46:11",
+   "day": "2026-12-01",
+   "hold_min": 10,
+   "qty_sent": 9,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.91,
+   "status": "REJECTED"
+  },
+  "K261201-131": {
+   "id": "K261201-131",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "LT",
+   "label": "LT short",
+   "side": "SELL",
+   "qty": 9,
+   "entry": 4165.9666,
+   "stop": 4177.85,
+   "target": 4151.75,
+   "created": "10:31:21",
+   "day": "2026-12-01",
+   "hold_min": 10,
+   "qty_sent": 9,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.81,
+   "status": "REJECTED"
+  },
+  "K261201-132": {
+   "id": "K261201-132",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "DRREDDY",
+   "label": "DRREDDY short",
+   "side": "SELL",
+   "qty": 28,
+   "entry": 1387.0225,
+   "stop": 1391.2,
+   "target": 1382.05,
+   "created": "10:45:07",
+   "day": "2026-12-01",
+   "hold_min": 10,
+   "qty_sent": 28,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.28,
+   "status": "REJECTED"
+  },
+  "K261201-133": {
+   "id": "K261201-133",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "ADANIPORTS",
+   "label": "ADANIPORTS short",
+   "side": "SELL",
+   "qty": 21,
+   "entry": 1847.1305,
+   "stop": 1853.1,
+   "target": 1840.0,
+   "created": "10:47:20",
+   "day": "2026-12-01",
+   "hold_min": 10,
+   "qty_sent": 21,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.26,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "10:47:20",
+   "text": "REJECTED ADANIPORTS short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "10:45:07",
+   "text": "REJECTED DRREDDY short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "10:31:21",
+   "text": "REJECTED LT short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "09:46:11",
+   "text": "REJECTED LT long: target is less than 1.2 times the risk"
+  },
   {
    "t": "11:20:29",
    "text": "REJECTED LODHA long: target is less than 1.2 times the risk"
@@ -181,7 +282,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-01T08:07:22+05:30",
+ "updated_at": "2026-12-01T13:48:02+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,

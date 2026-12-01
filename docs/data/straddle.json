@@ -1,6 +1,276 @@
 {
- "updated_at": "2026-12-01T02:27:26+05:30",
- "today": {},
+ "updated_at": "2026-12-01T13:47:58+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,780",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1780.1,
+   "win_rate": 12.5,
+   "dates": [
+    "2024-11-29",
+    "2025-05-16",
+    "2026-02-04",
+    "2026-10-14",
+    "2024-10-04"
+   ]
+  },
+  "features": {
+   "vix": 16.16,
+   "vix_pct": 71.0,
+   "rv_iv": 1.51,
+   "gap": -0.45,
+   "vix_chg": -1.67,
+   "dte": 7,
+   "prev_close": 26150.55
+  },
+  "strike": 25900,
+  "expiry": "2026-12-08",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 471,
+   "avg_rs": -1653.4,
+   "win_rate": 15.9,
+   "pf": 0.22
+  },
+  "at": "13:47",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": -1,
+  "steps": 2,
+  "basis": "the morning's move from the open (-0.52%)",
+  "confidence": "High",
+  "news_support": 0,
+  "news_against": 1,
+  "reasons": [
+   "the first 45 minutes covered 0.81% (high to low): the market is moving",
+   "NIFTY is -0.52% from its open by 10:00",
+   "market-wide news today: BOJ chief signals strong chance of December rate hike - Forex Factory; India stocks dip after RBI hikes rates for first time in nearly 4 yrs"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.81% (high to low): the market is moving",
+   "NIFTY is -0.52% from its open by 10:00",
+   "market-wide news today: BOJ chief signals strong chance of December rate hike - Forex Factory; India stocks dip after RBI hikes rates for first time in nearly 4 yrs"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 1,
+   "net": 1,
+   "macro": [
+    "BOJ chief signals strong chance of December rate hike - Forex Factory",
+    "India stocks dip after RBI hikes rates for first time in nearly 4 yrs",
+    "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23%"
+   ],
+   "mood": "mixed",
+   "fc": 0.25
+  }
+ },
+ "sheet": {
+  "day": "2026-12-01",
+  "at": "10:00",
+  "expiry": "2026-12-08",
+  "spot": 25993.3,
+  "sheet": [
+   {
+    "strike": 25900.0,
+    "cost": 465.25,
+    "call": 292.8,
+    "put": 172.45,
+    "be_up": 26365,
+    "be_dn": 25435,
+    "need_up_pct": 1.43,
+    "need_dn_pct": 2.15,
+    "net_delta": 0.18,
+    "spread_pct": 0.3,
+    "oi": 1465880,
+    "pop_expiry": 42.0,
+    "cost_vs_move": 0.82,
+    "score": 1.887,
+    "chosen": false
+   },
+   {
+    "strike": 25950.0,
+    "cost": 460.0,
+    "call": 265.9,
+    "put": 194.1,
+    "be_up": 26410,
+    "be_dn": 25490,
+    "need_up_pct": 1.6,
+    "need_dn_pct": 1.94,
+    "net_delta": 0.11,
+    "spread_pct": 0.5,
+    "oi": 486330,
+    "pop_expiry": 42.0,
+    "cost_vs_move": 0.81,
+    "score": 1.852,
+    "chosen": false
+   },
+   {
+    "strike": 26000.0,
+    "cost": 455.7,
+    "call": 238.45,
+    "put": 217.25,
+    "be_up": 26456,
+    "be_dn": 25544,
+    "need_up_pct": 1.78,
+    "need_dn_pct": 1.73,
+    "net_delta": 0.04,
+    "spread_pct": 0.5,
+    "oi": 2728505,
+    "pop_expiry": 42.4,
+    "cost_vs_move": 0.8,
+    "score": 1.82,
+    "chosen": false
+   },
+   {
+    "strike": 26050.0,
+    "cost": 456.6,
+    "call": 214.3,
+    "put": 242.3,
+    "be_up": 26507,
+    "be_dn": 25593,
+    "need_up_pct": 1.97,
+    "need_dn_pct": 1.54,
+    "net_delta": -0.03,
+    "spread_pct": 0.3,
+    "oi": 363870,
+    "pop_expiry": 42.5,
+    "cost_vs_move": 0.8,
+    "score": 1.848,
+    "chosen": false
+   },
+   {
+    "strike": 26100.0,
+    "cost": 460.8,
+    "call": 191.3,
+    "put": 269.5,
+    "be_up": 26561,
+    "be_dn": 25639,
+    "need_up_pct": 2.18,
+    "need_dn_pct": 1.36,
+    "net_delta": -0.1,
+    "spread_pct": 0.4,
+    "oi": 1500070,
+    "pop_expiry": 42.6,
+    "cost_vs_move": 0.81,
+    "score": 0.889,
+    "chosen": true
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": -1,
+   "steps": 2,
+   "basis": "the morning's move from the open (-0.15%)",
+   "confidence": "High",
+   "news_support": 0,
+   "news_against": 1,
+   "reasons": [
+    "the first 45 minutes covered 0.55% (high to low): the market is moving",
+    "market-wide news today: Nifty Stages Strong Recovery After Previous Session\u2019s Sell-Off - Religare Broking Ltd - In; Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.55% (high to low): the market is moving",
+    "market-wide news today: Nifty Stages Strong Recovery After Previous Session\u2019s Sell-Off - Religare Broking Ltd - In; Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 0,
+    "net": 0,
+    "macro": [
+     "Nifty Stages Strong Recovery After Previous Session\u2019s Sell-Off - Religare Broking Ltd - In",
+     "Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff",
+     "SpaceX other firms cut from Golden Dome space missile defense - Al Arabiya English"
+    ],
+    "mood": "mixed",
+    "fc": 0.25
+   }
+  }
+ },
+ "live": {
+  "n": 7,
+  "wins": 5,
+  "total_rs": 16291,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-11-28 19:03",
   "data": {

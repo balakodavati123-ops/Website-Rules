@@ -1,4 +1,399 @@
 {
+ "F261201-134": {
+  "horizon": "intraday",
+  "headline": "NIFTY 26,000 CE: EMA9 crossed above VWAP at 12:27",
+  "news": [],
+  "data": [
+   "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 12:24-12:27: close 26,125.0, EMA9 26,079.0, session VWAP 26,075.8.",
+   "VWAP moved +2.6 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+   "Bought the at-the-money call (2026-12-08 expiry) at the ask 248.75; bid 248.00. NIFTY 26,020.2, India VIX 15.57.",
+   "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+  ],
+  "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+  "why": [
+   "A call gains if NIFTY keeps moving up after the crossover; the exits cut it the moment the 3-minute trend breaks."
+  ],
+  "numbers": [
+   [
+    "Premium",
+    "Rs 16,169"
+   ],
+   [
+    "Stop",
+    "-25% (Rs 4,042)"
+   ],
+   [
+    "Target",
+    "none: held while candles close on the right side of EMA9"
+   ],
+   [
+    "Exit",
+    "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+   ]
+  ],
+  "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+  "viability": "Paper only, run beside the straddle for comparison."
+ },
+ "K261201-133": {
+  "horizon": "scalp",
+  "headline": "ADANIPORTS short",
+  "news": [
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%."
+  ],
+  "data": [
+   "ADANIPORTS at 1,847.13; 1-minute bars: close 1,849.60, VWAP 1,861.16, 9-bar average 1,851.13, 21-bar average 1,851.68, volume 4.4 times the 20-bar average.",
+   "Size 21 shares = Rs 38,790 of stock on about Rs 7,758 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+  ],
+  "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+  "why": [
+   "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+   "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+  ],
+  "numbers": [
+   [
+    "Entry",
+    "1,847.13",
+    "Price when the paper trade was opened"
+   ],
+   [
+    "Stop (exit if wrong)",
+    "1,853.10",
+    "Costs about \u20b9125"
+   ],
+   [
+    "Target (exit if right)",
+    "1,840.00",
+    "Earns about \u20b9150"
+   ],
+   [
+    "Reward for the risk",
+    "1.2 to 1",
+    "Target gain divided by stop loss"
+   ],
+   [
+    "Needs to be right",
+    "46% of the time",
+    "The win rate this reward-to-risk must beat to break even, before costs"
+   ],
+   [
+    "Capital tied up",
+    "\u20b97,758",
+    "6% of the account"
+   ],
+   [
+    "Round-trip charges",
+    "about Rs 37",
+    "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+   ],
+   [
+    "Target against charges",
+    "4.0 times",
+    "The desk needs at least 3 times"
+   ]
+  ],
+  "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+  "viability": "Needs \u20b97,758 to hold."
+ },
+ "K261201-132": {
+  "horizon": "scalp",
+  "headline": "DRREDDY short",
+  "news": [
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%."
+  ],
+  "data": [
+   "DRREDDY at 1,387.02; 1-minute bars: close 1,386.60, VWAP 1,393.36, 9-bar average 1,389.16, 21-bar average 1,389.77, volume 6.2 times the 20-bar average.",
+   "Size 28 shares = Rs 38,837 of stock on about Rs 7,767 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+  ],
+  "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+  "why": [
+   "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+   "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+  ],
+  "numbers": [
+   [
+    "Entry",
+    "1,387.02",
+    "Price when the paper trade was opened"
+   ],
+   [
+    "Stop (exit if wrong)",
+    "1,391.20",
+    "Costs about \u20b9117"
+   ],
+   [
+    "Target (exit if right)",
+    "1,382.05",
+    "Earns about \u20b9139"
+   ],
+   [
+    "Reward for the risk",
+    "1.2 to 1",
+    "Target gain divided by stop loss"
+   ],
+   [
+    "Needs to be right",
+    "46% of the time",
+    "The win rate this reward-to-risk must beat to break even, before costs"
+   ],
+   [
+    "Capital tied up",
+    "\u20b97,767",
+    "6% of the account"
+   ],
+   [
+    "Round-trip charges",
+    "about Rs 37",
+    "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+   ],
+   [
+    "Target against charges",
+    "3.7 times",
+    "The desk needs at least 3 times"
+   ]
+  ],
+  "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+  "viability": "Needs \u20b97,767 to hold."
+ },
+ "K261201-131": {
+  "horizon": "scalp",
+  "headline": "LT short",
+  "news": [
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%."
+  ],
+  "data": [
+   "LT at 4,165.97; 1-minute bars: close 4,173.40, VWAP 4,178.23, 9-bar average 4,175.34, 21-bar average 4,177.26, volume 2.6 times the 20-bar average.",
+   "Size 9 shares = Rs 37,494 of stock on about Rs 7,499 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+  ],
+  "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+  "why": [
+   "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+   "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+  ],
+  "numbers": [
+   [
+    "Entry",
+    "4,165.97",
+    "Price when the paper trade was opened"
+   ],
+   [
+    "Stop (exit if wrong)",
+    "4,177.85",
+    "Costs about \u20b9107"
+   ],
+   [
+    "Target (exit if right)",
+    "4,151.75",
+    "Earns about \u20b9128"
+   ],
+   [
+    "Reward for the risk",
+    "1.2 to 1",
+    "Target gain divided by stop loss"
+   ],
+   [
+    "Needs to be right",
+    "46% of the time",
+    "The win rate this reward-to-risk must beat to break even, before costs"
+   ],
+   [
+    "Capital tied up",
+    "\u20b97,499",
+    "6% of the account"
+   ],
+   [
+    "Round-trip charges",
+    "about Rs 37",
+    "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+   ],
+   [
+    "Target against charges",
+    "3.5 times",
+    "The desk needs at least 3 times"
+   ]
+  ],
+  "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+  "viability": "Needs \u20b97,499 to hold."
+ },
+ "F261201-130": {
+  "horizon": "daily",
+  "headline": "Buy 26,100 CE, Buy 26,100 PE \u00b7 NIFTY 2026-12-08",
+  "news": [
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%).",
+   "Citi's Scott Chronert says AI boom remains intact despite US tech sell-off (CNBC-TV18)",
+   "Buzzing stocks: Tata Sons IPO plan, PC Jeweller QIP, Zydus acquisition; 11 other stocks in focus (BusinessLine)",
+   "AI stock selloff drives investors to China, India, and overlooked Asian sectors (Yahoo-Nifty)",
+   "6 companies filed results or hold board meetings today."
+  ],
+  "data": [
+   "NIFTY 25,993, -0.60% on the previous close. India VIX 16.1.",
+   "Implied volatility at the money 28.2% a year. Over 7 days to 2026-12-08 that prices a one-standard-deviation move of about \u00b11,015 points (\u00b13.9%), so the market gives roughly a 68% chance of finishing between 24,978 and 27,009.",
+   "Option positioning: put-to-call ratio 0.87, largest call open interest at 26,000 (a ceiling), largest put open interest at 25,800 (a floor), max pain 26,000.",
+   "Foreign institutions hold net -70,670 index futures, net +374,199 puts and -196,496 calls (NSE participant data, 2026-11-18).",
+   "Our forecast for today: Bullish (score +0.25); likely range 25,917 to 26,422.",
+   "Conditions at 10:00 (High confidence): the first 45 minutes covered 0.55% (high to low): the market is moving; market-wide news today: Nifty Stages Strong Recovery After Previous Session\u2019s Sell-Off - Religare Broking Ltd - In; Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff.",
+   "Strike leans 2 strikes down with the morning's move from the open (-0.15%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. Some news points the other way (1).",
+   "The quant chose strike 26,100 from 5 strikes: cost 460.8 points, 0.81x the move the market expects; it pays beyond 26,561 up (2.18%) or 25,639 down (1.36%); calls and puts together delta -0.1; spreads up to 0.4%.",
+   "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+   "The historical backtest disagrees with trading this every day: replayed on 910 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1236.2 a day (total Rs -1124925); the desk's live record decides from here.",
+   "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+   "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+   "Days like today (None most similar): None% won, average Rs None. ."
+  ],
+  "strategy": "Buy the at-the-money call and put.",
+  "why": [
+   "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+  ],
+  "numbers": [
+   [
+    "Net debit",
+    "460.8 points = \u20b929,952 per lot",
+    "What you receive (or pay) up front"
+   ],
+   [
+    "Most you can make",
+    "\u20b9483,853",
+    "At expiry, if everything goes right"
+   ],
+   [
+    "Most you can lose",
+    "\u20b929,775",
+    "At expiry, if everything goes wrong (fixed by the bought options)"
+   ],
+   [
+    "Break-even at expiry",
+    "25,639 and 26,561",
+    "Where the structure stops losing money"
+   ],
+   [
+    "Chance of profit at expiry",
+    "65%",
+    "From the options market's own implied volatility; not our edge, the market's odds"
+   ],
+   [
+    "Expected move to expiry",
+    "\u00b11,015 points",
+    "7 days at 28.2% implied volatility"
+   ],
+   [
+    "Reward for the risk",
+    "16.25 to 1",
+    "Best case divided by worst case"
+   ],
+   [
+    "Margin the broker asks",
+    "\u20b929,816",
+    "24% of the account (Upstox margin calculator)"
+   ],
+   [
+    "Our exit levels",
+    "Take profit at \u20b914,976, cut at \u20b910,483",
+    "Rupees on one lot, before the exit rule below"
+   ]
+  ],
+  "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+  "viability": "One lot of 65 needs \u20b929,816 of margin, checked with the broker's calculator when the trade was booked."
+ },
+ "F261201-129": {
+  "horizon": "intraday",
+  "headline": "NIFTY 26,000 PE: EMA9 crossed below VWAP at 09:54",
+  "news": [],
+  "data": [
+   "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 09:51-09:54: close 26,076.4, EMA9 26,115.9, session VWAP 26,116.4.",
+   "VWAP moved -0.6 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+   "Bought the at-the-money put (2026-12-08 expiry) at the ask 227.45; bid 226.75. NIFTY 25,977.2, India VIX 16.12.",
+   "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+  ],
+  "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+  "why": [
+   "A put gains if NIFTY keeps moving down after the crossover; the exits cut it the moment the 3-minute trend breaks."
+  ],
+  "numbers": [
+   [
+    "Premium",
+    "Rs 14,784"
+   ],
+   [
+    "Stop",
+    "-25% (Rs 3,696)"
+   ],
+   [
+    "Target",
+    "none: held while candles close on the right side of EMA9"
+   ],
+   [
+    "Exit",
+    "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+   ]
+  ],
+  "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+  "viability": "Paper only, run beside the straddle for comparison."
+ },
+ "K261201-128": {
+  "horizon": "scalp",
+  "headline": "LT long",
+  "news": [
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%."
+  ],
+  "data": [
+   "LT at 4,186.54; 1-minute bars: close 4,183.00, VWAP 4,176.07, 9-bar average 4,178.77, 21-bar average 4,177.52, volume 1.5 times the 20-bar average.",
+   "Size 9 shares = Rs 37,679 of stock on about Rs 7,536 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+  ],
+  "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+  "why": [
+   "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+   "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+  ],
+  "numbers": [
+   [
+    "Entry",
+    "4,186.54",
+    "Price when the paper trade was opened"
+   ],
+   [
+    "Stop (exit if wrong)",
+    "4,175.55",
+    "Costs about \u20b999"
+   ],
+   [
+    "Target (exit if right)",
+    "4,199.70",
+    "Earns about \u20b9118"
+   ],
+   [
+    "Reward for the risk",
+    "1.2 to 1",
+    "Target gain divided by stop loss"
+   ],
+   [
+    "Needs to be right",
+    "45% of the time",
+    "The win rate this reward-to-risk must beat to break even, before costs"
+   ],
+   [
+    "Capital tied up",
+    "\u20b97,536",
+    "6% of the account"
+   ],
+   [
+    "Round-trip charges",
+    "about Rs 37",
+    "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+   ],
+   [
+    "Target against charges",
+    "3.2 times",
+    "The desk needs at least 3 times"
+   ]
+  ],
+  "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+  "viability": "Needs \u20b97,536 to hold."
+ },
  "K261130-127": {
   "horizon": "scalp",
   "headline": "LODHA long",
@@ -5522,13 +5917,13 @@
   "horizon": "swing",
   "headline": "HAL long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 4,843.00, stop 4,600.85; 1 shares worth \u20b94,843.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5548,13 +5943,13 @@
   "horizon": "swing",
   "headline": "HCLTECH long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 1,380.70, stop 1,311.66; 2 shares worth \u20b92,761.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5574,13 +5969,13 @@
   "horizon": "swing",
   "headline": "KALYANKJIL long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 718.00, stop 689.28, target 861.60; 11 shares worth \u20b97,898.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5605,13 +6000,13 @@
   "horizon": "swing",
   "headline": "PAYTM long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 1,920.00, stop 1,843.20, target 2,304.00; 2 shares worth \u20b93,840.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5621,7 +6016,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9154",
-    "0.12% of the account"
+    "0.13% of the account"
    ],
    [
     "Reward at the target",
@@ -5636,13 +6031,13 @@
   "horizon": "swing",
   "headline": "LAURUSLABS long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 2,400.00, stop 2,304.00, target 2,880.00; 1 shares worth \u20b92,400.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5667,13 +6062,13 @@
   "horizon": "swing",
   "headline": "SONACOMS long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 925.00, stop 888.00, target 1,110.00; 4 shares worth \u20b93,700.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5698,13 +6093,13 @@
   "horizon": "swing",
   "headline": "PETRONET long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 332.00, stop 315.40, target 398.40; 11 shares worth \u20b93,652.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5729,13 +6124,13 @@
   "horizon": "swing",
   "headline": "PNB long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 141.70, stop 134.62; 26 shares worth \u20b93,684.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5755,13 +6150,13 @@
   "horizon": "swing",
   "headline": "PETRONET long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 332.00, stop 315.40; 11 shares worth \u20b93,652.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5781,13 +6176,13 @@
   "horizon": "swing",
   "headline": "SONACOMS long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 925.00, stop 878.75; 3 shares worth \u20b92,775.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5807,13 +6202,13 @@
   "horizon": "swing",
   "headline": "MAHABANK long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 91.30, stop 86.73; 41 shares worth \u20b93,743.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5833,13 +6228,13 @@
   "horizon": "signal",
   "headline": "PNB long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 141.70, stop 136.08; 56 shares worth \u20b97,935.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5849,7 +6244,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9315",
-    "0.25% of the account"
+    "0.26% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -5859,13 +6254,13 @@
   "horizon": "swing",
   "headline": "PNB long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 138.70, stop 131.76, target 166.44; 13 shares worth \u20b91,803.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [
@@ -5890,13 +6285,13 @@
   "horizon": "swing",
   "headline": "GAIL long",
   "news": [
-   "US markets averaged +1.70% at the 27/11 close.",
-   "Asia averaged +0.81%.",
-   "Brent crude 91.5 (-4.13%)."
+   "US markets averaged +0.73% at the 30/11 close.",
+   "Asia averaged -0.11%.",
+   "Brent crude 88.92 (-6.83%)."
   ],
   "data": [
    "Entry 188.99, stop 179.54, target 226.79; 9 shares worth \u20b91,701.",
-   "Market tone this morning: Positive. US markets averaged +1.70% at the 27/11 close. Asia averaged +0.81%."
+   "Market tone this morning: Mixed. US markets averaged +0.73% at the 30/11 close. Asia averaged -0.11%."
   ],
   "strategy": "",
   "why": [

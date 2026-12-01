@@ -10436,5 +10436,531 @@
    "viability": "Needs \u20b97,808 to hold."
   },
   "instrument_key": "NSE_EQ|INE670K01029"
+ },
+ {
+  "id": "K261201-128",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "LT long",
+  "side": "LONG",
+  "entry": 4186.5371,
+  "last": 4181.9634,
+  "qty": 9,
+  "status": "LOSS",
+  "pnl_rs": -78.03,
+  "exit": 4181.9634,
+  "why": "time",
+  "day": "2026-12-01",
+  "opened": "09:46:07",
+  "closed": "09:56:16",
+  "ts": 1796098570.1509855,
+  "symbol": "LT",
+  "stop": 4175.55,
+  "target_px": 4199.7,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7536,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "long pullback to the 9-bar average on the 1-minute chart at 09:44: price above VWAP (4,176.07), averages stacked up, a strong bar on 1.5 times the usual volume. Stop 4,175.55, target 4,199.70, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.24%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "LT long",
+   "news": [
+    "US markets averaged +0.73% at the 30/11 close.",
+    "Asia averaged -0.11%."
+   ],
+   "data": [
+    "LT at 4,186.54; 1-minute bars: close 4,183.00, VWAP 4,176.07, 9-bar average 4,178.77, 21-bar average 4,177.52, volume 1.5 times the 20-bar average.",
+    "Size 9 shares = Rs 37,679 of stock on about Rs 7,536 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "4,186.54",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "4,175.55",
+     "Costs about \u20b999"
+    ],
+    [
+     "Target (exit if right)",
+     "4,199.70",
+     "Earns about \u20b9118"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "45% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,536",
+     "6% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 37",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.2 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,536 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE018A01030"
+ },
+ {
+  "id": "F261201-129",
+  "desk": "FNO",
+  "strategy": "ema_vwap_cross",
+  "label": "NIFTY 26,000 PE \u00b7 EMA9/VWAP \u00b7 12-08",
+  "side": "LONG",
+  "entry": -227.45,
+  "last": 14.55,
+  "qty": 1,
+  "status": "WIN",
+  "pnl_rs": 869.73,
+  "exit": 14.55,
+  "why": "EMA9 breach: the 10:42 3-minute candle closed at 26,060.0, above EMA9 26,055.1",
+  "day": "2026-12-01",
+  "opened": "09:54:01",
+  "closed": "10:42:10",
+  "ts": 1796099044.6489856,
+  "expiry": "2026-12-08",
+  "lot": 65,
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "legs": [
+   {
+    "side": "B",
+    "strike": 26000.0,
+    "kind": "PE",
+    "entry": 227.45,
+    "last": 242.0,
+    "key": "NSE_FO|42763"
+   }
+  ],
+  "unit_base": 227.45,
+  "target_u": null,
+  "stop_u": 56.86,
+  "risk_class": "Intraday signal \u00b7 option buying",
+  "max_gain_rs": null,
+  "max_loss_rs": 14784,
+  "margin_rs": 14784,
+  "margin_src": "premium paid (an option buyer posts only the premium)",
+  "thesis": {
+   "horizon": "intraday",
+   "headline": "NIFTY 26,000 PE: EMA9 crossed below VWAP at 09:54",
+   "news": [],
+   "data": [
+    "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 09:51-09:54: close 26,076.4, EMA9 26,115.9, session VWAP 26,116.4.",
+    "VWAP moved -0.6 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+    "Bought the at-the-money put (2026-12-08 expiry) at the ask 227.45; bid 226.75. NIFTY 25,977.2, India VIX 16.12.",
+    "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+   ],
+   "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+   "why": [
+    "A put gains if NIFTY keeps moving down after the crossover; the exits cut it the moment the 3-minute trend breaks."
+   ],
+   "numbers": [
+    [
+     "Premium",
+     "Rs 14,784"
+    ],
+    [
+     "Stop",
+     "-25% (Rs 3,696)"
+    ],
+    [
+     "Target",
+     "none: held while candles close on the right side of EMA9"
+    ],
+    [
+     "Exit",
+     "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+    ]
+   ],
+   "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+   "viability": "Paper only, run beside the straddle for comparison."
+  },
+  "book_name": "EMA9/VWAP",
+  "signal": {
+   "candle": "09:54",
+   "close": 26076.4,
+   "ema9": 26115.93,
+   "vwap": 26116.44
+  },
+  "reason": "EMA9 crossed below VWAP on the 09:54 3-minute candle (VWAP sloping the same way); bought the 26,000 PE at 227.45. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
+  "exit_premium": 242.0,
+  "charges_rs": 76.02
+ },
+ {
+  "id": "K261201-131",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "LT short",
+  "side": "SHORT",
+  "entry": 4165.9666,
+  "last": 4177.9354,
+  "qty": 9,
+  "status": "LOSS",
+  "pnl_rs": -144.54,
+  "exit": 4177.9354,
+  "why": "time",
+  "day": "2026-12-01",
+  "opened": "10:31:17",
+  "closed": "10:41:27",
+  "ts": 1796101280.1208134,
+  "symbol": "LT",
+  "stop": 4177.85,
+  "target_px": 4151.75,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7499,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 10:29: price below VWAP (4,178.23), averages stacked down, a strong bar on 2.6 times the usual volume. Stop 4,177.85, target 4,151.75, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.20%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "LT short",
+   "news": [
+    "US markets averaged +0.73% at the 30/11 close.",
+    "Asia averaged -0.11%."
+   ],
+   "data": [
+    "LT at 4,165.97; 1-minute bars: close 4,173.40, VWAP 4,178.23, 9-bar average 4,175.34, 21-bar average 4,177.26, volume 2.6 times the 20-bar average.",
+    "Size 9 shares = Rs 37,494 of stock on about Rs 7,499 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "4,165.97",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "4,177.85",
+     "Costs about \u20b9107"
+    ],
+    [
+     "Target (exit if right)",
+     "4,151.75",
+     "Earns about \u20b9128"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "46% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,499",
+     "6% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 37",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.5 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,499 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE018A01030"
+ },
+ {
+  "id": "K261201-132",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "DRREDDY short",
+  "side": "SHORT",
+  "entry": 1387.0225,
+  "last": 1389.1778,
+  "qty": 28,
+  "status": "LOSS",
+  "pnl_rs": -97.64,
+  "exit": 1389.1778,
+  "why": "time",
+  "day": "2026-12-01",
+  "opened": "10:45:03",
+  "closed": "10:55:05",
+  "ts": 1796102105.6011457,
+  "symbol": "DRREDDY",
+  "stop": 1391.2,
+  "target_px": 1382.05,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7767,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 10:43: price below VWAP (1,393.36), averages stacked down, a strong bar on 6.2 times the usual volume. Stop 1,391.20, target 1,382.05, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.30%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "DRREDDY short",
+   "news": [
+    "US markets averaged +0.73% at the 30/11 close.",
+    "Asia averaged -0.11%."
+   ],
+   "data": [
+    "DRREDDY at 1,387.02; 1-minute bars: close 1,386.60, VWAP 1,393.36, 9-bar average 1,389.16, 21-bar average 1,389.77, volume 6.2 times the 20-bar average.",
+    "Size 28 shares = Rs 38,837 of stock on about Rs 7,767 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "1,387.02",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "1,391.20",
+     "Costs about \u20b9117"
+    ],
+    [
+     "Target (exit if right)",
+     "1,382.05",
+     "Earns about \u20b9139"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "46% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,767",
+     "6% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 37",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.7 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,767 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE089A01031"
+ },
+ {
+  "id": "K261201-133",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "ADANIPORTS short",
+  "side": "SHORT",
+  "entry": 1847.1305,
+  "last": 1852.1704,
+  "qty": 21,
+  "status": "LOSS",
+  "pnl_rs": -143.12,
+  "exit": 1852.1704,
+  "why": "time",
+  "day": "2026-12-01",
+  "opened": "10:47:16",
+  "closed": "10:57:30",
+  "ts": 1796102238.8444915,
+  "symbol": "ADANIPORTS",
+  "stop": 1853.1,
+  "target_px": 1840.0,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7758,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 10:44: price below VWAP (1,861.16), averages stacked down, a strong bar on 4.4 times the usual volume. Stop 1,853.10, target 1,840.00, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.32%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "ADANIPORTS short",
+   "news": [
+    "US markets averaged +0.73% at the 30/11 close.",
+    "Asia averaged -0.11%."
+   ],
+   "data": [
+    "ADANIPORTS at 1,847.13; 1-minute bars: close 1,849.60, VWAP 1,861.16, 9-bar average 1,851.13, 21-bar average 1,851.68, volume 4.4 times the 20-bar average.",
+    "Size 21 shares = Rs 38,790 of stock on about Rs 7,758 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "1,847.13",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "1,853.10",
+     "Costs about \u20b9125"
+    ],
+    [
+     "Target (exit if right)",
+     "1,840.00",
+     "Earns about \u20b9150"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "46% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,758",
+     "6% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 37",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "4.0 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,758 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE742F01042"
+ },
+ {
+  "id": "F261201-134",
+  "desk": "FNO",
+  "strategy": "ema_vwap_cross",
+  "label": "NIFTY 26,000 CE \u00b7 EMA9/VWAP \u00b7 12-08",
+  "side": "LONG",
+  "entry": -248.75,
+  "last": -22.95,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -1566.9,
+  "exit": -22.95,
+  "why": "EMA9 breach: the 12:33 3-minute candle closed at 26,075.9, below EMA9 26,081.4",
+  "day": "2026-12-01",
+  "opened": "12:27:08",
+  "closed": "12:33:03",
+  "ts": 1796108231.5641403,
+  "expiry": "2026-12-08",
+  "lot": 65,
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "legs": [
+   {
+    "side": "B",
+    "strike": 26000.0,
+    "kind": "CE",
+    "entry": 248.75,
+    "last": 225.8,
+    "key": "NSE_FO|42762"
+   }
+  ],
+  "unit_base": 248.75,
+  "target_u": null,
+  "stop_u": 62.19,
+  "risk_class": "Intraday signal \u00b7 option buying",
+  "max_gain_rs": null,
+  "max_loss_rs": 16169,
+  "margin_rs": 16169,
+  "margin_src": "premium paid (an option buyer posts only the premium)",
+  "thesis": {
+   "horizon": "intraday",
+   "headline": "NIFTY 26,000 CE: EMA9 crossed above VWAP at 12:27",
+   "news": [],
+   "data": [
+    "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 12:24-12:27: close 26,125.0, EMA9 26,079.0, session VWAP 26,075.8.",
+    "VWAP moved +2.6 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+    "Bought the at-the-money call (2026-12-08 expiry) at the ask 248.75; bid 248.00. NIFTY 26,020.2, India VIX 15.57.",
+    "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+   ],
+   "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+   "why": [
+    "A call gains if NIFTY keeps moving up after the crossover; the exits cut it the moment the 3-minute trend breaks."
+   ],
+   "numbers": [
+    [
+     "Premium",
+     "Rs 16,169"
+    ],
+    [
+     "Stop",
+     "-25% (Rs 4,042)"
+    ],
+    [
+     "Target",
+     "none: held while candles close on the right side of EMA9"
+    ],
+    [
+     "Exit",
+     "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+    ]
+   ],
+   "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+   "viability": "Paper only, run beside the straddle for comparison."
+  },
+  "book_name": "EMA9/VWAP",
+  "signal": {
+   "candle": "12:27",
+   "close": 26125.0,
+   "ema9": 26079.03,
+   "vwap": 26075.84
+  },
+  "reason": "EMA9 crossed above VWAP on the 12:27 3-minute candle (VWAP sloping the same way); bought the 26,000 CE at 248.75. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
+  "exit_premium": 225.8,
+  "charges_rs": 75.15
  }
 ]
