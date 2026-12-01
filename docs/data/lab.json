@@ -6,11 +6,11 @@
   },
   {
    "stage": "BUILT",
-   "n": 23
+   "n": 22
   },
   {
    "stage": "TESTED",
-   "n": 5
+   "n": 6
   },
   {
    "stage": "APPROVED",
@@ -84,90 +84,33 @@
    "lessons": []
   },
   {
-   "strategy": "ema_vwap_cross",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "BUILT",
-   "closed": 9,
-   "open": 0,
-   "net_rs": -4344.9,
-   "win_rate": 33.3,
-   "since": "2026-11-25",
-   "passed": 1,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "9 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": false,
-     "value": "\u20b9-4,345",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-5,065",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": null,
-     "value": "needs 10 trades",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": false,
-     "value": "1 of 5 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 3",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": []
-  },
-  {
    "strategy": "long_straddle",
    "team": "intraday",
    "desk": "FNO",
    "stage": "BUILT",
-   "closed": 7,
-   "open": 1,
-   "net_rs": 16291.25,
-   "win_rate": 71.4,
+   "closed": 8,
+   "open": 0,
+   "net_rs": 14102.0,
+   "win_rate": 62.5,
    "since": "2026-11-19",
    "passed": 4,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "7 closed",
+     "value": "8 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": true,
-     "value": "\u20b916,291",
+     "value": "\u20b914,102",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": true,
-     "value": "\u20b915,731",
+     "value": "\u20b913,462",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
@@ -185,7 +128,7 @@
     {
      "name": "Profitable on most days",
      "ok": true,
-     "value": "5 of 7 days",
+     "value": "5 of 8 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1638,6 +1581,66 @@
    ]
   },
   {
+   "strategy": "ema_vwap_cross",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "TESTED",
+   "closed": 10,
+   "open": 0,
+   "net_rs": -4667.69,
+   "win_rate": 30.0,
+   "since": "2026-11-25",
+   "passed": 1,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "10 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": false,
+     "value": "\u20b9-4,668",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-5,468",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-1,020 on the latest 3",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "1 of 5 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 3",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "8 of 10 trades ended at the EMA9 breach.",
+    "Average win \u20b91,029 against average loss \u20b91,108."
+   ]
+  },
+  {
    "strategy": "scalp_vwap_pullback",
    "team": "scalp",
    "desk": "EQUITY",
@@ -1714,15 +1717,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-11-30",
-  "time": "30 Nov 16:21",
-  "text": "What worked\nThe NIFTY long straddle made Rs 5,357.25 and carried the company to +Rs 2,312.84 for the day. The intraday desk ended +Rs 2,437.76 on 3 trades, with 1 win.\n\nWhat did not\nThe scalping desk lost Rs 124.92, with 2 wins from 8 trades; 6 of the losses were time exits. Targets hit 4 times against 17.5 expected by chance (z -4.24), so the COO sees no edge so far. The NIFTY 25,850 CE lost Rs 2,286.51 (stop, a fakeout) and the 25,800 PE lost Rs 632.98 on an EMA9 breach. ema_vwap_cross is -Rs 3,647.73 over 7 trades in the lab.\n\nWhat I am changing tomorrow\nI will keep trusting the straddle only as paper evidence (+Rs 16,291.25 over 7 trades), not proof of an edge. The gateway refused 8 scalping orders because the target was under 1.2 times the risk; Dev is reviewing stops and size.\n\nWatch tomorrow\nWhether the rally holds after a 12% month, HDFC Bank near its 2-1/2-year low, and Nvidia's testimony.",
+  "day": "2026-12-01",
+  "time": "01 Dec 16:21",
+  "text": "What worked\nThe single winner was the NIFTY 26,000 PE EMA9/VWAP trade, which made Rs 869.73 after a 10:42 EMA9 breach, matching the market's fall.\n\nWhat did not\nCompany P&L was Rs -3,672.54. The Intraday desk lost Rs 3,209.21 on 4 trades with 1 win; the long straddle lost Rs 2,189.25 and the 26,000 CE lost Rs 1,566.90 on an EMA9 breach. The Scalping desk lost Rs 463.33 on 4 trades with 0 wins; the COO notes it hit targets 4 times against 19.4 expected by chance, so no edge so far. Four scalping orders were refused because target was under 1.2 times risk.\n\nWhat I am changing tomorrow\nI will doubt news signals that show no price move, and I will not treat one day of paper results as proof of an edge. I would ask Dev (Quant) to finish reviewing stop and size rules before more scalps.\n\nWatch tomorrow\nRBI policy outcome, Nifty after a 0.98% fall, and whether Gift Nifty's gap-down holds.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "01 Dec 13:22",
+  "last": "01 Dec 16:21",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

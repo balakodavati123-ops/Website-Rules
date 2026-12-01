@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-01T13:47:58+05:30",
+ "updated_at": "2026-12-01T15:30:56+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,780",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,804",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1780.1,
+   "avg_rs": -1803.7,
    "win_rate": 12.5,
    "dates": [
     "2024-11-29",
     "2025-05-16",
+    "2026-07-15",
     "2026-02-04",
-    "2026-10-14",
-    "2024-10-04"
+    "2026-09-30"
    ]
   },
   "features": {
@@ -21,7 +21,7 @@
    "vix_pct": 71.0,
    "rv_iv": 1.51,
    "gap": -0.45,
-   "vix_chg": -1.67,
+   "vix_chg": -2.66,
    "dte": 7,
    "prev_close": 26150.55
   },
@@ -52,35 +52,35 @@
    "win_rate": 15.9,
    "pf": 0.22
   },
-  "at": "13:47",
+  "at": "15:30",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.52%)",
+  "basis": "the morning's move from the open (-0.54%)",
   "confidence": "High",
   "news_support": 0,
   "news_against": 1,
   "reasons": [
    "the first 45 minutes covered 0.81% (high to low): the market is moving",
-   "NIFTY is -0.52% from its open by 10:00",
-   "market-wide news today: BOJ chief signals strong chance of December rate hike - Forex Factory; India stocks dip after RBI hikes rates for first time in nearly 4 yrs"
+   "NIFTY is -0.54% from its open by 10:00",
+   "market-wide news today: Citi Raises India FY2027 Growth Forecast to 7.7%, Sees RBI Bringing Forward a Rate Hike - ; RBI policy on December 4: If the repo rate rises again, here's how your EMI and FD returns"
   ],
   "go_signals": [
    "the first 45 minutes covered 0.81% (high to low): the market is moving",
-   "NIFTY is -0.52% from its open by 10:00",
-   "market-wide news today: BOJ chief signals strong chance of December rate hike - Forex Factory; India stocks dip after RBI hikes rates for first time in nearly 4 yrs"
+   "NIFTY is -0.54% from its open by 10:00",
+   "market-wide news today: Citi Raises India FY2027 Growth Forecast to 7.7%, Sees RBI Bringing Forward a Rate Hike - ; RBI policy on December 4: If the repo rate rises again, here's how your EMI and FD returns"
   ],
   "skip_signals": [],
   "news": {
    "strong": 1,
    "net": 1,
    "macro": [
-    "BOJ chief signals strong chance of December rate hike - Forex Factory",
-    "India stocks dip after RBI hikes rates for first time in nearly 4 yrs",
-    "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23%"
+    "Citi Raises India FY2027 Growth Forecast to 7.7%, Sees RBI Bringing Forward a Rate Hike - ",
+    "RBI policy on December 4: If the repo rate rises again, here's how your EMI and FD returns",
+    "BOJ chief signals strong chance of December rate hike - Forex Factory"
    ],
    "mood": "mixed",
    "fc": 0.25
@@ -209,9 +209,9 @@
   }
  },
  "live": {
-  "n": 7,
+  "n": 8,
   "wins": 5,
-  "total_rs": 16291,
+  "total_rs": 14102,
   "trades": [
    {
     "id": "F261119-37",
@@ -267,6 +267,14 @@
     "label": "NIFTY long straddle \u00b7 12-01",
     "status": "WIN",
     "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
     "why": "time"
    }
   ]

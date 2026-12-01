@@ -1,136 +1,5 @@
 {
- "trades": [
-  {
-   "id": "F261201-130",
-   "desk": "FNO",
-   "strategy": "long_straddle",
-   "label": "NIFTY long straddle \u00b7 12-08",
-   "side": "LONG",
-   "entry": -460.8,
-   "last": -2.2,
-   "qty": 1,
-   "status": "OPEN",
-   "pnl_rs": -223.0,
-   "exit": "",
-   "why": "",
-   "day": "2026-12-01",
-   "opened": "10:00:06",
-   "closed": "",
-   "ts": 1796099409.5613768,
-   "expiry": "2026-12-08",
-   "lot": 65,
-   "legs": [
-    {
-     "side": "B",
-     "strike": 26100.0,
-     "kind": "CE",
-     "entry": 191.3,
-     "last": 151.75,
-     "key": "NSE_FO|42772"
-    },
-    {
-     "side": "B",
-     "strike": 26100.0,
-     "kind": "PE",
-     "entry": 269.5,
-     "last": 306.85,
-     "key": "NSE_FO|42773"
-    }
-   ],
-   "horizon": "daily",
-   "underlying": "NIFTY",
-   "unit_base": 460.8,
-   "target_u": 230.4,
-   "stop_u": 161.28,
-   "risk_class": "High return \u00b7 high loss",
-   "max_gain_rs": null,
-   "max_loss_rs": 29952,
-   "margin_rs": 29816,
-   "margin_src": "Upstox margin calculator",
-   "thesis": {
-    "horizon": "daily",
-    "headline": "Buy 26,100 CE, Buy 26,100 PE \u00b7 NIFTY 2026-12-08",
-    "news": [
-     "US markets averaged +0.73% at the 30/11 close.",
-     "Asia averaged -0.11%.",
-     "Brent crude 88.92 (-6.83%).",
-     "Citi's Scott Chronert says AI boom remains intact despite US tech sell-off (CNBC-TV18)",
-     "Buzzing stocks: Tata Sons IPO plan, PC Jeweller QIP, Zydus acquisition; 11 other stocks in focus (BusinessLine)",
-     "AI stock selloff drives investors to China, India, and overlooked Asian sectors (Yahoo-Nifty)",
-     "6 companies filed results or hold board meetings today."
-    ],
-    "data": [
-     "NIFTY 25,993, -0.60% on the previous close. India VIX 16.1.",
-     "Implied volatility at the money 28.2% a year. Over 7 days to 2026-12-08 that prices a one-standard-deviation move of about \u00b11,015 points (\u00b13.9%), so the market gives roughly a 68% chance of finishing between 24,978 and 27,009.",
-     "Option positioning: put-to-call ratio 0.87, largest call open interest at 26,000 (a ceiling), largest put open interest at 25,800 (a floor), max pain 26,000.",
-     "Foreign institutions hold net -70,670 index futures, net +374,199 puts and -196,496 calls (NSE participant data, 2026-11-18).",
-     "Our forecast for today: Bullish (score +0.25); likely range 25,917 to 26,422.",
-     "Conditions at 10:00 (High confidence): the first 45 minutes covered 0.55% (high to low): the market is moving; market-wide news today: Nifty Stages Strong Recovery After Previous Session\u2019s Sell-Off - Religare Broking Ltd - In; Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff.",
-     "Strike leans 2 strikes down with the morning's move from the open (-0.15%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. Some news points the other way (1).",
-     "The quant chose strike 26,100 from 5 strikes: cost 460.8 points, 0.81x the move the market expects; it pays beyond 26,561 up (2.18%) or 25,639 down (1.36%); calls and puts together delta -0.1; spreads up to 0.4%.",
-     "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
-     "The historical backtest disagrees with trading this every day: replayed on 910 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1236.2 a day (total Rs -1124925); the desk's live record decides from here.",
-     "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
-     "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
-     "Days like today (None most similar): None% won, average Rs None. ."
-    ],
-    "strategy": "Buy the at-the-money call and put.",
-    "why": [
-     "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
-    ],
-    "numbers": [
-     [
-      "Net debit",
-      "460.8 points = \u20b929,952 per lot",
-      "What you receive (or pay) up front"
-     ],
-     [
-      "Most you can make",
-      "\u20b9483,853",
-      "At expiry, if everything goes right"
-     ],
-     [
-      "Most you can lose",
-      "\u20b929,775",
-      "At expiry, if everything goes wrong (fixed by the bought options)"
-     ],
-     [
-      "Break-even at expiry",
-      "25,639 and 26,561",
-      "Where the structure stops losing money"
-     ],
-     [
-      "Chance of profit at expiry",
-      "65%",
-      "From the options market's own implied volatility; not our edge, the market's odds"
-     ],
-     [
-      "Expected move to expiry",
-      "\u00b11,015 points",
-      "7 days at 28.2% implied volatility"
-     ],
-     [
-      "Reward for the risk",
-      "16.25 to 1",
-      "Best case divided by worst case"
-     ],
-     [
-      "Margin the broker asks",
-      "\u20b929,816",
-      "24% of the account (Upstox margin calculator)"
-     ],
-     [
-      "Our exit levels",
-      "Take profit at \u20b914,976, cut at \u20b910,483",
-      "Rupees on one lot, before the exit rule below"
-     ]
-    ],
-    "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
-    "viability": "One lot of 65 needs \u20b929,816 of margin, checked with the broker's calculator when the trade was booked."
-   },
-   "reason": "NIFTY 25,993 (-0.60% on the close). Debit 460.8 points; target 50% of it, stop 35% of it; out by 15:15"
-  }
- ],
+ "trades": [],
  "seen": {
   "2026-11-17|SOL": "crypto_breakout",
   "2026-11-17|CRUDEOILM FUT 19 NOV 26": "SHORT",
@@ -9707,7 +9576,7 @@
   "scalp|EICHERMOT|10:52": 1,
   "scalp|PNB|10:52": 1
  },
- "seq": 134,
+ "seq": 135,
  "rebased": true,
  "cool": {
   "RELIANCE": 1795670361.958872,
@@ -9883,7 +9752,7 @@
    25025.0,
    "09:15"
   ],
-  "cum": 2864485.0,
+  "cum": 3630510.0,
   "qbars": {
    "09:15": [
     26096.4,
@@ -11795,8 +11664,722 @@
     26020.1,
     26020.1,
     975.0
+   ],
+   "13:48": [
+    26014.0,
+    26014.0,
+    26014.0,
+    26014.0,
+    5720.0
+   ],
+   "13:49": [
+    26010.0,
+    26014.9,
+    26005.1,
+    26010.0,
+    5330.0
+   ],
+   "13:50": [
+    26012.4,
+    26015.0,
+    26009.1,
+    26015.0,
+    2405.0
+   ],
+   "13:51": [
+    26018.0,
+    26018.0,
+    26005.0,
+    26005.0,
+    24245.0
+   ],
+   "13:52": [
+    26003.7,
+    26010.9,
+    26003.7,
+    26008.8,
+    37635.0
+   ],
+   "13:53": [
+    26013.7,
+    26016.6,
+    26012.0,
+    26012.0,
+    16900.0
+   ],
+   "13:54": [
+    26014.4,
+    26014.4,
+    26010.0,
+    26010.0,
+    27690.0
+   ],
+   "13:55": [
+    26014.8,
+    26016.0,
+    26012.4,
+    26016.0,
+    7410.0
+   ],
+   "13:56": [
+    26020.0,
+    26020.0,
+    26015.6,
+    26018.5,
+    4940.0
+   ],
+   "13:57": [
+    26015.2,
+    26015.5,
+    26009.6,
+    26014.4,
+    7085.0
+   ],
+   "13:58": [
+    26022.8,
+    26030.0,
+    26022.0,
+    26029.0,
+    3965.0
+   ],
+   "13:59": [
+    26034.0,
+    26035.1,
+    26025.0,
+    26025.0,
+    2600.0
+   ],
+   "14:00": [
+    26034.2,
+    26034.2,
+    26025.0,
+    26034.2,
+    2340.0
+   ],
+   "14:01": [
+    26035.0,
+    26035.0,
+    26025.3,
+    26030.0,
+    1690.0
+   ],
+   "14:02": [
+    26030.0,
+    26030.0,
+    26021.2,
+    26021.2,
+    1820.0
+   ],
+   "14:03": [
+    26023.6,
+    26027.0,
+    26021.0,
+    26022.8,
+    1170.0
+   ],
+   "14:04": [
+    26021.4,
+    26022.8,
+    26020.5,
+    26020.5,
+    30030.0
+   ],
+   "14:05": [
+    26026.9,
+    26027.0,
+    26017.0,
+    26023.5,
+    2860.0
+   ],
+   "14:06": [
+    26024.2,
+    26034.5,
+    26023.0,
+    26025.0,
+    1950.0
+   ],
+   "14:07": [
+    26033.8,
+    26033.8,
+    26023.1,
+    26023.1,
+    910.0
+   ],
+   "14:08": [
+    26033.0,
+    26035.0,
+    26033.0,
+    26035.0,
+    2535.0
+   ],
+   "14:09": [
+    26030.1,
+    26033.2,
+    26030.0,
+    26030.0,
+    9620.0
+   ],
+   "14:10": [
+    26026.2,
+    26026.2,
+    26020.1,
+    26020.1,
+    1950.0
+   ],
+   "14:11": [
+    26020.2,
+    26037.0,
+    26020.2,
+    26037.0,
+    1300.0
+   ],
+   "14:12": [
+    26035.0,
+    26045.0,
+    26033.2,
+    26045.0,
+    4355.0
+   ],
+   "14:13": [
+    26049.0,
+    26059.0,
+    26037.9,
+    26040.0,
+    5135.0
+   ],
+   "14:14": [
+    26046.5,
+    26046.5,
+    26040.0,
+    26040.0,
+    1690.0
+   ],
+   "14:15": [
+    26045.0,
+    26045.4,
+    26040.0,
+    26040.0,
+    2275.0
+   ],
+   "14:16": [
+    26050.0,
+    26050.0,
+    26040.0,
+    26041.0,
+    2340.0
+   ],
+   "14:17": [
+    26035.0,
+    26035.0,
+    26030.0,
+    26030.0,
+    1625.0
+   ],
+   "14:18": [
+    26030.0,
+    26030.0,
+    26028.0,
+    26028.6,
+    2405.0
+   ],
+   "14:19": [
+    26022.2,
+    26033.0,
+    26022.2,
+    26025.0,
+    715.0
+   ],
+   "14:20": [
+    26025.0,
+    26026.1,
+    26024.0,
+    26024.0,
+    1105.0
+   ],
+   "14:21": [
+    26019.9,
+    26022.0,
+    26015.1,
+    26015.1,
+    2860.0
+   ],
+   "14:22": [
+    26018.5,
+    26022.4,
+    26018.5,
+    26022.4,
+    845.0
+   ],
+   "14:23": [
+    26023.0,
+    26032.0,
+    26022.3,
+    26032.0,
+    3380.0
+   ],
+   "14:24": [
+    26027.7,
+    26042.3,
+    26025.6,
+    26025.6,
+    12090.0
+   ],
+   "14:25": [
+    26035.3,
+    26039.8,
+    26033.9,
+    26033.9,
+    1430.0
+   ],
+   "14:26": [
+    26044.9,
+    26045.4,
+    26041.3,
+    26045.0,
+    1430.0
+   ],
+   "14:27": [
+    26057.0,
+    26057.0,
+    26045.0,
+    26045.0,
+    7670.0
+   ],
+   "14:28": [
+    26048.9,
+    26052.5,
+    26044.0,
+    26046.2,
+    1495.0
+   ],
+   "14:29": [
+    26046.1,
+    26058.6,
+    26046.1,
+    26058.0,
+    3120.0
+   ],
+   "14:30": [
+    26080.8,
+    26080.8,
+    26061.6,
+    26061.6,
+    20150.0
+   ],
+   "14:31": [
+    26068.3,
+    26077.3,
+    26068.3,
+    26070.0,
+    10725.0
+   ],
+   "14:32": [
+    26071.0,
+    26072.8,
+    26060.6,
+    26070.0,
+    5655.0
+   ],
+   "14:33": [
+    26065.3,
+    26070.0,
+    26065.3,
+    26068.0,
+    1885.0
+   ],
+   "14:34": [
+    26061.1,
+    26069.9,
+    26061.1,
+    26069.9,
+    2405.0
+   ],
+   "14:35": [
+    26069.0,
+    26084.0,
+    26067.0,
+    26084.0,
+    11830.0
+   ],
+   "14:36": [
+    26078.0,
+    26084.9,
+    26078.0,
+    26084.9,
+    5720.0
+   ],
+   "14:37": [
+    26091.0,
+    26095.0,
+    26091.0,
+    26092.0,
+    15925.0
+   ],
+   "14:38": [
+    26081.0,
+    26085.0,
+    26071.2,
+    26075.3,
+    4485.0
+   ],
+   "14:39": [
+    26073.0,
+    26080.0,
+    26070.1,
+    26080.0,
+    3510.0
+   ],
+   "14:40": [
+    26079.0,
+    26084.9,
+    26072.1,
+    26072.1,
+    4355.0
+   ],
+   "14:41": [
+    26080.0,
+    26084.2,
+    26080.0,
+    26084.2,
+    3185.0
+   ],
+   "14:42": [
+    26084.0,
+    26084.0,
+    26078.4,
+    26080.0,
+    3380.0
+   ],
+   "14:43": [
+    26084.0,
+    26084.0,
+    26070.0,
+    26070.0,
+    2730.0
+   ],
+   "14:44": [
+    26067.4,
+    26074.0,
+    26065.8,
+    26070.0,
+    3835.0
+   ],
+   "14:45": [
+    26065.0,
+    26070.0,
+    26064.5,
+    26064.5,
+    3055.0
+   ],
+   "14:46": [
+    26067.3,
+    26080.1,
+    26066.8,
+    26066.8,
+    5070.0
+   ],
+   "14:47": [
+    26067.0,
+    26079.1,
+    26064.9,
+    26066.0,
+    5395.0
+   ],
+   "14:48": [
+    26068.4,
+    26080.0,
+    26068.4,
+    26080.0,
+    7280.0
+   ],
+   "14:49": [
+    26075.7,
+    26080.0,
+    26075.7,
+    26080.0,
+    1430.0
+   ],
+   "14:50": [
+    26080.0,
+    26080.0,
+    26071.2,
+    26076.0,
+    1950.0
+   ],
+   "14:51": [
+    26070.3,
+    26083.0,
+    26070.3,
+    26082.9,
+    2210.0
+   ],
+   "14:52": [
+    26078.9,
+    26083.9,
+    26078.9,
+    26080.0,
+    2600.0
+   ],
+   "14:53": [
+    26077.1,
+    26080.4,
+    26074.2,
+    26074.2,
+    4875.0
+   ],
+   "14:54": [
+    26072.4,
+    26081.0,
+    26070.0,
+    26070.0,
+    7150.0
+   ],
+   "14:55": [
+    26077.6,
+    26081.5,
+    26071.0,
+    26072.0,
+    2340.0
+   ],
+   "14:56": [
+    26078.9,
+    26078.9,
+    26070.0,
+    26070.0,
+    2145.0
+   ],
+   "14:57": [
+    26065.0,
+    26070.0,
+    26064.5,
+    26064.5,
+    2860.0
+   ],
+   "14:58": [
+    26069.1,
+    26072.1,
+    26068.0,
+    26071.0,
+    1495.0
+   ],
+   "14:59": [
+    26075.0,
+    26075.0,
+    26065.0,
+    26065.0,
+    910.0
+   ],
+   "15:00": [
+    26070.0,
+    26076.0,
+    26070.0,
+    26076.0,
+    2600.0
+   ],
+   "15:01": [
+    26075.1,
+    26084.0,
+    26075.1,
+    26084.0,
+    3510.0
+   ],
+   "15:02": [
+    26082.6,
+    26097.0,
+    26078.5,
+    26097.0,
+    9815.0
+   ],
+   "15:03": [
+    26095.2,
+    26098.9,
+    26090.7,
+    26091.0,
+    7995.0
+   ],
+   "15:04": [
+    26094.0,
+    26096.9,
+    26091.0,
+    26092.8,
+    7540.0
+   ],
+   "15:05": [
+    26085.2,
+    26095.0,
+    26085.2,
+    26095.0,
+    4355.0
+   ],
+   "15:06": [
+    26090.0,
+    26099.0,
+    26090.0,
+    26096.0,
+    11505.0
+   ],
+   "15:07": [
+    26097.0,
+    26097.0,
+    26080.0,
+    26081.5,
+    9425.0
+   ],
+   "15:08": [
+    26080.2,
+    26088.0,
+    26080.2,
+    26088.0,
+    10855.0
+   ],
+   "15:09": [
+    26095.0,
+    26099.0,
+    26094.6,
+    26099.0,
+    6370.0
+   ],
+   "15:10": [
+    26098.5,
+    26100.5,
+    26082.6,
+    26098.0,
+    25610.0
+   ],
+   "15:11": [
+    26096.0,
+    26099.0,
+    26091.5,
+    26099.0,
+    11440.0
+   ],
+   "15:12": [
+    26099.1,
+    26108.5,
+    26097.0,
+    26108.5,
+    16770.0
+   ],
+   "15:13": [
+    26098.5,
+    26103.1,
+    26095.0,
+    26095.0,
+    5720.0
+   ],
+   "15:14": [
+    26101.0,
+    26104.6,
+    26096.0,
+    26104.6,
+    33540.0
+   ],
+   "15:15": [
+    26105.2,
+    26113.0,
+    26105.2,
+    26110.0,
+    25415.0
+   ],
+   "15:16": [
+    26108.0,
+    26108.0,
+    26104.0,
+    26105.0,
+    7410.0
+   ],
+   "15:17": [
+    26101.8,
+    26111.8,
+    26101.8,
+    26111.8,
+    10010.0
+   ],
+   "15:18": [
+    26112.0,
+    26112.8,
+    26110.2,
+    26111.4,
+    7020.0
+   ],
+   "15:19": [
+    26110.4,
+    26111.4,
+    26110.4,
+    26111.4,
+    5785.0
+   ],
+   "15:20": [
+    26110.4,
+    26111.0,
+    26090.0,
+    26090.0,
+    14300.0
+   ],
+   "15:21": [
+    26092.3,
+    26092.3,
+    26071.9,
+    26073.0,
+    14950.0
+   ],
+   "15:22": [
+    26071.4,
+    26091.0,
+    26071.4,
+    26090.0,
+    10400.0
+   ],
+   "15:23": [
+    26091.2,
+    26093.8,
+    26088.9,
+    26088.9,
+    8645.0
+   ],
+   "15:24": [
+    26088.6,
+    26094.7,
+    26088.6,
+    26094.7,
+    10465.0
+   ],
+   "15:25": [
+    26094.8,
+    26095.0,
+    26094.0,
+    26094.0,
+    17615.0
+   ],
+   "15:26": [
+    26093.6,
+    26096.9,
+    26093.0,
+    26095.8,
+    9035.0
+   ],
+   "15:27": [
+    26097.9,
+    26097.9,
+    26093.8,
+    26093.8,
+    8125.0
+   ],
+   "15:28": [
+    26088.0,
+    26088.0,
+    26080.0,
+    26085.8,
+    23205.0
+   ],
+   "15:29": [
+    26078.9,
+    26082.7,
+    26078.9,
+    26082.6,
+    15990.0
    ]
   },
-  "acted": "13:45"
+  "acted": "15:30"
  }
 }

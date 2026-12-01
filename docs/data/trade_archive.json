@@ -10612,6 +10612,136 @@
   "charges_rs": 76.02
  },
  {
+  "id": "F261201-130",
+  "desk": "FNO",
+  "strategy": "long_straddle",
+  "label": "NIFTY long straddle \u00b7 12-08",
+  "side": "LONG",
+  "entry": -460.8,
+  "last": -32.45,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -2189.25,
+  "exit": -32.45,
+  "why": "time",
+  "day": "2026-12-01",
+  "opened": "10:00:06",
+  "closed": "15:15:03",
+  "ts": 1796099409.5613768,
+  "expiry": "2026-12-08",
+  "lot": 65,
+  "legs": [
+   {
+    "side": "B",
+    "strike": 26100.0,
+    "kind": "CE",
+    "entry": 191.3,
+    "last": 183.75,
+    "key": "NSE_FO|42772"
+   },
+   {
+    "side": "B",
+    "strike": 26100.0,
+    "kind": "PE",
+    "entry": 269.5,
+    "last": 244.6,
+    "key": "NSE_FO|42773"
+   }
+  ],
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "unit_base": 460.8,
+  "target_u": 230.4,
+  "stop_u": 161.28,
+  "risk_class": "High return \u00b7 high loss",
+  "max_gain_rs": null,
+  "max_loss_rs": 29952,
+  "margin_rs": 29816,
+  "margin_src": "Upstox margin calculator",
+  "thesis": {
+   "horizon": "daily",
+   "headline": "Buy 26,100 CE, Buy 26,100 PE \u00b7 NIFTY 2026-12-08",
+   "news": [
+    "US markets averaged +0.73% at the 30/11 close.",
+    "Asia averaged -0.11%.",
+    "Brent crude 88.92 (-6.83%).",
+    "Citi's Scott Chronert says AI boom remains intact despite US tech sell-off (CNBC-TV18)",
+    "Buzzing stocks: Tata Sons IPO plan, PC Jeweller QIP, Zydus acquisition; 11 other stocks in focus (BusinessLine)",
+    "AI stock selloff drives investors to China, India, and overlooked Asian sectors (Yahoo-Nifty)",
+    "6 companies filed results or hold board meetings today."
+   ],
+   "data": [
+    "NIFTY 25,993, -0.60% on the previous close. India VIX 16.1.",
+    "Implied volatility at the money 28.2% a year. Over 7 days to 2026-12-08 that prices a one-standard-deviation move of about \u00b11,015 points (\u00b13.9%), so the market gives roughly a 68% chance of finishing between 24,978 and 27,009.",
+    "Option positioning: put-to-call ratio 0.87, largest call open interest at 26,000 (a ceiling), largest put open interest at 25,800 (a floor), max pain 26,000.",
+    "Foreign institutions hold net -70,670 index futures, net +374,199 puts and -196,496 calls (NSE participant data, 2026-11-18).",
+    "Our forecast for today: Bullish (score +0.25); likely range 25,917 to 26,422.",
+    "Conditions at 10:00 (High confidence): the first 45 minutes covered 0.55% (high to low): the market is moving; market-wide news today: Nifty Stages Strong Recovery After Previous Session\u2019s Sell-Off - Religare Broking Ltd - In; Retail traders chase leveraged bets on APL Apollo, Tata Steel amid selloff.",
+    "Strike leans 2 strikes down with the morning's move from the open (-0.15%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. Some news points the other way (1).",
+    "The quant chose strike 26,100 from 5 strikes: cost 460.8 points, 0.81x the move the market expects; it pays beyond 26,561 up (2.18%) or 25,639 down (1.36%); calls and puts together delta -0.1; spreads up to 0.4%.",
+    "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+    "The historical backtest disagrees with trading this every day: replayed on 910 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1236.2 a day (total Rs -1124925); the desk's live record decides from here.",
+    "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+    "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+    "Days like today (None most similar): None% won, average Rs None. ."
+   ],
+   "strategy": "Buy the at-the-money call and put.",
+   "why": [
+    "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+   ],
+   "numbers": [
+    [
+     "Net debit",
+     "460.8 points = \u20b929,952 per lot",
+     "What you receive (or pay) up front"
+    ],
+    [
+     "Most you can make",
+     "\u20b9483,853",
+     "At expiry, if everything goes right"
+    ],
+    [
+     "Most you can lose",
+     "\u20b929,775",
+     "At expiry, if everything goes wrong (fixed by the bought options)"
+    ],
+    [
+     "Break-even at expiry",
+     "25,639 and 26,561",
+     "Where the structure stops losing money"
+    ],
+    [
+     "Chance of profit at expiry",
+     "65%",
+     "From the options market's own implied volatility; not our edge, the market's odds"
+    ],
+    [
+     "Expected move to expiry",
+     "\u00b11,015 points",
+     "7 days at 28.2% implied volatility"
+    ],
+    [
+     "Reward for the risk",
+     "16.25 to 1",
+     "Best case divided by worst case"
+    ],
+    [
+     "Margin the broker asks",
+     "\u20b929,816",
+     "24% of the account (Upstox margin calculator)"
+    ],
+    [
+     "Our exit levels",
+     "Take profit at \u20b914,976, cut at \u20b910,483",
+     "Rupees on one lot, before the exit rule below"
+    ]
+   ],
+   "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+   "viability": "One lot of 65 needs \u20b929,816 of margin, checked with the broker's calculator when the trade was booked."
+  },
+  "reason": "NIFTY 25,993 (-0.60% on the close). Debit 460.8 points; target 50% of it, stop 35% of it; out by 15:15"
+ },
+ {
   "id": "K261201-131",
   "desk": "EQUITY",
   "strategy": "scalp_vwap_pullback_v2",
@@ -10962,5 +11092,90 @@
   "reason": "EMA9 crossed above VWAP on the 12:27 3-minute candle (VWAP sloping the same way); bought the 26,000 CE at 248.75. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
   "exit_premium": 225.8,
   "charges_rs": 75.15
+ },
+ {
+  "id": "F261201-135",
+  "desk": "FNO",
+  "strategy": "ema_vwap_cross",
+  "label": "NIFTY 25,950 CE \u00b7 EMA9/VWAP \u00b7 12-08",
+  "side": "LONG",
+  "entry": -239.45,
+  "last": -3.8,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -322.79,
+  "exit": -3.8,
+  "why": "EMA9 breach: the 15:00 3-minute candle closed at 26,065.0, below EMA9 26,067.7",
+  "day": "2026-12-01",
+  "opened": "14:54:09",
+  "closed": "15:00:02",
+  "ts": 1796117054.3962982,
+  "expiry": "2026-12-08",
+  "lot": 65,
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25950.0,
+    "kind": "CE",
+    "entry": 239.45,
+    "last": 235.65,
+    "key": "NSE_FO|42760"
+   }
+  ],
+  "unit_base": 239.45,
+  "target_u": null,
+  "stop_u": 59.86,
+  "risk_class": "Intraday signal \u00b7 option buying",
+  "max_gain_rs": null,
+  "max_loss_rs": 15564,
+  "margin_rs": 15564,
+  "margin_src": "premium paid (an option buyer posts only the premium)",
+  "thesis": {
+   "horizon": "intraday",
+   "headline": "NIFTY 25,950 CE: EMA9 crossed above VWAP at 14:54",
+   "news": [],
+   "data": [
+    "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 14:51-14:54: close 26,074.2, EMA9 26,067.9, session VWAP 26,067.6.",
+    "VWAP moved +0.1 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+    "Bought the at-the-money call (2026-12-08 expiry) at the ask 239.45; bid 238.70. NIFTY 25,958.3, India VIX 15.74.",
+    "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+   ],
+   "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+   "why": [
+    "A call gains if NIFTY keeps moving up after the crossover; the exits cut it the moment the 3-minute trend breaks."
+   ],
+   "numbers": [
+    [
+     "Premium",
+     "Rs 15,564"
+    ],
+    [
+     "Stop",
+     "-25% (Rs 3,891)"
+    ],
+    [
+     "Target",
+     "none: held while candles close on the right side of EMA9"
+    ],
+    [
+     "Exit",
+     "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+    ]
+   ],
+   "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+   "viability": "Paper only, run beside the straddle for comparison."
+  },
+  "book_name": "EMA9/VWAP",
+  "signal": {
+   "candle": "14:54",
+   "close": 26074.2,
+   "ema9": 26067.92,
+   "vwap": 26067.6
+  },
+  "reason": "EMA9 crossed above VWAP on the 14:54 3-minute candle (VWAP sloping the same way); bought the 25,950 CE at 239.45. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
+  "exit_premium": 235.65,
+  "charges_rs": 75.79
  }
 ]

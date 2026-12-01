@@ -1,4 +1,39 @@
 {
+ "F261201-135": {
+  "horizon": "intraday",
+  "headline": "NIFTY 25,950 CE: EMA9 crossed above VWAP at 14:54",
+  "news": [],
+  "data": [
+   "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 14:51-14:54: close 26,074.2, EMA9 26,067.9, session VWAP 26,067.6.",
+   "VWAP moved +0.1 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+   "Bought the at-the-money call (2026-12-08 expiry) at the ask 239.45; bid 238.70. NIFTY 25,958.3, India VIX 15.74.",
+   "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+  ],
+  "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+  "why": [
+   "A call gains if NIFTY keeps moving up after the crossover; the exits cut it the moment the 3-minute trend breaks."
+  ],
+  "numbers": [
+   [
+    "Premium",
+    "Rs 15,564"
+   ],
+   [
+    "Stop",
+    "-25% (Rs 3,891)"
+   ],
+   [
+    "Target",
+    "none: held while candles close on the right side of EMA9"
+   ],
+   [
+    "Exit",
+    "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+   ]
+  ],
+  "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+  "viability": "Paper only, run beside the straddle for comparison."
+ },
  "F261201-134": {
   "horizon": "intraday",
   "headline": "NIFTY 26,000 CE: EMA9 crossed above VWAP at 12:27",
@@ -6192,7 +6227,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9139",
-    "0.11% of the account"
+    "0.12% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -6218,7 +6253,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9187",
-    "0.15% of the account"
+    "0.16% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -6270,7 +6305,7 @@
    [
     "Risk if the stop is hit",
     "\u20b990",
-    "0.07% of the account"
+    "0.08% of the account"
    ],
    [
     "Reward at the target",
