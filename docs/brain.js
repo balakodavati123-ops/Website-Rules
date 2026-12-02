@@ -40,6 +40,7 @@ const css = `
 .lab-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lab-strip button{font:inherit;font-size:11.5px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:4px 10px;cursor:pointer}.lab-strip button.on{color:#fff;border-color:var(--blue);background:#12295a}
 .bm-h{margin:14px 0 6px;font-size:12px;letter-spacing:.4px;color:var(--mut);font-weight:600}.bm-svg{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.bm-ax{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);margin-top:4px}.bm-l{margin:0;padding-left:18px;font-size:13px;line-height:1.55}.bm-l li{margin:4px 0}
 .bm-dec{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;text-align:center;font-size:10.5px}.bm-dec div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:96px}.bm-dec i{display:block;width:70%;border-radius:3px 3px 0 0}.bm-dec b{font-family:var(--mono);font-size:10px;margin-top:2px}.bm-dec span{color:var(--mut)}.bm-dec em{font-style:normal;font-size:9.5px}
+.cz{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4}.cz b{font:800 14px var(--mono);letter-spacing:1px}.cz.hi{background:linear-gradient(90deg,#5c1020,#2a0b14);border:1px solid #ff5f75;color:#ffd5dc;animation:czp 1.6s ease-in-out infinite}.cz.wa{background:linear-gradient(90deg,#4a3a10,#1f1a0b);border:1px solid #c9a227;color:#ffe7a3}.cz-h{font-style:italic;opacity:.9}.cz-d{margin-left:auto;font-weight:600}@keyframes czp{0%,100%{box-shadow:0 0 0 rgba(255,95,117,0)}50%{box-shadow:0 0 22px rgba(255,95,117,.45)}}@media(max-width:600px){.cz-d{margin-left:0}}
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
@@ -140,6 +141,8 @@ function drawMoves() {
       out.push(moveCard('WAIT', 'wait', 'No edge right now', null, c ? `${c.headline}. ${c.basis}. ${c.measured || ''}` : 'Outside market hours: the next read starts before 09:15.'));
     }
   }
+  const cz = (S.macro || {}).day === today() ? (S.macro || {}).caution : null;
+  if (cz && cz.level) out.unshift(moveCard(cz.level === 'HIGH' ? '⚠ CAUTION' : '⚠ WATCH', 'buyp', (cz.moves || []).map((m) => m.text).join(' · ') || 'Shock headlines', null, cz.text + (cz.headlines && cz.headlines[0] ? ' Latest: ' + cz.headlines[0] : '')));
   const ev = ((S.macro || {}).events || []).find((e) => e.status === 'today' || e.status === 'just out');
   if (ev) out.push(moveCard('EVENT', 'both', ev.title, null, ev.status === 'today' ? `${ev.countdown}: ${ev.playbook || ''}` : 'Just out: the call returns 15 minutes after the release.'));
   box.replaceChildren(...out);
@@ -280,6 +283,7 @@ function gwDraw() {
   const c = callOf(), M = S.macro || {}, ep = (OC && OC.epm) || {}, W = walls(), s0 = spot(), lines = [], dir = c ? c.direction : null;
   const big = { UP: ['CALLS ▲', 'up'], DOWN: ['PUTS ▼', 'down'] }[dir] || ['WAIT ◆', 'side'];
   const call = $('gw-call'); call.replaceChildren(E('span', 'big ' + big[1], big[0]), E('span', '', c ? `${c.headline}. ${c.measured || ''}` : 'The live call starts before 09:15 on market days.'));
+  const cz = M.day === today() ? M.caution : null; if (cz && cz.level) lines.push(`<b style="color:#ff8fa3">${cz.level === 'HIGH' ? 'CAUTION' : 'WATCH'}</b>: ${(cz.moves || []).map((m) => m.text).join(', ') || 'shock headlines'}. A shock against Indian shares is building: do not buy calls against it; puts only if the live call is down.`);
   const h = hz(), mv = (ep.moves || {})[h], rg = (ep.ranges || {})[h];
   if (mv && rg) lines.push(`Expected range ${h === 'today' ? 'for the rest of today' : 'next session'}: <b>${fnum(rg[0])} – ${fnum(rg[1])}</b> (±${fnum(mv)} points, ATM IV ${ep.atm_iv}%). NIFTY ends inside it about two times in three.`);
   if (W && W.res && W.sup) lines.push(`Resistance <b>${fnum(W.res)}</b> (the most call open interest) · support <b>${fnum(W.sup)}</b> (the most put open interest).`);
@@ -349,6 +353,20 @@ function alDraw() {
   box.innerHTML = '🔕 <b>Phone alerts are off.</b> Every option buy and sell is sent to your phone once you add a GitHub secret <code>NTFY_TOPIC</code> (any long random name, e.g. balaji-desk-7q2x9) at <a href="https://github.com/balakodavati123-ops/Website-Rules/settings/secrets/actions/new" target="_blank" rel="noopener">repository secrets</a>, install the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app and subscribe to the same name.';
 }
 setInterval(alDraw, 10000);
+
+/* ---------------- Caution banner: a market shock building against Indian shares, on every tab ---------------- */
+function czDraw() {
+  let bar = $('cz-bar');
+  if (!bar) { const nav = $('nav'); if (!nav) return; bar = E('div', 'cz'); bar.id = 'cz-bar'; nav.parentNode.insertBefore(bar, nav.nextSibling); }
+  const M = S.macro || {}, c = M.day === today() ? M.caution : null;
+  if (!c || !c.level) { bar.hidden = true; return; }
+  bar.hidden = false; bar.className = 'cz ' + (c.level === 'HIGH' ? 'hi' : 'wa');
+  const call = (M.call || {}).direction;
+  bar.innerHTML = `<b>${c.level === 'HIGH' ? '⚠ CAUTION' : '⚠ WATCH'}</b><span>${(c.moves || []).map((m) => m.text).join(' · ') || ''}${c.n_headlines ? ` · ${c.n_headlines} shock headline${c.n_headlines > 1 ? 's' : ''}` : ''}</span>` +
+    (c.headlines && c.headlines[0] ? `<span class="cz-h">“${c.headlines[0]}”</span>` : '') +
+    `<span class="cz-d">Desk: no call buys against it${call === 'DOWN' ? ' · live call DOWN: puts favoured' : call === 'UP' ? ' · live call still UP' : ''}</span>`;
+}
+setInterval(czDraw, 5000); setTimeout(czDraw, 1500);
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };

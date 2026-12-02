@@ -87,8 +87,8 @@ THEMES = [
     ("crude", "crude oil", r"\b(crude|oil prices?|brent|opec\+?|wti|refinery|refineries)\b"),
     ("rupee", "the rupee and the dollar", r"\b(rupee|forex|usd/inr|dollar)s?\b"),
     ("rates", "RBI, rates and inflation", r"\b(rbi|repo rate|rate hikes?|rate cuts?|yields?|bonds?|inflation|cpi|wpi|crr)\b"),
-    ("us", "the US markets and the Fed", r"\b(fed|powell|fomc|us treasury|us treasuries|us yields?|us bonds?|wall street|nasdaq|dow jones|s&p 500)\b"),
-    ("geo", "war, attacks, sanctions and tariffs", r"\b(wars?|attacks?|attacked|missiles?|houthis?|iran|israel|russia|ukraine|sanctions?|conflict|(trade|import|reciprocal|us|trump)\s+tariffs?|tariffs?\s+on)\b"),
+    ("us", "the US markets and the Fed", r"\b(fed|powell|fomc|us treasury|us treasuries|us (\d+-year )?yields?|treasury yields?|us bonds?|wall street|nasdaq|dow jones|s&p 500)\b"),
+    ("geo", "war, attacks, shipping, sanctions and tariffs", r"\b(wars?|attacks?|attacked|missiles?|drones?|houthis?|iran|israel|russia|ukraine|sanctions?|conflict|hormuz|strait|red sea|tankers?|vessels?|shipping|naval|blockade|struck mines|(trade|import|reciprocal|us|trump)\s+tariffs?|tariffs?\s+on)\b"),
     ("flows", "foreign and domestic fund flows", r"\b(fiis?|fpis?|foreign investors?|foreign funds?|diis?|outflows?|inflows?)\b"),
     ("economy", "India's economy and policy", r"\b(gdp|union budget|gst|fiscal deficit|trade deficit|current account|iip|pmi)\b"),
 ]
@@ -232,6 +232,32 @@ def news_tone(news: list, now: datetime) -> dict:
         neg, pos = neg + bad, pos + good
         hits.append(h)
     return {"headlines": len(seen), "bad": neg, "good": pos}
+
+
+SHOCK_LV = {"brent": 2.0, "wti": 2.0, "usdinr": 0.3, "dxy": 0.5, "us10y": 1.5, "vix_us": 8.0, "es": -1.0, "nq": -1.2}   # moves since NIFTY's last close that warn of a fall
+SHOCK_CATS = {"CRASH/SHOCK", "GEOPOLITICS", "ENERGY-UP", "RUPEE-WEAK", "US-RATES"}
+
+
+def caution(rows: list, news: list, now: datetime) -> dict:
+    """A market shock building against Indian shares: crude, the rupee, the dollar, US yields or US futures moving hard the wrong way since
+    NIFTY's last close, and today's shock headlines (attacks, oil spikes, a falling rupee, rising US yields). HIGH: two or more such moves,
+    or one plus two shock headlines. WATCH: one move, or three shock headlines. It warns; it does not predict how far NIFTY falls."""
+    hits = []
+    for r in rows or []:
+        th, c = SHOCK_LV.get(r.get("key")), r.get("chg_pct")
+        if th is None or c is None or r.get("stale"):
+            continue
+        if (th > 0 and c >= th) or (th < 0 and c <= th):
+            hits.append({"key": r["key"], "text": f"{r['name']} {c:+.1f}%", "effect_pts": r.get("effect_pts")})
+    heads = [n for n in _today_news(news or [], now) if n.get("category") in SHOCK_CATS]
+    n_h = len({str(n.get("headline"))[:60].lower() for n in heads})
+    level = "HIGH" if len(hits) >= 2 or (hits and n_h >= 2) else "WATCH" if hits or n_h >= 3 else None
+    if not level:
+        return {"level": None}
+    why = ", ".join(h["text"] for h in hits) or f"{n_h} shock headlines"
+    return {"level": level, "side": "DOWN", "moves": hits, "headlines": [str(n.get("headline"))[:160] for n in heads[-4:]][::-1], "n_headlines": n_h,
+            "text": f"{'CAUTION' if level == 'HIGH' else 'WATCH'}: {why}" + (f"; {n_h} shock headline{'s' if n_h != 1 else ''} today" if hits and n_h else "") +
+                    ". Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call."}
 
 
 def india_view(qs: dict, nifty_prev: float | None) -> dict:
@@ -503,7 +529,7 @@ def build(now: datetime, world: dict, daily: dict | None, india: dict | None, ne
                        "sensex_pct": round(simp, 3) if have_w else None, "sensex_pts": round(simp * sprev / 100, 1) if have_w and sprev else None,
                        "missing": missing, "session_pct": expl if sess != "open" else None,
                        "session_pts": round(expl * nprev / 100, 1) if sess != "open" and expl is not None and nprev else None},
-           "call": call, "pre_open": po, "factors": rows, "news_tone": tone, "big_moves": big, "rupee_record": rec, "india": ind, "themes": th, "reasons": reasons,
+           "call": call, "pre_open": po, "factors": rows, "news_tone": tone, "caution": caution(rows, news, now), "big_moves": big, "rupee_record": rec, "india": ind, "themes": th, "reasons": reasons,
            "model": {"r2": sd.get("r2"), "days": (model or {}).get("days"), "from": (model or {}).get("from"), "to": (model or {}).get("to")},
            "world_at": datetime.fromtimestamp((world or {}).get("at") or 0, IST).strftime("%H:%M:%S") if (world or {}).get("at") else None}
     out["alerts"] = alerts(out, state, now)
@@ -536,6 +562,10 @@ def alerts(out: dict, state: dict, now: datetime) -> list[dict]:
     if imp is not None and abs(imp) >= 0.5:
         add(f"implied:{'+' if imp > 0 else '-'}{int(abs(imp) // 0.5)}", "World markets point " + ("up" if imp > 0 else "down") + " for NIFTY",
             f"Crude, the rupee, the dollar and world markets together point to about {imp:+.2f}% ({(out['implied'].get('nifty_pts') or 0):+,.0f} points) for NIFTY.")
+    cz = out.get("caution") or {}
+    if cz.get("level"):
+        add(f"caution:{cz['level']}", f"{'CAUTION' if cz['level'] == 'HIGH' else 'WATCH'}: shock against Indian shares",
+            cz["text"] + (" Latest: " + cz["headlines"][0] if cz.get("headlines") else ""))
     c = out.get("call") or {}
     if c.get("direction") in ("UP", "DOWN") and out.get("session") == "open":
         add(f"call:{c['direction']}", f"Live call: NIFTY {c['direction'].lower()}", f"{c['headline']}. {c['basis']}. {c['measured']}")

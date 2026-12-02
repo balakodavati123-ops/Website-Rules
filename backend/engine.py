@@ -733,7 +733,8 @@ def run() -> None:
             new_ = MAC.pop_new(mac["state"])
             if wk and "07:00" <= hm <= "15:45":                          # big moves reach the phone in and around market hours only
                 for a_ in new_[:4]:
-                    N.push(a_["title"], a_["body"], 3, "globe_with_meridians")
+                    urgent_ = str(a_["title"]).startswith(("CAUTION", "WATCH", "Live call"))
+                    N.push(a_["title"], a_["body"], 5 if urgent_ else 3, "warning" if urgent_ else "globe_with_meridians")
             save("macro_state.json", mac["state"])
             c_ = out.get("call") or {}
             status["desks"]["macro"] = (f"{len((mac['world'] or {}).get('series') or {})} world prices, world markets imply {(out.get('implied') or {}).get('nifty_pts')} NIFTY points; "
@@ -1176,7 +1177,9 @@ def run() -> None:
                         if time.time() - ev_["at"] >= 20:
                             ev_["bars"], ev_["at"] = U.intraday(token, ev_["key"], 1), time.time()
                         EV.tick(xb, now, U.quotes([ev_["key"]], token).get(ev_["key"]))      # live-quote bars, used when Upstox serves no candles
+                        mlast_ = mac["last"] if (mac["last"] or {}).get("day") == today else {}
                         view_ = EV.step(xb, now, {"bars1": ev_["bars"], "ema0": ev_["ema0"], "chains": chains, "expiry": bx_, "lot": ctx["lot"], "spot": spot, "room": rm["FNO"],
+                                                  "caution": (mlast_.get("caution") or {}).get("level"), "call": (mlast_.get("call") or {}).get("direction"),
                                                   "vix": vixq, "fut": ev_["name"]}, paused)
                         all_ = xb["trades"] + [t for t in archive.values() if t["id"] not in {x["id"] for x in xb["trades"]}]
                         save("ema_vwap.json", {"updated_at": now.isoformat(timespec="seconds"), "today": view_, "paused": EV.STRATEGY in paused,

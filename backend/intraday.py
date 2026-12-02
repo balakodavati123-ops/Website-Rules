@@ -293,7 +293,7 @@ def update_news_feed(now: datetime):
             if c and key not in have:
                 have.add(key)
                 feed.append({"time": now.strftime("%d %b %H:%M"), "source": name, "category": c[0], "headline": title[:160], "event": "yes" if c[0] in nw.MACRO else "no", "hint": c[1]})
-    f.write_text(json.dumps(feed[-60:], indent=1))
+    f.write_text(json.dumps(feed[-150:], indent=1))                    # a full day of high-impact headlines
     w = DOCS / "news_wire.json"                                         # every headline, Indian and international, for the headlines analyst (Claude) and the page
     try:
         wire = json.loads(w.read_text()) if w.exists() else []
@@ -309,7 +309,7 @@ def update_news_feed(now: datetime):
                 if key and key not in seen:
                     seen.add(key)
                     wire.append({"time": now.strftime("%d %b %H:%M"), "source": name, "region": region, "headline": title[:160]})
-    w.write_text(json.dumps(wire[-200:], indent=0))
+    w.write_text(json.dumps(wire[-800:], indent=0))
 
 
 def upstox_rows(token: str) -> list[dict]:

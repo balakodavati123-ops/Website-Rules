@@ -57,15 +57,29 @@ WORLD_FEEDS = {
 # (category, regex, tone hint). First match wins; order is by importance.
 RULES = [
     ("RBI-POLICY", r"\b(repo rate|rate (hike|cut)|mpc|monetary policy|crr|slr|rbi (hikes|cuts|keeps|holds))\b", "bank/rate-sensitive stocks move first; direction depends on the surprise"),
-    ("CRASH/SHOCK", r"\b(crash(es|ed)?|plunge[sd]?|tank(s|ed)?|tumble[sd]?|circuit breaker|black swan|meltdown|sell-?off)\b", "SHORT-lean headline"),
-    ("GEOPOLITICS", r"\b(war|missile|sanction|tariff|ceasefire|attack)\b", "global risk headline; check crude, gold, rupee"),
+    ("CRASH/SHOCK", r"\b(crash(es|ed)?|plunge[sd]?|tank(s|ed)?|tumble[sd]?|circuit breaker|black swan|meltdown|sell-?off|bloodbath)\b", "SHORT-lean headline"),
+    ("PEACE", r"\b(ceasefire|truce|peace (deal|talks|agreement)|de-?escalat\w*)\b", "LONG-lean: risk easing; crude and gold usually ease"),
+    # wars, attacks and shipping: plural forms too ("attacks on vessels"), the oil choke points by name
+    ("GEOPOLITICS", r"\b(wars?|missiles?|sanctions?|tariffs?|attacks?|attacked|airstrikes?|strikes? on|drones?|explosions?|blasts?|naval|blockade|struck (naval )?mines|"
+                    r"tankers?|vessels?|shipping (lanes?|routes?)|strait of hormuz|hormuz|red sea|bab[- ]el[- ]mandeb|houthis?|iran|israel|hezbollah|gaza|invasion|troops)\b",
+     "SHORT-lean: global risk headline; crude, gold and the dollar usually rise and Indian shares fall"),
+    ("ENERGY-UP", r"\b(crude|brent|wti|oil( prices?)?)\b[^.]{0,40}\b(jump(s|ed)?|surge[sd]?|soar(s|ed)?|spike[sd]?|rise[sn]?|rose|rall(y|ies|ied)|climb(s|ed)?|gain(s|ed)?|hits? \$?\d+|highest|extends? gains)\b",
+     "SHORT-lean: dearer oil hurts India (import bill, rupee, inflation); oil marketers and paint, tyre, airline stocks fall"),
+    ("ENERGY-DOWN", r"\b(crude|brent|wti|oil( prices?)?)\b[^.]{0,40}\b(fall(s|en)?|fell|drop(s|ped)?|slump(s|ed)?|slide[sd]?|plunge[sd]?|ease[sd]?|decline[sd]?|lowest)\b", "LONG-lean: cheaper oil helps India"),
+    ("RUPEE-WEAK", r"\brupee\b[^.]{0,40}\b(fall(s|en)?|fell|slip(s|ped)?|weaken(s|ed)?|depreciat\w*|record low|all-time low|lifetime low|tumble[sd]?|plunge[sd]?|slump(s|ed)?)\b",
+     "SHORT-lean: a weaker rupee pushes foreign money out"),
+    ("RUPEE-STRONG", r"\brupee\b[^.]{0,40}\b(rise[sn]?|rose|gain(s|ed)?|strengthen(s|ed)?|appreciat\w*|jump(s|ed)?|recover(s|ed)?)\b", "LONG-lean"),
+    ("US-RATES", r"\b((us|u\.s\.|treasury|bond)( \d+-year)?( treasury)? yields?\b[^.]{0,30}\b(rise[sn]?|rose|jump(s|ed)?|surge[sd]?|climb(s|ed)?|spike[sd]?|highs?|soar(s|ed)?)|"
+                 r"fed\b[^.]{0,30}\b(hike[sd]?|hawkish|higher for longer|rate rise)|hawkish fed|rate hike fears?)\b",
+     "SHORT-lean: higher US yields pull money from emerging markets and hit IT stocks first"),
     ("LEADER-EXIT", r"\b(resign(s|ed|ation)?|steps? down|quits?|ousted|removed as (ceo|md|chairman))\b", "SHORT-lean headline"),
     ("LEGAL/REGULATORY", r"\b(sebi (order|bans?|probe|notice)|raid|ed (searches|raids)|fraud|default|insolvency|arrest|allegation|probe|investigation)\b", "SHORT-lean headline"),
     ("EARNINGS", r"\b(q[1-4] (results|profit|net profit)|net profit (rises|jumps|falls|declines)|profit (jumps|surges|slumps|plunges)|results)\b", "read the numbers: tone only"),
     ("DEAL/ORDER", r"\b(order win|bags? order|wins? contract|acquires?|acquisition|merger|stake sale|buyback|bonus issue)\b", "LONG-lean headline"),
     ("APPROVAL", r"\b(usfda|approval|nod|licen[cs]e granted)\b", "LONG-lean headline"),
 ]
-MACRO = {"RBI-POLICY", "CRASH/SHOCK", "GEOPOLITICS"}
+MACRO = {"RBI-POLICY", "CRASH/SHOCK", "GEOPOLITICS", "PEACE", "ENERGY-UP", "ENERGY-DOWN", "RUPEE-WEAK", "RUPEE-STRONG", "US-RATES"}
+SHOCK = {"CRASH/SHOCK", "GEOPOLITICS", "ENERGY-UP", "RUPEE-WEAK", "US-RATES"}      # headlines that warn of a fall in Indian shares
 STATE, FEED = Path("/tmp/news_state.json"), ROOT / "dashboard" / "data" / "news_feed.json"
 NSE_LABELS = {"RESULTS", "ORDER/CONTRACT", "ACQUISITION/STAKE", "MANAGEMENT CHANGE", "LEGAL/REGULATORY", "APPROVAL", "BONUS/SPLIT/BUYBACK"}
 

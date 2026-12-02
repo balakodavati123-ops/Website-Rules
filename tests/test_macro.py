@@ -136,3 +136,17 @@ def test_fno_view_headline_is_the_live_call():
     assert "Live call, all factors" in text and "tilts toward a rise" in text
     assert not any(w.lower() in text.lower() for w in ("straddle", "delta", "theta", "sigma", "ATM"))
     assert any(f["label"] == "Live call: down" for f in v["chart"]["forecast"])
+
+
+def test_caution_trips_on_crude_and_rupee_with_shock_headlines():
+    from datetime import datetime, timedelta, timezone
+    import macro as MAC
+    now = datetime(2026, 12, 2, 11, 30, tzinfo=timezone(timedelta(hours=5, minutes=30)))
+    rows = [{"key": "brent", "name": "Brent crude", "chg_pct": 4.0, "effect_pts": 14}, {"key": "usdinr", "name": "Dollar in rupees", "chg_pct": 0.35, "effect_pts": -20},
+            {"key": "es", "name": "S&P 500 futures", "chg_pct": 0.3}]
+    news = [{"time": "02 Dec 09:33", "headline": "Crude oil futures extend gains on reports of more attacks on vessels in Strait of Hormuz", "category": "GEOPOLITICS"},
+            {"time": "02 Dec 10:10", "headline": "Rupee falls 38 paise to 92.80", "category": "RUPEE-WEAK"}]
+    c = MAC.caution(rows, news, now)
+    assert c["level"] == "HIGH" and c["side"] == "DOWN" and "Brent crude +4.0%" in c["text"] and c["n_headlines"] == 2
+    assert MAC.caution([{"key": "brent", "name": "Brent crude", "chg_pct": 0.5}], [], now) == {"level": None}
+    assert MAC.caution([{"key": "brent", "name": "Brent crude", "chg_pct": 2.5}], [], now)["level"] == "WATCH"

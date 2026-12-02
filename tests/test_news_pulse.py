@@ -40,3 +40,17 @@ def test_scan_hands_fresh_signals_to_the_hunters_and_tracks_them():
     NP.track(st, {"INFY": 101.0, "WIPRO": 49.0}, traded={"INFY"}, skipped={}, checks={"WIPRO": {"verdict": "doubt", "why": "old news"}})
     by = {s["symbol"]: s for s in st["signals"]}
     assert by["INFY"]["move_pct"] == 1.0 and by["INFY"]["status"] == "traded" and by["WIPRO"]["status"].startswith("skipped")
+
+
+def test_shock_headlines_are_classified():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dashboard"))
+    import news_watch as nw
+    got = {h: (nw.classify(h) or ("-",))[0] for h in (
+        "Crude oil price gains on fresh attacks on vessels in Strait of Hormuz", "Three oil tankers struck mines while attempting to leave the strait",
+        "Oil rises nearly 5% as demand rebounds, Middle East supply disrupted", "Rupee falls 38 paise to 92.80 against US dollar",
+        "US 10-year yield climbs to 5.1%, IT stocks drag Nifty", "Iran and US agree to ceasefire talks", "Coal India mines output rises 5%")}
+    assert list(got.values()) == ["GEOPOLITICS", "GEOPOLITICS", "ENERGY-UP", "RUPEE-WEAK", "US-RATES", "PEACE", "-"]
+    assert all(nw.classify(h)[0] in nw.MACRO for h, c in got.items() if c != "-")
+    assert "SHORT" in nw.classify("Fresh attacks on vessels in Strait of Hormuz")[1]

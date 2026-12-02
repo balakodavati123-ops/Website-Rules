@@ -141,7 +141,8 @@ def _leg_px(rows: list[dict], strike: float, kind: str) -> tuple[float, float]:
 
 
 def step(book: dict, now: datetime, ctx: dict, paused: set) -> dict:
-    """ctx: {bars1: [[HH:MM, o, h, l, c, v]] today's 1-minute futures candles, ema0, chains: {expiry: rows}, expiry, lot, spot, room, vix, fut}.
+    """ctx: {bars1: [[HH:MM, o, h, l, c, v]] today's 1-minute futures candles, ema0, chains: {expiry: rows}, expiry, lot, spot, room, vix, fut,
+    caution: "HIGH"/"WATCH"/None (macro.caution), call: the live call's direction}. During a HIGH caution, call buys are skipped unless the live call is up.
     Manages the open EMA trade, then takes a new signal. Returns the view saved to ema_vwap.json."""
     R, st = RULES, _state(book, now)
     hhmm = now.strftime("%H:%M")
@@ -210,6 +211,10 @@ def step(book: dict, now: datetime, ctx: dict, paused: set) -> dict:
             continue
         if _mins(hhmm) - _mins(s["end"]) > 3:
             continue                                                  # a signal older than one candle is stale (the engine was restarting)
+        if ctx.get("caution") == "HIGH" and s["up"] and ctx.get("call") != "UP":
+            view["skipped"] = f"{s['end']}: call signal skipped: a market shock is building against Indian shares (CAUTION) and the live call is not up"
+            st.setdefault("caution_skips", []).append({"end": s["end"], "dir": "up", "spot": ctx.get("spot")})
+            continue                                                  # no calls into a shock (the skip is logged so its effect can be measured)
         rows_, spot = (ctx.get("chains") or {}).get(ctx.get("expiry")), ctx.get("spot")
         if not rows_ or not spot:
             continue

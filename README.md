@@ -314,6 +314,34 @@ Before 27 Nov 2026 the F&O call was only the morning's move from the open, decid
   - The live call turns Up or Down.
 - **The desk's 10:00 trade is unchanged.** It still follows its own tested rule. The dashboard shows its tilt next to the live call. Changing what the desk trades on would need its own backtest and your approval.
 
+### Caution mode: a shock building against Indian shares (added after 2 Dec 2026)
+
+On 2 Dec NIFTY fell 223 points (about 350 at the low) on tanker attacks in the Strait of Hormuz, Brent +5%, a weaker rupee and higher US yields.
+- **What the desk saw:** the price watch caught it. Brent and WTI were up overnight, the 09:15 live call said **NIFTY down**, and alerts fired for crude (+4%, then +7%) and the rupee.
+- **What it missed:**
+  - **The headlines.** The headline filter matched "attack" but not "attacks", and had no rule for Hormuz, tankers, vessels, crude spikes, the rupee or US yields, so the story never reached the news themes.
+  - **The trades.** The EMA9/VWAP book is purely technical: it bought calls twice in the afternoon of a falling day.
+  - **You.** Phone alerts are off until `NTFY_TOPIC` is set (section 2).
+
+**What changed:**
+- **Headline rules:**
+  - attacks (plural), Hormuz, tankers, vessels, shipping, mines, the Red Sea and the main actors;
+  - crude up or down, the rupee weak or strong, US yields and the Fed;
+  - ceasefire and de-escalation.
+
+  The shock categories count as bad news for Indian shares. A full day of headlines is kept (150 high-impact, 800 raw).
+- **Caution mode** (`macro.caution`) is computed every minute from moves since NIFTY's last close and today's shock headlines:
+  - **HIGH:** two of these moves, or one plus two shock headlines;
+  - **WATCH:** one move, or three shock headlines;
+  - **the moves:** Brent or WTI +2%, the rupee −0.3%, the dollar index +0.5%, the US 10-year yield +1.5%, US VIX +8%, S&P −1% or Nasdaq futures −1.2%.
+
+  On 2 Dec it would have been HIGH from about 09:32.
+- **When it trips:**
+  - a red banner appears on every tab, and a caution card leads "Your next move";
+  - an urgent phone alert goes out;
+  - **the EMA9/VWAP book stops buying calls unless the live call is up**, and logs each skipped signal so its effect can be measured. On 2 Dec that would have skipped both losing call buys (−₹1,319).
+- **Not changed:** a shock does not by itself make the desk buy puts. The live call (right about 55 times in 100) and the books' own rules still decide.
+
 ## 4c. Big days: scheduled events that move NIFTY and Sensex
 
 The desk follows a calendar of big scheduled days (`docs/models/events.json`). Each entry quotes published forecasts with their source, never the desk's own guess.

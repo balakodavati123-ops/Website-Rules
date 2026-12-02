@@ -140,3 +140,18 @@ def test_mid_session_start_anchors_vwap_on_the_session_and_warms_up_the_ema():
     tr = [t for t in book["trades"] if t["strategy"] == EV.STRATEGY]
     assert all(t["opened"][:5] >= "11:36" for t in tr)                             # nothing before 12 candles of warm-up
     assert any("warming up" in c["why"] for c in view["crosses"]) or not [c for c in view["crosses"] if c["end"] < "11:36"]
+
+
+def test_no_call_buys_into_a_market_shock_unless_the_live_call_is_up():
+    prev, today = _day(lambda i: 25000 + (i % 30) - 15), _day(_vee)
+    ema0 = EV.indicators(EV.three_minute(prev), None)[-1][6]
+    for call, want in ((None, ["PE"]), ("UP", ["CE", "CE", "PE"])):
+        book, room = D.new_book(), [100000.0]
+        for i in range(6, 375):
+            now = datetime(2026, 11, 24, 9, 15, 20, tzinfo=IST) + timedelta(minutes=i)
+            hh = now.strftime("%H:%M")
+            bars1 = [[t, *v] for t, v in sorted(today.items()) if t < hh]
+            spot = today[bars1[-1][0]][3]
+            EV.step(book, now, {"bars1": bars1, "ema0": ema0, "chains": {"2026-11-24": _chain(spot)}, "expiry": "2026-11-24", "lot": 65, "spot": spot, "room": room,
+                                "fut": "NIFTY FUT", "caution": "HIGH", "call": call}, set())
+        assert [t["legs"][0]["kind"] for t in book["trades"] if t["strategy"] == EV.STRATEGY] == want
