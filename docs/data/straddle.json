@@ -1,18 +1,18 @@
 {
- "updated_at": "2026-12-02T12:30:48+05:30",
+ "updated_at": "2026-12-02T15:30:55+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,660",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,750",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1659.5,
-   "win_rate": 20.0,
+   "avg_rs": -1750.2,
+   "win_rate": 17.5,
    "dates": [
-    "2026-10-14",
     "2024-11-29",
-    "2024-10-04",
+    "2026-10-14",
     "2024-11-08",
+    "2024-10-04",
     "2022-04-22"
    ]
   },
@@ -21,11 +21,11 @@
    "vix_pct": 69.0,
    "rv_iv": 1.36,
    "gap": -0.36,
-   "vix_chg": 3.11,
+   "vix_chg": 2.09,
    "dte": 6,
    "prev_close": 25893.25
   },
-  "strike": 25550,
+  "strike": 25650,
   "expiry": "2026-12-08",
   "entry": "10:00",
   "target": 0.4,
@@ -52,39 +52,37 @@
    "win_rate": 15.9,
    "pf": 0.22
   },
-  "at": "12:30",
+  "at": "15:30",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.93%)",
+  "basis": "the morning's move from the open (-0.51%)",
   "confidence": "High",
-  "news_support": 0,
+  "news_support": 1,
   "news_against": 0,
   "reasons": [
-   "India VIX is up 3.1% since yesterday's close (15.77 to 16.26): the market is pricing bigger moves",
    "the first 45 minutes covered 1.07% (high to low): the market is moving",
-   "NIFTY is -0.93% from its open by 10:00",
-   "market-wide news today: AI stock selloff drives investors to China, India, and overlooked Asian sectors; Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+   "NIFTY is -0.51% from its open by 10:00",
+   "market-wide news today: Inflation pressures see some call for 50 bps rate hike by Indian central bank - Reuters; Gold Price Crash Puts Loans Under Scanner: Could Your Lender Ask You To Repay More Or Pled"
   ],
   "go_signals": [
-   "India VIX is up 3.1% since yesterday's close (15.77 to 16.26): the market is pricing bigger moves",
    "the first 45 minutes covered 1.07% (high to low): the market is moving",
-   "NIFTY is -0.93% from its open by 10:00",
-   "market-wide news today: AI stock selloff drives investors to China, India, and overlooked Asian sectors; Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+   "NIFTY is -0.51% from its open by 10:00",
+   "market-wide news today: Inflation pressures see some call for 50 bps rate hike by Indian central bank - Reuters; Gold Price Crash Puts Loans Under Scanner: Could Your Lender Ask You To Repay More Or Pled"
   ],
   "skip_signals": [],
   "news": {
    "strong": 0,
    "net": 0,
    "macro": [
-    "AI stock selloff drives investors to China, India, and overlooked Asian sectors",
-    "Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff",
-    "Stronger rupee aids govt bonds amid fears of larger RBI rate hike"
+    "Inflation pressures see some call for 50 bps rate hike by Indian central bank - Reuters",
+    "Gold Price Crash Puts Loans Under Scanner: Could Your Lender Ask You To Repay More Or Pled",
+    "Sensex today | Stock Market Live: Sensex plunges over 1,100 points; Nifty slips to 25,605 "
    ],
-   "mood": "mixed",
+   "mood": "bearish",
    "fc": 0.11
   }
  },
@@ -213,9 +211,9 @@
   }
  },
  "live": {
-  "n": 8,
+  "n": 9,
   "wins": 5,
-  "total_rs": 14102,
+  "total_rs": 12212,
   "trades": [
    {
     "id": "F261119-37",
@@ -279,6 +277,14 @@
     "label": "NIFTY long straddle \u00b7 12-08",
     "status": "LOSS",
     "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
     "why": "time"
    }
   ]

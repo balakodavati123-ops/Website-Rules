@@ -88,29 +88,29 @@
    "team": "intraday",
    "desk": "FNO",
    "stage": "BUILT",
-   "closed": 8,
-   "open": 1,
-   "net_rs": 14102.0,
-   "win_rate": 62.5,
+   "closed": 9,
+   "open": 0,
+   "net_rs": 12211.75,
+   "win_rate": 55.6,
    "since": "2026-11-19",
    "passed": 4,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "8 closed",
+     "value": "9 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": true,
-     "value": "\u20b914,102",
+     "value": "\u20b912,212",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": true,
-     "value": "\u20b913,462",
+     "value": "\u20b911,492",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
@@ -128,7 +128,7 @@
     {
      "name": "Profitable on most days",
      "ok": true,
-     "value": "5 of 8 days",
+     "value": "5 of 9 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1585,35 +1585,35 @@
    "team": "intraday",
    "desk": "FNO",
    "stage": "TESTED",
-   "closed": 11,
+   "closed": 13,
    "open": 0,
-   "net_rs": -3830.35,
-   "win_rate": 36.4,
+   "net_rs": -5149.47,
+   "win_rate": 30.8,
    "since": "2026-11-25",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "11 closed",
+     "value": "13 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-3,830",
+     "value": "\u20b9-5,149",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-4,710",
+     "value": "\u20b9-6,189",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-183 on the latest 4",
+     "value": "\u20b9-805 on the latest 4",
      "need": "the most recent 30% of trades still profitable"
     },
     {
@@ -1625,7 +1625,7 @@
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "2 of 6 days",
+     "value": "1 of 6 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1636,8 +1636,8 @@
     }
    ],
    "lessons": [
-    "9 of 11 trades ended at the EMA9 breach.",
-    "Average win \u20b9981 against average loss \u20b91,108."
+    "11 of 13 trades ended at the EMA9 breach.",
+    "Average win \u20b9981 against average loss \u20b91,008."
    ]
   },
   {
@@ -1717,15 +1717,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-01",
-  "time": "01 Dec 16:21",
-  "text": "What worked\nThe single winner was the NIFTY 26,000 PE EMA9/VWAP trade, which made Rs 869.73 after a 10:42 EMA9 breach, matching the market's fall.\n\nWhat did not\nCompany P&L was Rs -3,672.54. The Intraday desk lost Rs 3,209.21 on 4 trades with 1 win; the long straddle lost Rs 2,189.25 and the 26,000 CE lost Rs 1,566.90 on an EMA9 breach. The Scalping desk lost Rs 463.33 on 4 trades with 0 wins; the COO notes it hit targets 4 times against 19.4 expected by chance, so no edge so far. Four scalping orders were refused because target was under 1.2 times risk.\n\nWhat I am changing tomorrow\nI will doubt news signals that show no price move, and I will not treat one day of paper results as proof of an edge. I would ask Dev (Quant) to finish reviewing stop and size rules before more scalps.\n\nWatch tomorrow\nRBI policy outcome, Nifty after a 0.98% fall, and whether Gift Nifty's gap-down holds.",
+  "day": "2026-12-02",
+  "time": "02 Dec 16:21",
+  "text": "What worked\nThe NIFTY 25,650 PE EMA9/VWAP trade made Rs 837.34 after a 10:27 EMA9 breach, in line with the fall.\n\nWhat did not\nCompany P&L was Rs -2,684.08. The Intraday desk lost Rs 2,372.03 on 4 trades with 1 win: the long straddle lost Rs 1,890.25 and two NIFTY 25,650 CE trades lost Rs 729.67 and Rs 589.45 on EMA9 breaches. The Scalping desk lost Rs 312.05 on 3 trades with 0 wins; the COO notes 4 target hits against 20.7 expected by chance, so no edge so far. The Nifty forecast was right on direction only 20% of 10 days.\n\nWhat I am changing tomorrow\nI will keep doubting news signals without price confirmation. Aryan (Quant) should review the forecast weights, and Dev (Quant) the scalping stop and size rules.\n\nWatch tomorrow\nThe RBI decision, Nifty after a 0.86% fall, crude oil, and the data errors (HTTP 429) at the fno_view and indices desks.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "02 Dec 12:21",
+  "last": "02 Dec 16:21",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
