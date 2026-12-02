@@ -21,6 +21,7 @@ Your main index is **NIFTY**. The desk is your brain; you are its hands: it read
 | **Desk TV** (front page) | The company's P&L today with its line through the day and a tile per desk. The **NIFTY heartbeat**: 100 possible paths for NIFTY from now to 15:30 (or the next session), redrawn many times a second. How it works is described under the table. **Attention**: world moves, alerts and headlines that can move Indian markets. **Big days ahead** (section 4c). **COO desk**: decisions waiting for you, with Approve / Reject. A breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor. |
 | **Overview** | **INDmoney · your account**: F&O buying power, today's P/L (booked and open), positions and charges, read from INDmoney every minute (setup in section 2). **Your next move**: the call or put the desk is in today, or the live lean. Each card shows the price, **how many lots your buying power allows** (at most 2), the EPM target and stop, and the desk's paper record for that strategy. It shows **WAIT** when there is no edge. **Open positions · INDmoney**: your real positions with Upstox prices and each one's EPM target and stop. **NIFTY right now · all factors**. **Orders today · INDmoney**. |
 | **NIFTY Today** | **Big money**: what FIIs did with NIFTY futures each day (30 sessions), today's lean, what our test found, and NIFTY in every December since 2015. **The golden words**: one big CALLS ▲ / PUTS ▼ / WAIT, then the expected range, the resistance and support from option open interest, the put-call ratio, the option to buy with its EPM target and stop, what world markets point to, India VIX, and any big day. The NIFTY chart with those levels drawn on it, the factors, the desk's 10:00 view, open trades and the trade history. |
+| **NIFTY 50** | **The 50 stocks inside the index.**<ul><li>**Heatmap:** boxes sized by weight and grouped by sector, green and up-arrow when a stock rises, red when it falls, with the % move and the NIFTY points it added or took away. A dot marks stocks with a headline today; tap a box for its headlines, drivers and day range.</li><li>**Summary:** how many of the 50 are up or down, and whether NIFTY's move is broad or carried by a few heavyweights (a narrow move is easier to reverse).</li><li>**Sectors:** the points each sector added or took away.</li><li>**Today's drivers:** crude, the rupee, US yields and rate fears, each mapped to the stocks it usually hits, with how those stocks are actually doing.</li><li>**Volume:** the NIFTY future's volume against what is usual for that time of day.</li></ul>Refreshed every minute. |
 | **Option chain** | The live NIFTY option chain (21 strikes, order book, open contracts) with **EPM** for the rest of today, one session or to expiry (section 4). |
 | **World** | A ring chart of how many NIFTY points each world market adds or takes away right now. Lists of what is **good** and **bad for Indian shares**. Caution chips for big moves, stale feeds and events within hours. A card per market (currency, energy, US, Asia, Europe, metals) with a 12-hour sparkline against NIFTY's last close. |
 | **Backtest** | **Autonomous lab**: the lab's best multi-day strategies replayed on the last 45 sessions of NIFTY, one every 12 seconds. The chart explains itself: the strategy's rule in plain words at the top, its own indicator lines, every trade labelled BUY / SELL at the entry and OUT ±points ✓/✗ at the exit, the stop with its level, dates along the bottom, and the score (last 45 sessions and since 2022) on the chart. Below it are the research results, the approval queue, the backtester and the 1-minute database. |
@@ -341,6 +342,40 @@ On 2 Dec NIFTY fell 223 points (about 350 at the low) on tanker attacks in the S
   - an urgent phone alert goes out;
   - **the EMA9/VWAP book stops buying calls unless the live call is up**, and logs each skipped signal so its effect can be measured. On 2 Dec that would have skipped both losing call buys (−₹1,319).
 - **Not changed:** a shock does not by itself make the desk buy puts. The live call (right about 55 times in 100) and the books' own rules still decide.
+
+### Inside NIFTY: the 50 stocks, and what volume says (added 2 Dec 2026)
+
+**How the index is read from inside** (`backend/nifty50.py` → `docs/data/nifty50.json`, every minute):
+- **The calculation:** each stock's move × its weight gives its NIFTY points.
+- **Weights:**
+  - NSE's factsheet (30 Nov 2026) gives the top ten and the sector totals exactly;
+  - the other forty are estimated inside their sector's total and marked approximate on the page;
+  - weights drift with prices, as in the real index.
+- **Check on 2 Dec:** the 50 stocks added up to −215 points against NIFTY's −223.
+  - 38 of the 50 fell.
+  - IT took away 51 points, banks 48, oil and gas 32 and telecom 32.
+- **Drivers mapped to stocks:**
+  - **crude:** airlines, paints, autos, cement and FMCG fall; ONGC and Coal India gain;
+  - **a weaker rupee:** IT and pharma gain, importers and the big banks fall;
+  - **US yields:** IT and the big banks fall;
+  - **rate fears:** banks, lenders and autos fall.
+
+  These are the usual effects, shown next to what the stocks actually did.
+
+**Volume** (`quant/run_volume.py`: the near-month NIFTY future, 496 sessions, Sep 2024 to Nov 2026):
+- **Why the future:** the index has no volume. The future's volume now shows under the NIFTY Today chart, under the Desk TV heartbeat and on the NIFTY 50 tab.
+- **"Thin" and "heavy" are relative:** they compare the last 15 minutes with what is usual for that time of day (`docs/models/volume_profile.json`).
+- **The test:** does a 15-minute push of 0.25% or more continue over the next hour?
+
+| Volume behind the push | Pushes | Carried on |
+|---|---|---|
+| Thin (under 0.8× usual) | 33 | 67% |
+| Normal | 114 | 49% |
+| Heavy (over 1.3× usual) | 313 | 46% |
+
+- **The textbook rule did not hold on NIFTY:** big pushes nearly always come with heavy volume, and heavy volume did not make them more likely to continue. "Rising on thin volume, so temporary" did not hold either, though the thin sample is small.
+- **On the desk's EMA9/VWAP option trades:** profit factor 0.90 on heavy volume vs 0.85 on thin, too small a difference to act on.
+- **So volume is shown as context and is not a trade filter.** The lab will re-test it as data grows.
 
 ## 4c. Big days: scheduled events that move NIFTY and Sensex
 

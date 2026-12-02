@@ -41,6 +41,21 @@ const css = `
 .bm-h{margin:14px 0 6px;font-size:12px;letter-spacing:.4px;color:var(--mut);font-weight:600}.bm-svg{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.bm-ax{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);margin-top:4px}.bm-l{margin:0;padding-left:18px;font-size:13px;line-height:1.55}.bm-l li{margin:4px 0}
 .bm-dec{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;text-align:center;font-size:10.5px}.bm-dec div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:96px}.bm-dec i{display:block;width:70%;border-radius:3px 3px 0 0}.bm-dec b{font-family:var(--mono);font-size:10px;margin-top:2px}.bm-dec span{color:var(--mut)}.bm-dec em{font-style:normal;font-size:9.5px}
 .cz{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4}.cz b{font:800 14px var(--mono);letter-spacing:1px}.cz.hi{background:linear-gradient(90deg,#5c1020,#2a0b14);border:1px solid #ff5f75;color:#ffd5dc;animation:czp 1.6s ease-in-out infinite}.cz.wa{background:linear-gradient(90deg,#4a3a10,#1f1a0b);border:1px solid #c9a227;color:#ffe7a3}.cz-h{font-style:italic;opacity:.9}.cz-d{margin-left:auto;font-weight:600}@keyframes czp{0%,100%{box-shadow:0 0 0 rgba(255,95,117,0)}50%{box-shadow:0 0 22px rgba(255,95,117,.45)}}@media(max-width:600px){.cz-d{margin-left:0}}
+.n50-sum{display:grid;gap:8px;margin-bottom:10px}.n50-mood{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.n50-mood b{font:800 20px var(--mono)}.n50-mood.up b{color:#5ff0b9}.n50-mood.down b{color:#ff8fa3}.n50-mood.side b{color:#9cc2ff}.n50-mood span{color:var(--mut);font-size:13px}
+.n50-br{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#12223f}.n50-br i{display:block;height:100%}.n50-br .u{background:#2de3a5}.n50-br .f{background:#4a5878}.n50-br .d{background:#ff5f75}
+.n50-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.n50-k div{background:var(--panel2);border-radius:8px;padding:6px 9px}.n50-k small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.n50-k b{font:700 14px var(--mono)}.n50-k span{font-size:11px;color:var(--mut);margin-left:6px}@media(max-width:700px){.n50-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.n50-warn{font-size:12.5px;color:#ffd27a;background:#1f1a0b;border:1px solid #6b561c;border-radius:8px;padding:6px 10px}
+.n50-map{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#050c19;border:1px solid #1d2f52}.hb2{position:absolute;margin:1px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);transition:background .6s,box-shadow .3s;line-height:1.15;text-align:center}
+.hb2 b{font:700 12px var(--mono)}.hb2 span{font:600 11.5px var(--mono)}.hb2 em{font-style:normal;font-size:10.5px;opacity:.85}.hb2 .nw{position:absolute;top:3px;right:5px;font-size:8px;color:#ffd27a;font-style:normal}.hb2.sel{box-shadow:inset 0 0 0 2px #fff}.hb2.fu{animation:fu 1.2s}.hb2.fd{animation:fd 1.2s}
+@keyframes fu{0%{box-shadow:inset 0 0 0 3px #7dffcf}100%{box-shadow:inset 0 0 0 0 transparent}}@keyframes fd{0%{box-shadow:inset 0 0 0 3px #ff9fb0}100%{box-shadow:inset 0 0 0 0 transparent}}
+.hsec{position:absolute;pointer-events:none;border:1px solid #050c19}.hsec span{position:absolute;left:4px;top:1px;font-size:10.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+.n50-leg{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--mut);margin:6px 0}.n50-leg i{display:inline-block;width:140px;height:8px;border-radius:4px;background:linear-gradient(90deg,#f43f5e,#2a3550,#10b981)}
+.n50-det{margin-top:8px;padding:10px;border-radius:10px;background:var(--panel2)}.d-h{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:13px}.d-h b{font-size:15px}.d-r{display:flex;gap:8px;align-items:center;font:11px var(--mono);color:var(--mut);margin:8px 0}.d-r div{flex:1;height:6px;background:linear-gradient(90deg,#ff5f75,#2de3a5);border-radius:3px;position:relative}.d-r i{position:absolute;top:-4px;width:3px;height:14px;background:#fff;border-radius:2px}
+.d-d{display:flex;gap:6px;flex-wrap:wrap}.d-d span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#0b1730;border:1px solid #24385a}.d-n{margin:8px 0 0;padding-left:16px;font-size:12.5px;line-height:1.5}
+.n50-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:860px){.n50-row{grid-template-columns:minmax(0,1fr)}}
+.sr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}.sr small{color:var(--mut)}.sr .bar{height:10px;background:#12223f;border-radius:6px;position:relative;overflow:hidden}.sr .bar i{position:absolute;top:0;bottom:0;border-radius:6px}.sr b{font-family:var(--mono);text-align:right}
+.drv{border:1px solid #1d2f52;border-radius:10px;padding:9px 10px;margin:6px 0;background:rgba(13,26,51,.6)}.drv-h{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:13px}.drv p{margin:4px 0;font-size:12px;color:#cbd6ea}.drv-s{display:flex;gap:5px;flex-wrap:wrap}.drv-s span{font:600 10.5px var(--mono);padding:1px 6px;border-radius:4px;background:#0b1730}
+.n50-vs{width:100%;height:150px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.n50-vt{font-size:12.5px;margin:6px 0 0;color:#cbd6ea}
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
@@ -227,6 +242,8 @@ function hbFrame(ts) {
     g.strokeStyle = fl ? `rgba(255,190,80,${0.05 + fl * 0.25})` : up ? 'rgba(45,227,165,.07)' : 'rgba(255,95,117,.07)'; g.lineWidth = 0.8;
     g.beginPath(); g.moveTo(xf(0), y(p[0])); for (let k = 1; k <= m.K; k++) g.lineTo(xf(k), y(p[k])); g.stroke();
   }
+  const pmv = N50 && N50.day === today() && N50.volume && N50.volume.per_min;        // futures volume under today's line
+  if (pmv) { const ks = Object.keys(pmv), vm = Math.max(...ks.map((k) => pmv[k])), base = H - 24; ks.forEach((k) => { const t = +k.slice(0, 2) * 60 + +k.slice(3), x = xh(t + 1), hgt = pmv[k] / vm * 26; g.fillStyle = 'rgba(156,194,255,.28)'; g.fillRect(x, base - hgt, Math.max(1, (xNow - 8) / Math.max(60, t1 - t0) * 0.8), hgt); }); }
   /* today's line: green above the open, red below, glowing */
   const day = P.map((x) => [xh(x[0]), y(x[1])]).concat([[xNow, y(m.s0)]]);
   g.save(); g.beginPath(); g.rect(0, 0, W, y(op)); g.clip(); glowLine(g, day, '#2de3a5', 2.2, 10); g.restore();
@@ -261,7 +278,7 @@ function hbNews() {
 function hbStart() {
   if (!$('hb-cv')) return;
   if (!$('hb-leg').childElementCount) {
-    $('hb-leg').replaceChildren(...[['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the desk\'s predicted path (the pulse runs along it)'], ['rgba(255,207,90,.4)', '1 and 2 standard deviations'], ['rgba(140,160,190,.6)', 'faint: 100 possible paths'], ['#ffcf5a', 'NEWS: a headline or alert landed']].map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
+    $('hb-leg').replaceChildren(...[['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the desk\'s predicted path (the pulse runs along it)'], ['rgba(255,207,90,.4)', '1 and 2 standard deviations'], ['rgba(140,160,190,.6)', 'faint: 100 possible paths'], ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']].map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
   }
   if (!HB.t0) HB.t0 = performance.now();
   if (!HB.raf) HB.raf = requestAnimationFrame(hbFrame);
@@ -292,6 +309,7 @@ function gwDraw() {
   const I = M.implied || {}; if (I.nifty_pts != null && M.day === today()) lines.push(`World markets point to <b>${I.nifty_pts > 0 ? '+' : ''}${fnum(I.nifty_pts)}</b> NIFTY points since the last close; ${Math.abs(I.nifty_pts) < 20 ? 'a small push either way' : I.nifty_pts > 0 ? 'a tailwind for calls' : 'a headwind for calls'}.`);
   const vx = (S.prices && S.prices.indices || {})['India VIX']; if (vx && vx.last) lines.push(`India VIX <b>${fnum(vx.last, 2)}</b> (${pc(vx.chg_pct || 0)}): ${(vx.chg_pct || 0) > 3 ? 'traders expect bigger moves; take profits quickly' : (vx.chg_pct || 0) < -3 ? 'options are getting cheaper; time decay hurts buyers more' : 'calm: buyers need a real move to win'}.`);
   const ev = (M.events || []).filter((e) => e.status === 'today' || e.status === 'just out')[0]; if (ev) lines.push(`Big day: <b>${ev.title}</b> (${ev.when_text}). ${ev.playbook || ''}`);
+  if (N50 && N50.day === today() && N50.summary) { const s5 = N50.summary, sc = N50.sectors.slice().sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts)).slice(0, 2); lines.push(`Inside NIFTY: <b>${s5.up}</b> of 50 stocks up, <b>${s5.down}</b> down (${s5.mood.toLowerCase()}); ${sc.map((x) => `${x.sector} <b>${x.pts >= 0 ? '+' : ''}${fnum(x.pts)}</b> pts`).join(', ')}.${s5.narrow ? ' ' + s5.narrow : ''}`); }
   const FW = (S.sm || {}).flow; if (FW && FW.day) lines.push(`Big money: FIIs ${FW.chg < 0 ? 'added' : 'cut'} <b>${fnum(Math.abs(FW.chg))}</b> net ${FW.chg < 0 ? 'short' : 'long'} NIFTY-futures contracts (${FW.day}); they are <b>${FW.long_pct}%</b> long. Context only: on its own this called the next day right 49.8% of the time.`);
   lines.push('Never buy options that expire today. Exit when NIFTY turns 0.25% back from its best since your entry: our tests beat both waiting for a big target and jumping out on every wiggle.');
   $('gw-list').innerHTML = lines.map((x) => `<li>${x}</li>`).join('');
@@ -299,14 +317,16 @@ function gwDraw() {
 }
 const _drawFC = typeof drawFC === 'function' ? drawFC : null;
 window.drawFC = drawFC = function () {
-  if (!window.LiveCharts || !S.lc) return; const c = (S.lc.charts || []).find((x) => x.id === 'fno'); if (!c) return;
+  if (!window.LiveCharts || !S.lc) return; let c = (S.lc.charts || []).find((x) => x.id === 'fno'); if (!c) return;
   const V = FV && FV.day === today() ? FV : null, P = (V && V.prediction) || {}, X = (V && V.chart) || {}, W = walls(), ep = (OC && OC.epm) || {}, rg = (ep.ranges || {})[hz()];
   const extra = []; if (W && W.res) extra.push({ px: W.res, label: `Resistance ${fnum(W.res)} (call wall)`, kind: 'stop' }); if (W && W.sup) extra.push({ px: W.sup, label: `Support ${fnum(W.sup)} (put wall)`, kind: 'target' });
   if (rg) { extra.push({ px: rg[1], label: 'Expected high (EPM)', kind: 'ref' }); extra.push({ px: rg[0], label: 'Expected low (EPM)', kind: 'ref' }); }
+  const pm = N50 && N50.day === today() && N50.volume && N50.volume.per_min;            // the index has no volume: show the near-month future's
+  if (pm) c = Object.assign({}, c, { candles: c.candles.map((k) => { const v = pm[new Date((k[0] + 19800) * 1000).toISOString().slice(11, 16)]; return v ? [k[0], k[1], k[2], k[3], k[4], v] : k; }) });
   const ch = Object.assign({}, c, { id: 'fnoP', label: 'NIFTY 50' + (V ? (P.source ? ' · live call: ' : " · desk's call: ") + (P.direction === 'SIDEWAYS' ? 'no clear direction' : String(P.direction || '').toLowerCase()) : ''), levels: [...(c.levels || []), ...(X.levels || []), ...extra],
     trade: Object.assign({}, c.trade || {}, { forecast: [...((c.trade && c.trade.forecast) || []), ...(X.forecast || [])] }) }), data = { updated_at: S.lc.updated_at, charts: [ch] };
   if (!FCH) FCH = window.LiveCharts.mount($('fc-box'), { initial: 'fnoP', data }); else FCH.update(data);
-  $('fcc-note').textContent = '1-minute candles · walls, expected range and the call drawn in · updated ' + String(S.lc.updated_at || '').slice(11, 16) + ' IST';
+  $('fcc-note').textContent = '1-minute candles · volume: NIFTY future · walls, expected range and the call drawn in · updated ' + String(S.lc.updated_at || '').slice(11, 16) + ' IST';
 };
 setInterval(() => { if (!$('t-fno').hidden) { gwDraw(); drawFC(); } }, 15000);
 
@@ -367,6 +387,79 @@ function czDraw() {
     `<span class="cz-d">Desk: no call buys against it${call === 'DOWN' ? ' · live call DOWN: puts favoured' : call === 'UP' ? ' · live call still UP' : ''}</span>`;
 }
 setInterval(czDraw, 5000); setTimeout(czDraw, 1500);
+
+/* ---------------- NIFTY 50: heatmap of the stocks inside the index ---------------- */
+let N50 = null, N50sel = null; const N50prev = {};
+async function n50Load() { const d = await get('nifty50'); if (d && d.stocks) { N50 = d; n50Draw(); } }
+function hcol(c) { const a = Math.min(1, Math.abs(c) / 3), g = [16, 185, 129], r = [244, 63, 94], b = [27, 36, 56], t = c >= 0 ? g : r, m = (i) => Math.round(b[i] + (t[i] - b[i]) * (0.25 + 0.75 * a)); return Math.abs(c) < 0.05 ? '#2a3550' : `rgb(${m(0)},${m(1)},${m(2)})`; }
+function squarify(items, x, y, w, h) {
+  /* items: [{v, ...}] sorted by v desc; returns [{...item, x, y, w, h}] */
+  const out = [], tot = items.reduce((a, b) => a + b.v, 0); if (!tot) return out;
+  let rest = items.slice(), X = x, Y = y, W = w, H = h, T = tot;
+  while (rest.length) {
+    const horiz = W >= H, side = horiz ? H : W; let row = [], best = Infinity;
+    for (let i = 0; i < rest.length; i++) {
+      const r = rest.slice(0, i + 1), s = r.reduce((a, b) => a + b.v, 0), len = s / T * (horiz ? W : H);
+      const worst = Math.max(...r.map((it) => { const o = it.v / s * side; return Math.max(len / o, o / len); }));
+      if (worst > best) break; best = worst; row = r;
+    }
+    const s = row.reduce((a, b) => a + b.v, 0), len = s / T * (horiz ? W : H); let off = 0;
+    row.forEach((it) => { const o = it.v / s * side; out.push(horiz ? { ...it, x: X, y: Y + off, w: len, h: o } : { ...it, x: X + off, y: Y, w: o, h: len }); off += o; });
+    if (horiz) { X += len; W -= len; } else { Y += len; H -= len; } T -= s; rest = rest.slice(row.length);
+  }
+  return out;
+}
+function n50Draw() {
+  if (!N50 || !$('n50-map') || $('t-n50').hidden) return;
+  const D = N50, S_ = D.summary, mapEl = $('n50-map'), W = mapEl.clientWidth || 900, H = Math.max(420, Math.min(W < 600 ? 760 : 620, Math.round(W * (W < 600 ? 2.0 : 0.52))));
+  const nf = (S.macro || {}).nifty || {};
+  $('n50-note').textContent = `updated ${D.at} IST · ${D.weights_note}`;
+  const bias = S_.up >= 30 ? 'up' : S_.down >= 30 ? 'down' : 'side', arrow = { up: '▲', down: '▼', side: '◆' }[bias];
+  $('n50-sum').innerHTML = `<div class="n50-mood ${bias}"><b>${arrow} ${S_.mood}</b><span>${S_.up} up · ${S_.down} down · ${S_.flat} flat</span></div>` +
+    `<div class="n50-br"><i class="u" style="width:${S_.up / S_.seen * 100}%"></i><i class="f" style="width:${S_.flat / S_.seen * 100}%"></i><i class="d" style="width:${S_.down / S_.seen * 100}%"></i></div>` +
+    `<div class="n50-k"><div><small>Weighted move</small><b class="${S_.weighted_chg >= 0 ? 'up' : 'down'}">${pc(S_.weighted_chg)}</b></div><div><small>Stocks add up to</small><b class="${S_.pts >= 0 ? 'up' : 'down'}">${S_.pts >= 0 ? '+' : ''}${fnum(S_.pts)} pts</b>${nf.chg_pts != null ? `<span>NIFTY ${nf.chg_pts >= 0 ? '+' : ''}${fnum(nf.chg_pts)}</span>` : ''}</div>` +
+    `<div><small>Lifting NIFTY</small><b class="up">${S_.leaders.slice(0, 3).join(', ')}</b></div><div><small>Dragging NIFTY</small><b class="down">${S_.laggards.slice(0, 3).join(', ')}</b></div></div>` +
+    (S_.narrow ? `<div class="n50-warn">⚠ ${S_.narrow}</div>` : '');
+  /* treemap: sectors by weight, stocks by weight inside each */
+  const secs = D.sectors.map((x) => ({ v: x.w, sec: x })), rects = squarify(secs, 0, 0, W, H), small = W < 600;
+  let html = '';
+  rects.forEach((r) => {
+    const st = D.stocks.filter((x) => x.sector === r.sec.sector).map((x) => ({ v: x.w, st: x })).sort((a, b) => b.v - a.v);
+    squarify(st, r.x + 1, r.y + 15, r.w - 2, r.h - 16).forEach((b) => {
+      const x = b.st, prev = N50prev[x.sym], fl = prev != null && Math.abs(prev - x.chg) >= 0.03 ? (x.chg > prev ? ' fu' : ' fd') : '', fs = Math.max(8, Math.min(12, (b.w - 8) / (x.sym.length * 0.64))), big = b.w > 70 && b.h > 48, mid = b.w > 34 && b.h > 30 && fs >= 8.5;
+      html += `<div class="hb2${fl}${N50sel === x.sym ? ' sel' : ''}" data-s="${x.sym}" style="left:${b.x}px;top:${b.y}px;width:${Math.max(0, b.w - 2)}px;height:${Math.max(0, b.h - 2)}px;background:${hcol(x.chg)}" title="${x.name}: ${pc(x.chg)} · ${x.pts >= 0 ? '+' : ''}${x.pts} NIFTY pts · weight ${x.w}%${x.exact ? '' : ' (approx)'}">` +
+        (mid ? `<b style="font-size:${fs.toFixed(1)}px">${x.sym}</b>` : '') + (mid ? `<span style="font-size:${Math.min(11.5, fs).toFixed(1)}px">${x.chg >= 0 ? '▲' : '▼'}${Math.abs(x.chg).toFixed(2)}%</span>` : '') + (big ? `<em>${x.pts >= 0 ? '+' : ''}${x.pts} pts</em>` : '') + (x.news.length && mid ? '<i class="nw">●</i>' : '') + `</div>`;
+      N50prev[x.sym] = x.chg;
+    });
+    html += `<div class="hsec" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px"><span class="${r.sec.chg >= 0 ? 'up' : 'down'}" style="max-width:${Math.max(0, r.w - 8)}px">${r.w < 150 ? r.sec.sector.split(/[ ,&]/)[0] : r.sec.sector} ${r.sec.chg >= 0 ? '+' : ''}${r.sec.chg}%</span></div>`;
+  });
+  mapEl.style.height = H + 'px'; mapEl.innerHTML = html;
+  mapEl.querySelectorAll('.hb2').forEach((el) => (el.onclick = () => { N50sel = el.dataset.s; n50Det(); mapEl.querySelectorAll('.hb2').forEach((e) => e.classList.toggle('sel', e === el)); }));
+  n50Det();
+  const mx = Math.max(1, ...D.sectors.map((x) => Math.abs(x.pts)));
+  $('n50-sec').innerHTML = D.sectors.slice().sort((a, b) => a.pts - b.pts).map((x) => `<div class="sr"><span>${x.sector}<small> · ${x.w}% · ${x.up}/${x.n} up</small></span><div class="bar"><i style="${x.pts >= 0 ? 'left:50%' : `left:${50 - Math.abs(x.pts) / mx * 50}%`};width:${Math.abs(x.pts) / mx * 50}%;background:${x.pts >= 0 ? '#2de3a5' : '#ff5f75'}"></i></div><b class="${x.pts >= 0 ? 'up' : 'down'}">${x.pts >= 0 ? '+' : ''}${fnum(x.pts)}</b></div>`).join('');
+  const DN = { crude: '🛢 Crude', rupee: '₹ Rupee', us_yields: '🇺🇸 US yields', rates: '🏦 Rate fears' };
+  $('n50-drv').innerHTML = D.drivers.length ? D.drivers.map((d) => `<div class="drv"><div class="drv-h"><b>${DN[d.driver] || d.driver}${d.move != null ? ` ${d.driver === 'rupee' ? (d.move > 0 ? 'weaker' : 'stronger') + ' ' + Math.abs(d.move).toFixed(2) + '%' : (d.move > 0 ? '+' : '') + d.move.toFixed(1) + '%'}` : ''}</b>${d.hurt_avg_chg != null ? `<span class="${d.hurt_avg_chg >= 0 ? 'up' : 'down'}">the stocks it hurts: ${pc(d.hurt_avg_chg)} on average, ${d.hurt_pts >= 0 ? '+' : ''}${fnum(d.hurt_pts)} NIFTY pts</span>` : ''}</div><p>${d.why}.</p><div class="drv-s">${d.hurt.map((x) => `<span class="down">${x}</span>`).join('')}${d.helped.map((x) => `<span class="up">${x}</span>`).join('')}</div></div>`).join('')
+    : '<div class="empty">No big driver right now (crude, the rupee and US yields are calm)</div>';
+  const V = D.volume || {};
+  $('n50-vnote').textContent = V.rv15 ? `${V.level} · ${V.rv15}x the usual` : 'appears in market hours';
+  if (V.series && V.series.length > 3) {
+    const se = V.series, vm = Math.max(...se.map((x) => x[2])), pl = Math.min(...se.map((x) => x[1])), ph = Math.max(...se.map((x) => x[1])), n = se.length, w = 100 / n;
+    $('n50-vol').innerHTML = `<svg class="n50-vs" viewBox="0 0 100 50" preserveAspectRatio="none">${se.map((x, i) => `<rect x="${i * w}" y="${50 - x[2] / vm * 22}" width="${w * 0.8}" height="${x[2] / vm * 22}" fill="${i && x[1] >= se[i - 1][1] ? '#2de3a5' : '#ff5f75'}" opacity=".55"/>`).join('')}` +
+      `<polyline fill="none" stroke="#9cc2ff" stroke-width=".5" points="${se.map((x, i) => `${i * w + w / 2},${(25 - (x[1] - pl) / Math.max(1, ph - pl) * 23).toFixed(2)}`).join(' ')}"/></svg><div class="bm-ax"><span>${se[0][0]}</span><span>line: NIFTY future · bars: volume (green up, red down)</span><span>${se[n - 1][0]}</span></div><p class="n50-vt">${V.text}</p>`;
+  } else $('n50-vol').innerHTML = '<div class="empty">The futures volume read starts once the market opens</div>';
+}
+function n50Det() {
+  const x = N50 && N50.stocks.find((s) => s.sym === N50sel), box = $('n50-det'); if (!box) return;
+  if (!x) { box.innerHTML = '<div class="mut" style="font-size:12px">Tap any box to see that stock\'s headlines, drivers and day range.</div>'; return; }
+  const pos = x.hi > x.lo ? (x.px - x.lo) / (x.hi - x.lo) * 100 : 50;
+  box.innerHTML = `<div class="d-h"><b>${x.name}</b><span class="${x.chg >= 0 ? 'up' : 'down'}">${fnum(x.px, 2)} · ${x.chg >= 0 ? '▲' : '▼'} ${Math.abs(x.chg).toFixed(2)}% · ${x.pts >= 0 ? '+' : ''}${x.pts} NIFTY pts</span><span class="mut">${x.sector} · weight ${x.w}%${x.exact ? '' : ' (approx)'} · turnover ₹${fnum(x.turnover_cr)} cr</span></div>` +
+    `<div class="d-r"><span>low ${fnum(x.lo, 1)}</span><div><i style="left:${pos}%"></i></div><span>high ${fnum(x.hi, 1)}</span></div>` +
+    (x.drivers.length ? `<div class="d-d">${x.drivers.map((d) => `<span class="${d.effect === 'hurts' ? 'down' : 'up'}">${d.driver.replace('_', ' ')} ${d.effect} it</span>`).join('')}</div>` : '') +
+    (x.news.length ? `<ul class="d-n">${x.news.map((n) => `<li><span class="mut">${n.time || ''} · ${n.source || ''}</span> ${n.headline}</li>`).join('')}</ul>` : '<div class="mut" style="font-size:12px">No headline on it today.</div>');
+}
+setInterval(() => { if (!$('t-n50').hidden || !$('t-fno').hidden || !$('t-co').hidden) n50Load(); }, 20000);
+window.addEventListener('resize', () => { if (!$('t-n50').hidden) n50Draw(); });
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
@@ -551,15 +644,16 @@ function drawAudit2() {
 }
 
 /* ---------------- tabs ---------------- */
-const NEW = ['oc', 'world', 'masters', 'live'], _setTab = setTab;
+const NEW = ['n50', 'oc', 'world', 'masters', 'live'], _setTab = setTab;
 window.setTab = setTab = function (t) {
   _setTab(t);
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'over') { drawOv(); alDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { gwDraw(); bmLoad(); }
+  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); }
   if (t === 'oc') { fnoLoad(true); }
+  if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }
   if (t === 'bt') { setTimeout(labStart, 300); }
@@ -568,7 +662,7 @@ window.setTab = setTab = function (t) {
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
 };
 document.querySelectorAll('#nav button').forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
-const TABS = ['co', 'over', 'fno', 'oc', 'world', 'bt', 'masters', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
+const TABS = ['co', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'masters', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
 route(); window.addEventListener('hashchange', route);
 const _mv = typeof mvLoad === 'function' ? mvLoad : null;
 setInterval(() => { if (!$('t-world').hidden) drawWorld(); if (!$('t-fno').hidden) gwDraw(); if (!$('t-over').hidden) drawMoves(); }, 10000);

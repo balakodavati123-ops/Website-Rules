@@ -29,6 +29,7 @@ import daily as DLY      # noqa: E402
 import margin as MG         # noqa: E402
 import forecast as FC       # noqa: E402
 import smart_money as SM    # noqa: E402
+import nifty50 as N50       # noqa: E402
 import horizons as HZ       # noqa: E402
 import thesis as TH         # noqa: E402
 import scalp as SC          # noqa: E402
@@ -730,6 +731,16 @@ def run() -> None:
                 status["desks"]["events"] = f"error: {str(e)[:100]}"
             mac["last"] = out
             save("macro.json", out)
+            try:                                                             # the 50 stocks inside NIFTY: heatmap, sectors, drivers, news, futures volume
+                if "prof" not in mac:
+                    pf_ = ROOT / "docs/models/volume_profile.json"
+                    mac["prof"] = json.loads(pf_.read_text()).get("share", {}) if pf_.exists() else {}
+                n50_ = N50.build(now, ind_.get("qs") or {}, (ind_.get("nifty") or {}).get("prev"), load("news_wire.json", []) + load("news_feed.json", []),
+                                 out.get("factors") or [], out.get("themes") or [], ev_.get("bars") if ev_.get("day") == now.strftime("%Y-%m-%d") else None, mac["prof"])
+                if n50_.get("stocks"):
+                    save("nifty50.json", n50_)
+            except Exception as e:
+                status["desks"]["nifty50"] = f"error: {str(e)[:100]}"
             new_ = MAC.pop_new(mac["state"])
             if wk and "07:00" <= hm <= "15:45":                          # big moves reach the phone in and around market hours only
                 for a_ in new_[:4]:
