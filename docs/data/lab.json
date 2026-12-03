@@ -6,11 +6,11 @@
   },
   {
    "stage": "BUILT",
-   "n": 22
+   "n": 21
   },
   {
    "stage": "TESTED",
-   "n": 6
+   "n": 7
   },
   {
    "stage": "APPROVED",
@@ -78,63 +78,6 @@
      "name": "Losing streak in limits",
      "ok": true,
      "value": "worst run 3",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": []
-  },
-  {
-   "strategy": "long_straddle",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "BUILT",
-   "closed": 9,
-   "open": 0,
-   "net_rs": 12211.75,
-   "win_rate": 55.6,
-   "since": "2026-11-19",
-   "passed": 4,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "9 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": true,
-     "value": "\u20b912,212",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": true,
-     "value": "\u20b911,492",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": null,
-     "value": "needs 10 trades",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": true,
-     "value": "5 of 9 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 2",
      "need": "8 losses in a row at most"
     }
    ],
@@ -1281,6 +1224,66 @@
    "lessons": []
   },
   {
+   "strategy": "scalp_vwap_pullback_v2",
+   "team": "scalp",
+   "desk": "EQUITY",
+   "stage": "TESTED",
+   "closed": 22,
+   "open": 0,
+   "net_rs": -1763.25,
+   "win_rate": 9.1,
+   "since": "2026-11-27",
+   "passed": 0,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "22 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": false,
+     "value": "\u20b9-1,763",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-2,203",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-773 on the latest 7",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": false,
+     "value": "targets 2 vs 10.0 by chance (z -3.44)",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "0 of 5 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": false,
+     "value": "worst run 14",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "18 of 22 trades ended at the time.",
+    "Average win \u20b9157 against average loss \u20b9104."
+   ]
+  },
+  {
    "strategy": "crypto_dip_bounce",
    "team": null,
    "desk": "CRYPTO",
@@ -1398,66 +1401,6 @@
    "lessons": [
     "10 of 19 trades ended at the stop.",
     "Average win \u20b9598 against average loss \u20b9540."
-   ]
-  },
-  {
-   "strategy": "scalp_vwap_pullback_v2",
-   "team": "scalp",
-   "desk": "EQUITY",
-   "stage": "TESTED",
-   "closed": 19,
-   "open": 0,
-   "net_rs": -1445.01,
-   "win_rate": 10.5,
-   "since": "2026-11-27",
-   "passed": 0,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "19 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": false,
-     "value": "\u20b9-1,445",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-1,825",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": false,
-     "value": "\u20b9-697 on the latest 6",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": false,
-     "value": "targets 2 vs 8.7 by chance (z -3.07)",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": null,
-     "value": "0 of 4 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": false,
-     "value": "worst run 11",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": [
-    "15 of 19 trades ended at the time.",
-    "Average win \u20b9157 against average loss \u20b9103."
    ]
   },
   {
@@ -1641,6 +1584,66 @@
    ]
   },
   {
+   "strategy": "long_straddle",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "TESTED",
+   "closed": 10,
+   "open": 0,
+   "net_rs": 10376.75,
+   "win_rate": 50.0,
+   "since": "2026-11-19",
+   "passed": 4,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "10 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": true,
+     "value": "\u20b910,377",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": true,
+     "value": "\u20b99,577",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-5,914 on the latest 3",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": true,
+     "value": "5 of 10 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 3",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "9 of 10 trades ended at the time.",
+    "Average win \u20b94,439 against average loss \u20b92,364."
+   ]
+  },
+  {
    "strategy": "scalp_vwap_pullback",
    "team": "scalp",
    "desk": "EQUITY",
@@ -1717,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-02",
-  "time": "02 Dec 16:21",
-  "text": "What worked\nThe NIFTY 25,650 PE EMA9/VWAP trade made Rs 837.34 after a 10:27 EMA9 breach, in line with the fall.\n\nWhat did not\nCompany P&L was Rs -2,684.08. The Intraday desk lost Rs 2,372.03 on 4 trades with 1 win: the long straddle lost Rs 1,890.25 and two NIFTY 25,650 CE trades lost Rs 729.67 and Rs 589.45 on EMA9 breaches. The Scalping desk lost Rs 312.05 on 3 trades with 0 wins; the COO notes 4 target hits against 20.7 expected by chance, so no edge so far. The Nifty forecast was right on direction only 20% of 10 days.\n\nWhat I am changing tomorrow\nI will keep doubting news signals without price confirmation. Aryan (Quant) should review the forecast weights, and Dev (Quant) the scalping stop and size rules.\n\nWatch tomorrow\nThe RBI decision, Nifty after a 0.86% fall, crude oil, and the data errors (HTTP 429) at the fno_view and indices desks.",
+  "day": "2026-12-03",
+  "time": "03 Dec 16:21",
+  "text": "What worked\nNothing on the day. The company is down Rs 2,153.24: Scalping desk -318.24 plus Intraday desk -1,835.00, which adds up to the total. Swing & signals holds 13 open positions with no closed result yet.\nWhat did not\nAll 3 scalps lost (TRENT short, CANBK long, CIPLA short), each closed on time. Scalping targets hit 4 times against 22.1 expected by chance, so no edge so far. The NIFTY long straddle lost Rs 1,835.00 on time. The Nifty forecast was right on direction only 27% of 11 days. The gateway refused 3 scalping orders because target was under 1.2 times the risk, and 4 trades were skipped for margin.\nWhat I am changing tomorrow\nOnly a review of the scalping stop and size rules and of the Nifty forecast weights, not any new claim of edge. Paper results from this few trades prove nothing yet.\nWatch tomorrow\nThe RBI policy outcome, bank stocks, and whether the scalping desk's stops get revised.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "02 Dec 16:21",
+  "last": "03 Dec 16:21",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
