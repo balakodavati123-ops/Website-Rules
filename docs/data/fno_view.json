@@ -1,48 +1,92 @@
 {
- "at": "15:30:55",
- "day": "2026-12-02",
+ "at": "11:13:40",
+ "day": "2026-12-03",
  "mode": {
   "code": "MODE_2_VOLATILE",
   "name": "Volatile",
   "plain": "a normal, lively market",
-  "vix": 16.1
+  "vix": 15.43
  },
- "status": "Live read",
- "final": false,
+ "status": "Decided at 10:00 with NIFTY at 25,651",
+ "final": true,
  "prediction": {
-  "direction": "DOWN",
-  "headline": "NIFTY is more likely to fall than rise today",
-  "confidence": "High",
-  "spot": 25670.0,
+  "direction": "UP",
+  "headline": "More likely to rise than fall for the rest of today",
+  "confidence": "low",
+  "spot": 25620.65,
   "day_range": [
-   25539,
-   26062
+   25529,
+   26030
   ],
-  "close_range": null
+  "close_range": [
+   25414,
+   25827
+  ],
+  "basis": "World markets point this way; NIFTY has not moved much yet",
+  "measured": "In tests on 196 similar days (at 10:15), this was right 53 times in 100.",
+  "hit": 53.1,
+  "source": "all factors",
+  "desk_lean": "DOWN"
  },
  "why": [
-  "NIFTY is at 25,670, down 223 points (-0.86%) from yesterday's close of 25,893.",
-  "This morning it opened 93 points lower than yesterday's close and has fallen 131 points since.",
-  "India VIX, the market's 'fear gauge', is 16.1 (up 2% since yesterday: traders expect bigger moves than before). That points to a normal, lively market: NIFTY could move about 262 points up or down over the whole day.",
-  "Big news for the whole market today: Inflation pressures see some call for 50 bps rate hike by Indian central bank - Reuters.",
-  "Also: our forecast team's view is neutral and the morning news brief reads the mood as bearish.",
-  "The desk follows the move since this morning's open, which is falling, so it expects more of the same today."
+  "NIFTY is at 25,621, down 49 points (-0.19%) from yesterday's close of 25,670.",
+  "Live call, all factors: more likely to rise than fall for the rest of today. World markets point this way; NIFTY has not moved much yet. In tests on 196 similar days (at 10:15), this was right 53 times in 100.",
+  "Coming up Fri 04 Dec, 10:00 IST: RBI policy decision (repo rate now 5.50%).",
+  "Coming up Fri 04 Dec, 19:00 IST: US jobs report for November.",
+  "Nikkei 225 is up 1.7% since NIFTY's last close: on past days that has meant about +60 NIFTY points.",
+  "Hang Seng is down 1.0% since NIFTY's last close: on past days that has meant about -24 NIFTY points.",
+  "The rupee is 0.26% stronger (92.74 per dollar) since NIFTY's last close: on past days that has meant about +23 NIFTY points.",
+  "This morning it opened 110 points higher than yesterday's close and has fallen 159 points since.",
+  "India VIX, the market's 'fear gauge', is 15.4 (down 4% since yesterday: traders expect smaller moves than before). That points to a normal, lively market: NIFTY could move about 251 points up or down over the whole day.",
+  "In the last hour our news readers found 3 strong headlines: 3 good and 0 bad for the market.",
+  "Big news for the whole market today: US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points.",
+  "Also: our forecast team's view is positive and the morning news brief reads the mood as mixed.",
+  "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts toward a fall."
  ],
  "plan": "At 10:00 the desk buys two contracts on NIFTY for this week: a call, which makes money if NIFTY rises, and a put, which makes money if it falls. A big enough move either way pays more than the two cost together. It tilts the pair toward a fall, so a fall pays more than a rise. It takes profit at +50%, cuts the loss at -35%, and closes everything by 15:15. All trades are on paper.",
- "trade": null,
+ "trade": {
+  "id": "F261203-143",
+  "label": "NIFTY long straddle \u00b7 12-08",
+  "status": "OPEN",
+  "pnl_rs": -710.5,
+  "opened": "10:00:06",
+  "closed": "",
+  "why": ""
+ },
  "chart": {
   "levels": [
    {
-    "px": 25893.25,
+    "px": 25670.0,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25800.7,
+    "px": 25779.85,
     "label": "Today's open",
+    "kind": "ref"
+   },
+   {
+    "px": 25651.05,
+    "label": "Desk decided here (10:00)",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1796292000,
+    "px": 25826.81,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1796292000,
+    "px": 25414.49,
+    "label": "Likely low by close"
+   },
+   {
+    "t": 1796291100,
+    "px": 25723.73,
+    "label": "Live call: up"
+   }
+  ]
  }
 }

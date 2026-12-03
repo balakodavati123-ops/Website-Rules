@@ -1,6 +1,296 @@
 {
- "updated_at": "2026-12-02T23:53:05+05:30",
- "today": {},
+ "updated_at": "2026-12-03T11:13:40+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -2,280",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -2280.1,
+   "win_rate": 5.0,
+   "dates": [
+    "2026-10-09",
+    "2026-07-15",
+    "2026-11-26",
+    "2024-02-02",
+    "2026-07-09"
+   ]
+  },
+  "features": {
+   "vix": 16.1,
+   "vix_pct": 69.8,
+   "rv_iv": 1.19,
+   "gap": 0.43,
+   "vix_chg": -4.16,
+   "dte": 5,
+   "prev_close": 25670.0
+  },
+  "strike": 25600,
+  "expiry": "2026-12-08",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 471,
+   "avg_rs": -1653.4,
+   "win_rate": 15.9,
+   "pf": 0.22
+  },
+  "at": "11:13",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": -1,
+  "steps": 2,
+  "basis": "the morning's move from the open (-0.62%), which is reversing the gap",
+  "confidence": "High",
+  "news_support": 0,
+  "news_against": 2,
+  "reasons": [
+   "the first 45 minutes covered 1.00% (high to low): the market is moving",
+   "NIFTY is -0.62% from its open by 10:00",
+   "3 strong news signals in the last hour",
+   "market-wide news today: US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points; RBI Monetary Policy Committee begins its three-day policy meeting in Mumbai - News On AIR"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 1.00% (high to low): the market is moving",
+   "NIFTY is -0.62% from its open by 10:00",
+   "3 strong news signals in the last hour",
+   "market-wide news today: US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points; RBI Monetary Policy Committee begins its three-day policy meeting in Mumbai - News On AIR"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 3,
+   "net": 3,
+   "macro": [
+    "US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points",
+    "RBI Monetary Policy Committee begins its three-day policy meeting in Mumbai - News On AIR",
+    "Sensex crashes 1,000 points: Why is the stock market falling today? - India Today"
+   ],
+   "mood": "mixed",
+   "fc": 0.17
+  }
+ },
+ "sheet": {
+  "day": "2026-12-03",
+  "at": "10:00",
+  "expiry": "2026-12-08",
+  "spot": 25651.05,
+  "sheet": [
+   {
+    "strike": 25550.0,
+    "cost": 384.25,
+    "call": 268.5,
+    "put": 115.75,
+    "be_up": 25934,
+    "be_dn": 25166,
+    "need_up_pct": 1.1,
+    "need_dn_pct": 1.89,
+    "net_delta": 0.23,
+    "spread_pct": 0.3,
+    "oi": 513370,
+    "pop_expiry": 40.8,
+    "cost_vs_move": 0.85,
+    "score": 1.936,
+    "chosen": false
+   },
+   {
+    "strike": 25600.0,
+    "cost": 372.1,
+    "call": 237.6,
+    "put": 134.5,
+    "be_up": 25972,
+    "be_dn": 25228,
+    "need_up_pct": 1.25,
+    "need_dn_pct": 1.65,
+    "net_delta": 0.15,
+    "spread_pct": 0.2,
+    "oi": 3284905,
+    "pop_expiry": 41.5,
+    "cost_vs_move": 0.82,
+    "score": 1.867,
+    "chosen": false
+   },
+   {
+    "strike": 25650.0,
+    "cost": 365.2,
+    "call": 208.85,
+    "put": 156.35,
+    "be_up": 26015,
+    "be_dn": 25285,
+    "need_up_pct": 1.42,
+    "need_dn_pct": 1.43,
+    "net_delta": 0.06,
+    "spread_pct": 0.3,
+    "oi": 2779985,
+    "pop_expiry": 42.0,
+    "cost_vs_move": 0.81,
+    "score": 1.815,
+    "chosen": false
+   },
+   {
+    "strike": 25700.0,
+    "cost": 361.45,
+    "call": 182.0,
+    "put": 179.45,
+    "be_up": 26061,
+    "be_dn": 25339,
+    "need_up_pct": 1.6,
+    "need_dn_pct": 1.22,
+    "net_delta": -0.03,
+    "spread_pct": 0.2,
+    "oi": 6989970,
+    "pop_expiry": 42.8,
+    "cost_vs_move": 0.8,
+    "score": 1.845,
+    "chosen": false
+   },
+   {
+    "strike": 25750.0,
+    "cost": 363.15,
+    "call": 158.1,
+    "put": 205.05,
+    "be_up": 26113,
+    "be_dn": 25387,
+    "need_up_pct": 1.8,
+    "need_dn_pct": 1.03,
+    "net_delta": -0.11,
+    "spread_pct": 0.3,
+    "oi": 1724775,
+    "pop_expiry": 43.4,
+    "cost_vs_move": 0.8,
+    "score": 0.89,
+    "chosen": true
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": -1,
+   "steps": 2,
+   "basis": "the morning's move from the open (-0.50%), which is reversing the gap",
+   "confidence": "High",
+   "news_support": 0,
+   "news_against": 1,
+   "reasons": [
+    "the first 45 minutes covered 0.77% (high to low): the market is moving",
+    "NIFTY is -0.50% from its open by 10:00",
+    "market-wide news today: Jio, Airtel tariff hikes likely in March-April; operators focus on ARPU growth, says Centr; Crude oil futures trade flat amid continued attacks in West Asia"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.77% (high to low): the market is moving",
+    "NIFTY is -0.50% from its open by 10:00",
+    "market-wide news today: Jio, Airtel tariff hikes likely in March-April; operators focus on ARPU growth, says Centr; Crude oil futures trade flat amid continued attacks in West Asia"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 1,
+    "net": 1,
+    "macro": [
+     "Jio, Airtel tariff hikes likely in March-April; operators focus on ARPU growth, says Centr",
+     "Crude oil futures trade flat amid continued attacks in West Asia",
+     "RBI MPC Meeting 2026: What Will Become More Expensive And What Could Get Cheaper? - Jagran"
+    ],
+    "mood": "mixed",
+    "fc": 0.17
+   }
+  }
+ },
+ "live": {
+  "n": 9,
+  "wins": 5,
+  "total_rs": 12212,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-11-28 19:03",
   "data": {
