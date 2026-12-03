@@ -147,3 +147,17 @@ def chain(rows: list[dict], S: float, expiry: date, now: datetime, lot: int, hol
     return {"meta": {"ok": True, "atm_iv": round(iv0 * 100, 1), "spot": round(spot, 2), "forward": round(S, 2), "minutes_left": left, "minutes_to_expiry": T_min, "moves": moves,
                      "ranges": {h: [round(spot - m), round(spot + m)] for h, m in moves.items()}, "lot": lot,
                      "horizons": [{"id": h, "name": n} for h, n in HORIZONS if h in moves]}, "strikes": out}
+
+
+def iv_rank(iv_now: float | None, history: dict, today: str, n: int = 250) -> dict:
+    """Today's at-the-money IV (%) against the previous n sessions' 10:00 readings (quant/run_ivrank.py history plus the desk's own):
+    percentile = share of past sessions with lower IV. Cheap < 30, expensive > 70. Measured (Oct 2024 - Dec 2026): NIFTY moved more than
+    the options priced on 20% of cheap days and 13% of expensive days; buying a call and a put together lost in every bucket."""
+    past = [v for k, v in sorted(history.items()) if k < today][-n:]
+    if iv_now is None or len(past) < 100:
+        return {}
+    pct = round(100 * sum(1 for v in past if v < iv_now) / len(past), 1)
+    lab = "cheap" if pct < 30 else "expensive" if pct > 70 else "middle"
+    return {"iv": iv_now, "pct": pct, "label": lab, "sessions": len(past), "low": min(past), "high": max(past),
+            "text": f"ATM IV {iv_now:.1f}% is higher than on {pct:.0f}% of the last {len(past)} sessions: options are {lab}"
+                    + (" (good value for buyers, relatively)" if lab == "cheap" else " (you pay up: the move has to be bigger)" if lab == "expensive" else "") + "."}

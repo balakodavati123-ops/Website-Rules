@@ -66,3 +66,12 @@ def test_chain_snapshot_and_open_trade_scenarios():
     assert s["flat"] < 0 and s["up"] > s["flat"] and s["down"] > s["flat"]       # a bought pair wants a move either way and pays decay if flat
     assert c["up"] > 0 > c["down"] and x["F2"]["legs"][0]["target"] > x["F2"]["legs"][0]["now"] > x["F2"]["legs"][0]["stop"]
     assert x["F2"]["horizon"] == "rest of today"
+
+
+def test_iv_rank_against_history():
+    import epm as E
+    hist = {f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}": 10 + (i % 10) for i in range(200)}      # IVs 10..19, evenly
+    r = E.iv_rank(11.5, hist, "2026-12-01")
+    assert r["label"] == "cheap" and 15 <= r["pct"] <= 25 and r["sessions"] == 200
+    assert E.iv_rank(18.5, hist, "2026-12-01")["label"] == "expensive"
+    assert E.iv_rank(12.0, dict(list(hist.items())[:50]), "2026-12-01") == {}                     # too little history: no rank

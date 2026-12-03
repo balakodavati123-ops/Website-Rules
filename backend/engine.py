@@ -30,6 +30,7 @@ import margin as MG         # noqa: E402
 import forecast as FC       # noqa: E402
 import smart_money as SM    # noqa: E402
 import nifty50 as N50       # noqa: E402
+import epm as EPM           # noqa: E402
 import horizons as HZ       # noqa: E402
 import thesis as TH         # noqa: E402
 import scalp as SC          # noqa: E402
@@ -1212,6 +1213,18 @@ def run() -> None:
                     if rows0 and spot:
                         cs_ = FV.chain_snapshot(rows0, spot, exps[0], ctx["lot"], now, U.quotes(FV.depth_keys(rows0, spot), token))
                         cs_["trades"] = FV.trade_epm(xb["trades"], chains, spot, now)          # each open option trade at NIFTY's expected move up, down or flat
+                        try:                                                    # IV rank: today's ATM IV against the last 250 sessions
+                            if "ivh" not in mac:
+                                hf_ = ROOT / "docs/models/iv_history.json"
+                                mac["ivh"] = json.loads(hf_.read_text()).get("iv", {}) if hf_.exists() else {}
+                            ivl_ = load("iv_live.json", {})
+                            iv0_ = (cs_.get("epm") or {}).get("atm_iv")
+                            if iv0_ and "10:00" <= hhmm <= "10:15" and today not in ivl_ and exps[0] != today:
+                                ivl_[today] = iv0_                              # the desk's own 10:00 reading (expiry days skipped: same-day IV is not comparable)
+                                save("iv_live.json", ivl_)
+                            cs_["iv_rank"] = EPM.iv_rank(iv0_, {**mac["ivh"], **ivl_}, today) if exps[0] != today else {}
+                        except Exception:
+                            cs_["iv_rank"] = {}
                         save("fno_chain.json", cs_)
                 except Exception as e:
                     import traceback

@@ -56,6 +56,7 @@ const css = `
 .sr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}.sr small{color:var(--mut)}.sr .bar{height:10px;background:#12223f;border-radius:6px;position:relative;overflow:hidden}.sr .bar i{position:absolute;top:0;bottom:0;border-radius:6px}.sr b{font-family:var(--mono);text-align:right}
 .drv{border:1px solid #1d2f52;border-radius:10px;padding:9px 10px;margin:6px 0;background:rgba(13,26,51,.6)}.drv-h{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:13px}.drv p{margin:4px 0;font-size:12px;color:#cbd6ea}.drv-s{display:flex;gap:5px;flex-wrap:wrap}.drv-s span{font:600 10.5px var(--mono);padding:1px 6px;border-radius:4px;background:#0b1730}
 .n50-vs{width:100%;height:150px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.n50-vt{font-size:12.5px;margin:6px 0 0;color:#cbd6ea}
+.ivr{margin:4px 0 10px;padding:9px 11px;border-radius:10px;background:var(--panel2);font-size:12.5px}.ivr-h{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.ivr-h b{font:800 14px var(--mono);letter-spacing:.6px}.ivr-h span{color:var(--mut)}.ivr-g{position:relative;height:8px;border-radius:4px;margin:8px 0 2px;background:linear-gradient(90deg,#10b981,#c9a227,#f43f5e)}.ivr-g i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff;transform:translateX(-2px)}.ivr-g span{position:absolute;top:0;width:1px;height:8px;background:#050c19}.ivr-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}.ivr-t{margin-top:6px;color:#cbd6ea;line-height:1.5}
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
@@ -306,6 +307,8 @@ function gwDraw() {
   if (W && W.res && W.sup) lines.push(`Resistance <b>${fnum(W.res)}</b> (the most call open interest) · support <b>${fnum(W.sup)}</b> (the most put open interest).`);
   if (W && W.pcr) lines.push(`Put-call ratio <b>${W.pcr.toFixed(2)}</b>: ${W.pcr >= 1.2 ? 'far more puts written than calls, writers are defending the downside (supportive)' : W.pcr <= 0.8 ? 'far more calls written, writers are capping the upside (heavy)' : 'balanced: no strong push from option writers'}.`);
   if (OC && OC.rows && (dir === 'UP' || dir === 'DOWN')) { const r = epmRow(OC.atm), sd = dir === 'UP' ? 'ce' : 'pe', o = r && r[sd] || {}, e = (o.epm || {})[h]; if (e) lines.push(`If you buy: <b>NIFTY ${fnum(OC.atm)} ${sd.toUpperCase()}</b> near <b>${fnum(o.epm.px, 1)}</b> → EPM target <b>${fnum(e.target, 1)}</b>, stop <b>${fnum(e.stop, 1)}</b> (${inr(e.gain_rs)} vs ${inr(e.loss_rs)} a lot).`); }
+  const IR = OC && OC.iv_rank; if (IR && IR.pct != null) lines.push(`Option prices: ATM IV <b>${IR.iv}%</b>, higher than on <b>${Math.round(IR.pct)}%</b> of the last ${IR.sessions} sessions: <b>${IR.label}</b>. ${IR.label === 'cheap' ? 'Buyers get relatively good value today.' : IR.label === 'expensive' ? 'You pay up today: NIFTY has to move further for a buyer to win.' : ''}`);
+  lines.push('Strike: buy at the money or one strike (100 points) in the money; out-of-the-money was never better in our tests. Do not buy a call and a put together: NIFTY moved only about half of what options priced, in every IV level.');
   const I = M.implied || {}; if (I.nifty_pts != null && M.day === today()) lines.push(`World markets point to <b>${I.nifty_pts > 0 ? '+' : ''}${fnum(I.nifty_pts)}</b> NIFTY points since the last close; ${Math.abs(I.nifty_pts) < 20 ? 'a small push either way' : I.nifty_pts > 0 ? 'a tailwind for calls' : 'a headwind for calls'}.`);
   const vx = (S.prices && S.prices.indices || {})['India VIX']; if (vx && vx.last) lines.push(`India VIX <b>${fnum(vx.last, 2)}</b> (${pc(vx.chg_pct || 0)}): ${(vx.chg_pct || 0) > 3 ? 'traders expect bigger moves; take profits quickly' : (vx.chg_pct || 0) < -3 ? 'options are getting cheaper; time decay hurts buyers more' : 'calm: buyers need a real move to win'}.`);
   const ev = (M.events || []).filter((e) => e.status === 'today' || e.status === 'just out')[0]; if (ev) lines.push(`Big day: <b>${ev.title}</b> (${ev.when_text}). ${ev.playbook || ''}`);
@@ -460,6 +463,19 @@ function n50Det() {
 }
 setInterval(() => { if (!$('t-n50').hidden || !$('t-fno').hidden || !$('t-co').hidden) n50Load(); }, 20000);
 window.addEventListener('resize', () => { if (!$('t-n50').hidden) n50Draw(); });
+
+/* ---------------- IV rank: are options cheap or expensive today? ---------------- */
+let IVRES = null;
+async function ivLoad() { if (!IVRES) IVRES = await jfetch(RAWQ + 'ivrank.json'); ivDraw(); }
+function ivDraw() {
+  const box = $('oc-ivr'); if (!box) return; const R = OC && OC.iv_rank;
+  if (!R || R.pct == null) { box.innerHTML = OC && OC.expiry === today() ? '<span class="mut">IV rank is skipped on expiry day (same-day options are priced differently)</span>' : ''; return; }
+  const B = (IVRES && IVRES.buckets && IVRES.buckets[R.label]) || {}, col = R.label === 'cheap' ? '#2de3a5' : R.label === 'expensive' ? '#ff8fa3' : '#ffd27a';
+  box.innerHTML = `<div class="ivr-h"><b style="color:${col}">IV ${R.label.toUpperCase()}</b><span>ATM IV ${R.iv}% · higher than ${Math.round(R.pct)}% of the last ${R.sessions} sessions (range ${R.low}%–${R.high}%)</span></div>` +
+    `<div class="ivr-g"><i style="left:${R.pct}%"></i><span style="left:30%"></span><span style="left:70%"></span></div><div class="ivr-l"><span>cheap</span><span>middle</span><span>expensive</span></div>` +
+    (B.days ? `<div class="ivr-t">On ${R.label} days since Oct 2024 (${B.days}): NIFTY moved more than options priced on <b>${B.moved_more_than_priced_pct}%</b> of days · call + put together: profit factor <b>${(B.straddle || {}).profit_factor}</b> · one side in the morning's direction, at the money: <b>${((B.call_or_put || {}).ATM || {}).profit_factor}</b>, 100 points in the money: <b>${((B.call_or_put || {}).ITM || {}).profit_factor}</b>, out of the money: <b>${((B.call_or_put || {}).OTM || {}).profit_factor}</b>.</div>` : '');
+}
+setInterval(() => { if (!$('t-oc').hidden || !$('t-fno').hidden) ivDraw(); }, 5000);
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
@@ -652,7 +668,7 @@ window.setTab = setTab = function (t) {
   if (t === 'over') { drawOv(); alDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
   if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); }
-  if (t === 'oc') { fnoLoad(true); }
+  if (t === 'oc') { fnoLoad(true); ivLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }

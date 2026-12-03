@@ -377,6 +377,26 @@ On 2 Dec NIFTY fell 223 points (about 350 at the low) on tanker attacks in the S
 - **On the desk's EMA9/VWAP option trades:** profit factor 0.90 on heavy volume vs 0.85 on thin, too small a difference to act on.
 - **So volume is shown as context and is not a trade filter.** The lab will re-test it as data grows.
 
+### IV rank: cheap or expensive options, and which strike (added 3 Dec 2026)
+
+**The data:** our own real NIFTY option prices only (`quant/run_ivrank.py`, Oct 2024 to Dec 2026), no Bloomberg.
+- **Each session's reading:** the at-the-money IV at 10:00, from the nearest weekly that doesn't expire that day.
+- **Ranking:** today is ranked against the last 250 sessions. Under the 30th percentile is "cheap", over the 70th is "expensive".
+- **Where it shows:** a gauge on the Option chain tab and a line in the golden words.
+- **Keeping it current:** the engine adds its own 10:00 reading each day (`iv_live.json`).
+
+| IV that day | Days | NIFTY moved more than priced | Buy call + put, 10:00 to 15:15 | Buy one side (morning direction): ATM / 100 ITM / 100 OTM |
+|---|---|---|---|---|
+| Cheap | 166 | 20.5% | PF 0.59 | 1.05 / 1.01 / 0.96 |
+| Middle | 137 | 17.5% | PF 0.66 | 0.86 / 0.90 / 0.90 |
+| Expensive | 126 | 13.5% | PF 0.66 | 1.21 / 1.22 / 1.20 |
+
+**What it means:**
+- **NIFTY moved only about half of what option prices expected,** whatever the IV level. **Buying a call and a put together lost in every bucket.**
+- **For strikes:** at the money or one strike in the money; out of the money was never better.
+- **Cheap IV is better value,** since moves beat the price more often, but not enough on its own to make buying pay.
+- **Buying one side did better on expensive-IV days,** in both halves of the period. Those days were mostly in 2026, though, when this style did better generally, so IV level and the year are tangled. It is shown, not traded on.
+
 ## 4c. Big days: scheduled events that move NIFTY and Sensex
 
 The desk follows a calendar of big scheduled days (`docs/models/events.json`). Each entry quotes published forecasts with their source, never the desk's own guess.
