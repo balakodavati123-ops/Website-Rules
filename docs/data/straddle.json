@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-03T11:13:40+05:30",
+ "updated_at": "2026-12-03T15:30:52+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -2,280",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -2,270",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -2280.1,
+   "avg_rs": -2270.1,
    "win_rate": 5.0,
    "dates": [
     "2026-10-09",
     "2026-07-15",
+    "2026-07-09",
     "2026-11-26",
-    "2024-02-02",
-    "2026-07-09"
+    "2026-07-10"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 69.8,
    "rv_iv": 1.19,
    "gap": 0.43,
-   "vix_chg": -4.16,
+   "vix_chg": -4.6,
    "dte": 5,
    "prev_close": 25670.0
   },
-  "strike": 25600,
+  "strike": 25650,
   "expiry": "2026-12-08",
   "entry": "10:00",
   "target": 0.4,
@@ -52,37 +52,35 @@
    "win_rate": 15.9,
    "pf": 0.22
   },
-  "at": "11:13",
+  "at": "15:30",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.62%), which is reversing the gap",
+  "basis": "the morning's move from the open (-0.51%), which is reversing the gap",
   "confidence": "High",
   "news_support": 0,
-  "news_against": 2,
+  "news_against": 1,
   "reasons": [
-   "the first 45 minutes covered 1.00% (high to low): the market is moving",
-   "NIFTY is -0.62% from its open by 10:00",
-   "3 strong news signals in the last hour",
-   "market-wide news today: US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points; RBI Monetary Policy Committee begins its three-day policy meeting in Mumbai - News On AIR"
+   "the first 45 minutes covered 1.32% (high to low): the market is moving",
+   "NIFTY is -0.51% from its open by 10:00",
+   "market-wide news today: RBI MPC: 25 or 50 bps? Inflation puts rate decision in focus - Forbes India; Kospi, Nikkei rise; Asian markets edge higher even as chip sell-off weighs on AI stocks"
   ],
   "go_signals": [
-   "the first 45 minutes covered 1.00% (high to low): the market is moving",
-   "NIFTY is -0.62% from its open by 10:00",
-   "3 strong news signals in the last hour",
-   "market-wide news today: US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points; RBI Monetary Policy Committee begins its three-day policy meeting in Mumbai - News On AIR"
+   "the first 45 minutes covered 1.32% (high to low): the market is moving",
+   "NIFTY is -0.51% from its open by 10:00",
+   "market-wide news today: RBI MPC: 25 or 50 bps? Inflation puts rate decision in focus - Forbes India; Kospi, Nikkei rise; Asian markets edge higher even as chip sell-off weighs on AI stocks"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 3,
-   "net": 3,
+   "strong": 0,
+   "net": 0,
    "macro": [
-    "US stock market today: Nasdaq falls as AI stocks resume sell-off, Dow gains 316 points",
-    "RBI Monetary Policy Committee begins its three-day policy meeting in Mumbai - News On AIR",
-    "Sensex crashes 1,000 points: Why is the stock market falling today? - India Today"
+    "RBI MPC: 25 or 50 bps? Inflation puts rate decision in focus - Forbes India",
+    "Kospi, Nikkei rise; Asian markets edge higher even as chip sell-off weighs on AI stocks",
+    "Oil surges further as crisis in Hormuz intensifies, Brent around $96"
    ],
    "mood": "mixed",
    "fc": 0.17
@@ -213,9 +211,9 @@
   }
  },
  "live": {
-  "n": 9,
+  "n": 10,
   "wins": 5,
-  "total_rs": 12212,
+  "total_rs": 10377,
   "trades": [
    {
     "id": "F261119-37",
@@ -287,6 +285,14 @@
     "label": "NIFTY long straddle \u00b7 12-08",
     "status": "LOSS",
     "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
     "why": "time"
    }
   ]
