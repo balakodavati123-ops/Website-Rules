@@ -1,5 +1,5 @@
 {
- "at": "15:36:39",
+ "at": "21:17:51",
  "day": "2026-12-04",
  "weights_note": "Top ten and sector totals from NSE's factsheet (30 Nov 2026); other weights approximate",
  "summary": {
@@ -132,7 +132,73 @@
    "chg": -1.81
   }
  ],
- "drivers": [],
+ "drivers": [
+  {
+   "driver": "crude",
+   "move": -3.53,
+   "why": "Dearer crude: airlines, paints, autos, cement and FMCG pay more for fuel and inputs; ONGC and Coal India gain",
+   "hurt": [
+    "ONGC",
+    "COALINDIA"
+   ],
+   "hurt_avg_chg": -0.68,
+   "hurt_pts": -2.6,
+   "helped": [
+    "M&M",
+    "MARUTI",
+    "BAJAJ-AUTO",
+    "EICHERMOT",
+    "TMPV",
+    "HINDUNILVR",
+    "NESTLEIND",
+    "TITAN",
+    "ASIANPAINT",
+    "ULTRACEMCO",
+    "GRASIM",
+    "ADANIPORTS",
+    "INDIGO"
+   ]
+  },
+  {
+   "driver": "us_yields",
+   "move": -1.46,
+   "why": "Higher US yields: foreign funds pull money from emerging markets; IT (US client budgets) and the big banks are sold first",
+   "hurt": [],
+   "hurt_avg_chg": null,
+   "hurt_pts": 0,
+   "helped": [
+    "HDFCBANK",
+    "ICICIBANK",
+    "BAJFINANCE",
+    "INFY",
+    "TCS",
+    "HCLTECH",
+    "TECHM",
+    "WIPRO"
+   ]
+  },
+  {
+   "driver": "rates",
+   "move": null,
+   "why": "Rate-hike fears: banks and lenders (bond losses, slower loans) and autos (dearer loans) fall",
+   "hurt": [
+    "HDFCBANK",
+    "ICICIBANK",
+    "SBIN",
+    "AXISBANK",
+    "KOTAKBANK",
+    "BAJFINANCE",
+    "SHRIRAMFIN",
+    "BAJAJFINSV",
+    "M&M",
+    "MARUTI",
+    "BAJAJ-AUTO"
+   ],
+   "hurt_avg_chg": -0.12,
+   "hurt_pts": 48.1,
+   "helped": []
+  }
+ ],
  "stocks": [
   {
    "sym": "HDFCBANK",
@@ -148,24 +214,27 @@
    "near": "",
    "vol": 31059686,
    "turnover_cr": 2677.7,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    },
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": [
+    {
+     "time": "04 Dec 18:38",
+     "source": "Moneycontrol",
+     "headline": "Buy HDFC Bank; target of Rs 1,850: ICICI Securities",
+     "hint": ""
+    },
     {
      "time": "04 Dec 13:51",
      "source": "Yahoo-Nifty",
      "headline": "India's HDFC Bank slips to 2-1/2-year low as legal, leadership woes linger",
-     "hint": ""
-    },
-    {
-     "time": "04 Dec 10:22",
-     "source": "ET",
-     "headline": "Retail favourites! Reliance Industries, HDFC Bank among top 10 stocks with highest retail holdings by value in Q2",
-     "hint": ""
-    },
-    {
-     "time": "04 Dec 07:03",
-     "source": "Moneycontrol",
-     "headline": "Buy HDFC Bank; target of Rs 1,850: ICICI Securities",
      "hint": ""
     }
    ]
@@ -184,8 +253,24 @@
    "near": "",
    "vol": 11492660,
    "turnover_cr": 1911.2,
-   "drivers": [],
-   "news": []
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    },
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
+   "news": [
+    {
+     "time": "04 Dec 15:48",
+     "source": "ET",
+     "headline": "ICICI Bank Share Price Live Updates: Newspaper Advertisement - Special Window For Transfer And Dematerialisation Of Physical Securities",
+     "hint": ""
+    }
+   ]
   },
   {
    "sym": "RELIANCE",
@@ -208,18 +293,6 @@
      "source": "GoogleNews-Business",
      "headline": "Reliance's Campa takes on a new set of rivals with its Rs 20 prebiotic soda Campa POP entry - The Economic Times",
      "hint": ""
-    },
-    {
-     "time": "04 Dec 10:22",
-     "source": "ET",
-     "headline": "Retail favourites! Reliance Industries, HDFC Bank among top 10 stocks with highest retail holdings by value in Q2",
-     "hint": ""
-    },
-    {
-     "time": "04 Dec 09:54",
-     "source": "CNBC-TV18",
-     "headline": "Reliance promoter entities buy \u20b91,360 crore worth of shares from open market in November",
-     "hint": ""
     }
    ]
   },
@@ -240,13 +313,13 @@
    "drivers": [],
    "news": [
     {
-     "time": "04 Dec 13:56",
+     "time": "04 Dec 20:34",
      "source": "CNBC-TV18",
      "headline": "How Jio, Airtel and Vodafone Idea can make more money without hiking tariffs",
      "hint": "SHORT-lean: global risk headline; crude, gold and the dollar usually rise and Indian shares fall"
     },
     {
-     "time": "04 Dec 13:51",
+     "time": "04 Dec 20:24",
      "source": "CNBC-TV18",
      "headline": "Jio, Airtel tariff hikes likely in March-April; operators focus on ARPU growth, says Centrum",
      "hint": "SHORT-lean: global risk headline; crude, gold and the dollar usually rise and Indian shares fall"
@@ -284,7 +357,12 @@
    "near": "",
    "vol": 11239296,
    "turnover_cr": 1266.6,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": []
   },
   {
@@ -301,7 +379,12 @@
    "near": "",
    "vol": 9931641,
    "turnover_cr": 1163.3,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    }
+   ],
    "news": [
     {
      "time": "04 Dec 13:51",
@@ -325,10 +408,15 @@
    "near": "",
    "vol": 12956047,
    "turnover_cr": 1869.6,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 14:12",
+     "time": "04 Dec 21:00",
      "source": "Mint",
      "headline": "How RBI MPC 50 bps rate hike impacted Bank Nifty: 600 points jump | Axis Bank, Kotak Mahindra Bank among top gainers",
      "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
@@ -361,24 +449,29 @@
    "near": "",
    "vol": 21993253,
    "turnover_cr": 1165.5,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 14:52",
+     "time": "04 Dec 21:00",
+     "source": "Mint",
+     "headline": "How RBI MPC 50 bps rate hike impacted Bank Nifty: 600 points jump | Axis Bank, Kotak Mahindra Bank among top gainers",
+     "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
+    },
+    {
+     "time": "04 Dec 20:55",
+     "source": "GoogleNews",
+     "headline": "Bajaj Auto Share Price Slips Below \u20b910,000 Intraday as RBI Rate Hike Adds to Domestic Sales Concerns - Kotak Neo",
+     "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
+    },
+    {
+     "time": "04 Dec 19:33",
      "source": "GoogleNews",
      "headline": "RBI Rate Hike: What Gets Costlier, What Gets Cheaper? Impact on Home Loans, Car Loans, EMIs and Savings - Kotak Neo",
-     "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
-    },
-    {
-     "time": "04 Dec 14:27",
-     "source": "GoogleNews",
-     "headline": "RBI Raises Repo Rate to 6% With 50 Bps Hike, Lifts FY27 GDP Growth Forecast to 7.5% in December - Kotak Neo",
-     "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
-    },
-    {
-     "time": "04 Dec 14:27",
-     "source": "GoogleNews",
-     "headline": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations - Kotak Neo",
      "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
     }
    ]
@@ -397,7 +490,16 @@
    "near": "",
    "vol": 1043550,
    "turnover_cr": 353.2,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    },
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": []
   },
   {
@@ -414,8 +516,23 @@
    "near": "",
    "vol": 10325018,
    "turnover_cr": 1095.0,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    },
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": [
+    {
+     "time": "04 Dec 18:22",
+     "source": "ET",
+     "headline": "Bajaj Finance Share Price Live Updates: Bajaj Finance Stock Price History",
+     "hint": ""
+    },
     {
      "time": "04 Dec 13:41",
      "source": "Moneycontrol",
@@ -438,10 +555,15 @@
    "near": "",
    "vol": 3787890,
    "turnover_cr": 964.4,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 14:42",
+     "time": "04 Dec 19:18",
      "source": "Mint",
      "headline": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM \u2014 IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
      "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
@@ -477,7 +599,7 @@
    "drivers": [],
    "news": [
     {
-     "time": "04 Dec 13:51",
+     "time": "04 Dec 20:39",
      "source": "CNBC-TV18",
      "headline": "Happiest Minds shares jump 11% after ITC Infotech gets CCI nod for acquisition",
      "hint": "LONG-lean headline"
@@ -498,7 +620,12 @@
    "near": "",
    "vol": 3149128,
    "turnover_cr": 695.0,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": []
   },
   {
@@ -539,7 +666,16 @@
    "near": "",
    "vol": 322512,
    "turnover_cr": 436.1,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    },
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": []
   },
   {
@@ -556,7 +692,12 @@
    "near": "",
    "vol": 776450,
    "turnover_cr": 355.2,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": []
   },
   {
@@ -590,24 +731,29 @@
    "near": "high",
    "vol": 5107396,
    "turnover_cr": 734.9,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 14:42",
+     "time": "04 Dec 19:18",
      "source": "Mint",
      "headline": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM \u2014 IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
      "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
     },
     {
-     "time": "04 Dec 14:27",
-     "source": "NDTVProfit",
-     "headline": "Stock Market Today Live: Sensex Up 500 Points, Nifty Near 25,700; Axis Bank, HCLTech, Kotak Bank Top Gainers",
-     "hint": ""
+     "time": "04 Dec 18:48",
+     "source": "BusinessLine",
+     "headline": "Sensex today | Stock Market Highlights: Sensex ends 429 pts higher at 83,796; Nifty closes near 25,700 as RBI hikes repo rate; HCL Tech, Kotak Bank top gainers",
+     "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
     },
     {
-     "time": "04 Dec 13:36",
-     "source": "Mint",
-     "headline": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM \u2014 IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
+     "time": "04 Dec 16:46",
+     "source": "BusinessLine",
+     "headline": "Sensex today | Stock Market Highlights: Sensex ends 429 pts higher at 83,796; Nifty closes near 25,700 as RBI hikes repo rate; HCL Tech, Kotak Bank top gainers",
      "hint": ""
     }
    ]
@@ -626,7 +772,12 @@
    "near": "",
    "vol": 10471172,
    "turnover_cr": 946.5,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": []
   },
   {
@@ -677,15 +828,13 @@
    "near": "low",
    "vol": 366021,
    "turnover_cr": 434.4,
-   "drivers": [],
-   "news": [
+   "drivers": [
     {
-     "time": "04 Dec 10:33",
-     "source": "NDTVProfit",
-     "headline": "Cement Stocks To Buy: Ambuja Cements, UltraTech Cement, Dalmia Bharat Among MOFSL's Seven Picks; Details Inside",
-     "hint": ""
+     "driver": "crude",
+     "effect": "helps"
     }
-   ]
+   ],
+   "news": []
   },
   {
    "sym": "TATASTEEL",
@@ -702,20 +851,7 @@
    "vol": 28306153,
    "turnover_cr": 458.3,
    "drivers": [],
-   "news": [
-    {
-     "time": "04 Dec 08:54",
-     "source": "Mint",
-     "headline": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-     "hint": ""
-    },
-    {
-     "time": "04 Dec 01:18",
-     "source": "GoogleNews-Business",
-     "headline": "Tata Steel deal is tricky to reforge - Breakingviews",
-     "hint": ""
-    }
-   ]
+   "news": []
   },
   {
    "sym": "BEL",
@@ -732,7 +868,14 @@
    "vol": 6184933,
    "turnover_cr": 260.1,
    "drivers": [],
-   "news": []
+   "news": [
+    {
+     "time": "04 Dec 18:38",
+     "source": "Mint",
+     "headline": "Looking to buy defence stocks? Phillip Capital picks HAL, BEL, BDL, GRSE as top bets; which stock offers 57% upside?",
+     "hint": ""
+    }
+   ]
   },
   {
    "sym": "ADANIPORTS",
@@ -748,15 +891,13 @@
    "near": "",
    "vol": 1400738,
    "turnover_cr": 268.5,
-   "drivers": [],
-   "news": [
+   "drivers": [
     {
-     "time": "04 Dec 06:53",
-     "source": "BusinessLine",
-     "headline": "Sensex today | Stock Market Live: Stock to buy today: Adani Ports and SEZ\u00a0(\u20b91,914.60)",
-     "hint": ""
+     "driver": "crude",
+     "effect": "helps"
     }
-   ]
+   ],
+   "news": []
   },
   {
    "sym": "INDIGO",
@@ -772,10 +913,15 @@
    "near": "",
    "vol": 837545,
    "turnover_cr": 466.0,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 14:22",
+     "time": "04 Dec 18:48",
      "source": "CNBC-TV18",
      "headline": "Share Buyback: Indigo Paints approves \u20b9200 crore plan at a 42% premium; Stock jumps 7%",
      "hint": "LONG-lean headline"
@@ -855,7 +1001,12 @@
    "near": "low",
    "vol": 852498,
    "turnover_cr": 151.5,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
    "news": []
   },
   {
@@ -889,7 +1040,12 @@
    "near": "",
    "vol": 650903,
    "turnover_cr": 197.0,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": []
   },
   {
@@ -913,12 +1069,6 @@
      "source": "Moneycontrol",
      "headline": "Buy HDFC Life Insurance Company; target of Rs 739: ICICI Securities",
      "hint": ""
-    },
-    {
-     "time": "04 Dec 09:09",
-     "source": "ET",
-     "headline": "HDFC Life among 4 stocks closing below 200-DMA",
-     "hint": ""
     }
    ]
   },
@@ -936,7 +1086,12 @@
    "near": "",
    "vol": 535530,
    "turnover_cr": 138.0,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": []
   },
   {
@@ -987,8 +1142,26 @@
    "near": "",
    "vol": 6512522,
    "turnover_cr": 144.7,
-   "drivers": [],
-   "news": []
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "hurts"
+    }
+   ],
+   "news": [
+    {
+     "time": "04 Dec 19:49",
+     "source": "Mint",
+     "headline": "Earn while you hold? 10 stocks with attractive dividend yields of 4-7%, led by ONGC, Coal India and Vedanta",
+     "hint": ""
+    },
+    {
+     "time": "04 Dec 17:21",
+     "source": "CNBC-TV18",
+     "headline": "Top 10 dividend-yield stocks: ONGC, Coal India lead the list",
+     "hint": ""
+    }
+   ]
   },
   {
    "sym": "NESTLEIND",
@@ -1004,8 +1177,20 @@
    "near": "",
    "vol": 879931,
    "turnover_cr": 113.9,
-   "drivers": [],
-   "news": []
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
+   "news": [
+    {
+     "time": "04 Dec 18:22",
+     "source": "ET",
+     "headline": "Nestle India Share Price Live Updates: Nestle India Stock Price History",
+     "hint": ""
+    }
+   ]
   },
   {
    "sym": "ADANIENT",
@@ -1023,6 +1208,12 @@
    "turnover_cr": 363.9,
    "drivers": [],
    "news": [
+    {
+     "time": "04 Dec 19:08",
+     "source": "CNBC-TV18",
+     "headline": "Adani Enterprises to launch \u20b91,000 crore NCD issue, subscription opens on December 9",
+     "hint": ""
+    },
     {
      "time": "04 Dec 12:04",
      "source": "CNBC-TV18",
@@ -1045,8 +1236,24 @@
    "near": "",
    "vol": 272657,
    "turnover_cr": 273.4,
-   "drivers": [],
-   "news": []
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    },
+    {
+     "driver": "rates",
+     "effect": "hurts"
+    }
+   ],
+   "news": [
+    {
+     "time": "04 Dec 20:55",
+     "source": "GoogleNews",
+     "headline": "Bajaj Auto Share Price Slips Below \u20b910,000 Intraday as RBI Rate Hike Adds to Domestic Sales Concerns - Kotak Neo",
+     "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
+    }
+   ]
   },
   {
    "sym": "MAXHEALTH",
@@ -1063,14 +1270,7 @@
    "vol": 1845162,
    "turnover_cr": 200.7,
    "drivers": [],
-   "news": [
-    {
-     "time": "04 Dec 09:44",
-     "source": "ET",
-     "headline": "Max Healthcare among 6 stocks showing White Marubozu Pattern",
-     "hint": ""
-    }
-   ]
+   "news": []
   },
   {
    "sym": "CIPLA",
@@ -1103,7 +1303,12 @@
    "near": "",
    "vol": 346982,
    "turnover_cr": 281.1,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": []
   },
   {
@@ -1138,20 +1343,7 @@
    "vol": 1958915,
    "turnover_cr": 271.0,
    "drivers": [],
-   "news": [
-    {
-     "time": "04 Dec 08:54",
-     "source": "Mint",
-     "headline": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-     "hint": ""
-    },
-    {
-     "time": "04 Dec 07:23",
-     "source": "BusinessLine",
-     "headline": "Stocks to focus today: Tech Mahindra, IEX, Dr Reddy\u2019s, IREDA, Refex Ind, NBCC, TVS Motor and others",
-     "hint": ""
-    }
-   ]
+   "news": []
   },
   {
    "sym": "TMPV",
@@ -1167,7 +1359,12 @@
    "near": "",
    "vol": 8059782,
    "turnover_cr": 208.7,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "helps"
+    }
+   ],
    "news": []
   },
   {
@@ -1185,14 +1382,7 @@
    "vol": 206888,
    "turnover_cr": 192.0,
    "drivers": [],
-   "news": [
-    {
-     "time": "04 Dec 08:49",
-     "source": "NDTVProfit",
-     "headline": "Four Stocks To Buy Today, December 4: Uno Minda, Narayana Hrudayalaya, Aurobindo Pharma And Apollo Hospitals",
-     "hint": ""
-    }
-   ]
+   "news": []
   },
   {
    "sym": "COALINDIA",
@@ -1208,8 +1398,26 @@
    "near": "low",
    "vol": 5627079,
    "turnover_cr": 218.0,
-   "drivers": [],
-   "news": []
+   "drivers": [
+    {
+     "driver": "crude",
+     "effect": "hurts"
+    }
+   ],
+   "news": [
+    {
+     "time": "04 Dec 19:49",
+     "source": "Mint",
+     "headline": "Earn while you hold? 10 stocks with attractive dividend yields of 4-7%, led by ONGC, Coal India and Vedanta",
+     "hint": ""
+    },
+    {
+     "time": "04 Dec 17:21",
+     "source": "CNBC-TV18",
+     "headline": "Top 10 dividend-yield stocks: ONGC, Coal India lead the list",
+     "hint": ""
+    }
+   ]
   },
   {
    "sym": "TECHM",
@@ -1225,18 +1433,23 @@
    "near": "",
    "vol": 5689918,
    "turnover_cr": 520.0,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 10:02",
-     "source": "Mint",
-     "headline": "Nifty IT index jumps over 2%; IT stocks HCL Tech, Tech Mahindra, TCS among top gainers | What's behind the rally?",
+     "time": "04 Dec 18:22",
+     "source": "ET",
+     "headline": "Tech Mahindra Share Price Highlights: Tech Mahindra Stock Price History",
      "hint": ""
     },
     {
-     "time": "04 Dec 07:23",
-     "source": "BusinessLine",
-     "headline": "Stocks to focus today: Tech Mahindra, IEX, Dr Reddy\u2019s, IREDA, Refex Ind, NBCC, TVS Motor and others",
+     "time": "04 Dec 16:15",
+     "source": "ET",
+     "headline": "Tech Mahindra Share Price Live Updates: Tech Mahindra Bonus Updates",
      "hint": ""
     }
    ]
@@ -1255,789 +1468,33 @@
    "near": "high",
    "vol": 13644433,
    "turnover_cr": 266.7,
-   "drivers": [],
+   "drivers": [
+    {
+     "driver": "us_yields",
+     "effect": "helps"
+    }
+   ],
    "news": [
     {
-     "time": "04 Dec 14:42",
+     "time": "04 Dec 19:18",
      "source": "Mint",
      "headline": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM \u2014 IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
      "hint": "bank/rate-sensitive stocks move first; direction depends on the surprise"
+    },
+    {
+     "time": "04 Dec 16:15",
+     "source": "ET",
+     "headline": "Wipro Share Price Live Updates: Wipro Bonus Updates",
+     "hint": ""
     },
     {
      "time": "04 Dec 13:41",
      "source": "Moneycontrol",
      "headline": "Reduce Wipro; target of Rs 410: ICICI Securities",
      "hint": ""
-    },
-    {
-     "time": "04 Dec 13:36",
-     "source": "Mint",
-     "headline": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM \u2014 IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
-     "hint": ""
     }
    ]
   }
  ],
- "volume": {
-  "rv15": 1.33,
-  "move15_pct": -0.15,
-  "level": "heavy",
-  "direction": "falling",
-  "text": "NIFTY future falling -0.15% in the last 15 minutes on heavy volume (1.3x the usual for this time of day). Heavy volume behind a move is common (big pushes nearly always come with it), and in 2024-26 it did not make the move more likely to carry on: context, not a signal.",
-  "day_volume": 4527055,
-  "series": [
-   [
-    "09:15",
-    25730.0,
-    224640.0
-   ],
-   [
-    "09:20",
-    25732.7,
-    173225.0
-   ],
-   [
-    "09:25",
-    25785.1,
-    193245.0
-   ],
-   [
-    "09:30",
-    25780.0,
-    55575.0
-   ],
-   [
-    "09:35",
-    25750.3,
-    57070.0
-   ],
-   [
-    "09:40",
-    25743.2,
-    31395.0
-   ],
-   [
-    "09:45",
-    25762.4,
-    28470.0
-   ],
-   [
-    "09:50",
-    25750.0,
-    29445.0
-   ],
-   [
-    "09:55",
-    25778.0,
-    69680.0
-   ],
-   [
-    "10:00",
-    25765.3,
-    332865.0
-   ],
-   [
-    "10:05",
-    25600.0,
-    439075.0
-   ],
-   [
-    "10:10",
-    25789.0,
-    97370.0
-   ],
-   [
-    "10:15",
-    25805.0,
-    150670.0
-   ],
-   [
-    "10:20",
-    25825.5,
-    296465.0
-   ],
-   [
-    "10:25",
-    25790.0,
-    68380.0
-   ],
-   [
-    "10:30",
-    25782.0,
-    29250.0
-   ],
-   [
-    "10:35",
-    25831.9,
-    88530.0
-   ],
-   [
-    "10:40",
-    25869.0,
-    105430.0
-   ],
-   [
-    "10:45",
-    25894.0,
-    117650.0
-   ],
-   [
-    "10:50",
-    25871.8,
-    52715.0
-   ],
-   [
-    "10:55",
-    25889.0,
-    16315.0
-   ],
-   [
-    "11:00",
-    25894.0,
-    47710.0
-   ],
-   [
-    "11:05",
-    25851.0,
-    57070.0
-   ],
-   [
-    "11:10",
-    25902.0,
-    18785.0
-   ],
-   [
-    "11:15",
-    25890.0,
-    37180.0
-   ],
-   [
-    "11:20",
-    25898.0,
-    21840.0
-   ],
-   [
-    "11:25",
-    25888.7,
-    10660.0
-   ],
-   [
-    "11:30",
-    25898.0,
-    51675.0
-   ],
-   [
-    "11:35",
-    25889.0,
-    20410.0
-   ],
-   [
-    "11:40",
-    25860.2,
-    26845.0
-   ],
-   [
-    "11:45",
-    25864.0,
-    80080.0
-   ],
-   [
-    "11:50",
-    25821.0,
-    35425.0
-   ],
-   [
-    "11:55",
-    25820.0,
-    20280.0
-   ],
-   [
-    "12:00",
-    25820.4,
-    30810.0
-   ],
-   [
-    "12:05",
-    25834.0,
-    35100.0
-   ],
-   [
-    "12:10",
-    25825.0,
-    18070.0
-   ],
-   [
-    "12:15",
-    25833.0,
-    20605.0
-   ],
-   [
-    "12:20",
-    25820.0,
-    16445.0
-   ],
-   [
-    "12:25",
-    25825.1,
-    13650.0
-   ],
-   [
-    "12:30",
-    25816.0,
-    15275.0
-   ],
-   [
-    "12:35",
-    25839.9,
-    26130.0
-   ],
-   [
-    "12:40",
-    25848.0,
-    15730.0
-   ],
-   [
-    "12:45",
-    25844.9,
-    16315.0
-   ],
-   [
-    "12:50",
-    25822.0,
-    15405.0
-   ],
-   [
-    "12:55",
-    25826.6,
-    9815.0
-   ],
-   [
-    "13:00",
-    25831.0,
-    15015.0
-   ],
-   [
-    "13:05",
-    25807.4,
-    10660.0
-   ],
-   [
-    "13:10",
-    25843.4,
-    67015.0
-   ],
-   [
-    "13:15",
-    25872.0,
-    24375.0
-   ],
-   [
-    "13:20",
-    25840.0,
-    18850.0
-   ],
-   [
-    "13:25",
-    25842.5,
-    5265.0
-   ],
-   [
-    "13:30",
-    25843.7,
-    16185.0
-   ],
-   [
-    "13:35",
-    25852.0,
-    31135.0
-   ],
-   [
-    "13:40",
-    25884.0,
-    42575.0
-   ],
-   [
-    "13:45",
-    25868.4,
-    12610.0
-   ],
-   [
-    "13:50",
-    25864.8,
-    14365.0
-   ],
-   [
-    "13:55",
-    25882.1,
-    12480.0
-   ],
-   [
-    "14:00",
-    25875.6,
-    33670.0
-   ],
-   [
-    "14:05",
-    25880.0,
-    17550.0
-   ],
-   [
-    "14:10",
-    25875.0,
-    14950.0
-   ],
-   [
-    "14:15",
-    25861.1,
-    38220.0
-   ],
-   [
-    "14:20",
-    25853.6,
-    24050.0
-   ],
-   [
-    "14:25",
-    25831.3,
-    52520.0
-   ],
-   [
-    "14:30",
-    25822.9,
-    25870.0
-   ],
-   [
-    "14:35",
-    25843.2,
-    16575.0
-   ],
-   [
-    "14:40",
-    25856.1,
-    10140.0
-   ],
-   [
-    "14:45",
-    25857.5,
-    37050.0
-   ],
-   [
-    "14:50",
-    25868.3,
-    37960.0
-   ],
-   [
-    "14:55",
-    25884.0,
-    31070.0
-   ],
-   [
-    "15:00",
-    25874.2,
-    33865.0
-   ],
-   [
-    "15:05",
-    25885.0,
-    53625.0
-   ],
-   [
-    "15:10",
-    25890.1,
-    59215.0
-   ],
-   [
-    "15:15",
-    25875.2,
-    152100.0
-   ],
-   [
-    "15:20",
-    25862.0,
-    50375.0
-   ],
-   [
-    "15:25",
-    25833.0,
-    248950.0
-   ]
-  ],
-  "per_min": {
-   "09:15": 51090,
-   "09:16": 23140,
-   "09:17": 53430,
-   "09:18": 51870,
-   "09:19": 45110,
-   "09:20": 52325,
-   "09:21": 75075,
-   "09:22": 28795,
-   "09:23": 6630,
-   "09:24": 10400,
-   "09:25": 42055,
-   "09:26": 12090,
-   "09:27": 104520,
-   "09:28": 14820,
-   "09:29": 19760,
-   "09:30": 17550,
-   "09:31": 13910,
-   "09:32": 10140,
-   "09:33": 5330,
-   "09:34": 8645,
-   "09:35": 7800,
-   "09:36": 24765,
-   "09:37": 10790,
-   "09:38": 6175,
-   "09:39": 7540,
-   "09:40": 5980,
-   "09:41": 8515,
-   "09:42": 4680,
-   "09:43": 9750,
-   "09:44": 2470,
-   "09:45": 6435,
-   "09:46": 9165,
-   "09:47": 7410,
-   "09:48": 2405,
-   "09:49": 3055,
-   "09:50": 8970,
-   "09:51": 6695,
-   "09:52": 4940,
-   "09:53": 2795,
-   "09:54": 6045,
-   "09:55": 15600,
-   "09:56": 4290,
-   "09:57": 35945,
-   "09:58": 7280,
-   "09:59": 6565,
-   "10:00": 6370,
-   "10:01": 19760,
-   "10:02": 20930,
-   "10:03": 154050,
-   "10:04": 131755,
-   "10:05": 168285,
-   "10:06": 85540,
-   "10:07": 80730,
-   "10:08": 34970,
-   "10:09": 69550,
-   "10:10": 35230,
-   "10:11": 15925,
-   "10:12": 19045,
-   "10:13": 13520,
-   "10:14": 13650,
-   "10:15": 53820,
-   "10:16": 22750,
-   "10:17": 18980,
-   "10:18": 14300,
-   "10:19": 40820,
-   "10:20": 73060,
-   "10:21": 30160,
-   "10:22": 29510,
-   "10:23": 90285,
-   "10:24": 73450,
-   "10:25": 19305,
-   "10:26": 21450,
-   "10:27": 5525,
-   "10:28": 15340,
-   "10:29": 6760,
-   "10:30": 7150,
-   "10:31": 5135,
-   "10:32": 1495,
-   "10:33": 5005,
-   "10:34": 10465,
-   "10:35": 9425,
-   "10:36": 7410,
-   "10:37": 6045,
-   "10:38": 49335,
-   "10:39": 16315,
-   "10:40": 11830,
-   "10:41": 24765,
-   "10:42": 13585,
-   "10:43": 39910,
-   "10:44": 15340,
-   "10:45": 10335,
-   "10:46": 35425,
-   "10:47": 30550,
-   "10:48": 24115,
-   "10:49": 17225,
-   "10:50": 24310,
-   "10:51": 12415,
-   "10:52": 4810,
-   "10:53": 5200,
-   "10:54": 5980,
-   "10:55": 3835,
-   "10:56": 2600,
-   "10:57": 4095,
-   "10:58": 3575,
-   "10:59": 2210,
-   "11:00": 5525,
-   "11:01": 17810,
-   "11:02": 7670,
-   "11:03": 6435,
-   "11:04": 10270,
-   "11:05": 10725,
-   "11:06": 23725,
-   "11:07": 5720,
-   "11:08": 9100,
-   "11:09": 7800,
-   "11:10": 4095,
-   "11:11": 2080,
-   "11:12": 5265,
-   "11:13": 4550,
-   "11:14": 2795,
-   "11:15": 3770,
-   "11:16": 3965,
-   "11:17": 21060,
-   "11:18": 3640,
-   "11:19": 4745,
-   "11:20": 1040,
-   "11:21": 12220,
-   "11:22": 3445,
-   "11:23": 1950,
-   "11:24": 3185,
-   "11:25": 1235,
-   "11:26": 3510,
-   "11:27": 3445,
-   "11:28": 1300,
-   "11:29": 1170,
-   "11:30": 13000,
-   "11:31": 29770,
-   "11:32": 2275,
-   "11:33": 2795,
-   "11:34": 3835,
-   "11:35": 1755,
-   "11:36": 2730,
-   "11:37": 6175,
-   "11:38": 4160,
-   "11:39": 5590,
-   "11:40": 3445,
-   "11:41": 5265,
-   "11:42": 11700,
-   "11:43": 3770,
-   "11:44": 2665,
-   "11:45": 8320,
-   "11:46": 15665,
-   "11:47": 3965,
-   "11:48": 33085,
-   "11:49": 19045,
-   "11:50": 16055,
-   "11:51": 7865,
-   "11:52": 2535,
-   "11:53": 5200,
-   "11:54": 3770,
-   "11:55": 7085,
-   "11:56": 5915,
-   "11:57": 3185,
-   "11:58": 2340,
-   "11:59": 1755,
-   "12:00": 7605,
-   "12:01": 12350,
-   "12:02": 2275,
-   "12:03": 2340,
-   "12:04": 6240,
-   "12:05": 6305,
-   "12:06": 1495,
-   "12:07": 1365,
-   "12:08": 8775,
-   "12:09": 17160,
-   "12:10": 7540,
-   "12:11": 2340,
-   "12:12": 1625,
-   "12:13": 1300,
-   "12:14": 5265,
-   "12:15": 3770,
-   "12:16": 3965,
-   "12:17": 6760,
-   "12:18": 2730,
-   "12:19": 3380,
-   "12:20": 7215,
-   "12:21": 3575,
-   "12:22": 1755,
-   "12:23": 3185,
-   "12:24": 715,
-   "12:25": 4160,
-   "12:26": 780,
-   "12:27": 6955,
-   "12:28": 845,
-   "12:29": 910,
-   "12:30": 3185,
-   "12:31": 2925,
-   "12:32": 2340,
-   "12:33": 3770,
-   "12:34": 3055,
-   "12:35": 1690,
-   "12:36": 10075,
-   "12:37": 7215,
-   "12:38": 2340,
-   "12:39": 4810,
-   "12:40": 6435,
-   "12:41": 1430,
-   "12:42": 1950,
-   "12:43": 715,
-   "12:44": 5200,
-   "12:45": 1885,
-   "12:46": 1625,
-   "12:47": 1625,
-   "12:48": 9230,
-   "12:49": 1950,
-   "12:50": 1300,
-   "12:51": 2275,
-   "12:52": 5655,
-   "12:53": 3575,
-   "12:54": 2600,
-   "12:55": 2405,
-   "12:56": 1300,
-   "12:57": 1625,
-   "12:58": 3120,
-   "12:59": 1365,
-   "13:00": 1105,
-   "13:01": 1170,
-   "13:02": 2925,
-   "13:03": 6500,
-   "13:04": 3315,
-   "13:05": 1170,
-   "13:06": 1365,
-   "13:07": 1040,
-   "13:08": 975,
-   "13:09": 6110,
-   "13:10": 11180,
-   "13:11": 8385,
-   "13:12": 10985,
-   "13:13": 17875,
-   "13:14": 18590,
-   "13:15": 14755,
-   "13:16": 2405,
-   "13:17": 2925,
-   "13:18": 2860,
-   "13:19": 1430,
-   "13:20": 3055,
-   "13:21": 4485,
-   "13:22": 6305,
-   "13:23": 1495,
-   "13:24": 3510,
-   "13:25": 1105,
-   "13:26": 2145,
-   "13:27": 910,
-   "13:28": 260,
-   "13:29": 845,
-   "13:30": 5980,
-   "13:31": 2275,
-   "13:32": 3380,
-   "13:33": 3120,
-   "13:34": 1430,
-   "13:35": 1625,
-   "13:36": 2665,
-   "13:37": 5070,
-   "13:38": 20020,
-   "13:39": 1755,
-   "13:40": 12870,
-   "13:41": 12415,
-   "13:42": 10790,
-   "13:43": 4030,
-   "13:44": 2470,
-   "13:45": 2535,
-   "13:46": 3835,
-   "13:47": 2015,
-   "13:48": 975,
-   "13:49": 3250,
-   "13:50": 3510,
-   "13:51": 4290,
-   "13:52": 1365,
-   "13:53": 1950,
-   "13:54": 3250,
-   "13:55": 3185,
-   "13:56": 1365,
-   "13:57": 5005,
-   "13:58": 650,
-   "13:59": 2275,
-   "14:00": 5395,
-   "14:01": 2405,
-   "14:02": 6565,
-   "14:03": 6630,
-   "14:04": 12675,
-   "14:05": 1430,
-   "14:06": 2730,
-   "14:07": 9490,
-   "14:08": 2015,
-   "14:09": 1885,
-   "14:10": 3250,
-   "14:11": 845,
-   "14:12": 4160,
-   "14:13": 5070,
-   "14:14": 1625,
-   "14:15": 8255,
-   "14:16": 6240,
-   "14:17": 3965,
-   "14:18": 11700,
-   "14:19": 8060,
-   "14:20": 6305,
-   "14:21": 2600,
-   "14:22": 3250,
-   "14:23": 6695,
-   "14:24": 5200,
-   "14:25": 2080,
-   "14:26": 22035,
-   "14:27": 5850,
-   "14:28": 14365,
-   "14:29": 8190,
-   "14:30": 6435,
-   "14:31": 2470,
-   "14:32": 1625,
-   "14:33": 2210,
-   "14:34": 13130,
-   "14:35": 2795,
-   "14:36": 2405,
-   "14:37": 3380,
-   "14:38": 5460,
-   "14:39": 2535,
-   "14:40": 2275,
-   "14:41": 2600,
-   "14:42": 2405,
-   "14:43": 1235,
-   "14:44": 1625,
-   "14:45": 19565,
-   "14:46": 2730,
-   "14:47": 5785,
-   "14:48": 7800,
-   "14:49": 1170,
-   "14:50": 2145,
-   "14:51": 3445,
-   "14:52": 12545,
-   "14:53": 15470,
-   "14:54": 4355,
-   "14:55": 5135,
-   "14:56": 7670,
-   "14:57": 5330,
-   "14:58": 2145,
-   "14:59": 10790,
-   "15:00": 12025,
-   "15:01": 5005,
-   "15:02": 10400,
-   "15:03": 2925,
-   "15:04": 3510,
-   "15:05": 9620,
-   "15:06": 12025,
-   "15:07": 12480,
-   "15:08": 11505,
-   "15:09": 7995,
-   "15:10": 5070,
-   "15:11": 14430,
-   "15:12": 7800,
-   "15:13": 5200,
-   "15:14": 26715,
-   "15:15": 12935,
-   "15:16": 6890,
-   "15:17": 7410,
-   "15:18": 111280,
-   "15:19": 13585,
-   "15:20": 5850,
-   "15:21": 3770,
-   "15:22": 18785,
-   "15:23": 16250,
-   "15:24": 5720,
-   "15:25": 123435,
-   "15:26": 12870,
-   "15:27": 3380,
-   "15:28": 90935,
-   "15:29": 18330
-  }
- }
+ "volume": {}
 }
