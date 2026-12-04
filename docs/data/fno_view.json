@@ -1,42 +1,45 @@
 {
- "at": "15:30:52",
- "day": "2026-12-03",
+ "at": "09:56:33",
+ "day": "2026-12-04",
  "mode": {
   "code": "MODE_2_VOLATILE",
   "name": "Volatile",
   "plain": "a normal, lively market",
-  "vix": 15.36
+  "vix": 15.47
  },
- "status": "Live read",
+ "status": "Early read: the desk watches the first 45 minutes and decides at 10:00",
  "final": false,
  "prediction": {
-  "direction": "SIDEWAYS",
-  "headline": "No clear direction for the rest of today",
-  "confidence": null,
-  "spot": 25648.5,
+  "direction": "DOWN",
+  "headline": "More likely to fall than rise for the rest of today",
+  "confidence": "low",
+  "spot": 25637.4,
   "day_range": [
-   25530,
-   26029
+   25427,
+   25928
   ],
-  "close_range": null,
-  "basis": "Neither world markets nor NIFTY's own move are strong enough to call",
-  "measured": "No tested edge right now.",
-  "hit": null,
+  "close_range": [
+   25402,
+   25873
+  ],
+  "basis": "World markets point this way; NIFTY has not moved much yet",
+  "measured": "In tests on 196 similar days (at 10:15), this was right 53 times in 100.",
+  "hit": 53.1,
   "source": "all factors",
   "desk_lean": "DOWN"
  },
  "why": [
-  "NIFTY is at 25,648, down 22 points (-0.08%) from yesterday's close of 25,670.",
-  "Live call, all factors: no clear direction for the rest of today. Neither world markets nor NIFTY's own move are strong enough to call. No tested edge right now.",
-  "Coming up Fri 04 Dec, 10:00 IST: RBI policy decision (repo rate now 5.50%).",
-  "Coming up Fri 04 Dec, 19:00 IST: US jobs report for November.",
-  "Nikkei 225 is up 1.6% since NIFTY's last close: on past days that has meant about +56 NIFTY points.",
-  "Brent crude is down 4.9% ($91.55 a barrel) since NIFTY's last close: on past days that has meant about +18 NIFTY points. On the 135 days since 2022 with a move this big, NIFTY fell on 58% of them.",
-  "Hang Seng is down 0.6% since NIFTY's last close: on past days that has meant about -14 NIFTY points.",
-  "This morning it opened 110 points higher than yesterday's close and has fallen 131 points since.",
-  "India VIX, the market's 'fear gauge', is 15.4 (down 5% since yesterday: traders expect smaller moves than before). That points to a normal, lively market: NIFTY could move about 249 points up or down over the whole day.",
-  "Big news for the whole market today: RBI MPC: 25 or 50 bps? Inflation puts rate decision in focus - Forbes India.",
-  "Also: our forecast team's view is positive and the morning news brief reads the mood as mixed.",
+  "NIFTY is at 25,637, down 11 points (-0.04%) from yesterday's close of 25,648.",
+  "Live call, all factors: more likely to fall than rise for the rest of today. World markets point this way; NIFTY has not moved much yet. In tests on 196 similar days (at 10:15), this was right 53 times in 100.",
+  "Big day today: RBI policy decision (repo rate now 5.50%) (Fri 04 Dec, 10:00 IST). Expected: +0.25% to 5.75%: all 14 economists in Moneycontrol's poll, over 90% in Reuters' poll; SBI Research also 0.25%.",
+  "Big day today: US jobs report for November (Fri 04 Dec, 19:00 IST). Expected: +90,000 jobs, unemployment 4.1%, wages +0.3% for the month (Reuters and Investing.com polls).",
+  "Nikkei 225 is down 2.2% since NIFTY's last close: on past days that has meant about -78 NIFTY points. On the 55 days since 2022 with a move this big, NIFTY fell on 82% of them.",
+  "Hang Seng is down 0.6% since NIFTY's last close: on past days that has meant about -15 NIFTY points.",
+  "S&P 500 futures is down 0.3% since NIFTY's last close: on past days that has meant about -13 NIFTY points.",
+  "This morning it opened 29 points higher than yesterday's close and has fallen 40 points since.",
+  "India VIX, the market's 'fear gauge', is 15.5. That points to a normal, lively market: NIFTY could move about 250 points up or down over the whole day.",
+  "Big news for the whole market today: Rupee flat at 92.95 against dollar ahead of RBI monetary policy decision - CNBC TV18.",
+  "Also: our forecast team's view is negative and the morning news brief reads the mood as mixed.",
   "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts toward a fall."
  ],
  "plan": "At 10:00 the desk buys two contracts on NIFTY for this week: a call, which makes money if NIFTY rises, and a put, which makes money if it falls. A big enough move either way pays more than the two cost together. It tilts the pair toward a fall, so a fall pays more than a rise. It takes profit at +50%, cuts the loss at -35%, and closes everything by 15:15. All trades are on paper.",
@@ -44,16 +47,32 @@
  "chart": {
   "levels": [
    {
-    "px": 25670.0,
+    "px": 25648.5,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25779.85,
+    "px": 25677.65,
     "label": "Today's open",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1796378400,
+    "px": 25873.19,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1796378400,
+    "px": 25401.61,
+    "label": "Likely low by close"
+   },
+   {
+    "t": 1796377500,
+    "px": 25519.51,
+    "label": "Live call: down"
+   }
+  ]
  }
 }

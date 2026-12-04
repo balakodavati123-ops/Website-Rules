@@ -12226,5 +12226,90 @@
    "viability": "Needs \u20b97,453 to hold."
   },
   "instrument_key": "NSE_EQ|INE849A01020"
+ },
+ {
+  "id": "F261204-147",
+  "desk": "FNO",
+  "strategy": "ema_vwap_cross",
+  "label": "NIFTY 25,600 PE \u00b7 EMA9/VWAP \u00b7 12-08",
+  "side": "LONG",
+  "entry": -153.15,
+  "last": -22.85,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -1548.86,
+  "exit": -22.85,
+  "why": "EMA9 breach: the 09:48 3-minute candle closed at 25,784.9, above EMA9 25,757.2",
+  "day": "2026-12-04",
+  "opened": "09:45:01",
+  "closed": "09:48:02",
+  "ts": 1796357705.15322,
+  "expiry": "2026-12-08",
+  "lot": 65,
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25600.0,
+    "kind": "PE",
+    "entry": 153.15,
+    "last": 130.3,
+    "key": "NSE_FO|42746"
+   }
+  ],
+  "unit_base": 153.15,
+  "target_u": null,
+  "stop_u": 38.29,
+  "risk_class": "Intraday signal \u00b7 option buying",
+  "max_gain_rs": null,
+  "max_loss_rs": 9955,
+  "margin_rs": 9955,
+  "margin_src": "premium paid (an option buyer posts only the premium)",
+  "thesis": {
+   "horizon": "intraday",
+   "headline": "NIFTY 25,600 PE: EMA9 crossed below VWAP at 09:45",
+   "news": [],
+   "data": [
+    "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 09:42-09:45: close 25,729.0, EMA9 25,750.3, session VWAP 25,753.8.",
+    "VWAP moved -1.3 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+    "Bought the at-the-money put (2026-12-08 expiry) at the ask 153.15; bid 152.75. NIFTY 25,593.5, India VIX 15.76.",
+    "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+   ],
+   "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+   "why": [
+    "A put gains if NIFTY keeps moving down after the crossover; the exits cut it the moment the 3-minute trend breaks."
+   ],
+   "numbers": [
+    [
+     "Premium",
+     "Rs 9,955"
+    ],
+    [
+     "Stop",
+     "-25% (Rs 2,489)"
+    ],
+    [
+     "Target",
+     "none: held while candles close on the right side of EMA9"
+    ],
+    [
+     "Exit",
+     "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+    ]
+   ],
+   "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+   "viability": "Paper only, run beside the straddle for comparison."
+  },
+  "book_name": "EMA9/VWAP",
+  "signal": {
+   "candle": "09:45",
+   "close": 25729.0,
+   "ema9": 25750.33,
+   "vwap": 25753.85
+  },
+  "reason": "EMA9 crossed below VWAP on the 09:45 3-minute candle (VWAP sloping the same way); bought the 25,600 PE at 153.15. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
+  "exit_premium": 130.3,
+  "charges_rs": 63.61
  }
 ]

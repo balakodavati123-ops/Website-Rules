@@ -1464,6 +1464,66 @@
    ]
   },
   {
+   "strategy": "ema_vwap_cross",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "TESTED",
+   "closed": 14,
+   "open": 0,
+   "net_rs": -6698.33,
+   "win_rate": 28.6,
+   "since": "2026-11-25",
+   "passed": 1,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "14 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": false,
+     "value": "\u20b9-6,698",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-7,818",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-2,353 on the latest 5",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "1 of 7 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 3",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "12 of 14 trades ended at the EMA9 breach.",
+    "Average win \u20b9981 against average loss \u20b91,062."
+   ]
+  },
+  {
    "strategy": "price_only",
    "team": "intraday",
    "desk": "EQUITY",
@@ -1521,66 +1581,6 @@
    "lessons": [
     "8 of 14 trades ended at the stop.",
     "Average win \u20b9103 against average loss \u20b978."
-   ]
-  },
-  {
-   "strategy": "ema_vwap_cross",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "TESTED",
-   "closed": 13,
-   "open": 0,
-   "net_rs": -5149.47,
-   "win_rate": 30.8,
-   "since": "2026-11-25",
-   "passed": 1,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "13 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": false,
-     "value": "\u20b9-5,149",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-6,189",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": false,
-     "value": "\u20b9-805 on the latest 4",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": false,
-     "value": "1 of 6 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 3",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": [
-    "11 of 13 trades ended at the EMA9 breach.",
-    "Average win \u20b9981 against average loss \u20b91,008."
    ]
   },
   {
@@ -1728,7 +1728,7 @@
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "03 Dec 16:21",
+  "last": "04 Dec 09:20",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

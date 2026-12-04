@@ -1,5 +1,56 @@
 [
  {
+  "id": "F261204-147",
+  "desk": "FNO",
+  "strategy": "ema_vwap_cross",
+  "label": "NIFTY 25,600 PE \u00b7 EMA9/VWAP \u00b7 12-08",
+  "side": "LONG",
+  "entry": -153.15,
+  "last": -22.85,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -1548.86,
+  "exit": -22.85,
+  "why": "EMA9 breach: the 09:48 3-minute candle closed at 25,784.9, above EMA9 25,757.2",
+  "day": "2026-12-04",
+  "opened": "09:45:01",
+  "closed": "09:48:02",
+  "ts": 1796357705.15322,
+  "expiry": "2026-12-08",
+  "lot": 65,
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25600.0,
+    "kind": "PE",
+    "entry": 153.15,
+    "last": 130.3,
+    "key": "NSE_FO|42746"
+   }
+  ],
+  "unit_base": 153.15,
+  "target_u": null,
+  "stop_u": 38.29,
+  "risk_class": "Intraday signal \u00b7 option buying",
+  "max_gain_rs": null,
+  "max_loss_rs": 9955,
+  "margin_rs": 9955,
+  "margin_src": "premium paid (an option buyer posts only the premium)",
+  "book_name": "EMA9/VWAP",
+  "signal": {
+   "candle": "09:45",
+   "close": 25729.0,
+   "ema9": 25750.33,
+   "vwap": 25753.85
+  },
+  "reason": "EMA9 crossed below VWAP on the 09:45 3-minute candle (VWAP sloping the same way); bought the 25,600 PE at 153.15. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
+  "exit_premium": 130.3,
+  "charges_rs": 63.61,
+  "has_thesis": true
+ },
+ {
   "id": "K261203-146",
   "desk": "EQUITY",
   "strategy": "scalp_vwap_pullback_v2",
