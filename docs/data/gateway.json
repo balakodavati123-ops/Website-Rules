@@ -1,6 +1,82 @@
 {
- "intents": {},
+ "intents": {
+  "K261204-149": {
+   "id": "K261204-149",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "HINDUNILVR",
+   "label": "HINDUNILVR long",
+   "side": "BUY",
+   "qty": 18,
+   "entry": 2207.2414,
+   "stop": 2198.6,
+   "target": 2217.6,
+   "created": "10:45:58",
+   "day": "2026-12-04",
+   "hold_min": 10,
+   "qty_sent": 18,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.66,
+   "status": "REJECTED"
+  },
+  "K261204-150": {
+   "id": "K261204-150",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "ULTRACEMCO",
+   "label": "ULTRACEMCO short",
+   "side": "SELL",
+   "qty": 3,
+   "entry": 12049.5896,
+   "stop": 12092.2,
+   "target": 11998.5,
+   "created": "11:01:41",
+   "day": "2026-12-04",
+   "hold_min": 10,
+   "qty_sent": 3,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.33,
+   "status": "REJECTED"
+  },
+  "K261204-151": {
+   "id": "K261204-151",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "BSE",
+   "label": "BSE short",
+   "side": "SELL",
+   "qty": 9,
+   "entry": 4057.8883,
+   "stop": 4070.85,
+   "target": 4042.35,
+   "created": "11:03:45",
+   "day": "2026-12-04",
+   "hold_min": 10,
+   "qty_sent": 9,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.46,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "11:03:45",
+   "text": "REJECTED BSE short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "11:01:41",
+   "text": "REJECTED ULTRACEMCO short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "10:45:58",
+   "text": "REJECTED HINDUNILVR long: target is less than 1.2 times the risk"
+  },
   {
    "t": "10:40:23",
    "text": "REJECTED TRENT short: target is less than 1.2 times the risk"
@@ -221,7 +297,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-04T09:56:42+05:30",
+ "updated_at": "2026-12-04T15:37:23+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,
