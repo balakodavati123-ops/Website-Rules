@@ -397,6 +397,28 @@ On 2 Dec NIFTY fell 223 points (about 350 at the low) on tanker attacks in the S
 - **Cheap IV is better value,** since moves beat the price more often, but not enough on its own to make buying pay.
 - **Buying one side did better on expensive-IV days,** in both halves of the period. Those days were mostly in 2026, though, when this style did better generally, so IV level and the year are tangled. It is shown, not traded on.
 
+### Option writers' OI: does it tell where NIFTY will close? (added 4 Dec 2026)
+
+**The data:** the Upstox option chain already carries NSE's open interest (OI) for every strike, live, so no NSE data feed or NSE MCP is needed. NSE's website also blocks automated access, and its terms don't allow scraping.
+
+**The test** (`quant/run_oi.py`, real NIFTY weekly option candles, which include each strike's OI minute by minute):
+- **Coverage:** 328 sessions with full strike data, Oct 2024 to Nov 2026. Upstox rate-limited the rest; re-run without `--cached` to fill in.
+- **What was measured:** at 10:30, 12:30 and 14:30, the put wall, call wall, max pain, today's fresh writing and PCR, each checked against the 15:29 close.
+
+| Non-expiry days | 10:30 | 12:30 | 14:30 |
+|---|---|---|---|
+| Close between the put wall and call wall | 71% | 78% | 87% |
+| Band of the same width centred on NIFTY | 79% | 90% | 97% |
+| Close moved toward max pain | 46% | 45% | 51% |
+| Average miss of "close = max pain" | 132 pts | 125 pts | 108 pts |
+| Average miss of "close = NIFTY now" | 93 pts | 66 pts | 38 pts |
+
+- **Expiry days look the same** (about 60 each).
+- **PCR:** above 1.2 led to a higher close 33–58% of the time; below 0.8 led to a lower close 47–57%.
+- **The verdict:** OI shows where writers sit, which is mostly around where NIFTY already is. It did not predict the close better than NIFTY's own position. Max pain was a worse guess than "no change" at every hour.
+
+**On the dashboard:** the **Option writers' map** (Option chain tab) still shows each strike's put and call OI and today's fresh writing. It marks the walls and max pain as levels to watch, with these measured numbers next to them.
+
 ## 4c. Big days: scheduled events that move NIFTY and Sensex
 
 The desk follows a calendar of big scheduled days (`docs/models/events.json`). Each entry quotes published forecasts with their source, never the desk's own guess.

@@ -57,6 +57,11 @@ const css = `
 .drv{border:1px solid #1d2f52;border-radius:10px;padding:9px 10px;margin:6px 0;background:rgba(13,26,51,.6)}.drv-h{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:13px}.drv p{margin:4px 0;font-size:12px;color:#cbd6ea}.drv-s{display:flex;gap:5px;flex-wrap:wrap}.drv-s span{font:600 10.5px var(--mono);padding:1px 6px;border-radius:4px;background:#0b1730}
 .n50-vs{width:100%;height:150px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.n50-vt{font-size:12.5px;margin:6px 0 0;color:#cbd6ea}
 .ivr{margin:4px 0 10px;padding:9px 11px;border-radius:10px;background:var(--panel2);font-size:12.5px}.ivr-h{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.ivr-h b{font:800 14px var(--mono);letter-spacing:.6px}.ivr-h span{color:var(--mut)}.ivr-g{position:relative;height:8px;border-radius:4px;margin:8px 0 2px;background:linear-gradient(90deg,#10b981,#c9a227,#f43f5e)}.ivr-g i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff;transform:translateX(-2px)}.ivr-g span{position:absolute;top:0;width:1px;height:8px;background:#050c19}.ivr-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}.ivr-t{margin-top:6px;color:#cbd6ea;line-height:1.5}
+.wm-h{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);font-size:11px;color:var(--mut);text-align:center;margin-bottom:4px}.wm-r{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:center;gap:6px;margin:2px 0;font-size:11.5px}
+.wm-l,.wm-c{position:relative;height:18px}.wm-l i,.wm-l b{position:absolute;right:0;top:0;bottom:0;border-radius:3px 0 0 3px}.wm-c i,.wm-c b{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}.wm-l i{background:rgba(45,227,165,.35)}.wm-l b{background:#2de3a5}.wm-c i{background:rgba(255,95,117,.35)}.wm-c b{background:#ff5f75}
+.wm-l span,.wm-c span{position:absolute;top:1px;font:11px var(--mono);white-space:nowrap;text-shadow:0 1px 2px #000}.wm-l span{left:4px}.wm-c span{right:4px}.wm-k{text-align:center;font:600 12px var(--mono)}.wm-k em{display:block;font:700 9px Inter,sans-serif;letter-spacing:.4px;font-style:normal;text-transform:uppercase}.wm-k .wmc{color:#ff8fa3}.wm-k .wmp{color:#5ff0b9}.wm-k .wmn{color:#ffd27a}.wm-r.strong .wm-k{color:#fff}
+.wm-spot{border-top:2px dashed #9cc2ff;margin:4px 0;position:relative;height:0}.wm-spot span{position:absolute;left:50%;transform:translate(-50%,-50%);background:#0b1730;color:#9cc2ff;font:700 11px var(--mono);padding:1px 8px;border-radius:999px;border:1px solid #9cc2ff}
+.wm-sum{margin-top:10px;font-size:12.5px;line-height:1.55}.wm-sum p{margin:4px 0}.wm-t{color:#cbd6ea;background:var(--panel2);border-radius:8px;padding:7px 9px}@media(max-width:600px){.wm-h,.wm-r{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)}.wm-k em{font-size:8px}}
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
@@ -477,6 +482,38 @@ function ivDraw() {
 }
 setInterval(() => { if (!$('t-oc').hidden || !$('t-fno').hidden) ivDraw(); }, 5000);
 
+/* ---------------- Option writers' map: OI by strike, walls, max pain, today's fresh writing ---------------- */
+let OIRES = null;
+async function oiLoad() { if (!OIRES) OIRES = await jfetch(RAWQ + 'oi.json'); wmDraw(); }
+function wmCalc(C) {
+  const R = (C && C.rows || []).filter((r) => r.ce && r.pe && r.ce.oi != null && r.pe.oi != null); if (R.length < 9) return null;
+  const S = C.spot, up = R.filter((r) => r.k >= S), dn = R.filter((r) => r.k <= S), by = (a, f) => a.reduce((b, r) => (f(r) > f(b) ? r : b), a[0]);
+  const cw = up.length && by(up, (r) => r.ce.oi).k, pw = dn.length && by(dn, (r) => r.pe.oi).k, ncw = up.length && by(up, (r) => r.ce.doi || 0).k, npw = dn.length && by(dn, (r) => r.pe.doi || 0).k;
+  const pain = R.reduce((b, x) => { const v = R.reduce((a, r) => a + Math.max(0, x.k - r.k) * r.pe.oi + Math.max(0, r.k - x.k) * r.ce.oi, 0); return v < b[1] ? [x.k, v] : b; }, [null, Infinity])[0];
+  const co = R.reduce((a, r) => a + r.ce.oi, 0), po = R.reduce((a, r) => a + r.pe.oi, 0), cd = R.reduce((a, r) => a + (r.ce.doi || 0), 0), pd = R.reduce((a, r) => a + (r.pe.doi || 0), 0);
+  return { R, S, cw, pw, ncw, npw, pain, pcr: co ? po / co : null, cd, pd };
+}
+function wmDraw() {
+  const box = $('wm'); if (!box || $('t-oc').hidden) return; const W = wmCalc(OC);
+  if (!W) { box.innerHTML = '<div class="empty">Waiting for the option chain</div>'; return; }
+  $('wm-note').textContent = `expiry ${OC.expiry} · ${OC.day === today() ? 'live' : 'last session'}`;
+  const mx = Math.max(...W.R.map((r) => Math.max(r.ce.oi, r.pe.oi))), rows = W.R.slice().sort((a, b) => b.k - a.k); let spotDone = false;
+  const tag = (r) => [r.k === W.cw ? '<em class="wmc">call wall</em>' : '', r.k === W.pw ? '<em class="wmp">put wall</em>' : '', r.k === W.pain ? '<em class="wmn">max pain</em>' : '', r.k === W.ncw && r.k !== W.cw ? '<em class="wmc">new call writing</em>' : '', r.k === W.npw && r.k !== W.pw ? '<em class="wmp">new put writing</em>' : ''].join('');
+  let html = '<div class="wm-h"><span>PUT writers (support) ◀</span><span>strike</span><span>▶ CALL writers (resistance)</span></div>';
+  rows.forEach((r) => {
+    if (!spotDone && r.k < W.S) { html += `<div class="wm-spot"><span>NIFTY ${fnum(W.S, 1)}</span></div>`; spotDone = true; }
+    const pb = r.pe.oi / mx * 100, cb = r.ce.oi / mx * 100, pa = Math.max(0, r.pe.doi || 0) / mx * 100, ca = Math.max(0, r.ce.doi || 0) / mx * 100;
+    html += `<div class="wm-r${r.k === W.cw || r.k === W.pw ? ' strong' : ''}"><div class="wm-l"><i style="width:${pb}%"></i><b style="width:${Math.min(pa, pb)}%"></b><span>${fnum(r.pe.oi / 1e5, 1)}L${r.pe.doi ? ` <small class="${r.pe.doi > 0 ? 'up' : 'down'}">${r.pe.doi > 0 ? '+' : ''}${fnum(r.pe.doi / 1e5, 1)}</small>` : ''}</span></div>` +
+      `<div class="wm-k">${fnum(r.k)}${tag(r)}</div><div class="wm-c"><i style="width:${cb}%"></i><b style="width:${Math.min(ca, cb)}%"></b><span>${fnum(r.ce.oi / 1e5, 1)}L${r.ce.doi ? ` <small class="${r.ce.doi > 0 ? 'down' : 'up'}">${r.ce.doi > 0 ? '+' : ''}${fnum(r.ce.doi / 1e5, 1)}</small>` : ''}</span></div></div>`;
+  });
+  const lean = W.pd > 0 && W.cd <= 0 ? 'Put writers are adding and call writers are leaving: writers lean UP.' : W.cd > 0 && W.pd <= 0 ? 'Call writers are adding and put writers are leaving: writers lean DOWN.' : W.pd > W.cd ? 'More fresh put writing than call writing: a mild lean up.' : W.cd > W.pd ? 'More fresh call writing than put writing: a mild lean down.' : 'Writers are balanced.';
+  const Rz = (OIRES && OIRES.results) || {}, ex = OC.expiry === today(), key = (t) => `${t} ${ex ? 'expiry days' : 'other days'}`, nowT = IST().toTimeString().slice(0, 5), t0 = nowT < '11:30' ? '10:30' : nowT < '13:30' ? '12:30' : '14:30', T = Rz[key(t0)];
+  html += `<div class="wm-sum"><p><b>Call wall ${fnum(W.cw)}</b> (most call OI above NIFTY: writers bet it stays below) · <b>put wall ${fnum(W.pw)}</b> (most put OI below: writers bet it stays above) · <b>max pain ${fnum(W.pain)}</b> · PCR <b>${W.pcr ? W.pcr.toFixed(2) : '—'}</b>. Today: calls ${W.cd >= 0 ? '+' : ''}${fnum(W.cd / 1e5, 1)}L, puts ${W.pd >= 0 ? '+' : ''}${fnum(W.pd / 1e5, 1)}L. ${lean}</p>` +
+    (T ? `<p class="wm-t"><b>Measured (${OIRES.period}, ${T.sessions} ${ex ? 'expiry' : 'non-expiry'} sessions at ${t0}):</b> NIFTY closed between the walls on <b>${T.close_inside_walls_pct}%</b> of days, against <b>${T.same_width_band_around_nifty_pct}%</b> for a band of the same width simply centred on NIFTY. It moved toward max pain on <b>${T.moved_toward_max_pain_pct}%</b> of days; guessing "close = max pain" was off by ${T.error_if_close_eq_max_pain_pts} points on average, against ${T.error_if_close_eq_now_pts} for "close = where NIFTY is now".${T.same_width_band_around_nifty_pct >= T.close_inside_walls_pct && T.error_if_close_eq_now_pts <= T.error_if_close_eq_max_pain_pts ? ' <b>Verdict: the walls show where writers sit today; they did not predict the close better than NIFTY\'s own position. Use them as levels to watch, not as a target.</b>' : ''}</p>` : '') + '</div>';
+  box.innerHTML = html;
+}
+setInterval(() => { if (!$('t-oc').hidden) wmDraw(); }, 5000);
+
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
 const GCOL = { Currency: '#29d3ee', Energy: '#f59e0b', 'United States': '#4f8cff', Asia: '#a78bfa', Europe: '#84cc16', Metals: '#ffcf5a' };
@@ -668,7 +705,7 @@ window.setTab = setTab = function (t) {
   if (t === 'over') { drawOv(); alDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
   if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); }
-  if (t === 'oc') { fnoLoad(true); ivLoad(); }
+  if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }
