@@ -459,6 +459,30 @@ It signals **only when prices confirm**: the "long" stocks must beat the "short"
 
 **Masters:** the retail-traders tab is removed.
 
+### Decision engine: layered setups, 1,000-path session map, pre-market, JSON payloads (added 6 Dec 2026)
+
+`backend/decision.py` runs every minute and is paper only: it decides, sizes and alerts, and never sends an order.
+- **Session map:**
+  - 1,000 Monte Carlo paths of NIFTY to 15:30;
+  - volatility from the options' ATM IV, each path drawing its own volatility regime;
+  - lean from the live call (by its measured hit rate), CAUTION, the future's order-book imbalance and the news tone;
+  - a jump component on scheduled-event days.
+
+  It shows the closing percentiles, the chance of a close above today's high, below today's low or inside the range (breakout vs consolidation), and the range left (NIFTY Today → Session map).
+- **Setups:** trend-following and directional; at most 3 a day, 45 minutes apart.
+  - The live call gives the side. It becomes a setup only when 3 of 4 layers agree: the 1,000 paths (30%+ chance of a close beyond today's range that way), the future's 15-minute trend, order flow, and news (a confirmed event signal or the CAUTION side).
+  - A price-confirmed event-agent signal also makes a setup.
+- **Risk:**
+  - **Stop:** 2 × ATR(14) of 15-minute future bars on NIFTY, converted to the option premium.
+  - **Target:** 2R as a guide; winners are not cut there.
+  - **Trailing:** the stop trails 2 ATR behind NIFTY's best level once 1 ATR in favour. PROFIT ZONE is announced at that point.
+  - **Size:** the most lots whose loss at the stop stays within **10% of capital (a hard cap)**, at most 2 lots and 90% of capital.
+  - **Warning:** the lab's strategies have had losing runs of 10–11 trades, and at the full 10% that would take capital down about 65–70%.
+- **Pre-market (07:30–09:15):** directional bias, expected gap from world markets, the first 10 minutes' range, an extreme-gap flag (0.6%+) and the entry window (09:20–09:30 only after the first 5-minute candle confirms).
+- **Output:** every decision is a JSON payload (rationale, entry, ATR stop, target, lots, risk) sent as a phone alert (`NTFY_TOPIC`) and an on-device notification, and kept in the Decision feed (Overview, with Copy JSON).
+- **Scoring:** setups are tracked to their exit in R. The 10:00 session map is checked at the close (a well-calibrated map has 80% of closes inside its 10–90% band), and the pre-market call against the first 10 minutes.
+- **What is tested and what isn't:** the layers are each measured elsewhere (live call about 55% right; event playbooks 6–7 of 10). The combined rule is new and is scored live from the first day.
+
 ## 4c. Big days: scheduled events that move NIFTY and Sensex
 
 The desk follows a calendar of big scheduled days (`docs/models/events.json`). Each entry quotes published forecasts with their source, never the desk's own guess.

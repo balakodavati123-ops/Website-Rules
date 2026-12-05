@@ -31,6 +31,7 @@ import forecast as FC       # noqa: E402
 import smart_money as SM    # noqa: E402
 import nifty50 as N50       # noqa: E402
 import event_agent as EA    # noqa: E402
+import decision as DEC       # noqa: E402
 import epm as EPM           # noqa: E402
 import horizons as HZ       # noqa: E402
 import thesis as TH         # noqa: E402
@@ -752,6 +753,25 @@ def run() -> None:
                 save("event_signals.json", mac["ev_state"])
             except Exception as e:
                 status["desks"]["event_agent"] = f"error: {str(e)[:100]}"
+            try:                                                             # decision engine: 1,000-path session map, layered setups, JSON payloads
+                if "dec" not in mac:
+                    mac["dec"] = load("decisions.json", {})
+                td_, qn_, ch_ = now.strftime("%Y-%m-%d"), (mac["india"].get("nifty") or {}), load("fno_chain.json", {})
+                live_ch_ = ch_ if ch_.get("day") == td_ else {}
+                ctx_ = {"S": qn_.get("last"), "prev": qn_.get("prev"), "hi": qn_.get("high"), "lo": qn_.get("low"), "iv": (live_ch_.get("epm") or {}).get("atm_iv") or (ch_.get("epm") or {}).get("atm_iv"),
+                        "bars": ev_.get("bars") if ev_.get("day") == td_ else [], "quote": ev_.get("q") if ev_.get("day") == td_ else None,
+                        "call": out.get("call"), "caution": out.get("caution"), "tone": out.get("news_tone"), "implied": (out.get("implied") or {}).get("nifty_pts"),
+                        "event_today": any(e_.get("status") == "today" for e_ in (out.get("events") or [])), "ev_signals": (mac.get("ev_state") or {}).get("signals"),
+                        "chain": live_ch_, "capital": float(nonlocal_state.get("ind_bp") or 100000.0), "lot": ch_.get("lot") or 65}
+                for p_ in DEC.step(now, ctx_, mac["dec"]):
+                    ins_ = p_.get("instrument") or {}
+                    ti_ = {"setup": f"SETUP {p_.get('direction')}: {ins_.get('buy', 'NIFTY')} @ {ins_.get('entry', '')} SL {ins_.get('stop', '')} TGT {ins_.get('target', '')} x{ins_.get('lots', '')}",
+                           "profit_zone": f"PROFIT ZONE: {(ins_ or {}).get('buy', 'NIFTY')} - trail stop NIFTY {p_.get('underlying', {}).get('trailing_stop')}",
+                           "premarket": f"PRE-MARKET {p_.get('directional_bias')}: gap {p_.get('expected_gap_pts')} pts" + (" (EXTREME)" if p_.get("extreme_gap") else "")}.get(p_["type"], p_["type"])
+                    N.push(ti_, json.dumps(p_, separators=(",", ":"))[:3800], 5 if p_["type"] != "premarket" else 4, "dart")
+                save("decisions.json", mac["dec"])
+            except Exception as e:
+                status["desks"]["decision"] = f"error: {str(e)[:100]}"
             new_ = MAC.pop_new(mac["state"])
             if wk and "07:00" <= hm <= "15:45":                          # big moves reach the phone in and around market hours only
                 for a_ in new_[:4]:
@@ -1045,7 +1065,8 @@ def run() -> None:
         for nm_, k_ in (("nifty", IDX["nifty"]), ("sensex", IDX["sensex"]), ("banknifty", IDX["banknifty"]), ("vix", IDX["vix"])):     # India, real time, for the macro read
             qq_ = q_idx.get(k_) or {}
             if qq_.get("last_price") and qq_.get("net_change") is not None:
-                mac["india"][nm_] = {"last": qq_["last_price"], "prev": qq_["last_price"] - qq_["net_change"], "open": (qq_.get("ohlc") or {}).get("open")}
+                mac["india"][nm_] = {"last": qq_["last_price"], "prev": qq_["last_price"] - qq_["net_change"], "open": (qq_.get("ohlc") or {}).get("open"),
+                                     "high": (qq_.get("ohlc") or {}).get("high"), "low": (qq_.get("ohlc") or {}).get("low")}
                 mac["india"]["day"] = today
         if rows_now:
             mac["india"]["qs"] = dict(qs)
@@ -1198,7 +1219,8 @@ def run() -> None:
                             ev_["ema0"] = EV.seed_ema(U._get, token, ev_["key"], today)
                         if time.time() - ev_["at"] >= 20:
                             ev_["bars"], ev_["at"] = U.intraday(token, ev_["key"], 1), time.time()
-                        EV.tick(xb, now, U.quotes([ev_["key"]], token).get(ev_["key"]))      # live-quote bars, used when Upstox serves no candles
+                        ev_["q"] = U.quotes([ev_["key"]], token).get(ev_["key"])
+                        EV.tick(xb, now, ev_["q"])                                          # live-quote bars, used when Upstox serves no candles
                         mlast_ = mac["last"] if (mac["last"] or {}).get("day") == today else {}
                         view_ = EV.step(xb, now, {"bars1": ev_["bars"], "ema0": ev_["ema0"], "chains": chains, "expiry": bx_, "lot": ctx["lot"], "spot": spot, "room": rm["FNO"],
                                                   "caution": (mlast_.get("caution") or {}).get("level"), "call": (mlast_.get("call") or {}).get("direction"),

@@ -68,6 +68,9 @@ const css = `
 .sl-d{padding:10px;background:var(--panel2);border-radius:0 0 10px 10px;margin-bottom:8px}.sl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.sl-g div{background:#0b1730;border-radius:8px;padding:5px 8px}.sl-g small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sl-g b{font-size:12.5px}.sl-y{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}
 details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px}details.more[open]>summary{margin-bottom:10px}
 @media(max-width:760px){.sl-h{display:none}.sl-r{grid-template-columns:minmax(0,1fr) 70px 70px;grid-template-areas:"a e f" "b b b" "c d g"}.sl-r>span:nth-child(1){grid-area:a}.sl-r>span:nth-child(2){grid-area:b}.sl-r>span:nth-child(3){grid-area:c;text-align:left}.sl-r>span:nth-child(4){grid-area:d}.sl-r>span:nth-child(5){grid-area:e}.sl-r>span:nth-child(6){grid-area:f}.sl-r>span:nth-child(7){grid-area:g}}
+.dcp{border:1px solid #1d2f52;border-radius:10px;padding:7px 10px;margin:6px 0;background:rgba(13,26,51,.6)}.dcp summary{cursor:pointer;font-size:12.5px}.dcp pre{font:11px/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;color:#cbd6ea;background:#050c19;border-radius:8px;padding:8px;max-height:320px;overflow:auto}
+.mc-p{display:flex;gap:3px;height:34px;border-radius:8px;overflow:hidden;font-size:11.5px;margin:4px 0 8px}.mc-p div{display:flex;align-items:center;justify-content:center;gap:4px;min-width:62px;padding:0 6px;white-space:nowrap;overflow:hidden}.mc-p .dn{background:#4a1220;color:#ffb3bf}.mc-p .in{background:#1b2f57;color:#cfe0ff}.mc-p .up{background:#0f3d2e;color:#7df0c8}.mc-p b{font-family:var(--mono)}
+.mc-h{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.mc-k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin:8px 0}.mc-k b{color:var(--fg);font-family:var(--mono)}
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
@@ -544,6 +547,7 @@ function notifyScan(first) {
     if (t.status === 'WIN' || t.status === 'LOSS') mark(t.id + ':close', `Desk sold: ${t.label} ${sg(Math.round(+t.pnl_rs || 0))}`, `${t.why || ''}`.slice(0, 240));
   });
   ((EVS || {}).signals || []).forEach((g) => mark('ev:' + g.pid + ':' + g.at, `EVENT: ${g.name} (prices confirm)`, `${g.headline} · Consider ${g.buy}`.slice(0, 240)));
+  ((DCS || {}).day === d ? (DCS.payloads || []) : []).forEach((p) => { const I = p.instrument || {}; mark('dec:' + p.id, p.type === 'setup' ? `SETUP ${p.direction}: ${I.buy || 'NIFTY'} @ ${I.entry || ''} SL ${I.stop || ''} TGT ${I.target || ''}` : p.type === 'profit_zone' ? `PROFIT ZONE: ${I.buy || 'NIFTY'} · trail ${((p.underlying || {}).trailing_stop) || ''}` : `PRE-MARKET ${p.directional_bias}: gap ${p.expected_gap_pts} pts${p.extreme_gap ? ' (EXTREME)' : ''}`, JSON.stringify(p).slice(0, 240)); });
   const cz = (S.macro || {}).day === d ? (S.macro || {}).caution : null; if (cz && cz.level === 'HIGH') mark('caution:' + d, '⚠ CAUTION: shock against Indian shares', cz.text.slice(0, 240));
 }
 let NSCAN = 0; setInterval(() => { notifyScan(NSCAN++ === 0); }, 8000);
@@ -563,6 +567,42 @@ function eaDraw() {
       `<div class="rw"><div><small>Gap since headline</small><b class="${(w.spread_now || 0) >= 0 ? 'up' : 'down'}">${w.spread_now != null ? (w.spread_now >= 0 ? '+' : '') + w.spread_now + '%' : '—'}</b></div><div><small>Confirmed at</small><b>${w.at || '—'}</b></div><div><small>After 60 min</small><b>${w['60m'] != null ? (w['60m'] >= 0 ? '+' : '') + w['60m'] + '%' : '—'}</b></div><div><small>To now / close</small><b>${w.close != null ? (w.close >= 0 ? '+' : '') + w.close + '%' : '—'}</b></div></div>` +
       (g ? `<div class="why">${g.why}. Consider ${g.buy}. Strongest: ${g.strongest.join(', ')} · weakest: ${g.weakest.join(', ')}. ${g.exit}</div>` : '') + '</div>'; }).join('');
 }
+
+/* ---------------- Decision engine: JSON payloads, session map, pre-market ---------------- */
+let DCS = null;
+async function decLoad() { const d = await get('decisions'); if (d) DCS = d; decDraw(); mcDraw(); }
+setInterval(decLoad, 10000); setTimeout(decLoad, 3000);
+function decDraw() {
+  const ov = document.querySelector('#t-over .ov2'); if (!ov) return; let card = $('dc-card');
+  if (!card) { card = E('div', 'card'); card.id = 'dc-card'; card.innerHTML = '<h2>Decision feed · structured payloads (paper) <em id="dc-note">—</em></h2><div id="dc-k"></div><div id="dc"></div>'; ov.parentNode.insertBefore(card, ov.nextSibling); }
+  const D = DCS || {}, C = D.calib || {}, P = (D.day === today() ? D.payloads || [] : []).slice().reverse(), pos = (D.day === today() ? D.positions || [] : []);
+  $('dc-note').textContent = D.day === today() ? `${P.length} payload${P.length === 1 ? '' : 's'} today` : 'waiting for the session';
+  $('dc-k').innerHTML = `<div class="n50-k"><div><small>Setups scored</small><b>${C.setups || 0}</b><span>${C.wins || 0} won</span></div><div><small>Total result</small><b class="${(C.r_total || 0) >= 0 ? 'up' : 'down'}">${(C.r_total || 0) >= 0 ? '+' : ''}${C.r_total || 0} R</b><span>1 R = the risk to the stop</span></div>` +
+    `<div><small>Session map calibration</small><b>${C.mc_days ? Math.round(100 * C.mc_inside_10_90 / C.mc_days) + '%' : '—'}</b><span>closes inside the 10-90% band (80% = honest) · ${C.mc_days || 0} days</span></div><div><small>Pre-market forecast</small><b>${C.pm_days ? Math.round(100 * C.pm_dir_right / C.pm_days) + '%' : '—'}</b><span>direction right · ${C.pm_days || 0} days</span></div></div>`;
+  const open = pos.filter((p) => p.status === 'open');
+  $('dc').innerHTML = (open.length ? open.map((p) => `<div class="mv"><span class="vb ${p.side > 0 ? 'buyc' : 'buyp'}">OPEN ${p.side > 0 ? 'BULLISH' : 'BEARISH'}</span><span class="ins">${(p.instrument || {}).buy || 'NIFTY'} · since ${p.opened}</span><div class="why">NIFTY entry ${fnum(p.entry, 1)} · trailing stop ${fnum(p.stop, 1)} · best ${fnum(p.best, 1)} · ATR ${fnum(p.atr, 1)}${p.pz ? ' · in the profit zone since ' + p.pz : ''}</div></div>`).join('') : '') +
+    (P.length ? P.slice(0, 6).map((p) => `<details class="dcp"${p === P[0] ? ' open' : ''}><summary><b class="${p.direction === 'BULLISH' || p.directional_bias === 'BULLISH' ? 'up' : p.direction === 'BEARISH' || p.directional_bias === 'BEARISH' ? 'down' : ''}">${p.type.replace('_', ' ').toUpperCase()}</b> ${p.time} · ${(p.instrument || {}).buy || p.directional_bias || ''} ${(p.instrument || {}).entry ? '@ ' + p.instrument.entry + ' · SL ' + p.instrument.stop + ' · TGT ' + p.instrument.target + ' · ' + p.instrument.lots + ' lot(s)' : ''}</summary><pre>${JSON.stringify(p, null, 1).replace(/</g, '&lt;')}</pre><button class="btn" data-copy="${encodeURIComponent(JSON.stringify(p))}">Copy JSON</button></details>`).join('')
+      : '<div class="empty">No setup yet. A setup needs the live call plus 3 of 4 agreeing layers (1,000 paths, 15-minute trend, order flow, news), or a price-confirmed event.</div>');
+  $('dc').querySelectorAll('[data-copy]').forEach((b) => (b.onclick = () => { try { navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy)); b.textContent = 'Copied'; } catch (e) {} }));
+}
+function mcDraw() {
+  const box = $('mc'); if (!box || $('t-fno').hidden) return; const D = DCS || {}, M = D.day === today() ? D.mc : null, PM = D.day === today() ? D.pm : null;
+  let html = '';
+  if (PM) html += `<div class="mv"><span class="vb ${PM.directional_bias === 'BULLISH' ? 'buyc' : PM.directional_bias === 'BEARISH' ? 'buyp' : 'wait'}">PRE-MARKET ${PM.directional_bias}</span><span class="ins">gap ${PM.expected_gap_pts >= 0 ? '+' : ''}${PM.expected_gap_pts} pts (${pc(PM.expected_gap_pct)})${PM.extreme_gap ? ' · EXTREME GAP' : ''}</span><div class="rw"><div><small>First 10 minutes</small><b>${fnum(PM.first_10min_range[0])} – ${fnum(PM.first_10min_range[1])}</b></div><div><small>Made at</small><b>${PM.made_at}</b></div><div><small>Actual</small><b>${D.pm_scored ? (D.pm_scored.actual_pts >= 0 ? '+' : '') + D.pm_scored.actual_pts + ' pts' + (D.pm_scored.in_range ? ' ✓' : ' ✗') : '—'}</b></div><div><small>Entry window</small><b style="font-size:11.5px">${PM.entry_window}</b></div></div><div class="why">${PM.note}</div></div>`;
+  if (M) {
+    const H = M.hist || { counts: [] }, mx = Math.max(1, ...H.counts), n = H.counts.length, xv = (i) => H.from + H.step * (i + 0.5);
+    const seg = (cls, p, txt) => `<div class="${cls}" style="flex:${Math.max(p, 0.07)}" title="${Math.round(p * 100)}% ${txt}"><b>${Math.round(p * 100)}%</b>${p >= 0.18 ? ' ' + txt : ''}</div>`;
+    html += `<div class="mc-p">${seg('dn', M.p_break_down, 'close below ' + fnum(M.day_low))}${seg('in', M.p_inside, "inside today's range")}${seg('up', M.p_break_up, 'close above ' + fnum(M.day_high))}</div>` +
+      `<svg class="mc-h" viewBox="0 0 100 40" preserveAspectRatio="none">${H.counts.map((c, i) => { const v = xv(i); return `<rect x="${i * 100 / n}" y="${40 - c / mx * 36}" width="${100 / n * 0.85}" height="${c / mx * 36}" fill="${v > M.day_high ? '#2de3a5' : v < M.day_low ? '#ff5f75' : '#4f8cff'}" opacity=".8"/>`; }).join('')}` +
+      `<line x1="${(M.spot - H.from) / (H.step * n) * 100}" x2="${(M.spot - H.from) / (H.step * n) * 100}" y1="0" y2="40" stroke="#fff" stroke-width=".4"/></svg>` +
+      `<div class="bm-ax"><span>${fnum(H.from)}</span><span>closing level of each of the 1,000 paths · white line: NIFTY now ${fnum(M.spot, 1)}</span><span>${fnum(H.from + H.step * n)}</span></div>` +
+      `<div class="mc-k"><span>Median close <b>${fnum(M.p50)}</b></span><span>50% band <b>${fnum(M.p25)} – ${fnum(M.p75)}</b></span><span>80% band <b>${fnum(M.p10)} – ${fnum(M.p90)}</b></span><span>Expected range left <b>±${fnum(M.exp_range / 2)}</b></span><span>Drift <b>${M.drift_pts >= 0 ? '+' : ''}${M.drift_pts} pts</b> (${Object.entries(M.drift_parts || {}).map(([k, v]) => `${k} ${v >= 0 ? '+' : ''}${v}`).join(', ') || 'no lean'})</span><span>ATR(15m) <b>${M.atr15}</b> · IV <b>${M.iv}%</b>${M.flow != null ? ` · order flow <b>${M.flow > 0 ? '+' : ''}${M.flow}</b>` : ''}</span></div>` +
+      `<div class="why">${D.mc_scored ? `Today's 10:00 map: close ${fnum(D.mc_scored.close)} ${D.mc_scored.inside_10_90 ? 'landed inside' : 'fell outside'} its 80% band. ` : ''}Simulated, not foreseen: the paths spread by the options' own volatility and lean only as far as the tested layers justify. Calibration is scored daily in the Decision feed (Overview).</div>`;
+  }
+  $('mc-note').textContent = M ? `updated ${M.at} · ${M.minutes_left} minutes left` : PM ? 'pre-market' : 'runs in market hours';
+  box.innerHTML = html || '<div class="empty">The session map runs from 09:15; the pre-market forecast from 07:30.</div>';
+}
+setInterval(() => { if (!$('t-fno').hidden) mcDraw(); }, 10000);
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
@@ -785,9 +825,9 @@ window.setTab = setTab = function (t) {
   _setTab(t);
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
-  if (t === 'over') { drawOv(); alDraw(); eaDraw(); }
+  if (t === 'over') { drawOv(); alDraw(); eaDraw(); decDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); }
+  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); mcDraw(); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }

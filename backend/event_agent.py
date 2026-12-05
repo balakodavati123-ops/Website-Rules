@@ -20,16 +20,16 @@ CRUDE_HELP = ["ONGC", "OIL", "COALINDIA"]
 HIKE = r"\b(hikes?|raises?|increases?|hiked|raised)\b[^.]{0,40}\b(repo|rate|rates|policy rate)\b|\brepo\b[^.]{0,30}\b(hiked|raised|up)\b"
 CUT = r"\b(cuts?|lowers?|reduces?|slashed|trims?)\b[^.]{0,40}\b(repo|rate|rates|policy rate)\b|\brepo\b[^.]{0,30}\b(cut|lowered|reduced)\b"
 PLAYBOOKS = [
-    {"id": "rbi_hike", "name": "RBI rate hike", "rx": HIKE, "need": r"\b(rbi|reserve bank of india|mpc|repo)\b", "long": BANKS, "short": NBFC,
+    {"id": "rbi_hike", "index": 1, "name": "RBI rate hike", "rx": HIKE, "need": r"\b(rbi|reserve bank of india|mpc|repo)\b", "long": BANKS, "short": NBFC,
      "why": "A hike lifts banks' lending margins quickly, while lenders that borrow from banks (NBFCs) pay more for funds",
      "buy": "calls on the big banks (HDFC Bank, ICICI Bank, SBI) or a BANKNIFTY ATM call; puts on NBFCs (Bajaj Finance, Shriram Finance)"},
-    {"id": "rbi_cut", "name": "RBI rate cut", "rx": CUT, "need": r"\b(rbi|reserve bank of india|mpc|repo)\b", "long": NBFC, "short": BANKS,
+    {"id": "rbi_cut", "index": 1, "name": "RBI rate cut", "rx": CUT, "need": r"\b(rbi|reserve bank of india|mpc|repo)\b", "long": NBFC, "short": BANKS,
      "why": "A cut lowers NBFCs' funding costs at once, while banks' lending margins narrow",
      "buy": "calls on NBFCs (Bajaj Finance, Shriram Finance); puts on banks only if they confirm weakness"},
-    {"id": "us_yields", "name": "US yields jump / hawkish Fed", "cat": {"US-RATES"}, "long": BANKS[:2], "short": IT,
+    {"id": "us_yields", "index": -1, "name": "US yields jump / hawkish Fed", "cat": {"US-RATES"}, "long": BANKS[:2], "short": IT,
      "why": "Higher US yields pull foreign money from emerging markets; IT (US client budgets) is sold first",
      "buy": "puts on IT (TCS, Infosys, HCL Tech)"},
-    {"id": "crude_spike", "name": "Crude spike / Gulf shipping attack", "cat": {"ENERGY-UP", "GEOPOLITICS"}, "need": r"\b(crude|oil|brent|tanker|hormuz|vessel|shipping)\b",
+    {"id": "crude_spike", "index": -1, "name": "Crude spike / Gulf shipping attack", "cat": {"ENERGY-UP", "GEOPOLITICS"}, "need": r"\b(crude|oil|brent|tanker|hormuz|vessel|shipping)\b",
      "long": CRUDE_HELP, "short": CRUDE_HURT, "why": "Dearer crude helps producers and hurts airlines, paints and oil marketers",
      "buy": "puts on IndiGo, Asian Paints or the oil marketers; calls on ONGC"},
 ]
@@ -90,7 +90,7 @@ def step(now: datetime, news: list, qs: dict, state: dict) -> list[dict]:
                 w.update(status="confirmed", at=hm, spread_at_signal=round(spread, 2))
                 best_long = sorted((s for s in p["long"] if s in qs), key=lambda s: -float(qs[s][1]))[:3]
                 weak_short = sorted((s for s in p["short"] if s in qs), key=lambda s: float(qs[s][1]))[:3]
-                sig = {"pid": pid, "name": p["name"], "at": hm, "headline": w["headline"], "spread": round(spread, 2), "why": p["why"], "buy": p["buy"],
+                sig = {"id": f"{pid}-{hm}", "pid": pid, "index_side": p["index"], "name": p["name"], "at": hm, "headline": w["headline"], "spread": round(spread, 2), "why": p["why"], "buy": p["buy"],
                        "strongest": best_long, "weakest": weak_short,
                        "exit": "Exit when the gap between the two groups gives back a third of its best since the signal, or by 15:15."}
                 state["signals"].append(sig)
