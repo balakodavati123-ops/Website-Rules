@@ -25,7 +25,6 @@ Your main index is **NIFTY**. The desk is your brain; you are its hands: it read
 | **Option chain** | The live NIFTY option chain (21 strikes, order book, open contracts) with **EPM** for the rest of today, one session or to expiry (section 4). |
 | **World** | A ring chart of how many NIFTY points each world market adds or takes away right now. Lists of what is **good** and **bad for Indian shares**. Caution chips for big moves, stale feeds and events within hours. A card per market (currency, energy, US, Asia, Europe, metals) with a 12-hour sparkline against NIFTY's last close. |
 | **Backtest** | **Autonomous lab**: the lab's best multi-day strategies replayed on the last 45 sessions of NIFTY, one every 12 seconds. The chart explains itself: the strategy's rule in plain words at the top, its own indicator lines, every trade labelled BUY / SELL at the entry and OUT ±points ✓/✗ at the exit, the stop with its level, dates along the bottom, and the score (last 45 sessions and since 2022) on the chart. Below it are the research results, the approval queue, the backtester and the 1-minute database. |
-| **Masters** | Retail playbooks that follow the big money, each tested on real NIFTY option prices; then the best-known names, fact-checked against SEBI orders (section 4d). |
 | **Audit** | **Where the money came from**: closed paper trades by instrument (ring chart), and P/L by instrument, by day and by strategy. **Your INDmoney trades**: every filled order since INDmoney was connected, kept by the engine. Then every trade with its risk, reward, R:R, route and outcome. |
 | **Live trading** | The Upstox order desk (section 3), kept on its own page until the agentic setup is built. |
 
@@ -418,6 +417,47 @@ On 2 Dec NIFTY fell 223 points (about 350 at the low) on tanker attacks in the S
 - **The verdict:** OI shows where writers sit, which is mostly around where NIFTY already is. It did not predict the close better than NIFTY's own position. Max pain was a worse guess than "no change" at every hour.
 
 **On the dashboard:** the **Option writers' map** (Option chain tab) still shows each strike's put and call OI and today's fresh writing. It marks the walls and max pain as levels to watch, with these measured numbers next to them.
+
+### Event agent, breakouts and the day's range (added 5 Dec 2026)
+
+**RBI days, banks vs lenders** (`quant/run_rbi_sectors.py`, Upstox 1-minute prices, the 10 rate changes since 2022):
+- **4 Dec 2026 (+50 bp, against the 25 expected):** banks were +1.0% 15 minutes after the decision and +1.6% after an hour. Lenders (NBFCs) were flat, then −1.0% by the close.
+- **Across all 10 decisions:** "banks beat NBFCs after a hike (NBFCs after a cut)" held 6–7 times out of 10. After a hike, banks were up an hour later 4 of 7 times.
+- **So a playbook is a lean, not a certainty.**
+
+**The event agent** (`backend/event_agent.py`, every minute) reads each headline and maps it to a playbook:
+- RBI hike → banks vs NBFCs;
+- RBI cut → the reverse;
+- US yields jump → banks vs IT;
+- crude spike or Gulf shipping attack → oil producers vs airlines, paints and oil marketers.
+
+It signals **only when prices confirm**: the "long" stocks must beat the "short" stocks by 0.3% within 20 minutes of the headline.
+- **When it confirms:** it sends an urgent phone alert (with `NTFY_TOPIC`) and shows the event on the Overview with the strongest and weakest names and an exit rule.
+- **Scoring:** every signal is scored 60 minutes later and at the close (`event_signals.json`).
+- **Alerts on your device:** "🔔 Notify me on this device" (Overview) gives a pop-up and a chime for every desk option buy and sell, every confirmed event and every HIGH caution, while the page is open.
+
+**Breakout or chop** (`quant/run_breakout.py`, NIFTY and India VIX daily since 2015, real option prices since Oct 2024):
+- **How often:** NIFTY breaks last week's high or low on 55% of days.
+- **India VIX doesn't tell which days:** 56% / 57% / 52% from low to high VIX. High VIX does mean bigger ranges (1.4% vs 0.8%).
+- **Other signals:**
+  - a narrow previous week leads to more breakouts (61% vs 47%), but smaller ranges;
+  - the Choppiness Index adds nothing.
+- **A straddle (09:20 to 15:15) lost overall** (profit factor 0.65). **Even on days that did break out it only broke even (1.07),** and no VIX, gap, range or chop bucket lifted it above 1.
+
+**Writers' OI and the day's range** (`quant/run_oi.py`, 328 sessions):
+- **OI predicts how far, not which way.**
+- **Wall width:** with the call and put walls far apart, NIFTY travelled further for the rest of the day.
+  - at 10:30: 0.84% vs 0.59% on normal days;
+  - on expiry days: 1.0% vs 0.5%.
+- **Spread of OI:** OI spread across strikes (not packed within 200 points) meant 0.88–0.99% vs 0.55–0.68%.
+- **On the dashboard:** the Option writers' map shows this as a live "range read".
+
+**Backtest tab:**
+- **The list:** now a compact list of the strategies the lab built (all option buying). Each shows its win rate on bullish (call) and bearish (put) trades, trades tested, profit factor, net result and capital; tap a row for the rest.
+- **Selling:** none within ₹30,000 capital and a ₹5,000 worst loss has been tested yet.
+- **Everything else** (replay chart, approval queue, backtester, data) is folded under "Research tools".
+
+**Masters:** the retail-traders tab is removed.
 
 ## 4c. Big days: scheduled events that move NIFTY and Sensex
 

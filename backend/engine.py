@@ -30,6 +30,7 @@ import margin as MG         # noqa: E402
 import forecast as FC       # noqa: E402
 import smart_money as SM    # noqa: E402
 import nifty50 as N50       # noqa: E402
+import event_agent as EA    # noqa: E402
 import epm as EPM           # noqa: E402
 import horizons as HZ       # noqa: E402
 import thesis as TH         # noqa: E402
@@ -742,6 +743,15 @@ def run() -> None:
                     save("nifty50.json", n50_)
             except Exception as e:
                 status["desks"]["nifty50"] = f"error: {str(e)[:100]}"
+            try:                                                             # event agent: headline -> playbook -> price confirmation -> instant alert
+                if "ev_state" not in mac:
+                    mac["ev_state"] = load("event_signals.json", {})
+                for sg_ in EA.step(now, load("news_feed.json", []) + load("news_wire.json", []), ind_.get("qs") or {}, mac["ev_state"]):
+                    ti_, bo_ = EA.text(sg_)
+                    N.push(ti_, bo_, 5, "rotating_light")
+                save("event_signals.json", mac["ev_state"])
+            except Exception as e:
+                status["desks"]["event_agent"] = f"error: {str(e)[:100]}"
             new_ = MAC.pop_new(mac["state"])
             if wk and "07:00" <= hm <= "15:45":                          # big moves reach the phone in and around market hours only
                 for a_ in new_[:4]:

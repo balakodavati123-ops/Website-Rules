@@ -62,6 +62,12 @@ const css = `
 .wm-l span,.wm-c span{position:absolute;top:1px;font:11px var(--mono);white-space:nowrap;text-shadow:0 1px 2px #000}.wm-l span{left:4px}.wm-c span{right:4px}.wm-k{text-align:center;font:600 12px var(--mono)}.wm-k em{display:block;font:700 9px Inter,sans-serif;letter-spacing:.4px;font-style:normal;text-transform:uppercase}.wm-k .wmc{color:#ff8fa3}.wm-k .wmp{color:#5ff0b9}.wm-k .wmn{color:#ffd27a}.wm-r.strong .wm-k{color:#fff}
 .wm-spot{border-top:2px dashed #9cc2ff;margin:4px 0;position:relative;height:0}.wm-spot span{position:absolute;left:50%;transform:translate(-50%,-50%);background:#0b1730;color:#9cc2ff;font:700 11px var(--mono);padding:1px 8px;border-radius:999px;border:1px solid #9cc2ff}
 .wm-sum{margin-top:10px;font-size:12.5px;line-height:1.55}.wm-sum p{margin:4px 0}.wm-t{color:#cbd6ea;background:var(--panel2);border-radius:8px;padding:7px 9px}@media(max-width:600px){.wm-h,.wm-r{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)}.wm-k em{font-size:8px}}
+.sl-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12px}.sl-ctl button{font:inherit;font-size:12px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:5px 11px;cursor:pointer}.sl-ctl button.on{color:#fff;border-color:var(--blue);background:#12295a}
+.sl-h,.sl-r{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.8fr) 60px 60px 80px 100px 90px;gap:8px;align-items:center;padding:7px 8px;font-size:12.5px}.sl-h{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #1d2f52}
+.sl-r{border-bottom:1px solid #12223f;cursor:pointer}.sl-r:hover,.sl-r.open{background:rgba(79,140,255,.07)}.sl-r small{display:block;color:var(--mut);font-size:11px}.sl-r>span:nth-child(2) small{display:inline}.sl-r .num{font-family:var(--mono);text-align:right}
+.sl-d{padding:10px;background:var(--panel2);border-radius:0 0 10px 10px;margin-bottom:8px}.sl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.sl-g div{background:#0b1730;border-radius:8px;padding:5px 8px}.sl-g small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sl-g b{font-size:12.5px}.sl-y{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}
+details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px}details.more[open]>summary{margin-bottom:10px}
+@media(max-width:760px){.sl-h{display:none}.sl-r{grid-template-columns:minmax(0,1fr) 70px 70px;grid-template-areas:"a e f" "b b b" "c d g"}.sl-r>span:nth-child(1){grid-area:a}.sl-r>span:nth-child(2){grid-area:b}.sl-r>span:nth-child(3){grid-area:c;text-align:left}.sl-r>span:nth-child(4){grid-area:d}.sl-r>span:nth-child(5){grid-area:e}.sl-r>span:nth-child(6){grid-area:f}.sl-r>span:nth-child(7){grid-area:g}}
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
@@ -508,11 +514,55 @@ function wmDraw() {
   });
   const lean = W.pd > 0 && W.cd <= 0 ? 'Put writers are adding and call writers are leaving: writers lean UP.' : W.cd > 0 && W.pd <= 0 ? 'Call writers are adding and put writers are leaving: writers lean DOWN.' : W.pd > W.cd ? 'More fresh put writing than call writing: a mild lean up.' : W.cd > W.pd ? 'More fresh call writing than put writing: a mild lean down.' : 'Writers are balanced.';
   const Rz = (OIRES && OIRES.results) || {}, ex = OC.expiry === today(), key = (t) => `${t} ${ex ? 'expiry days' : 'other days'}`, nowT = IST().toTimeString().slice(0, 5), t0 = nowT < '11:30' ? '10:30' : nowT < '13:30' ? '12:30' : '14:30', T = Rz[key(t0)];
+  const RG = Rz && OIRES.range && OIRES.range[key(t0)], ww = W.cw - W.pw, near = W.R.filter((r) => Math.abs(r.k - W.S) <= 200).reduce((a, r) => a + r.ce.oi + r.pe.oi, 0), all_ = W.R.reduce((a, r) => a + r.ce.oi + r.pe.oi, 0), conc = all_ ? near / all_ : null;
+  let rng = '';
+  if (RG && RG.wall_w && RG.wall_w.cut) { const b = (v, c) => (v <= c[0] ? 'low' : v <= c[1] ? 'middle' : 'high'), bw = b(ww, RG.wall_w.cut), bc = conc != null && RG.concentration ? b(conc, RG.concentration.cut) : null, big = bw === 'high' || bc === 'low', small = bw === 'low' && bc === 'high';
+    rng = `<p class="wm-t"><b>Range read (measured):</b> walls ${fnum(ww)} points apart (${bw === 'low' ? 'narrow' : bw === 'high' ? 'wide' : 'typical'}: NIFTY then travelled ${RG.wall_w[bw].avg_range_after_pct}% on average for the rest of the day)${bc ? `; ${Math.round(conc * 100)}% of the OI sits within 200 points (${bc === 'high' ? 'packed near the money' : bc === 'low' ? 'spread out' : 'typical'}: ${RG.concentration[bc].avg_range_after_pct}%)` : ''}. ${big ? '<b>Writers expect room to move: a bigger day is more likely.</b>' : small ? '<b>Writers have NIFTY boxed in: a small day is more likely; option buyers need a catalyst.</b>' : 'A typical day is the base case.'} OI tells how far, not which way.</p>`; }
   html += `<div class="wm-sum"><p><b>Call wall ${fnum(W.cw)}</b> (most call OI above NIFTY: writers bet it stays below) · <b>put wall ${fnum(W.pw)}</b> (most put OI below: writers bet it stays above) · <b>max pain ${fnum(W.pain)}</b> · PCR <b>${W.pcr ? W.pcr.toFixed(2) : '—'}</b>. Today: calls ${W.cd >= 0 ? '+' : ''}${fnum(W.cd / 1e5, 1)}L, puts ${W.pd >= 0 ? '+' : ''}${fnum(W.pd / 1e5, 1)}L. ${lean}</p>` +
-    (T ? `<p class="wm-t"><b>Measured (${OIRES.period}, ${T.sessions} ${ex ? 'expiry' : 'non-expiry'} sessions at ${t0}):</b> NIFTY closed between the walls on <b>${T.close_inside_walls_pct}%</b> of days, against <b>${T.same_width_band_around_nifty_pct}%</b> for a band of the same width simply centred on NIFTY. It moved toward max pain on <b>${T.moved_toward_max_pain_pct}%</b> of days; guessing "close = max pain" was off by ${T.error_if_close_eq_max_pain_pts} points on average, against ${T.error_if_close_eq_now_pts} for "close = where NIFTY is now".${T.same_width_band_around_nifty_pct >= T.close_inside_walls_pct && T.error_if_close_eq_now_pts <= T.error_if_close_eq_max_pain_pts ? ' <b>Verdict: the walls show where writers sit today; they did not predict the close better than NIFTY\'s own position. Use them as levels to watch, not as a target.</b>' : ''}</p>` : '') + '</div>';
+    (T ? `<p class="wm-t"><b>Measured (${OIRES.period}, ${T.sessions} ${ex ? 'expiry' : 'non-expiry'} sessions at ${t0}):</b> NIFTY closed between the walls on <b>${T.close_inside_walls_pct}%</b> of days, against <b>${T.same_width_band_around_nifty_pct}%</b> for a band of the same width simply centred on NIFTY. It moved toward max pain on <b>${T.moved_toward_max_pain_pct}%</b> of days; guessing "close = max pain" was off by ${T.error_if_close_eq_max_pain_pts} points on average, against ${T.error_if_close_eq_now_pts} for "close = where NIFTY is now".${T.same_width_band_around_nifty_pct >= T.close_inside_walls_pct && T.error_if_close_eq_now_pts <= T.error_if_close_eq_max_pain_pts ? ' <b>Verdict: the walls show where writers sit today; they did not predict the close better than NIFTY\'s own position. Use them as levels to watch, not as a target.</b>' : ''}</p>` : '') + rng + '</div>';
   box.innerHTML = html;
 }
 setInterval(() => { if (!$('t-oc').hidden) wmDraw(); }, 5000);
+
+/* ---------------- Event agent card + instant notifications on this device ---------------- */
+let EVS = null;
+const NKEY = 'desk_notify_seen', notifyOn = () => { try { return localStorage.getItem('desk_notify') === '1' && 'Notification' in window && Notification.permission === 'granted'; } catch (e) { return false; } };
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(a.destination); o.start(); setTimeout(() => { o.frequency.value = 1320; }, 120); setTimeout(() => { o.stop(); a.close(); }, 260); } catch (e) {} }
+function notifyOnce(id, title, body) {
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem(NKEY) || '{}'); } catch (e) {}
+  const d = today(); if (seen.d !== d) seen = { d, ids: [] };
+  if (seen.ids.includes(id)) return; seen.ids.push(id); try { localStorage.setItem(NKEY, JSON.stringify(seen)); } catch (e) {}
+  if (!notifyOn()) return;
+  try { const n = new Notification(title, { body, tag: id, requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); }; } catch (e) {}
+  beep();
+}
+function notifyScan(first) {
+  const d = today(), mark = (id, t, b) => (first ? (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(NKEY) || '{}'); } catch (e) {} if (s.d !== d) s = { d, ids: [] }; if (!s.ids.includes(id)) s.ids.push(id); try { localStorage.setItem(NKEY, JSON.stringify(s)); } catch (e) {} })() : notifyOnce(id, t, b));
+  (S.trades || []).filter((t) => t.desk === 'FNO' && t.day === d).forEach((t) => {
+    const legs = (t.legs || []).map((l) => `${l.side === 'S' ? 'SELL' : 'BUY'} ${fnum(l.strike)} ${l.kind} @ ${fnum(l.entry, 1)}`).join(' + ');
+    mark(t.id + ':open', `Desk bought: ${legs}`, `${t.label} · ${t.reason || ''}`.slice(0, 240));
+    if (t.status === 'WIN' || t.status === 'LOSS') mark(t.id + ':close', `Desk sold: ${t.label} ${sg(Math.round(+t.pnl_rs || 0))}`, `${t.why || ''}`.slice(0, 240));
+  });
+  ((EVS || {}).signals || []).forEach((g) => mark('ev:' + g.pid + ':' + g.at, `EVENT: ${g.name} (prices confirm)`, `${g.headline} · Consider ${g.buy}`.slice(0, 240)));
+  const cz = (S.macro || {}).day === d ? (S.macro || {}).caution : null; if (cz && cz.level === 'HIGH') mark('caution:' + d, '⚠ CAUTION: shock against Indian shares', cz.text.slice(0, 240));
+}
+let NSCAN = 0; setInterval(() => { notifyScan(NSCAN++ === 0); }, 8000);
+async function evLoad() { const e = await get('event_signals'); if (e) { EVS = e; } eaDraw(); }
+setInterval(evLoad, 15000); setTimeout(evLoad, 2500);
+function eaDraw() {
+  let card = $('ea-card'); const ov = document.querySelector('#t-over .ov2'); if (!ov) return;
+  if (!card) { card = E('div', 'card'); card.id = 'ea-card'; card.innerHTML = '<h2>Event agent · headline → playbook → price confirms → alert <em id="ea-note">—</em></h2><div id="ea-n"></div><div id="ea"></div>'; ov.parentNode.insertBefore(card, ov.nextSibling); }
+  const st = notifyOn();
+  $('ea-n').innerHTML = st ? '<div class="al-row">🔔 Instant notifications are on for this device (keep this page open in a tab).</div>' : '<div class="al-row"><button class="btn" id="ea-on">🔔 Notify me on this device</button> A pop-up and a sound the moment the desk buys or sells an option, an event is confirmed, or a caution trips, while this page is open. For alerts with the page closed, set the <code>NTFY_TOPIC</code> secret (phone app).</div>';
+  const b = $('ea-on'); if (b) b.onclick = async () => { try { const r = await Notification.requestPermission(); if (r === 'granted') { localStorage.setItem('desk_notify', '1'); notifyOnce('test:' + Date.now(), 'Desk notifications are on', 'You will hear a chime and see the trade here.'); } } catch (e) {} eaDraw(); };
+  const E_ = EVS || {}, W = Object.values(E_.watch || {}), d = today();
+  $('ea-note').textContent = E_.day === d ? `${W.length} event${W.length === 1 ? '' : 's'} today · ${(E_.signals || []).length} confirmed` : 'watching the news';
+  if (E_.day !== d || !W.length) { $('ea').innerHTML = '<div class="empty">No playbook event yet today. Watching: RBI hike or cut, US yields jump, crude spike or Gulf shipping attack.</div>'; return; }
+  $('ea').innerHTML = W.map((w) => { const g = (E_.signals || []).find((x) => x.pid === w.pid), cls = w.status === 'confirmed' ? 'buyc' : w.status === 'watching' ? 'wait' : 'both';
+    return `<div class="mv"><div><span class="vb ${cls}">${w.status.toUpperCase()}</span><span class="ins">${g ? g.name : w.pid.replace('_', ' ')}</span></div><div class="why">${w.seen} · ${w.headline}</div>` +
+      `<div class="rw"><div><small>Gap since headline</small><b class="${(w.spread_now || 0) >= 0 ? 'up' : 'down'}">${w.spread_now != null ? (w.spread_now >= 0 ? '+' : '') + w.spread_now + '%' : '—'}</b></div><div><small>Confirmed at</small><b>${w.at || '—'}</b></div><div><small>After 60 min</small><b>${w['60m'] != null ? (w['60m'] >= 0 ? '+' : '') + w['60m'] + '%' : '—'}</b></div><div><small>To now / close</small><b>${w.close != null ? (w.close >= 0 ? '+' : '') + w.close + '%' : '—'}</b></div></div>` +
+      (g ? `<div class="why">${g.why}. Consider ${g.buy}. Strongest: ${g.strongest.join(', ')} · weakest: ${g.weakest.join(', ')}. ${g.exit}</div>` : '') + '</div>'; }).join('');
+}
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
@@ -673,6 +723,39 @@ function labFrame(ts) {
 }
 function wrap(g, txt, x, y, w, lh, max) { const ws = String(txt).split(' '); let line = '', n = 0; for (let i = 0; i < ws.length; i++) { const t = line ? line + ' ' + ws[i] : ws[i]; if (g.measureText(t).width > w && line) { if (++n >= max) { g.fillText(line + '…', x, y); return; } g.fillText(line, x, y); y += lh; line = ws[i]; } else line = t; } g.fillText(line, x, y); }
 
+/* ---------------- Backtest tab: the compact list of strategies the lab built (buying only) ---------------- */
+let SLall = false, SLside = {}, SLopen = null;
+function slSide() {
+  if (!LAB.D || !LAB.specs.length) return;
+  LAB.specs.forEach((x) => { if (SLside[x.label]) return; try { const T = BT.runSwing(LAB.D, x.spec, {}).trades, f = (s) => { const a = T.filter((t) => t.side === s); return { n: a.length, w: a.length ? Math.round(100 * a.filter((t) => t.net > 0).length / a.length) : null }; }; SLside[x.label] = { up: f(1), dn: f(-1) }; } catch (e) {} });
+}
+function slDraw() {
+  const box = $('sl'); if (!box || $('t-bt').hidden) return;
+  const O = (S.rs || {}).options || {}, rows = (O.rows || []).filter((r) => r.stats && r.stats.trades);
+  if (!rows.length) { box.innerHTML = '<div class="empty">Waiting for the lab\'s results</div>'; return; }
+  slSide();
+  const pass = (r) => (r.stats.profitFactor || 0) >= 1.2 && r.stats.trades >= 30, list = rows.filter((r) => SLall || pass(r)).sort((a, b) => (b.stats.profitFactor || 0) - (a.stats.profitFactor || 0));
+  $('sl-note').textContent = `${rows.length} tested on real NIFTY option prices · ${O.period || ''} · 2 lots`;
+  $('sl-ctl').innerHTML = `<button class="${SLall ? '' : 'on'}" data-a="0">Top 10 of ${rows.filter(pass).length} passing (profit factor 1.2+, 30+ trades)</button><button class="${SLall ? 'on' : ''}" data-a="1">All ${rows.length}</button><span class="mut">Selling within ₹30,000 capital and a ₹5,000 worst loss: none has passed tests yet.</span>`;
+  $('sl-ctl').querySelectorAll('button').forEach((b) => (b.onclick = () => { SLall = b.dataset.a === '1'; slDraw(); }));
+  const shown = SLall ? list : list.slice(0, 10);
+  box.innerHTML = '<div class="sl-h"><span>Strategy</span><span>Won when bullish (calls) · bearish (puts)</span><span>Won</span><span>Trades</span><span>Profit factor</span><span>Net</span><span>Capital</span></div>' + shown.map((r, i) => {
+    const st = r.stats, sd = SLside[r.signal], name = r.signal.split(' · ')[0], open = SLopen === r.id;
+    const side = sd ? `<b class="up">▲ ${sd.up.w ?? '—'}%</b><small> of ${sd.up.n}</small> · <b class="down">▼ ${sd.dn.w ?? '—'}%</b><small> of ${sd.dn.n}</small>` : '<small class="mut">open the tools below once to load</small>';
+    let det = '';
+    if (open) {
+      const y = r.byYear || {};
+      det = `<div class="sl-d"><div class="sl-g">${[['Signal', r.signal], ['Structure', r.structure], ['Exits', r.exits], ['Kind', r.kind], ['Average per trade', inr(st.avg)], ['Best trade', inr(st.best)], ['Worst trade', inr(st.worst)], ['Deepest drawdown', inr(st.maxDrawdown)], ['Average capital used', inr(st.avgOutlay)], ['Most capital used', inr(st.maxOutlay)], ['Charges paid', inr(st.charges)], ['Longest losing run', st.longestLosingRun + ' trades'], ['Months up', `${st.monthsUp} of ${st.months}`], ['Without the 5 best trades', inr(st.withoutTop5)]].map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>` +
+        `<div class="sl-y">${Object.entries(y).map(([k, v]) => `<span>${k}: <b class="${(v.net || 0) >= 0 ? 'up' : 'down'}">${sg(Math.round(v.net || 0))}</b> · PF ${v.profitFactor} · ${v.trades} trades</span>`).join('')}</div>` +
+        `${(st.withoutTop5 || 0) < 0 ? '<div class="n50-warn">⚠ Without its 5 best trades this strategy loses money: it lives on a few big wins.</div>' : ''}<button class="btn" data-replay="${r.signal}">Replay on the chart</button></div>`;
+    }
+    return `<div class="sl-r${open ? ' open' : ''}" data-id="${r.id.replace(/"/g, '&quot;')}"><span><b>${i + 1}. ${name}</b><small>${r.structure} · ${r.exits} · ${(r.signal.split(' · ')[1] || '').replace('trailing', 'trail')}</small></span><span>${side}</span><span class="num">${st.winRate}%</span><span class="num">${st.trades}</span><span class="num ${(st.profitFactor || 0) >= 1 ? 'up' : 'down'}">${st.profitFactor}</span><span class="num ${st.net >= 0 ? 'up' : 'down'}">${sg(Math.round(st.net))}</span><span class="num">${inr(st.avgOutlay)}</span></div>${det}`;
+  }).join('');
+  box.querySelectorAll('.sl-r').forEach((el) => (el.onclick = () => { SLopen = SLopen === el.dataset.id ? null : el.dataset.id; slDraw(); }));
+  box.querySelectorAll('[data-replay]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const d = $('bt-more'); d.open = true; const k = LAB.specs.findIndex((x) => x.label === b.dataset.replay); if (k >= 0) LAB.i = k; setTimeout(() => { labStart(); $('lab-card').scrollIntoView({ block: 'start' }); }, 100); }));
+}
+setInterval(() => { if (!$('t-bt').hidden) { const had = Object.keys(SLside).length; slSide(); if (Object.keys(SLside).length !== had || /Waiting/.test($('sl').textContent)) slDraw(); } }, 3000);
+
 /* ---------------- Audit: where the money came from ---------------- */
 function bars(rows, title, fmt) {
   if (!rows.length) return `<div><h4>${title}</h4><div class="empty">No closed trades yet</div></div>`;
@@ -702,20 +785,20 @@ window.setTab = setTab = function (t) {
   _setTab(t);
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
-  if (t === 'over') { drawOv(); alDraw(); }
+  if (t === 'over') { drawOv(); alDraw(); eaDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
   if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }
-  if (t === 'bt') { setTimeout(labStart, 300); }
+  if (t === 'bt') { setTimeout(() => { labStart(); slDraw(); }, 300); const dm = $('bt-more'); if (dm && !dm._w) { dm._w = 1; dm.addEventListener('toggle', () => { if (dm.open) labStart(); }); } }
   if (t === 'audit') { drawAudit2(); }
   if (t === 'live') { drawLive(); }
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
 };
 document.querySelectorAll('#nav button').forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
-const TABS = ['co', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'masters', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
+const TABS = ['co', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
 route(); window.addEventListener('hashchange', route);
 const _mv = typeof mvLoad === 'function' ? mvLoad : null;
 setInterval(() => { if (!$('t-world').hidden) drawWorld(); if (!$('t-fno').hidden) gwDraw(); if (!$('t-over').hidden) drawMoves(); }, 10000);

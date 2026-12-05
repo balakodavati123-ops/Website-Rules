@@ -11,6 +11,8 @@ Checked against NIFTY's 15:29 close:
                      at that time (so a wide band does not look clever just by being wide)
   max pain pull      does the close end nearer max pain than NIFTY was at that time? mean error of "close = max pain" vs "close = now"
   PCR                PCR above 1.2 (writers selling puts: supportive) -> up; below 0.8 -> down
+  range              does the walls' width, the share of OI packed within 200 points of NIFTY, or PCR say how far NIFTY travels for the
+                     rest of the day (its high-low from that time to the close)?
 Expiry days are reported separately (pinning is said to be strongest then). With --cached, only option data already downloaded is used
 (sessions_covered says how many). Writes quant/results/oi.json. Research only.
 """
@@ -108,8 +110,17 @@ def main() -> None:
             ncw = max(above, key=lambda k: co[k] - (c0[k] or co[k]))
             npw = max(below, key=lambda k: po[k] - (p0[k] or po[k]))
             pcr = sum(po[k] for k in good) / sum(co[k] for k in good)
+            hi_, lo_ = S, S
+            for t2 in [_minute(t, j) for j in range(1, 400)]:
+                if t2 > "15:29":
+                    break
+                x_ = P.spot(d, t2)
+                if x_:
+                    hi_, lo_ = max(hi_, x_), min(lo_, x_)
+            near = [k for k in good if abs(k - S) <= 200]
             rows.append({"day": str(d), "t": t, "expiry_day": e == d.isoformat(), "S": S, "close": close, "cw": cw, "pw": pw, "pain": pain,
-                         "ncw": ncw, "npw": npw, "pcr": round(pcr, 3)})
+                         "ncw": ncw, "npw": npw, "pcr": round(pcr, 3), "range_after_pct": (hi_ - lo_) / S * 100, "wall_w": cw - pw,
+                         "oi_near": sum(co[k] + po[k] for k in near), "oi_all": sum(co[k] + po[k] for k in good)})
         if i % 50 == 0:
             print(d, len(rows), "network", c.calls, round(time.time() - t0), flush=True)
 
@@ -139,6 +150,17 @@ def main() -> None:
            "sessions_covered": len({r["day"] for r in rows}), "first_day": min((r["day"] for r in rows), default=None), "last_day": max((r["day"] for r in rows), default=None),
            "results": {f"{t} {'expiry days' if ex else 'other days'}": summarise([r for r in rows if r["t"] == t and r["expiry_day"] == ex]) for t in TIMES for ex in (True, False)},
            "network_calls": c.calls, "seconds": round(time.time() - t0)}
+    def rng(rs, key):                                                  # does this OI measure say how far NIFTY travels for the rest of the day?
+        xs = sorted(r[key] for r in rs)
+        if len(xs) < 30:
+            return None
+        a, b = xs[len(xs) // 3], xs[2 * len(xs) // 3]
+        g = {"low": [r for r in rs if r[key] <= a], "middle": [r for r in rs if a < r[key] <= b], "high": [r for r in rs if r[key] > b]}
+        return {"cut": [round(a, 4), round(b, 4)], **{k: {"sessions": len(v), "avg_range_after_pct": round(sum(r["range_after_pct"] for r in v) / len(v), 3)} for k, v in g.items()}}
+    for r in rows:
+        r["concentration"] = r["oi_near"] / r["oi_all"] if r["oi_all"] else 0
+    out["range"] = {f"{t} {'expiry days' if ex else 'other days'}": {k: rng([r for r in rows if r["t"] == t and r["expiry_day"] == ex], k) for k in ("wall_w", "concentration", "pcr")}
+                    for t in TIMES for ex in (True, False)}
     (ROOT / "quant/results/oi.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

@@ -180,7 +180,7 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <header><div class="logo"></div><div><h1>Balaji's Trading Desk</h1><small>Algorithmic desk · Equity &amp; F&amp;O · NSE</small></div>
 <div class="sp"><button class="btn ghost" id="live-btn" type="button" style="padding:3px 12px;font-size:11.5px">⚡ Live prices on this device</button><button class="btn ghost" id="ceo-btn" type="button" style="padding:3px 12px;font-size:11.5px">🔑 Approve from here</button><span class="chip wait" id="chip"><i></i><span>connecting…</span></span><span class="chip" id="s-eq">Equities</span><span class="chip" id="s-fno">F&amp;O</span><span class="chip" id="s-mcx">MCX</span><span class="chip" id="s-cry">Crypto</span></div></header>
 <div class="ticks" id="ticks"></div><div class="tkr" id="tkr-box"><div class="tkr-in" id="tkr"></div></div>
-<nav class="nav" id="nav"><button data-t="co" class="on">Desk TV</button><button data-t="over">Overview</button><button data-t="fno">NIFTY Today</button><button data-t="n50">NIFTY 50</button><button data-t="oc">Option chain</button><button data-t="world">World</button><button data-t="bt">Backtest</button><button data-t="masters">Masters</button><button data-t="audit">Audit</button><button data-t="live">Live trading</button></nav>
+<nav class="nav" id="nav"><button data-t="co" class="on">Desk TV</button><button data-t="over">Overview</button><button data-t="fno">NIFTY Today</button><button data-t="n50">NIFTY 50</button><button data-t="oc">Option chain</button><button data-t="world">World</button><button data-t="bt">Backtest</button><button data-t="audit">Audit</button><button data-t="live">Live trading</button></nav>
 <section id="t-over" hidden>
 <div class="ov2">
  <div class="card im" id="im-card"><h2>INDmoney · your account <em id="im-note">—</em></h2><div class="kpis" id="im-k"></div><div class="im-msg" id="im-msg"></div></div>
@@ -259,6 +259,8 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
 <div class="card"><h2>AI analysts <em>Claude models and the spending cap</em></h2><div id="lab-ai"></div></div>
 </section>
 <section id="t-bt" hidden>
+<div class="card" id="sl-card"><h2>Strategies the lab built · buying only (calls and puts) <em id="sl-note">—</em></h2><div class="sl-ctl" id="sl-ctl"></div><div id="sl"></div></div>
+<details class="card more" id="bt-more"><summary>Research tools and full results (replay chart, approval queue, backtester, 1-minute data)</summary>
 <div class="card lab" id="lab-card"><h2>Autonomous lab · always testing <em id="lab2-note">—</em></h2>
  <div class="lab-head" id="lab-head"></div><div class="lab-cvw"><canvas id="lab-cv"></canvas></div><div class="lab-strip" id="lab-strip"></div></div>
 <div class="card" id="rs-card"><h2>Strategy research · approval queue <em id="rs-note">—</em></h2>
@@ -287,6 +289,7 @@ table th{letter-spacing:.8px;text-transform:uppercase;font-size:10.5px;color:var
  <div class="tw"><table id="bt-gt"><thead><tr><th>Setting</th><th class="r">Training: trades</th><th class="r">won</th><th class="r">profit factor</th><th class="r">average</th><th class="r">Later: trades</th><th class="r">won</th><th class="r">profit factor</th><th class="r">average</th><th></th></tr></thead><tbody></tbody></table></div>
  <p class="rc" style="margin-top:6px">Sorted by the training years' profit factor. Green: at least 80% won and a profit factor of 2 or more. Tap Use to load a setting into the backtester.</p></div>
 <div class="card" id="bt-pat-card"><h2>Patterns that repeat · day, week and month <em id="bt-pat-note">—</em></h2><div id="bt-pat"></div></div>
+</details>
 </section>
 <section id="t-view" hidden>
 <div class="card"><h2>Headlines brief <em id="nd-note">Claude reads Indian and international business news a few times a day</em></h2><div id="nd"><div class="empty">The brief appears once Claude is connected through your plan (the CLAUDE_CODE_OAUTH_TOKEN secret).</div></div></div>
