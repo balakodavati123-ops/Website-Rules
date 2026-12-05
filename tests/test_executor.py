@@ -53,7 +53,7 @@ class Broker:
         return [c[2] for c in self.calls if c[1].endswith("/order/place")]
 
 
-LIVE = {"EXEC_MODE": "live", "UPSTOX_EXEC_TOKEN": "t", "EXEC_LIVE_CONFIRM": "I-UNDERSTAND-REAL-MONEY", "EXEC_ALGO_NAME": "desk1"}
+LIVE = {"EXEC_MODE": "live", "UPSTOX_EXEC_TOKEN": "t", "EXEC_LIVE_CONFIRM": "I-UNDERSTAND-REAL-MONEY", "EXEC_ALGO_NAME": "desk1", "EXEC_STRUCTURES": "any"}   # mechanics tests: structure gate off
 
 
 def run(trades, p, b, env, now=NOW, live_ok=("long_straddle", "price_only", "spread"), margin=None, pushes=None):
@@ -193,7 +193,7 @@ def test_switching_off_still_manages_open_positions(tmp_path):
 
 def test_sandbox_uses_its_own_token_and_host(tmp_path):
     b, p = Broker(), tmp_path / "o.json"
-    env = {"EXEC_MODE": "sandbox", "UPSTOX_SANDBOX_TOKEN": "s"}
+    env = {"EXEC_MODE": "sandbox", "UPSTOX_SANDBOX_TOKEN": "s", "EXEC_STRUCTURES": "any"}
     st = run([stock()], p, b, env)
     tid = next(iter(st["tickets"]))
     assert st["wallet"]["available"] == 100000.0                          # practice wallet without an account token
@@ -215,3 +215,16 @@ def test_static_ip_refusal_is_explained(tmp_path):
     X.approve(p, tid, NOW)
     st = run([stock()], p, refuse, LIVE, now=NOW + timedelta(seconds=10))
     assert st["tickets"][tid]["status"] == "FAILED" and "static IP" in st["tickets"][tid]["why"] and st["summary"]["static_ip_refused"]
+
+
+def test_live_is_restricted_to_hedged_or_non_directional_debit_structures():
+    L = lambda side, kind, k, px: {"side": side, "kind": kind, "strike": k, "entry": px}
+    f = lambda legs: X.structure_ok({"desk": "FNO", "legs": legs})
+    assert f([L("B", "CE", 26000, 120), L("B", "PE", 26000, 110)])[0]                                  # long straddle
+    assert f([L("B", "CE", 26000, 120), L("B", "PE", 25800, 40)])[0]                                   # buy + opposite hedge
+    assert f([L("B", "CE", 26000, 120), L("B", "PE", 26000, 110), L("S", "CE", 26200, 40), L("S", "PE", 25800, 35)])[0]   # reverse iron fly
+    assert not f([L("B", "CE", 26000, 120)])[0]                                                         # single-direction buy
+    assert not f([L("B", "CE", 26000, 120), L("S", "CE", 26200, 50)])[0]                               # directional debit spread
+    assert not f([L("S", "CE", 26200, 50), L("B", "CE", 26400, 20), L("S", "PE", 25800, 45), L("B", "PE", 25600, 18)])[0]   # iron condor (credit)
+    assert not X.structure_ok({"desk": "EQUITY", "legs": []})[0]
+    assert X.cfg({})["structures"] == "hedged" and X.cfg({"EXEC_STRUCTURES": "any"})["structures"] == "any"

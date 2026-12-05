@@ -10,10 +10,16 @@ Every minute in market hours:
      at least 3 of 4 other layers agree: the 1,000 paths (30%+ chance of a close beyond today's range that way), the 15-minute trend of
      the future (close vs EMA20), order-book flow, and the news layer (a confirmed event-agent signal or the CAUTION side). A confirmed
      event-agent signal on its own also makes a setup.
-  3. Risk: stop = 2 x ATR(14, 15-minute future bars) on NIFTY, converted to the option premium with its delta; target = 2R; the stop then
-     trails 2 ATR behind NIFTY's best level since entry (winners run, no fixed exit at the target). Size = the most lots whose loss at the
-     stop stays within 10% of capital (a hard CAP, not a target), at most 2 lots and never more than 90% of capital in premium.
-     PROFIT ZONE is announced once NIFTY is 1 ATR in favour, with the new trailing stop.
+  3. Levels and risk (EPM): the expected move for the rest of the session, sigma = NIFTY x ATM IV x sqrt(time left), from the options
+     themselves. Target = the expected move in the trade's direction; stop = HALF the adverse expected move. Once NIFTY is halfway to the
+     target the stop moves to the entry (capital preserved, PROFIT ZONE alert). Option levels come from the chain's per-strike EPM.
+     Every setup also carries the live-eligible version: the directional buy plus a protective opposite buy (a hedged debit structure;
+     live execution allows only hedged or non-directional debit structures, see backend/executor.structure_ok).
+     Streak cap: 1,000 simulated sequences of 100 trades at the desk's measured win rate give the 95th-percentile losing streak; risk per
+     trade is set so that streak costs at most 10% of desk capital, and new setups halt for the day once a live streak reaches 10%.
+  3b. Breakout: when NIFTY trades beyond the day's EPM envelope (previous close +/- one day's expected move) and the 1,000 paths give a
+     40%+ chance of closing beyond today's range that way, a breakout payload projects the path to the target with a 15-minute entry
+     window and the same strict exits.
   4. Pre-market (07:30-09:15): world markets since NIFTY's close give the expected gap; the options' IV gives the first 10 minutes'
      spread; an "extreme gap" (0.6%+) is flagged with an entry window after the first 5-minute candle confirms.
   5. Scoring: every setup is tracked to its exit in R (risk units); the session map's 10:00 forecast is checked at the close (did the close
@@ -28,7 +34,7 @@ import random
 from datetime import datetime
 
 N_PATHS, STEP = 1000, 5
-RISK_CAP_PCT, MAX_LOTS = 10.0, 2
+STREAK_CAP_PCT, MAX_LOTS = 10.0, 2
 
 
 def _m(t: str) -> int:
@@ -135,13 +141,30 @@ def drift(S: float, iv_pct: float, minutes: int, call: dict | None, caution: dic
     return sum(parts.values()), {k: round(v, 1) for k, v in parts.items()}
 
 
-def size(capital: float, entry: float, stop: float, lot: int) -> dict:
+def streak_mc(p_win: float, trades: int = 100, sims: int = 1000, seed: int = 7) -> dict:
+    """1,000 simulated sequences of `trades` trades at win rate p_win: the 95th-percentile longest losing streak."""
+    rnd, worst = random.Random(seed), []
+    for _ in range(sims):
+        run = best = 0
+        for _k in range(trades):
+            run = 0 if rnd.random() < p_win else run + 1
+            best = max(best, run)
+        worst.append(best)
+    worst.sort()
+    l95 = max(1, worst[int(0.95 * sims) - 1])
+    return {"p_win": round(p_win, 3), "streak_p50": worst[sims // 2], "streak_p95": l95, "risk_per_trade_pct": round(STREAK_CAP_PCT / l95, 2)}
+
+
+def size(capital: float, entry: float, stop: float, lot: int, risk_pct: float) -> dict:
     risk_lot = max(0.01, (entry - stop) * lot)
-    by_risk = int(capital * RISK_CAP_PCT / 100 // risk_lot)
+    by_risk = int(capital * risk_pct / 100 // risk_lot)
     by_cash = int(0.9 * capital // max(1, entry * lot))
     lots = max(0, min(MAX_LOTS, by_risk, by_cash))
-    return {"lots": lots, "risk_rs": round(lots * risk_lot), "risk_pct_capital": round(100 * lots * risk_lot / capital, 1) if capital else None,
-            "premium_rs": round(lots * entry * lot), "why_lots": "within the 10% risk cap, 2-lot maximum and 90% of capital" if lots else "one lot would risk more than 10% of capital"}
+    need = math.ceil(risk_lot * 100 / risk_pct) if risk_pct else None
+    return {"lots": lots, "risk_rs": round(lots * risk_lot), "risk_pct_capital": round(100 * lots * risk_lot / capital, 2) if capital else None,
+            "risk_per_trade_cap_pct": risk_pct, "premium_rs": round(lots * entry * lot),
+            "why_lots": (f"within the streak cap ({risk_pct}% a trade), 2-lot maximum and 90% of capital" if lots else
+                         f"one lot risks Rs {risk_lot:,.0f}, more than the streak cap allows ({risk_pct}% of capital); capital of Rs {need:,} would allow 1 lot")}
 
 
 def _opt(chain: dict, side: int) -> dict | None:
@@ -152,19 +175,33 @@ def _opt(chain: dict, side: int) -> dict | None:
     return {"strike": k, "kind": "CE" if side > 0 else "PE", "px": float(px), "expiry": chain.get("expiry")} if px and k else None
 
 
-def payload(kind: str, agent: str, side: int, S: float, a: float, opt: dict | None, capital: float, lot: int, rationale: list, layers: dict, now: datetime) -> dict:
-    d = "LONG" if side > 0 else "SHORT"
-    idx_stop, idx_tgt = S - side * 2 * a, S + side * 4 * a
-    out = {"id": f"{now.strftime('%Y%m%d-%H%M')}-{agent}", "type": kind, "agent": agent, "time": now.strftime("%H:%M"), "direction": "BULLISH" if side > 0 else "BEARISH",
-           "underlying": {"symbol": "NIFTY", "entry": round(S, 1), "stop": round(idx_stop, 1), "target": round(idx_tgt, 1), "atr15": round(a, 1)},
-           "exit_rule": "Stop 2 ATR from entry; once NIFTY is 1 ATR in favour the stop trails 2 ATR behind its best level; target 2R is a guide, winners are not cut there; square off by 15:15.",
+def _row(chain: dict, k):
+    return next((x for x in (chain or {}).get("rows") or [] if x.get("k") == k), None)
+
+
+def payload(kind: str, agent: str, side: int, S: float, sig: float, chain: dict, capital: float, lot: int, risk_pct: float, rationale: list, layers: dict, now: datetime) -> dict:
+    tgt, stp = S + side * sig, S - side * 0.5 * sig
+    out = {"id": f"{now.strftime('%Y%m%d-%H%M')}-{agent}", "type": kind, "agent": agent, "time": now.strftime("%H:%M"),
+           "directional_bias": "BULLISH" if side > 0 else "BEARISH", "direction": "BULLISH" if side > 0 else "BEARISH",
+           "underlying": {"symbol": "NIFTY", "entry": round(S, 1), "expected_move_pts": round(sig, 1), "expected_move_target": round(tgt, 1),
+                          "stop_loss": round(stp, 1), "stop_rule": "half the adverse expected move"},
+           "exit_rule": "Exit at the expected-move target or at the stop (half the adverse expected move); once NIFTY is halfway to the target the stop moves to the entry; square off by 15:15.",
            "rationale": rationale, "layers": layers, "paper_only": True}
-    if opt:
-        dlt = 0.5
-        stop_px = max(round(opt["px"] - dlt * 2 * a, 1), round(opt["px"] * 0.5, 1))
-        out["instrument"] = {"buy": f"NIFTY {int(opt['strike'])} {opt['kind']}", "expiry": opt["expiry"], "entry": round(opt["px"], 1), "stop": stop_px,
-                             "target": round(opt["px"] + dlt * 4 * a, 1), "lot": lot, **size(capital, opt["px"], stop_px, lot)}
-        out["direction_text"] = f"{d}: buy the {int(opt['strike'])} {'call' if side > 0 else 'put'}"
+    o = _opt(chain, side)
+    if o:
+        r = _row(chain, o["strike"]) or {}
+        e = ((r.get("ce" if side > 0 else "pe") or {}).get("epm") or {})
+        ez = e.get("today") or e.get("session") or {}
+        t_px = ez.get("target") or round(o["px"] + 0.5 * sig, 1)
+        s_px = ez.get("stop") or max(round(o["px"] - 0.25 * sig, 1), round(o["px"] * 0.5, 1))
+        out["instrument"] = {"buy": f"NIFTY {int(o['strike'])} {o['kind']}", "expiry": o["expiry"], "entry": round(o["px"], 1), "target": round(t_px, 1),
+                             "stop": round(s_px, 1), "lot": lot, **size(capital, o["px"], s_px, lot, risk_pct)}
+        hk = int(o["strike"]) - side * 200                              # the protective opposite buy, 200 points out
+        h = _row(chain, hk) or {}
+        hp = ((h.get("pe" if side > 0 else "ce") or {}).get("ask") or (h.get("pe" if side > 0 else "ce") or {}).get("ltp"))
+        out["live_structure"] = {"legs": [f"BUY NIFTY {int(o['strike'])} {o['kind']} @ {round(o['px'], 1)}", f"BUY NIFTY {hk} {'PE' if side > 0 else 'CE'} @ {round(float(hp), 1) if hp else 'market'}"],
+                                 "type": "hedged debit (directional buy + opposite protective buy)", "max_loss": "the two premiums paid",
+                                 "note": "Live execution accepts only hedged or non-directional debit structures."}
     return out
 
 
@@ -228,44 +265,66 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
         calib["mc_days"] += 1
         calib["mc_inside_10_90"] += m0["p10"] <= S <= m0["p90"]
         st["mc_scored"] = {"close": round(S, 1), "inside_10_90": m0["p10"] <= S <= m0["p90"]}
-    # manage open paper positions: 2-ATR trailing on NIFTY, profit zone at +1 ATR, out by 15:15
+    # EPM levels for the rest of the session, the day's envelope (zones) and the streak cap
+    sig = S * iv / 100 * math.sqrt(mins / 375 / 252)
+    prev = ctx.get("prev") or S
+    sd_day = prev * iv / 100 * math.sqrt(1 / 252)
+    rows_ = (ctx.get("chain") or {}).get("rows") or []
+    up_ = [r for r in rows_ if r.get("k", 0) >= S and (r.get("ce") or {}).get("oi")]
+    dn_ = [r for r in rows_ if r.get("k", 0) <= S and (r.get("pe") or {}).get("oi")]
+    st["zones"] = {"prev_close": round(prev, 1), "day_sigma": round(sd_day, 1), "resistance": [round(prev + 0.8 * sd_day, 1), round(prev + 1.2 * sd_day, 1)],
+                   "support": [round(prev - 1.2 * sd_day, 1), round(prev - 0.8 * sd_day, 1)], "session_sigma": round(sig, 1),
+                   "call_wall": max(up_, key=lambda r: r["ce"]["oi"])["k"] if up_ else None, "put_wall": max(dn_, key=lambda r: r["pe"]["oi"])["k"] if dn_ else None}
+    p_win = calib["wins"] / calib["setups"] if calib["setups"] >= 20 else 0.35       # until 20 setups are scored: the lab's typical win rate
+    if st.get("streak_mc", {}).get("p_win") != round(p_win, 3):
+        st["streak_mc"] = streak_mc(p_win)
+    risk_pct = st["streak_mc"]["risk_per_trade_pct"]
+    streak = calib.setdefault("streak", 0)
+    halted = streak * risk_pct >= STREAK_CAP_PCT
+    st["risk"] = {**st["streak_mc"], "current_losing_streak": streak, "streak_used_pct": round(streak * risk_pct, 2), "halted": halted}
+    # manage open paper positions: target / half-adverse stop, breakeven once halfway, out by 15:15
     for p in st["positions"]:
         if p["status"] != "open":
             continue
         sd = p["side"]
         p["best"] = max(p["best"], S) if sd > 0 else min(p["best"], S)
-        if sd * (p["best"] - p["entry"]) >= p["atr"]:
-            p["stop"] = max(p["stop"], p["best"] - 2 * p["atr"]) if sd > 0 else min(p["stop"], p["best"] + 2 * p["atr"])
-            if not p.get("pz"):
-                p["pz"] = hm
-                z = {"id": p["id"] + "-pz", "type": "profit_zone", "agent": p["agent"], "time": hm, "direction": "BULLISH" if sd > 0 else "BEARISH",
-                     "underlying": {"symbol": "NIFTY", "now": round(S, 1), "entry": p["entry"], "trailing_stop": round(p["stop"], 1)},
-                     "instrument": p.get("instrument"), "rationale": [f"NIFTY is {abs(S - p['entry']):.0f} points ({abs(S - p['entry']) / p['atr']:.1f} ATR) in favour: the stop now trails 2 ATR behind the best level."], "paper_only": True}
-                st["payloads"].append(z)
-                new.append(z)
-        out = sd * (S - p["stop"]) <= 0 or hm >= "15:15"
-        if out:
-            r = sd * (S - p["entry"]) / (2 * p["atr"])
-            p.update(status="closed", exit=round(S, 1), exit_time=hm, r=round(r, 2), why="trailing stop" if hm < "15:15" else "15:15 square-off")
+        if sd * (p["best"] - p["entry"]) >= 0.5 * p["sigma"] and not p.get("pz"):
+            p["pz"], p["stop"] = hm, p["entry"]
+            z = {"id": p["id"] + "-pz", "type": "profit_zone", "agent": p["agent"], "time": hm, "direction": "BULLISH" if sd > 0 else "BEARISH",
+                 "underlying": {"symbol": "NIFTY", "now": round(S, 1), "entry": p["entry"], "target": p["target"], "stop_moved_to": p["entry"]},
+                 "instrument": p.get("instrument"), "rationale": [f"NIFTY is halfway to the expected-move target ({abs(S - p['entry']):.0f} of {p['sigma']:.0f} points): the stop moves to the entry, the trade can no longer lose."], "paper_only": True}
+            st["payloads"].append(z)
+            new.append(z)
+        hit_t, hit_s = sd * (S - p["target"]) >= 0, sd * (S - p["stop"]) <= 0
+        if hit_t or hit_s or hm >= "15:15":
+            r = sd * (S - p["entry"]) / (0.5 * p["sigma"])
+            p.update(status="closed", exit=round(S, 1), exit_time=hm, r=round(r, 2), why="target" if hit_t else "stop" if hit_s else "15:15 square-off")
             calib["setups"] += 1
             calib["r_total"] = round(calib["r_total"] + r, 2)
             calib["wins"] += r > 0
-    # new setups
-    last = max((_m(p["time"]) for p in st["payloads"] if p["type"] == "setup"), default=-999)
-    n_today = sum(1 for p in st["payloads"] if p["type"] == "setup")
-    if not ("09:45" <= hm <= "14:30") or n_today >= 3 or _m(hm) - last < 45 or any(p["status"] == "open" for p in st["positions"]):
+            calib["streak"] = 0 if r > 0 else calib.get("streak", 0) + 1
+    # new setups and breakouts
+    last = max((_m(p["time"]) for p in st["payloads"] if p["type"] in ("setup", "breakout")), default=-999)
+    n_today = sum(1 for p in st["payloads"] if p["type"] in ("setup", "breakout"))
+    if halted or not ("09:45" <= hm <= "14:30") or n_today >= 3 or _m(hm) - last < 45 or any(p["status"] == "open" for p in st["positions"]):
         return new
     call = ctx.get("call") or {}
-    side, agent, rat, layers = 0, "", [], {}
-    sig = next((g for g in (ctx.get("ev_signals") or []) if g.get("index_side") and _m(hm) - _m(g["at"]) <= 15 and g["id"] not in st.get("used_ev", [])), None)
+    side, agent, kind, rat, layers = 0, "", "setup", [], {}
+    sig_ev = next((g for g in (ctx.get("ev_signals") or []) if g.get("index_side") and _m(hm) - _m(g["at"]) <= 15 and g["id"] not in st.get("used_ev", [])), None)
     trend15 = None
     if len(b15) >= 21:
         e20 = ema([b[4] for b in b15[:-1]], 20)
         trend15 = 1 if b15[-2][4] > e20 else -1
-    if sig:
-        side, agent = sig["index_side"], "event-agent"
-        st.setdefault("used_ev", []).append(sig["id"])
-        rat = [f"Event confirmed by prices: {sig['name']} ({sig['headline'][:120]})", f"Leaders beat laggards by {sig['spread']}% since the headline."]
+    Z = st["zones"]
+    brk = 1 if S > Z["resistance"][1] and mc["p_break_up"] >= 0.40 else -1 if S < Z["support"][0] and mc["p_break_down"] >= 0.40 else 0
+    if sig_ev:
+        side, agent = sig_ev["index_side"], "event-agent"
+        st.setdefault("used_ev", []).append(sig_ev["id"])
+        rat = [f"Event confirmed by prices: {sig_ev['name']} ({sig_ev['headline'][:120]})", f"Leaders beat laggards by {sig_ev['spread']}% since the headline."]
+    elif brk:
+        side, agent, kind = brk, "breakout", "breakout"
+        rat = [f"NIFTY {S:,.0f} is beyond the day's EPM envelope ({'resistance' if brk > 0 else 'support'} {Z['resistance'][1] if brk > 0 else Z['support'][0]:,.0f}).",
+               f"1,000 paths: {round(100 * (mc['p_break_up'] if brk > 0 else mc['p_break_down']))}% chance of a close beyond today's {'high' if brk > 0 else 'low'}."]
     elif call.get("direction") in ("UP", "DOWN"):
         s0 = 1 if call["direction"] == "UP" else -1
         cz = ctx.get("caution") or {}
@@ -279,11 +338,14 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
                    f"Agreeing layers: {', '.join(k for k, v in layers.items() if v)}."]
     if not side:
         return new
-    opt = _opt(ctx.get("chain") or {}, side)
-    p = payload("setup", agent, side, S, a, opt, ctx.get("capital") or 100000.0, ctx.get("lot") or 65, rat, layers, now)
+    p = payload(kind, agent, side, S, sig, ctx.get("chain") or {}, ctx.get("capital") or 100000.0, ctx.get("lot") or 65, risk_pct, rat, layers, now)
     p["session_map"] = {k: mc[k] for k in ("p10", "p50", "p90", "p_break_up", "p_break_down", "p_inside")}
+    p["risk_cap"] = {k: st["risk"][k] for k in ("streak_p95", "risk_per_trade_pct", "current_losing_streak", "streak_used_pct")}
+    steps = [(min(mins, j * 15)) for j in range(1, mins // 15 + 2)]
+    p["projected_path"] = [[f"{(_m(hm) + t) // 60:02d}:{(_m(hm) + t) % 60:02d}", round(S + side * sig * math.sqrt(t / mins), 1)] for t in sorted(set(steps))]
+    p["entry_window"] = [hm, f"{(_m(hm) + 15) // 60:02d}:{(_m(hm) + 15) % 60:02d}"]
     st["payloads"].append(p)
-    st["positions"].append({"id": p["id"], "agent": agent, "side": side, "entry": round(S, 1), "atr": a, "stop": p["underlying"]["stop"], "best": S, "status": "open",
-                            "opened": hm, "instrument": p.get("instrument")})
+    st["positions"].append({"id": p["id"], "agent": agent, "side": side, "entry": round(S, 1), "sigma": sig, "target": p["underlying"]["expected_move_target"],
+                            "stop": p["underlying"]["stop_loss"], "best": S, "status": "open", "opened": hm, "instrument": p.get("instrument")})
     new.append(p)
     return new

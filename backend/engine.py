@@ -765,8 +765,9 @@ def run() -> None:
                         "chain": live_ch_, "capital": float(nonlocal_state.get("ind_bp") or 100000.0), "lot": ch_.get("lot") or 65}
                 for p_ in DEC.step(now, ctx_, mac["dec"]):
                     ins_ = p_.get("instrument") or {}
-                    ti_ = {"setup": f"SETUP {p_.get('direction')}: {ins_.get('buy', 'NIFTY')} @ {ins_.get('entry', '')} SL {ins_.get('stop', '')} TGT {ins_.get('target', '')} x{ins_.get('lots', '')}",
-                           "profit_zone": f"PROFIT ZONE: {(ins_ or {}).get('buy', 'NIFTY')} - trail stop NIFTY {p_.get('underlying', {}).get('trailing_stop')}",
+                    ti_ = {"breakout": f"BREAKOUT {p_.get('direction')}: {ins_.get('buy', 'NIFTY')} @ {ins_.get('entry', '')} SL {ins_.get('stop', '')} TGT {ins_.get('target', '')} x{ins_.get('lots', '')} (window {'-'.join(p_.get('entry_window') or [])})",
+                           "setup": f"SETUP {p_.get('direction')}: {ins_.get('buy', 'NIFTY')} @ {ins_.get('entry', '')} SL {ins_.get('stop', '')} TGT {ins_.get('target', '')} x{ins_.get('lots', '')}",
+                           "profit_zone": f"PROFIT ZONE: {(ins_ or {}).get('buy', 'NIFTY')} - stop moved to entry NIFTY {p_.get('underlying', {}).get('stop_moved_to')}",
                            "premarket": f"PRE-MARKET {p_.get('directional_bias')}: gap {p_.get('expected_gap_pts')} pts" + (" (EXTREME)" if p_.get("extreme_gap") else "")}.get(p_["type"], p_["type"])
                     N.push(ti_, json.dumps(p_, separators=(",", ":"))[:3800], 5 if p_["type"] != "premarket" else 4, "dart")
                 save("decisions.json", mac["dec"])

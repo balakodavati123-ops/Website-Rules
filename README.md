@@ -459,6 +459,43 @@ It signals **only when prices confirm**: the "long" stocks must beat the "short"
 
 **Masters:** the retail-traders tab is removed.
 
+### Architecture update (7 Dec 2026): EPM levels, streak cap, live structure gate, primary chart
+
+**Signals and exits:** every setup or breakout payload carries:
+- the directional bias;
+- the **expected-move target** (EPM: NIFTY × ATM IV × √time left);
+- a **stop at half the adverse expected move**, with option levels from the chain's per-strike EPM.
+
+Once NIFTY is halfway to the target, the stop moves to the entry (PROFIT ZONE alert). There is no ATR trailing in this version.
+
+**Breakouts:**
+- **Trigger:** NIFTY trades beyond the day's EPM envelope (previous close ± 1.2 × one day's expected move) and the 1,000-path session map gives a 40%+ chance of a close beyond today's range that way.
+- **Payload:** the projected path to the target, a 15-minute entry window and the same exits.
+
+**Risk: the losing-streak cap.**
+- **How it's sized:** 1,000 simulated sequences of 100 trades at the desk's measured win rate (0.35 until 20 setups are scored) give the 95th-percentile losing streak. Risk per trade = 10% ÷ that streak, about 0.8% at a 35% win rate.
+- **The halt:** when a live losing streak uses up 10% of desk capital, new setups stop for the day.
+- **What it means for small capital:** with ₹1 lakh this usually allows **0 lots** of an ATM option, and the payload says how much capital 1 lot would need. That is the cap working, not a bug.
+
+**Live execution gate** (`backend/executor.structure_ok`, setting `EXEC_STRUCTURES`, default `hedged`): only net-debit structures, with every sold leg covered and bought legs on both sides, can reach the broker.
+- **Allowed:** long straddles and strangles, reverse iron flies or condors, and a directional buy plus an opposite protective buy.
+- **Refused, with the reason shown:** single-direction buys, directional spreads and credit structures.
+- **Each setup's payload includes its live-eligible hedged version.**
+
+**Backtest filter stages:** each strategy shows ✓/✗ for:
+1. backtest (profit factor 1.2+, 30+ trades);
+2. profitable every year;
+3. not carried by its 5 best trades;
+4. hedged or non-directional structure.
+
+On 7 Dec none of the 88 passed all four, so none is live-eligible yet.
+
+**Primary NIFTY chart** (NIFTY Today, top) shows:
+- today's price;
+- the shaded EPM resistance zone and support floor, with the call and put walls;
+- the expected-move envelope (1 and 2 sigma) from now to 15:30 and the median of the 1,000 paths;
+- for any setup or breakout: the glowing projected path, the entry window, and the target and stop lines.
+
 ### Decision engine: layered setups, 1,000-path session map, pre-market, JSON payloads (added 6 Dec 2026)
 
 `backend/decision.py` runs every minute and is paper only: it decides, sizes and alerts, and never sends an order.

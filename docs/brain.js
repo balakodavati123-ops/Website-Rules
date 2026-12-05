@@ -65,9 +65,11 @@ const css = `
 .sl-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12px}.sl-ctl button{font:inherit;font-size:12px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:5px 11px;cursor:pointer}.sl-ctl button.on{color:#fff;border-color:var(--blue);background:#12295a}
 .sl-h,.sl-r{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.8fr) 60px 60px 80px 100px 90px;gap:8px;align-items:center;padding:7px 8px;font-size:12.5px}.sl-h{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #1d2f52}
 .sl-r{border-bottom:1px solid #12223f;cursor:pointer}.sl-r:hover,.sl-r.open{background:rgba(79,140,255,.07)}.sl-r small{display:block;color:var(--mut);font-size:11px}.sl-r>span:nth-child(2) small{display:inline}.sl-r .num{font-family:var(--mono);text-align:right}
+.stg{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;font-style:normal}.stg i{font-style:normal;font-size:10px;padding:1px 6px;border-radius:4px;background:#0b1730}.stg .ok{color:#7df0c8}.stg .no{color:#ff8fa3}.stg .live{background:#0f3d2e;color:#7df0c8;font-weight:700}.stg .pap{color:var(--mut)}
 .sl-d{padding:10px;background:var(--panel2);border-radius:0 0 10px 10px;margin-bottom:8px}.sl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.sl-g div{background:#0b1730;border-radius:8px;padding:5px 8px}.sl-g small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sl-g b{font-size:12.5px}.sl-y{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}
 details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px}details.more[open]>summary{margin-bottom:10px}
 @media(max-width:760px){.sl-h{display:none}.sl-r{grid-template-columns:minmax(0,1fr) 70px 70px;grid-template-areas:"a e f" "b b b" "c d g"}.sl-r>span:nth-child(1){grid-area:a}.sl-r>span:nth-child(2){grid-area:b}.sl-r>span:nth-child(3){grid-area:c;text-align:left}.sl-r>span:nth-child(4){grid-area:d}.sl-r>span:nth-child(5){grid-area:e}.sl-r>span:nth-child(6){grid-area:f}.sl-r>span:nth-child(7){grid-area:g}}
+.pmc{border:1px solid #1d2f52;border-radius:12px;overflow:hidden;background:#050c19}.pmc canvas{display:block;width:100%;height:420px}@media(max-width:600px){.pmc canvas{height:320px}}
 .dcp{border:1px solid #1d2f52;border-radius:10px;padding:7px 10px;margin:6px 0;background:rgba(13,26,51,.6)}.dcp summary{cursor:pointer;font-size:12.5px}.dcp pre{font:11px/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;color:#cbd6ea;background:#050c19;border-radius:8px;padding:8px;max-height:320px;overflow:auto}
 .mc-p{display:flex;gap:3px;height:34px;border-radius:8px;overflow:hidden;font-size:11.5px;margin:4px 0 8px}.mc-p div{display:flex;align-items:center;justify-content:center;gap:4px;min-width:62px;padding:0 6px;white-space:nowrap;overflow:hidden}.mc-p .dn{background:#4a1220;color:#ffb3bf}.mc-p .in{background:#1b2f57;color:#cfe0ff}.mc-p .up{background:#0f3d2e;color:#7df0c8}.mc-p b{font-family:var(--mono)}
 .mc-h{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.mc-k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin:8px 0}.mc-k b{color:var(--fg);font-family:var(--mono)}
@@ -547,7 +549,7 @@ function notifyScan(first) {
     if (t.status === 'WIN' || t.status === 'LOSS') mark(t.id + ':close', `Desk sold: ${t.label} ${sg(Math.round(+t.pnl_rs || 0))}`, `${t.why || ''}`.slice(0, 240));
   });
   ((EVS || {}).signals || []).forEach((g) => mark('ev:' + g.pid + ':' + g.at, `EVENT: ${g.name} (prices confirm)`, `${g.headline} · Consider ${g.buy}`.slice(0, 240)));
-  ((DCS || {}).day === d ? (DCS.payloads || []) : []).forEach((p) => { const I = p.instrument || {}; mark('dec:' + p.id, p.type === 'setup' ? `SETUP ${p.direction}: ${I.buy || 'NIFTY'} @ ${I.entry || ''} SL ${I.stop || ''} TGT ${I.target || ''}` : p.type === 'profit_zone' ? `PROFIT ZONE: ${I.buy || 'NIFTY'} · trail ${((p.underlying || {}).trailing_stop) || ''}` : `PRE-MARKET ${p.directional_bias}: gap ${p.expected_gap_pts} pts${p.extreme_gap ? ' (EXTREME)' : ''}`, JSON.stringify(p).slice(0, 240)); });
+  ((DCS || {}).day === d ? (DCS.payloads || []) : []).forEach((p) => { const I = p.instrument || {}; mark('dec:' + p.id, p.type === 'setup' || p.type === 'breakout' ? `${p.type.toUpperCase()} ${p.direction}: ${I.buy || 'NIFTY'} @ ${I.entry || ''} SL ${I.stop || ''} TGT ${I.target || ''}` : p.type === 'profit_zone' ? `PROFIT ZONE: ${I.buy || 'NIFTY'} · trail ${((p.underlying || {}).trailing_stop) || ''}` : `PRE-MARKET ${p.directional_bias}: gap ${p.expected_gap_pts} pts${p.extreme_gap ? ' (EXTREME)' : ''}`, JSON.stringify(p).slice(0, 240)); });
   const cz = (S.macro || {}).day === d ? (S.macro || {}).caution : null; if (cz && cz.level === 'HIGH') mark('caution:' + d, '⚠ CAUTION: shock against Indian shares', cz.text.slice(0, 240));
 }
 let NSCAN = 0; setInterval(() => { notifyScan(NSCAN++ === 0); }, 8000);
@@ -578,9 +580,9 @@ function decDraw() {
   const D = DCS || {}, C = D.calib || {}, P = (D.day === today() ? D.payloads || [] : []).slice().reverse(), pos = (D.day === today() ? D.positions || [] : []);
   $('dc-note').textContent = D.day === today() ? `${P.length} payload${P.length === 1 ? '' : 's'} today` : 'waiting for the session';
   $('dc-k').innerHTML = `<div class="n50-k"><div><small>Setups scored</small><b>${C.setups || 0}</b><span>${C.wins || 0} won</span></div><div><small>Total result</small><b class="${(C.r_total || 0) >= 0 ? 'up' : 'down'}">${(C.r_total || 0) >= 0 ? '+' : ''}${C.r_total || 0} R</b><span>1 R = the risk to the stop</span></div>` +
-    `<div><small>Session map calibration</small><b>${C.mc_days ? Math.round(100 * C.mc_inside_10_90 / C.mc_days) + '%' : '—'}</b><span>closes inside the 10-90% band (80% = honest) · ${C.mc_days || 0} days</span></div><div><small>Pre-market forecast</small><b>${C.pm_days ? Math.round(100 * C.pm_dir_right / C.pm_days) + '%' : '—'}</b><span>direction right · ${C.pm_days || 0} days</span></div></div>`;
+    `<div><small>Losing-streak cap</small><b class="${(D.risk || {}).halted ? 'down' : ''}">${(D.risk || {}).streak_used_pct ?? 0}% of 10%</b><span>${(D.risk || {}).halted ? 'HALTED for today' : `risk ${(D.risk || {}).risk_per_trade_pct ?? '—'}% a trade · 95% worst streak ${(D.risk || {}).streak_p95 ?? '—'} losses (1,000 sequences)`}</span></div><div><small>Session map calibration</small><b>${C.mc_days ? Math.round(100 * C.mc_inside_10_90 / C.mc_days) + '%' : '—'}</b><span>closes inside the 10-90% band (80% = honest) · ${C.mc_days || 0} days</span></div><div><small>Pre-market forecast</small><b>${C.pm_days ? Math.round(100 * C.pm_dir_right / C.pm_days) + '%' : '—'}</b><span>direction right · ${C.pm_days || 0} days</span></div></div>`;
   const open = pos.filter((p) => p.status === 'open');
-  $('dc').innerHTML = (open.length ? open.map((p) => `<div class="mv"><span class="vb ${p.side > 0 ? 'buyc' : 'buyp'}">OPEN ${p.side > 0 ? 'BULLISH' : 'BEARISH'}</span><span class="ins">${(p.instrument || {}).buy || 'NIFTY'} · since ${p.opened}</span><div class="why">NIFTY entry ${fnum(p.entry, 1)} · trailing stop ${fnum(p.stop, 1)} · best ${fnum(p.best, 1)} · ATR ${fnum(p.atr, 1)}${p.pz ? ' · in the profit zone since ' + p.pz : ''}</div></div>`).join('') : '') +
+  $('dc').innerHTML = (open.length ? open.map((p) => `<div class="mv"><span class="vb ${p.side > 0 ? 'buyc' : 'buyp'}">OPEN ${p.side > 0 ? 'BULLISH' : 'BEARISH'}</span><span class="ins">${(p.instrument || {}).buy || 'NIFTY'} · since ${p.opened}</span><div class="why">NIFTY entry ${fnum(p.entry, 1)} · target ${fnum(p.target, 1)} · stop ${fnum(p.stop, 1)}${p.pz ? ' (moved to entry at ' + p.pz + ')' : ''} · best ${fnum(p.best, 1)} · expected move ±${fnum(p.sigma)}</div></div>`).join('') : '') +
     (P.length ? P.slice(0, 6).map((p) => `<details class="dcp"${p === P[0] ? ' open' : ''}><summary><b class="${p.direction === 'BULLISH' || p.directional_bias === 'BULLISH' ? 'up' : p.direction === 'BEARISH' || p.directional_bias === 'BEARISH' ? 'down' : ''}">${p.type.replace('_', ' ').toUpperCase()}</b> ${p.time} · ${(p.instrument || {}).buy || p.directional_bias || ''} ${(p.instrument || {}).entry ? '@ ' + p.instrument.entry + ' · SL ' + p.instrument.stop + ' · TGT ' + p.instrument.target + ' · ' + p.instrument.lots + ' lot(s)' : ''}</summary><pre>${JSON.stringify(p, null, 1).replace(/</g, '&lt;')}</pre><button class="btn" data-copy="${encodeURIComponent(JSON.stringify(p))}">Copy JSON</button></details>`).join('')
       : '<div class="empty">No setup yet. A setup needs the live call plus 3 of 4 agreeing layers (1,000 paths, 15-minute trend, order flow, news), or a price-confirmed event.</div>');
   $('dc').querySelectorAll('[data-copy]').forEach((b) => (b.onclick = () => { try { navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy)); b.textContent = 'Copied'; } catch (e) {} }));
@@ -603,6 +605,49 @@ function mcDraw() {
   box.innerHTML = html || '<div class="empty">The session map runs from 09:15; the pre-market forecast from 07:30.</div>';
 }
 setInterval(() => { if (!$('t-fno').hidden) mcDraw(); }, 10000);
+
+/* ---------------- Primary NIFTY chart: zones, EPM envelope, breakout path, entry window, exits ---------------- */
+function pmcDraw() {
+  const cv = $('pmc-cv'); if (!cv || $('t-fno').hidden) return;
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1; if (!W) return;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const cs = candles(), dOf = (c) => new Date((c[0] + 19800) * 1000).toISOString().slice(0, 10), last = cs.length ? dOf(cs[cs.length - 1]) : '';
+  const day = cs.filter((c) => dOf(c) === last), S0 = spot(); if (!day.length || !S0) { g.fillStyle = '#8ea3c4'; g.font = '13px Inter,sans-serif'; g.fillText('Waiting for NIFTY prices…', 14, H / 2); return; }
+  const D = (DCS && DCS.day === today()) ? DCS : {}, Z = D.zones || null, M = D.mc || null, iv = (OC && OC.epm && OC.epm.atm_iv) || 13, live = open_();
+  const now = live ? hm() : 930, left = Math.max(0, 930 - now), sig = Z ? Z.session_sigma : S0 * iv / 100 * Math.sqrt(Math.max(left, 1) / 375 / 252);
+  const prev = Z ? Z.prev_close : (day[0][1]), sdd = Z ? Z.day_sigma : prev * iv / 100 * Math.sqrt(1 / 252);
+  const res = Z ? Z.resistance : [prev + 0.8 * sdd, prev + 1.2 * sdd], sup = Z ? Z.support : [prev - 1.2 * sdd, prev - 0.8 * sdd];
+  const pos = ((D.positions || []).filter((p) => p.status === 'open')[0]) || null, pay = pos ? (D.payloads || []).find((p) => p.id === pos.id) : (D.payloads || []).filter((p) => p.type === 'breakout' || p.type === 'setup').slice(-1)[0];
+  let lo = Math.min(...day.map((c) => c[3]), sup[0], S0 - 2 * sig), hi = Math.max(...day.map((c) => c[2]), res[1], S0 + 2 * sig); const pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
+  const t0 = 555, t1 = 930, x = (m) => 8 + (W - 70) * (m - t0) / (t1 - t0), y = (v) => H - 22 - (v - lo) / (hi - lo) * (H - 40), mOf = (c) => Math.floor(((c[0] + 19800) % 86400) / 60);
+  g.strokeStyle = 'rgba(79,140,255,.07)'; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(0, 18 + k * (H - 40) / 5); g.lineTo(W, 18 + k * (H - 40) / 5); g.stroke(); }
+  const zone = (a, b, col, txt) => { g.fillStyle = col; g.fillRect(0, y(b), W, y(a) - y(b)); g.fillStyle = '#cbd6ea'; g.font = '600 10.5px Inter,sans-serif'; g.fillText(txt, 10, y(b) + 12); };
+  zone(res[0], res[1], 'rgba(255,95,117,.13)', `RESISTANCE ZONE ${fnum(res[0])}–${fnum(res[1])} (EPM)`);
+  zone(sup[0], sup[1], 'rgba(45,227,165,.13)', `SUPPORT FLOOR ${fnum(sup[0])}–${fnum(sup[1])} (EPM)`);
+  const wall = (v, col, txt) => { if (!v || v < lo || v > hi) return; g.setLineDash([6, 4]); g.strokeStyle = col; g.beginPath(); g.moveTo(0, y(v)); g.lineTo(W - 62, y(v)); g.stroke(); g.setLineDash([]); g.fillStyle = col; g.font = '10px Inter,sans-serif'; g.fillText(txt, W - 200, y(v) - 3); };
+  if (Z) { wall(Z.call_wall, 'rgba(255,143,163,.8)', `call wall ${fnum(Z.call_wall)}`); wall(Z.put_wall, 'rgba(95,240,185,.8)', `put wall ${fnum(Z.put_wall)}`); }
+  g.setLineDash([2, 4]); g.strokeStyle = 'rgba(200,215,240,.35)'; g.beginPath(); g.moveTo(0, y(prev)); g.lineTo(W - 62, y(prev)); g.stroke(); g.setLineDash([]);
+  if (left > 0) {                                                                  // expected-move envelope from now to 15:30
+    [[2, 'rgba(255,207,90,.08)'], [1, 'rgba(255,207,90,.16)']].forEach(([n, col]) => { g.fillStyle = col; g.beginPath(); g.moveTo(x(now), y(S0)); for (let m = now; m <= t1; m += 5) g.lineTo(x(m), y(S0 + n * sig * Math.sqrt((m - now) / left))); for (let m = t1; m >= now; m -= 5) g.lineTo(x(m), y(S0 - n * sig * Math.sqrt((m - now) / left))); g.closePath(); g.fill(); });
+    if (M) { g.setLineDash([5, 5]); g.strokeStyle = '#ffcf5a'; g.beginPath(); g.moveTo(x(now), y(S0)); g.lineTo(x(t1), y(M.p50)); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffcf5a'; g.font = '700 11px JetBrains Mono,monospace'; g.fillText('median ' + fnum(M.p50), x(t1) - 92, y(M.p50) - 6); }
+  }
+  // price: 1-minute candles as a line with high-low ticks
+  g.strokeStyle = 'rgba(156,194,255,.35)'; day.forEach((c) => { const xx = x(mOf(c) + 1); g.beginPath(); g.moveTo(xx, y(c[2])); g.lineTo(xx, y(c[3])); g.stroke(); });
+  g.strokeStyle = '#4f8cff'; g.lineWidth = 1.8; g.beginPath(); day.forEach((c, i) => (i ? g.lineTo(x(mOf(c) + 1), y(c[4])) : g.moveTo(x(mOf(c) + 1), y(c[4])))); if (live) g.lineTo(x(now), y(S0)); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(x(now), y(S0), 3.5, 0, 2 * Math.PI); g.fill();
+  if (pay && pay.projected_path) {                                                // breakout / setup: projected path, entry window, exits
+    const U = pay.underlying || {}, tm = (h) => +h.slice(0, 2) * 60 + +h.slice(3, 5), e0 = tm(pay.entry_window[0]), e1 = tm(pay.entry_window[1]);
+    g.fillStyle = 'rgba(255,207,90,.12)'; g.fillRect(x(e0), 18, x(e1) - x(e0), H - 40); g.fillStyle = '#ffd27a'; g.font = '700 10px Inter,sans-serif'; g.fillText('ENTRY WINDOW', x(e0) + 3, 30);
+    const col = pay.directional_bias === 'BULLISH' ? '#5ff0b9' : '#ff8fa3'; g.save(); g.shadowColor = col; g.shadowBlur = 12; g.strokeStyle = col; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x(tm(pay.time)), y(U.entry));
+    pay.projected_path.forEach(([h, v]) => g.lineTo(x(tm(h)), y(v))); g.stroke(); g.restore();
+    [[U.expected_move_target, '#5ff0b9', 'TARGET (expected move) '], [pos ? pos.stop : U.stop_loss, '#ff5f75', pos && pos.pz ? 'STOP at entry (profit zone) ' : 'STOP (half the adverse move) ']].forEach(([v, c, txt]) => { if (v == null) return; g.strokeStyle = c; g.beginPath(); g.moveTo(x(tm(pay.time)), y(v)); g.lineTo(W - 62, y(v)); g.stroke(); g.fillStyle = c; g.font = '700 10.5px JetBrains Mono,monospace'; g.fillText(txt + fnum(v), Math.max(10, x(tm(pay.time)) + 4), y(v) - 4); });
+  }
+  g.fillStyle = '#8ea3c4'; g.font = '11px JetBrains Mono,monospace'; [hi - pad, (hi + lo) / 2, lo + pad].forEach((v) => g.fillText(fnum(v), W - 56, y(v) + 4)); ['09:15', '11:00', '13:00', '15:30'].forEach((h) => { const m = +h.slice(0, 2) * 60 + +h.slice(3); g.fillText(h, x(m) - 14, H - 6); });
+  $('pmc-note').textContent = `NIFTY ${fnum(S0, 1)} · expected move left ±${fnum(sig)} · ${pay ? (pay.type === 'breakout' ? 'BREAKOUT ' : 'SETUP ') + pay.directional_bias + ' at ' + pay.time : 'no setup'}${D.risk && D.risk.halted ? ' · HALTED: losing-streak cap reached' : ''}`;
+  if (!$('pmc-leg').childElementCount) $('pmc-leg').replaceChildren(...[['rgba(255,95,117,.6)', 'resistance zone (EPM)'], ['rgba(45,227,165,.6)', 'support floor (EPM)'], ['rgba(255,207,90,.5)', 'expected-move envelope (1 and 2 sigma) to 15:30'], ['#ffcf5a', 'median of 1,000 paths'], ['#5ff0b9', 'projected breakout path, target'], ['#ff5f75', 'stop (half the adverse move)'], ['rgba(255,207,90,.3)', 'entry window']].map(([c, t]) => { const s_ = E('span', ''); const i = E('i', ''); i.style.background = c; s_.append(i, document.createTextNode(t)); return s_; }));
+}
+setInterval(() => { if (!$('t-fno').hidden) pmcDraw(); }, 3000);
 
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
@@ -776,11 +821,13 @@ function slDraw() {
   slSide();
   const pass = (r) => (r.stats.profitFactor || 0) >= 1.2 && r.stats.trades >= 30, list = rows.filter((r) => SLall || pass(r)).sort((a, b) => (b.stats.profitFactor || 0) - (a.stats.profitFactor || 0));
   $('sl-note').textContent = `${rows.length} tested on real NIFTY option prices · ${O.period || ''} · 2 lots`;
-  $('sl-ctl').innerHTML = `<button class="${SLall ? '' : 'on'}" data-a="0">Top 10 of ${rows.filter(pass).length} passing (profit factor 1.2+, 30+ trades)</button><button class="${SLall ? 'on' : ''}" data-a="1">All ${rows.length}</button><span class="mut">Selling within ₹30,000 capital and a ₹5,000 worst loss: none has passed tests yet.</span>`;
+  $('sl-ctl').innerHTML = `<button class="${SLall ? '' : 'on'}" data-a="0">Top 10 of ${rows.filter(pass).length} passing (profit factor 1.2+, 30+ trades)</button><button class="${SLall ? 'on' : ''}" data-a="1">All ${rows.length}</button><span class="mut">Filter stages: backtest (PF 1.2+, 30+ trades) → profitable every year → not carried by its 5 best trades → hedged or non-directional structure (the only kind allowed live) → losing-streak cap (sized live from 1,000 simulated sequences).</span>`;
   $('sl-ctl').querySelectorAll('button').forEach((b) => (b.onclick = () => { SLall = b.dataset.a === '1'; slDraw(); }));
   const shown = SLall ? list : list.slice(0, 10);
   box.innerHTML = '<div class="sl-h"><span>Strategy</span><span>Won when bullish (calls) · bearish (puts)</span><span>Won</span><span>Trades</span><span>Profit factor</span><span>Net</span><span>Capital</span></div>' + shown.map((r, i) => {
     const st = r.stats, sd = SLside[r.signal], name = r.signal.split(' · ')[0], open = SLopen === r.id;
+    const yrs = Object.values(r.byYear || {}), stg = [['backtest', (st.profitFactor || 0) >= 1.2 && st.trades >= 30], ['every year', yrs.length > 0 && yrs.every((v) => (v.net || 0) > 0)], ['not 5 lucky trades', (st.withoutTop5 || 0) > 0], ['hedged / non-directional', /hedge/i.test(r.structure)]];
+    const liveOk = stg.every((x) => x[1]), chips = stg.map(([n, ok]) => `<i class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${n}</i>`).join('') + (liveOk ? '<i class="live">LIVE-ELIGIBLE</i>' : '<i class="pap">paper only</i>');
     const side = sd ? `<b class="up">▲ ${sd.up.w ?? '—'}%</b><small> of ${sd.up.n}</small> · <b class="down">▼ ${sd.dn.w ?? '—'}%</b><small> of ${sd.dn.n}</small>` : '<small class="mut">open the tools below once to load</small>';
     let det = '';
     if (open) {
@@ -789,7 +836,7 @@ function slDraw() {
         `<div class="sl-y">${Object.entries(y).map(([k, v]) => `<span>${k}: <b class="${(v.net || 0) >= 0 ? 'up' : 'down'}">${sg(Math.round(v.net || 0))}</b> · PF ${v.profitFactor} · ${v.trades} trades</span>`).join('')}</div>` +
         `${(st.withoutTop5 || 0) < 0 ? '<div class="n50-warn">⚠ Without its 5 best trades this strategy loses money: it lives on a few big wins.</div>' : ''}<button class="btn" data-replay="${r.signal}">Replay on the chart</button></div>`;
     }
-    return `<div class="sl-r${open ? ' open' : ''}" data-id="${r.id.replace(/"/g, '&quot;')}"><span><b>${i + 1}. ${name}</b><small>${r.structure} · ${r.exits} · ${(r.signal.split(' · ')[1] || '').replace('trailing', 'trail')}</small></span><span>${side}</span><span class="num">${st.winRate}%</span><span class="num">${st.trades}</span><span class="num ${(st.profitFactor || 0) >= 1 ? 'up' : 'down'}">${st.profitFactor}</span><span class="num ${st.net >= 0 ? 'up' : 'down'}">${sg(Math.round(st.net))}</span><span class="num">${inr(st.avgOutlay)}</span></div>${det}`;
+    return `<div class="sl-r${open ? ' open' : ''}" data-id="${r.id.replace(/"/g, '&quot;')}"><span><b>${i + 1}. ${name}</b><small>${r.structure} · ${r.exits} · ${(r.signal.split(' · ')[1] || '').replace('trailing', 'trail')}</small><em class="stg">${chips}</em></span><span>${side}</span><span class="num">${st.winRate}%</span><span class="num">${st.trades}</span><span class="num ${(st.profitFactor || 0) >= 1 ? 'up' : 'down'}">${st.profitFactor}</span><span class="num ${st.net >= 0 ? 'up' : 'down'}">${sg(Math.round(st.net))}</span><span class="num">${inr(st.avgOutlay)}</span></div>${det}`;
   }).join('');
   box.querySelectorAll('.sl-r').forEach((el) => (el.onclick = () => { SLopen = SLopen === el.dataset.id ? null : el.dataset.id; slDraw(); }));
   box.querySelectorAll('[data-replay]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const d = $('bt-more'); d.open = true; const k = LAB.specs.findIndex((x) => x.label === b.dataset.replay); if (k >= 0) LAB.i = k; setTimeout(() => { labStart(); $('lab-card').scrollIntoView({ block: 'start' }); }, 100); }));
@@ -827,7 +874,7 @@ window.setTab = setTab = function (t) {
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'over') { drawOv(); alDraw(); eaDraw(); decDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); mcDraw(); }
+  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(pmcDraw, 60); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }

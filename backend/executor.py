@@ -58,6 +58,7 @@ def cfg(env: dict | None = None) -> dict:
     return {"mode": mode, "token": (e.get("UPSTOX_EXEC_TOKEN") or "").strip(), "sandbox_token": (e.get("UPSTOX_SANDBOX_TOKEN") or "").strip(),
             "algo": (e.get("EXEC_ALGO_NAME") or "").strip(), "live_ok": e.get("EXEC_LIVE_CONFIRM", "") == CONFIRM,
             "gate": "ceo" if (e.get("EXEC_GATE") or "").lower() == "ceo" and e.get("EXEC_GATE_CONFIRM", "") == GATE_CONFIRM else "strict",
+            "structures": "any" if (e.get("EXEC_STRUCTURES") or "").lower() == "any" else "hedged",
             "kill": e.get("EXEC_KILL", "") == "1", "max_order": f("EXEC_MAX_ORDER_RS", 50000), "max_day_loss": f("EXEC_MAX_DAY_LOSS_RS", 2000),
             "max_open": int(f("EXEC_MAX_OPEN", 2)), "wallet_use": min(1.0, max(0.1, f("EXEC_WALLET_USE", 0.9))), "minutes": f("EXEC_APPROVAL_MINUTES", 5),
             "slip": f("EXEC_MAX_SLIP_PCT", 1.0) / 100, "fill_s": f("EXEC_FILL_TIMEOUT_S", 60), "sandbox_wallet": f("EXEC_SANDBOX_WALLET_RS", 100000)}
@@ -127,6 +128,26 @@ def legs_of(t: dict, key_of=None) -> list[dict]:
              "side": "SELL" if l["side"] == "S" else "BUY", "unit": lot, "units": int(t.get("qty") or 1), "px": float(l["entry"]),
              "now": float(l.get("last") or l["entry"]), "product": "D" if t.get("horizon") in ("weekly", "monthly", "swing") else "I"} for l in (t.get("legs") or [])]
     return sorted(legs, key=lambda x: x["side"] != "BUY")
+
+
+def structure_ok(t: dict) -> tuple[bool, str]:
+    """Live execution is restricted to capital-preserving structures: a net debit, every sold leg covered by a bought leg of the same kind, and bought legs on BOTH sides (a call and a put): long straddles and strangles, reverse iron flies or condors, and a
+    directional buy paired with an opposite protective buy (hedge). Single-direction buys, directional spreads and credit structures stay
+    on paper."""
+    if t.get("desk") != "FNO":
+        return False, "live is restricted to hedged or non-directional F&O debit structures"
+    legs = t.get("legs") or []
+    buys, sells = [l for l in legs if l.get("side") == "B"], [l for l in legs if l.get("side") == "S"]
+    if not buys:
+        return False, "no bought leg"
+    for k in ("CE", "PE"):                                             # each sold leg capped by a bought leg of the same kind (defined risk)
+        if sum(1 for x in sells if x.get("kind") == k) > sum(1 for b in buys if b.get("kind") == k):
+            return False, f"a sold {k} is not covered by a bought {k}"
+    if sum(float(l.get("entry") or 0) * (1 if l.get("side") == "B" else -1) for l in legs) <= 0:
+        return False, "a credit structure: live allows debit structures only"
+    if {b.get("kind") for b in buys} >= {"CE", "PE"}:
+        return True, "non-directional or hedged debit structure"
+    return False, "a single-direction structure: live allows only non-directional debit structures or hedged structures"
 
 
 def size(t: dict, legs: list[dict], usable: float, c: dict, margin=None) -> tuple[int, float, str]:
@@ -271,7 +292,9 @@ def step(trades: list[dict], stats: list[dict], live_ok: set, path: Path, now: d
     for t in ([] if blocked else trades):
         if t["desk"] not in SEND_DESKS or t["status"] != "OPEN" or t.get("day") != today or ticket_id(t["id"]) in st["tickets"]:
             continue
+        sok_ = structure_ok(t) if c.get("structures", "hedged") == "hedged" else (True, "")
         gate = ("the kill switch is on" if killed else
+                sok_[1] if not sok_[0] else
                 f"strategy {t.get('strategy')} is not approved for live (CEO APPROVE LIVE {t.get('strategy')})" if t.get("strategy") not in live_ok else
                 "its paper record is not READY FOR REVIEW yet" if c["gate"] == "strict" and t.get("strategy") not in ready else
                 f"today's live loss limit of Rs {c['max_day_loss']:,.0f} is reached" if day_pnl <= -c["max_day_loss"] else
