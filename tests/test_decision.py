@@ -18,9 +18,16 @@ def _bars(n, start=25800.0, step=1.5):
     return out
 
 
-def _chain(S):
-    k = round(S / 50) * 50
-    return {"atm": k, "expiry": "2026-12-08", "lot": 65, "rows": [{"k": k, "ce": {"ask": 120.0, "ltp": 119.5}, "pe": {"ask": 110.0, "ltp": 109.5}}]}
+def _chain(S, iv=12.0):
+    import math
+    import epm as E
+    k0, rows = round(S / 50) * 50, []
+    T = E.years(375 * 1 + 200)
+    for k in range(k0 - 500, k0 + 501, 50):
+        c, p = E.bs(S, k, T, iv / 100, "CE"), E.bs(S, k, T, iv / 100, "PE")
+        rows.append({"k": float(k), "ce": {"ask": round(c + 0.3, 2), "bid": round(max(0.05, c - 0.3), 2), "ltp": round(c, 2), "iv": iv, "oi": 1000},
+                     "pe": {"ask": round(p + 0.3, 2), "bid": round(max(0.05, p - 0.3), 2), "ltp": round(p, 2), "iv": iv, "oi": 1000}})
+    return {"atm": float(k0), "expiry": "2026-12-08", "lot": 65, "rows": rows}
 
 
 def test_monte_carlo_is_a_coherent_distribution():
@@ -51,28 +58,41 @@ def _ctx(**kw):
     return base
 
 
-def test_layered_setup_uses_epm_levels_then_breakeven_then_exit():
-    st, bars = {}, _bars(330)
-    S = bars[-1][4]
-    new = DEC.step(T(14, 0), _ctx(S=S, hi=S, lo=25700, bars=bars, chain=_chain(S), prev=S - 10), st)
-    p = next(x for x in new if x["type"] in ("setup", "breakout"))
-    u = p["underlying"]
-    sig = u["expected_move_pts"]
-    assert abs(u["expected_move_target"] - (S + sig)) < 0.2 and abs(u["stop_loss"] - (S - 0.5 * sig)) < 0.2
-    assert p["directional_bias"] == "BULLISH" and "hedged" in p["live_structure"]["type"] and len(p["projected_path"]) >= 2
-    pz = DEC.step(T(14, 5), _ctx(S=S + 0.6 * sig, hi=S + 0.6 * sig, lo=25700, bars=bars, chain=_chain(S), prev=S - 10), st)
-    assert [x["type"] for x in pz] == ["profit_zone"] and st["positions"][0]["stop"] == st["positions"][0]["entry"]
-    DEC.step(T(14, 10), _ctx(S=S - 1, hi=S + 0.6 * sig, lo=25700, bars=bars, chain=_chain(S), prev=S - 10), st)
-    pos = st["positions"][0]
-    assert pos["status"] == "closed" and pos["why"] == "stop" and abs(pos["r"]) < 0.1 and st["calib"]["setups"] == 1
+def test_structure_candidates_are_hedged_debits_with_breakevens():
+    import structures as STR
+    S = 25812.0
+    ch = _chain(S)
+    cs = STR.candidates(ch, S, 1)
+    assert [c["name"] for c in cs][:2] == ["hedged_call", "straddle"] and all({l["kind"] for l in c["legs"] if l["side"] == "B"} == {"CE", "PE"} for c in cs)
+    e = STR.evaluate(cs[1], S, 230, 300, 900, [S + d for d in range(-200, 201, 20)])   # a big expected move: the straddle's target clears its cost
+    assert e["net_debit"] > 0 and e["stop_exit"] < e["net_debit"] < e["target_exit"] and len(e["breakevens"]) == 2 and e["breakevens"][0] < S < e["breakevens"][1]
+    f = STR.size(e, 25000, 0.8)
+    assert f["lots"] == 0 and f["min_capital_one_lot_rs"] > 25000
 
 
-def test_breakout_beyond_the_envelope_projects_a_path():
+def test_no_signal_when_every_structure_has_negative_expectancy():
     st, bars = {}, _bars(330)
     S = bars[-1][4]
-    new = DEC.step(T(13, 0), _ctx(S=S, hi=S, lo=25000, bars=bars, chain=_chain(S), prev=S - 400, call={}, quote=None), st)
-    b = [x for x in new if x["type"] == "breakout"]
-    assert len(b) == 1 and b[0]["entry_window"][0] == "13:00" and b[0]["projected_path"][-1][1] > S
+    new = DEC.step(T(14, 0), _ctx(S=S, hi=S, lo=25700, bars=bars, chain=_chain(S), prev=S - 10, capital=25000.0), st)
+    assert not [x for x in new if x["type"] in ("setup", "breakout")] and "positive expectancy" in st["last_skip"]["why"]
+    assert len(st["last_skip"]["rejected"]) >= 6
+
+
+def test_signal_schema_when_a_structure_pays(monkeypatch):
+    import structures as STR
+    monkeypatch.setattr(STR, "REALIZED_TO_IMPLIED", 2.2)            # a world where NIFTY moves far more than options price
+    st, bars = {}, _bars(330)
+    S = bars[-1][4]
+    new = DEC.step(T(13, 0), _ctx(S=S, hi=S, lo=25000, bars=bars, chain=_chain(S), prev=S - 400, call={}, quote=None, capital=400000.0,
+                                   validation={"non-directional": {"positive_backtest_expectancy": False}}), st)
+    sig = [x for x in new if x["type"] in ("setup", "breakout")]
+    assert len(sig) == 1
+    p = sig[0]
+    for k in ("strategy_structure", "capital_base_rs", "streak_risk_remaining_rs", "recommended_lots", "legs", "total_net_debit_rs", "expected_target_exit",
+              "downside_stop_loss", "breakevens_at_expiry", "pnl_milestone", "rejected", "entry_window", "projected_path"):
+        assert k in p, k
+    assert p["strategy_structure"]["status"] == "PAPER ONLY" and p["pnl_milestone"]["target_rs"] == 50000 and any("naked" in r["structure"] for r in p["rejected"])
+    assert p["expected_target_exit"]["structure_value"] > p["net_debit_per_unit"] > p["downside_stop_loss"]["structure_value"]
 
 
 def test_losing_streak_cap_halts_new_setups():

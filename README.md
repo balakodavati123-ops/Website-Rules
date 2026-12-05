@@ -459,6 +459,45 @@ It signals **only when prices confirm**: the "long" stocks must beat the "short"
 
 **Masters:** the retail-traders tab is removed.
 
+### Hedged-structure agent (8 Dec 2026): capital ₹20,000–30,000, target ₹50,000 cumulative profit
+
+**Structures** (`backend/structures.py`): all net debit, every sold leg covered, bought legs on both sides. Each is priced from the live chain on its legs' own IV:
+- hedged call or put: an ATM buy plus a protective opposite buy 200 points out;
+- ATM straddle;
+- strangles 100 or 200 points out;
+- reverse iron fly (ATM bought, wings ±200 sold);
+- reverse iron condor (±100 bought, ±300 sold).
+
+Single-leg naked buys, unhedged directional spreads and credit structures are always rejected, and the reason is logged in the payload.
+
+**Scoring each structure:**
+- **Target:** its value at the end of the session if NIFTY makes the expected move.
+- **Stop:**
+  - directional structures: their value after half the adverse expected move;
+  - non-directional structures: once they have lost half of what a flat session costs them.
+- **Break-evens:** at expiry.
+- **Expectancy:** over the 1,000 session paths. Path volatility is scaled to what NIFTY actually delivered: about 0.71 of implied (`quant/results/ivrank.json`).
+
+**Choosing and sizing:**
+- **What qualifies:** lots of 65; positive expectancy, reward at least equal to risk, net debit within capital, and loss at the stop within the streak budget.
+- **Order of preference:** the hedged directional structure first, then cheaper non-directional ones.
+- **When nothing qualifies:** no signal, and the Decision feed lists every structure with its reason.
+- **When only capital is short:** 0 lots, plus the exact minimum capital for one lot.
+
+**Capital and milestones:**
+- **Capital base:** the repository variable `DESK_CAPITAL` (default ₹25,000) plus realised paper P&L, so sizing compounds.
+- **Progress:** every signal shows it toward ₹50,000 cumulative profit.
+- **The streak cap stays:** about 0.7–0.8% risk a trade, halt at 10% across a losing streak.
+
+**Validation gate** (four checks, per family):
+- **Hedged directional:** checked against the best hedged strategy in the lab.
+- **Non-directional:** checked against the intraday straddle study (profit factor 0.65).
+- **Today:** neither passes, so every signal is marked **PAPER ONLY**.
+
+**Signal schema** (`nifty-structure-signal/1`, sent as a JSON phone alert and shown as a trade ticket in the Decision feed): structure, capital base, streak risk remaining, recommended lots, each leg (action, instrument, expiry, quantity, entry price, cost), total net debit, target exit, stop loss, break-evens, expectancy a lot, minimum capital for one lot, P&L milestone progress, rejected alternatives and rationale.
+
+**Honest expectation:** at realistic volatility, every hedged structure had negative expectancy on the sample chain used in tests. On most days the agent will show "NO SIGNAL" with its reasons rather than force a trade.
+
 ### Architecture update (7 Dec 2026): EPM levels, streak cap, live structure gate, primary chart
 
 **Signals and exits:** every setup or breakout payload carries:

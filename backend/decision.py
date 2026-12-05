@@ -33,6 +33,8 @@ import math
 import random
 from datetime import datetime
 
+import structures as STR
+
 N_PATHS, STEP = 1000, 5
 STREAK_CAP_PCT, MAX_LOTS = 10.0, 2
 
@@ -89,9 +91,9 @@ def _inv(p: float) -> float:
     return z if p > 0.5 else -z
 
 
-def monte_carlo(S: float, hi: float, lo: float, iv_pct: float, minutes: int, drift_pts: float, jump: float = 0.0, seed: int = 1) -> dict:
+def monte_carlo(S: float, hi: float, lo: float, iv_pct: float, minutes: int, drift_pts: float, jump: float = 0.0, seed: int = 1, scale: float = 1.0) -> dict:
     steps = max(1, minutes // STEP)
-    sig = S * iv_pct / 100 * math.sqrt(STEP / 375 / 252)
+    sig = S * iv_pct / 100 * math.sqrt(STEP / 375 / 252) * scale
     rnd = random.Random(seed)
     closes, ranges, up, dn = [], [], 0, 0
     jp = 1 / steps if jump else 0.0
@@ -112,7 +114,7 @@ def monte_carlo(S: float, hi: float, lo: float, iv_pct: float, minutes: int, dri
     pc = lambda q: round(closes[min(N_PATHS - 1, int(q * N_PATHS))], 1)
     return {"paths": N_PATHS, "p5": pc(0.05), "p10": pc(0.10), "p25": pc(0.25), "p50": pc(0.50), "p75": pc(0.75), "p90": pc(0.90), "p95": pc(0.95),
             "p_break_up": round(up / N_PATHS, 3), "p_break_down": round(dn / N_PATHS, 3), "p_inside": round(1 - (up + dn) / N_PATHS, 3),
-            "exp_range": round(ranges[N_PATHS // 2], 1), "hist": _hist(closes, lo, hi)}
+            "exp_range": round(ranges[N_PATHS // 2], 1), "hist": _hist(closes, lo, hi), "q": [round(closes[int(i / 100 * N_PATHS)], 1) for i in range(1, 100)]}
 
 
 def _hist(closes: list, lo: float, hi: float, bins: int = 24) -> dict:
@@ -254,9 +256,10 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
     imb = flow(ctx.get("quote"))
     dr, parts = drift(S, iv, mins, ctx.get("call"), ctx.get("caution"), imb, ctx.get("tone"))
     jump = S * 0.007 if ctx.get("event_today") else 0.0
-    mc = monte_carlo(S, hi, lo, iv, mins, dr, jump, seed=_m(hm))
+    mc = monte_carlo(S, hi, lo, iv, mins, dr, jump, seed=_m(hm), scale=STR.REALIZED_TO_IMPLIED)
     mc.update(at=hm, spot=round(S, 1), day_high=round(hi, 1), day_low=round(lo, 1), drift_pts=round(dr, 1), drift_parts=parts, minutes_left=mins, iv=iv,
               flow=round(imb, 3) if imb is not None else None, atr15=round(a, 1))
+    q_ = mc.pop("q")
     st["mc"] = mc
     if "10:00" <= hm < "10:05" and not st.get("mc10"):
         st["mc10"] = {k: mc[k] for k in ("p10", "p50", "p90", "p_break_up", "p_break_down", "p_inside", "day_high", "day_low")}
@@ -275,34 +278,44 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
     st["zones"] = {"prev_close": round(prev, 1), "day_sigma": round(sd_day, 1), "resistance": [round(prev + 0.8 * sd_day, 1), round(prev + 1.2 * sd_day, 1)],
                    "support": [round(prev - 1.2 * sd_day, 1), round(prev - 0.8 * sd_day, 1)], "session_sigma": round(sig, 1),
                    "call_wall": max(up_, key=lambda r: r["ce"]["oi"])["k"] if up_ else None, "put_wall": max(dn_, key=lambda r: r["pe"]["oi"])["k"] if dn_ else None}
+    equity = float(ctx.get("capital") or 25000.0) + calib.get("pnl_rs", 0.0)          # compounding: the base capital plus realised paper P&L
     p_win = calib["wins"] / calib["setups"] if calib["setups"] >= 20 else 0.35       # until 20 setups are scored: the lab's typical win rate
     if st.get("streak_mc", {}).get("p_win") != round(p_win, 3):
         st["streak_mc"] = streak_mc(p_win)
     risk_pct = st["streak_mc"]["risk_per_trade_pct"]
     streak = calib.setdefault("streak", 0)
-    halted = streak * risk_pct >= STREAK_CAP_PCT
-    st["risk"] = {**st["streak_mc"], "current_losing_streak": streak, "streak_used_pct": round(streak * risk_pct, 2), "halted": halted}
-    # manage open paper positions: target / half-adverse stop, breakeven once halfway, out by 15:15
+    sl_rs = calib.get("streak_loss_rs", 0.0)
+    used = max(streak * risk_pct, 100 * sl_rs / equity if equity else 0)
+    halted = used >= STREAK_CAP_PCT
+    st["risk"] = {**st["streak_mc"], "current_losing_streak": streak, "streak_loss_rs": round(sl_rs), "streak_used_pct": round(used, 2), "halted": halted,
+                  "equity_rs": round(equity), "streak_risk_remaining_rs": round(max(0.0, equity * (STREAK_CAP_PCT - used) / 100))}
+    # manage open paper positions: the structure's own value against its target and stop (repriced on each leg's IV), out by 15:15
     for p in st["positions"]:
         if p["status"] != "open":
             continue
-        sd = p["side"]
-        p["best"] = max(p["best"], S) if sd > 0 else min(p["best"], S)
-        if sd * (p["best"] - p["entry"]) >= 0.5 * p["sigma"] and not p.get("pz"):
-            p["pz"], p["stop"] = hm, p["entry"]
-            z = {"id": p["id"] + "-pz", "type": "profit_zone", "agent": p["agent"], "time": hm, "direction": "BULLISH" if sd > 0 else "BEARISH",
-                 "underlying": {"symbol": "NIFTY", "now": round(S, 1), "entry": p["entry"], "target": p["target"], "stop_moved_to": p["entry"]},
-                 "instrument": p.get("instrument"), "rationale": [f"NIFTY is halfway to the expected-move target ({abs(S - p['entry']):.0f} of {p['sigma']:.0f} points): the stop moves to the entry, the trade can no longer lose."], "paper_only": True}
+        mte = max(1.0, p["mte"] - (_m(hm) - _m(p["opened"])))
+        v = STR.value(p["legs"], S, mte) + p["adj"]
+        p["value_now"] = round(v, 2)
+        if v - p["debit"] >= 0.5 * (p["target_exit"] - p["debit"]) and not p.get("pz"):
+            p["pz"], p["stop_exit"] = hm, max(p["stop_exit"], p["debit"])
+            z = {"schema": "nifty-structure-signal/1", "id": p["id"] + "-pz", "type": "profit_zone", "agent": p["agent"], "time": hm, "strategy_structure": p["name"],
+                 "value_now": round(v, 2), "net_debit": p["debit"], "target_exit": p["target_exit"], "stop_moved_to": p["stop_exit"],
+                 "rationale": ["Halfway to the target: the stop moves to the entry cost, the trade can no longer lose (before charges)."], "paper_only": True}
             st["payloads"].append(z)
             new.append(z)
-        hit_t, hit_s = sd * (S - p["target"]) >= 0, sd * (S - p["stop"]) <= 0
+        hit_t, hit_s = v >= p["target_exit"], v <= p["stop_exit"]
         if hit_t or hit_s or hm >= "15:15":
-            r = sd * (S - p["entry"]) / (0.5 * p["sigma"])
-            p.update(status="closed", exit=round(S, 1), exit_time=hm, r=round(r, 2), why="target" if hit_t else "stop" if hit_s else "15:15 square-off")
+            lots = p.get("lots") or 0
+            pnl1 = (v - p["debit"]) * STR.LOT - STR.COST_PER_LEG * 2 * len(p["legs"])
+            r = pnl1 / max(1.0, p["loss_at_stop_rs"])
+            pnl = pnl1 * lots
+            p.update(status="closed", exit_value=round(v, 2), exit_time=hm, r=round(r, 2), pnl_rs=round(pnl), why="target" if hit_t else "stop" if hit_s else "15:15 square-off")
             calib["setups"] += 1
             calib["r_total"] = round(calib["r_total"] + r, 2)
             calib["wins"] += r > 0
+            calib["pnl_rs"] = round(calib.get("pnl_rs", 0.0) + pnl, 2)
             calib["streak"] = 0 if r > 0 else calib.get("streak", 0) + 1
+            calib["streak_loss_rs"] = 0.0 if r > 0 else calib.get("streak_loss_rs", 0.0) - min(0.0, pnl)
     # new setups and breakouts
     last = max((_m(p["time"]) for p in st["payloads"] if p["type"] in ("setup", "breakout")), default=-999)
     n_today = sum(1 for p in st["payloads"] if p["type"] in ("setup", "breakout"))
@@ -338,14 +351,58 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
                    f"Agreeing layers: {', '.join(k for k, v in layers.items() if v)}."]
     if not side:
         return new
-    p = payload(kind, agent, side, S, sig, ctx.get("chain") or {}, ctx.get("capital") or 100000.0, ctx.get("lot") or 65, risk_pct, rat, layers, now)
+    sel = STR.select(ctx.get("chain") or {}, S, side, sig, mins, now, equity, risk_pct, q_)
+    if not sel.get("chosen"):
+        return new
+    ch_ = sel["chosen"]
+    if not sel["ok"] and ((ch_.get("ev_rs") or 0) <= 0 or ch_["gain_at_target_rs"] < ch_["loss_at_stop_rs"]):   # no structure worth showing: record why
+        st["last_skip"] = {"time": hm, "agent": agent, "why": "no hedged structure had positive expectancy with reward at least equal to risk", "rejected": sel["rejected"]}
+        return new
+    p = signal(kind, agent, side, S, sig, sel, equity, st["risk"], calib, ctx.get("validation") or {}, rat, layers, now)
     p["session_map"] = {k: mc[k] for k in ("p10", "p50", "p90", "p_break_up", "p_break_down", "p_inside")}
-    p["risk_cap"] = {k: st["risk"][k] for k in ("streak_p95", "risk_per_trade_pct", "current_losing_streak", "streak_used_pct")}
     steps = [(min(mins, j * 15)) for j in range(1, mins // 15 + 2)]
     p["projected_path"] = [[f"{(_m(hm) + t) // 60:02d}:{(_m(hm) + t) % 60:02d}", round(S + side * sig * math.sqrt(t / mins), 1)] for t in sorted(set(steps))]
     p["entry_window"] = [hm, f"{(_m(hm) + 15) // 60:02d}:{(_m(hm) + 15) % 60:02d}"]
+    p["underlying"] = {"symbol": "NIFTY", "entry": round(S, 1), "expected_move_pts": round(sig, 1), "expected_move_target": round(S + side * sig, 1),
+                       "stop_loss": round(S - side * 0.5 * sig, 1), "stop_rule": "half the adverse expected move"}
     st["payloads"].append(p)
-    st["positions"].append({"id": p["id"], "agent": agent, "side": side, "entry": round(S, 1), "sigma": sig, "target": p["underlying"]["expected_move_target"],
-                            "stop": p["underlying"]["stop_loss"], "best": S, "status": "open", "opened": hm, "instrument": p.get("instrument")})
+    c = sel["chosen"]
+    st["positions"].append({"id": p["id"], "agent": agent, "name": c["name"], "side": side, "legs": c["legs"], "debit": c["net_debit"], "target_exit": c["target_exit"],
+                            "stop_exit": c["stop_exit"], "loss_at_stop_rs": c["loss_at_stop_rs"], "lots": sel["lots"], "mte": sel["minutes_to_expiry"],
+                            "adj": c["net_debit"] - STR.value(c["legs"], S, sel["minutes_to_expiry"]), "entry": round(S, 1), "best": S, "status": "open", "opened": hm,
+                            "target": p["underlying"]["expected_move_target"], "stop": p["underlying"]["stop_loss"], "sigma": sig})
     new.append(p)
     return new
+
+
+TARGET_PNL = 50000
+
+
+def signal(kind, agent, side, S, sig, sel, equity, risk, calib, validation, rat, layers, now) -> dict:
+    """The notification schema (nifty-structure-signal/1)."""
+    c, lots = sel["chosen"], sel["lots"]
+    fam = c["family"]
+    v = validation.get(fam) or {}
+    checks = {k: bool(v.get(k)) for k in ("positive_backtest_expectancy", "profitable_every_year", "not_top5_dependent", "hedged_or_non_directional")}
+    checks["hedged_or_non_directional"] = True
+    live = all(checks.values())
+    cum = calib.get("pnl_rs", 0.0)
+    nxt = next((m for m in (10000, 20000, 30000, 40000, 50000) if m > cum), TARGET_PNL)
+    gain = c["gain_at_target_rs"] * max(lots, 1)
+    return {"schema": "nifty-structure-signal/1", "id": f"{now.strftime('%Y%m%d-%H%M')}-{agent}", "type": kind, "agent": agent, "time": now.strftime("%H:%M"),
+            "directional_bias": "BULLISH" if side > 0 else "BEARISH", "direction": "BULLISH" if side > 0 else "BEARISH",
+            "strategy_structure": {"name": c["name"], "family": fam, "live_eligible": live, "validation": checks, "status": "LIVE-ELIGIBLE" if live else "PAPER ONLY",
+                                   "evidence": v.get("evidence")},
+            "capital_base_rs": round(equity), "streak_risk_remaining_rs": risk.get("streak_risk_remaining_rs"), "streak_risk_used_pct": risk.get("streak_used_pct"),
+            "risk_per_trade_pct": risk.get("risk_per_trade_pct"), "recommended_lots": lots,
+            "legs": [{"action": "BUY" if l["side"] == "B" else "SELL", "instrument": f"NIFTY {int(l['strike'])} {l['kind']}", "expiry": sel["expiry"],
+                      "qty": lots * STR.LOT, "entry_price": l["px"], "cost_rs": round((1 if l["side"] == "B" else -1) * l["px"] * STR.LOT * max(lots, 1))} for l in c["legs"]],
+            "total_net_debit_rs": round(c["net_debit_rs"] * max(lots, 1)), "net_debit_per_unit": c["net_debit"],
+            "expected_target_exit": {"structure_value": c["target_exit"], "nifty_level": round(S + (side or 1) * sig, 1), "gain_rs": round(gain)},
+            "downside_stop_loss": {"structure_value": c["stop_exit"], "nifty_level": round(S - side * 0.5 * sig, 1) if c["bias"] else None,
+                                   "loss_rs": round(c["loss_at_stop_rs"] * max(lots, 1)), "rule": "50% of the adverse expected move"},
+            "breakevens_at_expiry": {"downside": min(c["breakevens"]) if c["breakevens"] else None, "upside": max(c["breakevens"]) if len(c["breakevens"]) > 1 else None},
+            "expectancy_rs_per_lot": c["ev_rs"], "min_capital_one_lot_rs": c["min_capital_one_lot_rs"],
+            "pnl_milestone": {"cumulative_rs": round(cum), "target_rs": TARGET_PNL, "progress_pct": round(100 * cum / TARGET_PNL, 1), "next_milestone_rs": nxt,
+                              "wins_like_this_to_target": math.ceil(max(0.0, TARGET_PNL - cum) / gain) if gain > 0 else None},
+            "rejected": sel["rejected"], "note": sel.get("why"), "rationale": rat, "layers": layers, "paper_only": True}

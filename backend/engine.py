@@ -32,6 +32,7 @@ import smart_money as SM    # noqa: E402
 import nifty50 as N50       # noqa: E402
 import event_agent as EA    # noqa: E402
 import decision as DEC       # noqa: E402
+import structures as STRX    # noqa: E402
 import epm as EPM           # noqa: E402
 import horizons as HZ       # noqa: E402
 import thesis as TH         # noqa: E402
@@ -762,14 +763,19 @@ def run() -> None:
                         "bars": ev_.get("bars") if ev_.get("day") == td_ else [], "quote": ev_.get("q") if ev_.get("day") == td_ else None,
                         "call": out.get("call"), "caution": out.get("caution"), "tone": out.get("news_tone"), "implied": (out.get("implied") or {}).get("nifty_pts"),
                         "event_today": any(e_.get("status") == "today" for e_ in (out.get("events") or [])), "ev_signals": (mac.get("ev_state") or {}).get("signals"),
-                        "chain": live_ch_, "capital": float(nonlocal_state.get("ind_bp") or 100000.0), "lot": ch_.get("lot") or 65}
+                        "chain": live_ch_, "capital": float(os.environ.get("DESK_CAPITAL") or 25000.0), "lot": ch_.get("lot") or 65}
+                if "val" not in mac or time.time() - mac["val"][0] > 3600:              # the 4-check gate, refreshed hourly from the lab's results
+                    bo_ = ROOT / "quant/results/breakout.json"
+                    mac["val"] = (time.time(), STRX.validation(load("research.json", {}), json.loads(bo_.read_text()) if bo_.exists() else {}))
+                ctx_["validation"] = mac["val"][1]
                 for p_ in DEC.step(now, ctx_, mac["dec"]):
-                    ins_ = p_.get("instrument") or {}
-                    ti_ = {"breakout": f"BREAKOUT {p_.get('direction')}: {ins_.get('buy', 'NIFTY')} @ {ins_.get('entry', '')} SL {ins_.get('stop', '')} TGT {ins_.get('target', '')} x{ins_.get('lots', '')} (window {'-'.join(p_.get('entry_window') or [])})",
-                           "setup": f"SETUP {p_.get('direction')}: {ins_.get('buy', 'NIFTY')} @ {ins_.get('entry', '')} SL {ins_.get('stop', '')} TGT {ins_.get('target', '')} x{ins_.get('lots', '')}",
-                           "profit_zone": f"PROFIT ZONE: {(ins_ or {}).get('buy', 'NIFTY')} - stop moved to entry NIFTY {p_.get('underlying', {}).get('stop_moved_to')}",
-                           "premarket": f"PRE-MARKET {p_.get('directional_bias')}: gap {p_.get('expected_gap_pts')} pts" + (" (EXTREME)" if p_.get("extreme_gap") else "")}.get(p_["type"], p_["type"])
-                    N.push(ti_, json.dumps(p_, separators=(",", ":"))[:3800], 5 if p_["type"] != "premarket" else 4, "dart")
+                    ss_ = p_.get("strategy_structure") or {}
+                    ss_ = ss_ if isinstance(ss_, dict) else {"name": ss_}
+                    ti_ = (f"{p_['type'].upper()} {p_.get('directional_bias', '')}: {ss_.get('name', '')} x{p_.get('recommended_lots', 0)} lot - debit Rs {p_.get('total_net_debit_rs', '')}, "
+                           f"target {(p_.get('expected_target_exit') or {}).get('structure_value', '')}, stop {(p_.get('downside_stop_loss') or {}).get('structure_value', '')} [{ss_.get('status', 'PAPER ONLY')}]"
+                           if p_["type"] in ("setup", "breakout") else f"PROFIT ZONE: {ss_.get('name', '')} - stop moved to cost {p_.get('stop_moved_to', '')}" if p_["type"] == "profit_zone"
+                           else f"PRE-MARKET {p_.get('directional_bias')}: gap {p_.get('expected_gap_pts')} pts" + (" (EXTREME)" if p_.get("extreme_gap") else ""))
+                    N.push(ti_[:200], json.dumps(p_, separators=(",", ":"))[:3800], 5 if p_["type"] != "premarket" else 4, "dart")
                 save("decisions.json", mac["dec"])
             except Exception as e:
                 status["desks"]["decision"] = f"error: {str(e)[:100]}"
