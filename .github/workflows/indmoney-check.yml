@@ -1,0 +1,23 @@
+# One-off INDmoney connection check: logs in with the three secrets and reads funds, printing only OK / FAILED and INDmoney's error
+# (never balances or tokens: run logs are public). Runs when this file or the check script changes, or on demand.
+name: indmoney-check
+on:
+  push:
+    paths: [".github/workflows/indmoney-check.yml", "backend/check_indmoney.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Check the INDmoney login
+        env:
+          INDMONEY_CLIENT_ID: ${{ secrets.INDMONEY_CLIENT_ID }}
+          INDMONEY_MPIN: ${{ secrets.INDMONEY_MPIN }}
+          INDMONEY_TOTP_SECRET: ${{ secrets.INDMONEY_TOTP_SECRET }}
+        run: python backend/check_indmoney.py
