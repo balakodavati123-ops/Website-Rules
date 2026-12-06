@@ -459,6 +459,28 @@ It signals **only when prices confirm**: the "long" stocks must beat the "short"
 
 **Masters:** the retail-traders tab is removed.
 
+### Gamma index (GEX) and "next high / next low" calculations, tested (6 Dec 2026)
+
+**GEX** (`quant/run_oi.py`, 328 sessions of real NIFTY option prices with per-strike OI):
+- **The claim:** high dealer gamma means choppy days; low gamma means room to break out.
+- **The test:** each strike's gamma comes from its own option price; net GEX uses the dealers-long-calls, short-puts convention, alongside total gamma.
+- **Total gamma:** low-gamma days did have bigger ranges, 0.95% vs 0.54% after 10:30. But those were simply high-IV days (16% vs 10%). Measured against what the options priced, the range was the same in every group (0.99–1.05).
+- **Net GEX:** no difference either (0.98 / 1.07 / 1.00). High GEX had slightly fewer closes beyond the day's range (62% vs 67%), which is within noise.
+- **Verdict:** GEX adds nothing beyond implied volatility, which the expected-move (EPM) engine already uses.
+
+**Next high after a fall, next low after a rise** (`quant/run_swings.py`, NIFTY 1-minute, 0.25% swings, Oct 2024 to Dec 2026): the Fibonacci 1.272 and 1.618 extensions, the AB = CD measured move and a retest of the last extreme were each compared with a random walk's chance of reaching the target before the pullback low (or high).
+
+| Target, setups resolved before the close | Next high | Next low |
+|---|---|---|
+| Retest of the last extreme | 75.9% hit vs 78.4% random | 77.3% vs 76.9% |
+| 1.272 extension | 60.2% vs 54.6% | 60.8% vs 56.1% |
+| 1.618 extension | 44.0% vs 38.5% | 39.3% vs 39.9% |
+| AB = CD | 51.0% vs 46.5% | 52.6% vs 48.1% |
+
+- **The verdict:** every difference is within noise; anything inside about ±9 points is noise at 100–150 cases.
+- **A faint hint:** the 1.272 extension and AB = CD came out about 5 points better on both sides. It is not enough to trade, but it is tracked as the data grows.
+- **Not resolved by the close:** about 30–40% of setups.
+
 ### Hedged-structure agent (8 Dec 2026): capital ₹20,000–30,000, target ₹50,000 cumulative profit
 
 **Structures** (`backend/structures.py`): all net debit, every sold leg covered, bought legs on both sides. Each is priced from the live chain on its legs' own IV:
