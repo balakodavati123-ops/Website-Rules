@@ -1,7 +1,7 @@
 {
- "at": "22:34:15",
- "day": "2026-12-06",
- "session": "closed",
+ "at": "04:14:17",
+ "day": "2026-12-07",
+ "session": "pre-open",
  "ref": {
   "day": "2026-12-04",
   "label": "since NIFTY's close on 04 Dec (15:30)"
@@ -31,8 +31,76 @@
   "session_pct": null,
   "session_pts": null
  },
- "call": null,
- "pre_open": null,
+ "call": {
+  "direction": "DOWN",
+  "horizon": "today, close to close",
+  "headline": "More likely down than up today (before the open)",
+  "basis": "Last night's US close and yesterday's crude, rupee, dollar and yields (the pre-open model)",
+  "hit": 61.3,
+  "tested_days": 75,
+  "cut": "pre-open",
+  "confidence": "fair",
+  "measured": "Tested on 75 days in 2025-26: right on the day's direction 61 times in 100. It says little about the move after the open (47 in 100)."
+ },
+ "pre_open": {
+  "pct": -0.47,
+  "direction": "DOWN",
+  "strong": true,
+  "hit": 61.3,
+  "tested_days": 75,
+  "open_to_close_hit": 47.0,
+  "inputs": [
+   {
+    "key": "spx_lastnight",
+    "name": "S&P 500 last night",
+    "chg_pct": -1.47,
+    "day": "2026-12-04",
+    "effect_pct": -0.28
+   },
+   {
+    "key": "vix_lastnight",
+    "name": "US VIX last night",
+    "chg_pct": 17.39,
+    "day": "2026-12-04",
+    "effect_pct": -0.12
+   },
+   {
+    "key": "ndx_lastnight",
+    "name": "Nasdaq last night",
+    "chg_pct": -2.37,
+    "day": "2026-12-04",
+    "effect_pct": -0.079
+   },
+   {
+    "key": "us10y_yday",
+    "name": "US 10-year yield yesterday",
+    "chg_pct": -1.06,
+    "day": "2026-12-04",
+    "effect_pct": -0.018
+   },
+   {
+    "key": "dxy_yday",
+    "name": "US dollar index yesterday",
+    "chg_pct": -0.09,
+    "day": "2026-12-04",
+    "effect_pct": 0.012
+   },
+   {
+    "key": "usdinr_yday",
+    "name": "Dollar in rupees yesterday",
+    "chg_pct": 0.77,
+    "day": "2026-12-06",
+    "effect_pct": -0.011
+   },
+   {
+    "key": "brent_yday",
+    "name": "Brent crude yesterday",
+    "chg_pct": -1.41,
+    "day": "2026-12-04",
+    "effect_pct": 0.006
+   }
+  ]
+ },
  "factors": [
   {
    "key": "usdinr",
@@ -40,7 +108,7 @@
    "symbol": "INR=X",
    "last": 92.96,
    "chg_pct": -0.01,
-   "as_of": "06 Dec 20:29",
+   "as_of": "07 Dec 02:56",
    "weighted": true,
    "beta": -0.3471,
    "effect_pct": 0.004,
@@ -174,7 +242,7 @@
    "symbol": "DX-Y.NYB",
    "last": 104.94,
    "chg_pct": -0.3,
-   "as_of": "05 Dec 03:29",
+   "as_of": "07 Dec 03:34",
    "weighted": true,
    "beta": -0.1694,
    "effect_pct": 0.05,
@@ -1108,22 +1176,22 @@
   }
  ],
  "news_tone": {
-  "headlines": 98,
-  "bad": 20,
-  "good": 7
+  "headlines": 19,
+  "bad": 1,
+  "good": 2
  },
  "caution": {
   "level": "WATCH",
   "side": "DOWN",
   "moves": [],
   "headlines": [
-   "Rupee falls 2 paise to close at 92.97 against US dollar",
-   "Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears",
-   "Gold Prices Crash 30%: Is Your Pledged Jewellery At Auction Risk? FM Has A Clear Message For Banks",
-   "Empower India among 4 penny stocks that crashed up to 71% in six months"
+   "NHPC share price: CLSA sees positive reaction to Subansiri tariff approval, sets \u20b9117 target",
+   "AI stock selloff drives investors to China, India, and overlooked Asian sectors",
+   "Jio, Airtel tariff hikes likely in March-April; operators focus on ARPU growth, says Centrum",
+   "Empower India among 4 penny stocks that crashed up to 71% in six months - The Economic Times"
   ],
-  "n_headlines": 40,
-  "text": "WATCH: 40 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call."
+  "n_headlines": 6,
+  "text": "WATCH: 6 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call."
  },
  "big_moves": [
   {
@@ -1139,95 +1207,61 @@
   {
    "key": "rates",
    "label": "RBI, rates and inflation",
-   "count": 86,
-   "neg": 7,
-   "pos": 4,
+   "count": 18,
+   "neg": 0,
+   "pos": 2,
    "latest": {
-    "headline": "RBI Governor's policy tone softens despite 50 bps rate hike, signalling possible pause: SBI Research - BusinessLine",
-    "source": "GoogleNews",
-    "time": "06 Dec 22:28"
-   }
-  },
-  {
-   "key": "rupee",
-   "label": "the rupee and the dollar",
-   "count": 9,
-   "neg": 5,
-   "pos": 0,
-   "latest": {
-    "headline": "Rupee falls 2 paise to close at 92.97 against US dollar",
-    "source": "CNBC-TV18",
-    "time": "06 Dec 22:02"
+    "headline": "Trump demands \u2019giant\u2019 Fed rate cut, blames central bank for \u2019dead\u2019 housing market - Investing.com",
+    "source": "GoogleNews-Business",
+    "time": "07 Dec 04:14"
    }
   },
   {
    "key": "us",
    "label": "the US markets and the Fed",
-   "count": 9,
-   "neg": 6,
+   "count": 3,
+   "neg": 0,
    "pos": 0,
    "latest": {
-    "headline": "Dow Jones falls 400 points, Nasdaq dragged by 8% fall in Nvidia as AI sell-off resumes",
-    "source": "CNBC-TV18",
-    "time": "06 Dec 19:56"
+    "headline": "Trump demands \u2019giant\u2019 Fed rate cut, blames central bank for \u2019dead\u2019 housing market - Investing.com",
+    "source": "GoogleNews-Business",
+    "time": "07 Dec 04:14"
    }
   },
   {
    "key": "geo",
    "label": "war, attacks, shipping, sanctions and tariffs",
-   "count": 8,
-   "neg": 8,
+   "count": 1,
+   "neg": 1,
    "pos": 0,
    "latest": {
-    "headline": "Indian IT firms to gain as enterprises reprioritise cybersecurity spending amid AI attacks: JM Financial",
-    "source": "CNBC-TV18",
-    "time": "06 Dec 17:39"
-   }
-  },
-  {
-   "key": "crude",
-   "label": "crude oil",
-   "count": 5,
-   "neg": 2,
-   "pos": 3,
-   "latest": {
-    "headline": "Brent eases to $92 as supply glut concerns offset fears of fresh West Asia clashes",
-    "source": "CNBC-TV18",
-    "time": "06 Dec 21:17"
-   }
-  },
-  {
-   "key": "economy",
-   "label": "India's economy and policy",
-   "count": 3,
-   "neg": 0,
-   "pos": 0,
-   "latest": {
-    "headline": "RBI Raises Repo Rate to 6% With 50 Bps Hike, Lifts FY27 GDP Growth Forecast to 7.5% in December - Kotak Neo",
-    "source": "GoogleNews",
-    "time": "06 Dec 20:21"
+    "headline": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News",
+    "source": "GoogleNews-Business",
+    "time": "07 Dec 00:06"
    }
   },
   {
    "key": "flows",
    "label": "foreign and domestic fund flows",
-   "count": 2,
-   "neg": 1,
+   "count": 1,
+   "neg": 0,
    "pos": 0,
    "latest": {
-    "headline": "FIIs pare stakes in 19 midcap stocks for 4 straight quarters, shares crash up to 52% in a year",
+    "headline": "RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC",
     "source": "ET",
-    "time": "06 Dec 14:20"
+    "time": "07 Dec 03:28"
    }
   }
  ],
  "reasons": [
   "NIFTY is up 85 points (+0.33%) at 25,699 at its last close (04 Dec); Sensex +0.52%.",
+  "Big day today: US jobs report for November (Fri 04 Dec, 19:00 IST). Expected: +90,000 jobs, unemployment 4.1%, wages +0.3% for the month (Reuters and Investing.com polls).",
+  "Coming up Thu 10 Dec, 00:30 IST: US Fed decision (rate now 3.75-4.00%).",
+  "Coming up Thu 10 Dec, 19:00 IST: US consumer prices for November.",
   "S&P 500 futures is down 0.7% since NIFTY's last close: on past days that has meant about -27 NIFTY points.",
   "US dollar index is down 0.3% since NIFTY's last close: on past days that has meant about +13 NIFTY points.",
   "Gold is up 3.3% since NIFTY's last close. On the 79 days since 2022 when it rose 1.5% or more, NIFTY fell on 49% of them (average move +0.10%).",
-  "India's own news today is mostly bad for the market: 20 bad and 7 good among 98 headlines on these themes (shown for context: headlines are not part of the tested call).",
-  "Today's headlines: 86 on RBI, rates and inflation, 9 on the rupee and the dollar, 9 on the US markets and the Fed, 8 on war, attacks, shipping, sanctions and tariffs. Latest on RBI, rates and inflation: \"RBI Governor's policy tone softens despite 50 bps rate hike, signalling possible pause: SBI Research - BusinessLine\"."
+  "Today's headlines: 18 on RBI, rates and inflation, 3 on the US markets and the Fed, 1 on war, attacks, shipping, sanctions and tariffs, 1 on foreign and domestic fund flows. Latest on RBI, rates and inflation: \"Trump demands \u2019giant\u2019 Fed rate cut, blames central bank for \u2019dead\u2019 housing market - Investing.com\"."
  ],
  "model": {
   "r2": 0.201,
@@ -1235,22 +1269,22 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "22:22:54",
+ "world_at": "04:03:46",
  "alerts": [
   {
-   "key": "2026-12-06:caution:WATCH",
-   "at": "07:21",
+   "key": "2026-12-07:caution:WATCH",
+   "at": "01:27",
    "title": "WATCH: shock against Indian shares",
-   "body": "WATCH: 3 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call. Latest: US payrolls miss forecasts; AI selloff weighs on stocks; RBI surprises markets - www.equiti.com"
+   "body": "WATCH: 3 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call. Latest: Empower India among 4 penny stocks that crashed up to 71% in six months - The Economic Times"
   },
   {
-   "key": "2026-12-06:gold:+1",
+   "key": "2026-12-07:gold:+1",
    "at": "00:00",
    "title": "Gold +3.3%",
    "body": "Gold is up 3.3% since NIFTY's last close. Rises when investors run for safety."
   },
   {
-   "key": "2026-12-06:silver:+2",
+   "key": "2026-12-07:silver:+2",
    "at": "00:00",
    "title": "Silver +6.1%",
    "body": "Silver is up 6.1% since NIFTY's last close. Follows gold and industrial demand."
@@ -1328,7 +1362,7 @@
    "in_session": false,
    "status": "upcoming",
    "when_text": "Thu 10 Dec, 00:30 IST",
-   "countdown": "in 3 days 1 h",
+   "countdown": "in 2 days 20 h",
    "hits_day": "2026-12-10",
    "measured": "On 39 past sessions after a Fed decision (2022-26) NIFTY moved 0.70% on average (a normal day 0.63%) and rose on 51% of them. India VIX fell on 69% of them (normal days 52%): options usually lose value once the news is out."
   },
@@ -1351,7 +1385,7 @@
    "in_session": false,
    "status": "upcoming",
    "when_text": "Thu 10 Dec, 19:00 IST",
-   "countdown": "in 3 days 20 h",
+   "countdown": "in 3 days 14 h",
    "hits_day": "2026-12-11",
    "measured": null
   }
