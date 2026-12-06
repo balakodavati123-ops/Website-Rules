@@ -1,0 +1,20 @@
+# One-off phone-alert check: sends one test alert to NTFY_TOPIC and prints only SENT / FAILED (never the topic: run logs are public).
+name: ntfy-check
+on:
+  push:
+    paths: [".github/workflows/ntfy-check.yml", "backend/check_ntfy.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Send one test alert
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python backend/check_ntfy.py
