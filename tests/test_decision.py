@@ -100,3 +100,13 @@ def test_losing_streak_cap_halts_new_setups():
     S = bars[-1][4]
     new = DEC.step(T(14, 0), _ctx(S=S, hi=S, lo=25000, bars=bars, chain=_chain(S), prev=S - 400), st)
     assert st["risk"]["halted"] and not [x for x in new if x["type"] in ("setup", "breakout")]
+
+
+def test_capital_follows_indmoney_buying_power_without_paper_compounding():
+    st = {"calib": {"mc_days": 0, "mc_inside_10_90": 0, "pm_days": 0, "pm_dir_right": 0, "pm_in_range": 0, "setups": 3, "r_total": 1.0, "wins": 2, "pnl_rs": 5000.0}}
+    bars = _bars(330)
+    S = bars[-1][4]
+    DEC.step(T(11, 0), _ctx(S=S, hi=S, lo=25700, bars=bars, chain=_chain(S), capital=31000.0, capital_source="INDmoney buying power"), st)
+    assert st["risk"]["equity_rs"] == 31000 and st["risk"]["capital_source"] == "INDmoney buying power"
+    DEC.step(T(11, 1), _ctx(S=S, hi=S, lo=25700, bars=bars, chain=_chain(S), capital=25000.0, capital_source="DESK_CAPITAL"), st)
+    assert st["risk"]["equity_rs"] == 30000                      # base + paper P&L when not using the real account

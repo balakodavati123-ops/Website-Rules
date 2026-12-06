@@ -485,7 +485,7 @@ Single-leg naked buys, unhedged directional spreads and credit structures are al
 - **When only capital is short:** 0 lots, plus the exact minimum capital for one lot.
 
 **Capital and milestones:**
-- **Capital base:** the repository variable `DESK_CAPITAL` (default ₹25,000) plus realised paper P&L, so sizing compounds.
+- **Capital base:** your live INDmoney F&O buying power when INDmoney is connected (it already includes your real P&L). Otherwise the repository variable `DESK_CAPITAL` (default ₹25,000) plus realised paper P&L, so sizing compounds.
 - **Progress:** every signal shows it toward ₹50,000 cumulative profit.
 - **The streak cap stays:** about 0.7–0.8% risk a trade, halt at 10% across a losing streak.
 

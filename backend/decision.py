@@ -278,7 +278,8 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
     st["zones"] = {"prev_close": round(prev, 1), "day_sigma": round(sd_day, 1), "resistance": [round(prev + 0.8 * sd_day, 1), round(prev + 1.2 * sd_day, 1)],
                    "support": [round(prev - 1.2 * sd_day, 1), round(prev - 0.8 * sd_day, 1)], "session_sigma": round(sig, 1),
                    "call_wall": max(up_, key=lambda r: r["ce"]["oi"])["k"] if up_ else None, "put_wall": max(dn_, key=lambda r: r["pe"]["oi"])["k"] if dn_ else None}
-    equity = float(ctx.get("capital") or 25000.0) + calib.get("pnl_rs", 0.0)          # compounding: the base capital plus realised paper P&L
+    live_cap = ctx.get("capital_source") == "INDmoney buying power"                   # real buying power already includes your real P&L
+    equity = float(ctx.get("capital") or 25000.0) + (0.0 if live_cap else calib.get("pnl_rs", 0.0))   # otherwise compound the base with paper P&L
     p_win = calib["wins"] / calib["setups"] if calib["setups"] >= 20 else 0.35       # until 20 setups are scored: the lab's typical win rate
     if st.get("streak_mc", {}).get("p_win") != round(p_win, 3):
         st["streak_mc"] = streak_mc(p_win)
@@ -288,7 +289,7 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
     used = max(streak * risk_pct, 100 * sl_rs / equity if equity else 0)
     halted = used >= STREAK_CAP_PCT
     st["risk"] = {**st["streak_mc"], "current_losing_streak": streak, "streak_loss_rs": round(sl_rs), "streak_used_pct": round(used, 2), "halted": halted,
-                  "equity_rs": round(equity), "streak_risk_remaining_rs": round(max(0.0, equity * (STREAK_CAP_PCT - used) / 100))}
+                  "equity_rs": round(equity), "capital_source": ctx.get("capital_source") or "default", "streak_risk_remaining_rs": round(max(0.0, equity * (STREAK_CAP_PCT - used) / 100))}
     # manage open paper positions: the structure's own value against its target and stop (repriced on each leg's IV), out by 15:15
     for p in st["positions"]:
         if p["status"] != "open":
@@ -393,7 +394,7 @@ def signal(kind, agent, side, S, sig, sel, equity, risk, calib, validation, rat,
             "directional_bias": "BULLISH" if side > 0 else "BEARISH", "direction": "BULLISH" if side > 0 else "BEARISH",
             "strategy_structure": {"name": c["name"], "family": fam, "live_eligible": live, "validation": checks, "status": "LIVE-ELIGIBLE" if live else "PAPER ONLY",
                                    "evidence": v.get("evidence")},
-            "capital_base_rs": round(equity), "streak_risk_remaining_rs": risk.get("streak_risk_remaining_rs"), "streak_risk_used_pct": risk.get("streak_used_pct"),
+            "capital_base_rs": round(equity), "capital_source": risk.get("capital_source"), "streak_risk_remaining_rs": risk.get("streak_risk_remaining_rs"), "streak_risk_used_pct": risk.get("streak_used_pct"),
             "risk_per_trade_pct": risk.get("risk_per_trade_pct"), "recommended_lots": lots,
             "legs": [{"action": "BUY" if l["side"] == "B" else "SELL", "instrument": f"NIFTY {int(l['strike'])} {l['kind']}", "expiry": sel["expiry"],
                       "qty": lots * STR.LOT, "entry_price": l["px"], "cost_rs": round((1 if l["side"] == "B" else -1) * l["px"] * STR.LOT * max(lots, 1))} for l in c["legs"]],

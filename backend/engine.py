@@ -763,7 +763,10 @@ def run() -> None:
                         "bars": ev_.get("bars") if ev_.get("day") == td_ else [], "quote": ev_.get("q") if ev_.get("day") == td_ else None,
                         "call": out.get("call"), "caution": out.get("caution"), "tone": out.get("news_tone"), "implied": (out.get("implied") or {}).get("nifty_pts"),
                         "event_today": any(e_.get("status") == "today" for e_ in (out.get("events") or [])), "ev_signals": (mac.get("ev_state") or {}).get("signals"),
-                        "chain": live_ch_, "capital": float(os.environ.get("DESK_CAPITAL") or 25000.0), "lot": ch_.get("lot") or 65}
+                        "chain": live_ch_, "lot": ch_.get("lot") or 65}
+                bp_ = nonlocal_state.get("ind_bp")                               # capital: your live INDmoney F&O buying power, else DESK_CAPITAL, else 25,000
+                ctx_["capital"], ctx_["capital_source"] = ((float(bp_), "INDmoney buying power") if bp_ else
+                                                           (float(os.environ.get("DESK_CAPITAL") or 25000.0), "DESK_CAPITAL" if os.environ.get("DESK_CAPITAL") else "default"))
                 if "val" not in mac or time.time() - mac["val"][0] > 3600:              # the 4-check gate, refreshed hourly from the lab's results
                     bo_ = ROOT / "quant/results/breakout.json"
                     mac["val"] = (time.time(), STRX.validation(load("research.json", {}), json.loads(bo_.read_text()) if bo_.exists() else {}))
