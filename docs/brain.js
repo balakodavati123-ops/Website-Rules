@@ -69,6 +69,7 @@ const css = `
 .sl-d{padding:10px;background:var(--panel2);border-radius:0 0 10px 10px;margin-bottom:8px}.sl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.sl-g div{background:#0b1730;border-radius:8px;padding:5px 8px}.sl-g small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sl-g b{font-size:12.5px}.sl-y{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}
 details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px}details.more[open]>summary{margin-bottom:10px}
 @media(max-width:760px){.sl-h{display:none}.sl-r{grid-template-columns:minmax(0,1fr) 70px 70px;grid-template-areas:"a e f" "b b b" "c d g"}.sl-r>span:nth-child(1){grid-area:a}.sl-r>span:nth-child(2){grid-area:b}.sl-r>span:nth-child(3){grid-area:c;text-align:left}.sl-r>span:nth-child(4){grid-area:d}.sl-r>span:nth-child(5){grid-area:e}.sl-r>span:nth-child(6){grid-area:f}.sl-r>span:nth-child(7){grid-area:g}}
+.pro-tf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:11.5px}.pro-tf button{font:inherit;font-size:12px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:8px;padding:3px 10px;cursor:pointer}.pro-tf button.on{color:#fff;border-color:var(--blue);background:#12295a}.pro-box{height:480px;border:1px solid #1d2f52;border-radius:12px;overflow:hidden}@media(max-width:600px){.pro-box{height:380px}}.pro-sit{margin-top:8px}
 .pmc{border:1px solid #1d2f52;border-radius:12px;overflow:hidden;background:#050c19}.pmc canvas{display:block;width:100%;height:420px}@media(max-width:600px){.pmc canvas{height:320px}}
 .tk{border:1px solid #2b4a7a;border-radius:12px;padding:10px 12px;margin:6px 0;background:rgba(18,41,90,.25)}.tk-h{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tk-h .bd{margin:0}.tk-l{width:100%;margin:8px 0;font-size:12.5px}.tk-l th{font-size:10.5px;color:var(--mut);text-align:left;font-weight:600}.tk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}.tk-g div{background:#0b1730;border-radius:8px;padding:5px 8px}.tk-g small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.tk-g b{font-size:12.5px}.tk-m{margin:8px 0;font-size:12px;color:var(--mut)}.tk-m div{height:8px;background:#12223f;border-radius:4px;overflow:hidden;margin-bottom:3px}.tk-m i{display:block;height:100%;background:linear-gradient(90deg,#2de3a5,#ffcf5a)}
 .dcp{border:1px solid #1d2f52;border-radius:10px;padding:7px 10px;margin:6px 0;background:rgba(13,26,51,.6)}.dcp summary{cursor:pointer;font-size:12.5px}.dcp pre{font:11px/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;color:#cbd6ea;background:#050c19;border-radius:8px;padding:8px;max-height:320px;overflow:auto}
@@ -657,6 +658,92 @@ function pmcDraw() {
 }
 setInterval(() => { if (!$('t-fno').hidden) pmcDraw(); }, 3000);
 
+/* ---------------- NIFTY 50 pro chart (TradingView Lightweight Charts): candles, volume, EMA crossovers, zones, breakouts, traps, entries/exits ---------------- */
+const PRO = { tf: 5, chart: null, s: {}, lines: [], lib: null, sig: '' };
+function proLib() { if (window.LightweightCharts) return Promise.resolve(); if (PRO.lib) return PRO.lib; PRO.lib = new Promise((res, rej) => { const x = document.createElement('script'); x.src = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js'; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); return PRO.lib; }
+function proBars(tf) {
+  const cs = candles(), dOf = (c) => new Date((c[0] + 19800) * 1000).toISOString().slice(0, 10), last = cs.length ? dOf(cs[cs.length - 1]) : '', day = cs.filter((c) => dOf(c) === last);
+  const pm = N50 && N50.volume && N50.volume.per_min || {}, hhmm = (e) => new Date((e + 19800) * 1000).toISOString().slice(11, 16), out = [];
+  day.forEach((c) => { const m = Math.floor(((c[0] + 19800) % 86400) / 60), k = Math.floor((m - 555) / tf), t = c[0] - ((m - 555) % tf) * 60 + 19800, v = pm[hhmm(c[0])] || 0, b = out[out.length - 1];
+    if (!b || b.k !== k) out.push({ k, time: t, open: c[1], high: c[2], low: c[3], close: c[4], v }); else { b.high = Math.max(b.high, c[2]); b.low = Math.min(b.low, c[3]); b.close = c[4]; b.v += v; } });
+  return { bars: out, day, date: last };
+}
+function emaS(xs, n) { const k = 2 / (n + 1); let e = null; return xs.map((x) => (e = e == null ? x : e + k * (x - e))); }
+function proTraps(day) {
+  /* the day's high (low) broken by a 1-minute close, then a close back inside within 5 minutes: chasers trapped (tested: a coin flip after, so: don't chase) */
+  const out = []; let hi = day.length ? day[0][4] : 0, lo = hi, cool = -99;
+  for (let i = 1; i < day.length; i++) { const c = day[i][4], hb = hi, lb = lo; hi = Math.max(hi, c); lo = Math.min(lo, c); if (i - cool < 15) continue;
+    for (const [side, lvl, broke] of [[1, hb, c > hb * 1.0003], [-1, lb, c < lb * 0.9997]]) { if (!broke) continue; const j = day.slice(i + 1, i + 6).findIndex((x) => side * (x[4] - lvl) < 0); if (j >= 0) { out.push({ time: day[i + 1 + j][0], side, lvl }); cool = i; } } }
+  return out;
+}
+async function proDraw(force) {
+  const box = $('pro-box'); if (!box || $('t-fno').hidden) return;
+  try { await proLib(); } catch (e) { box.innerHTML = '<div class="empty">Could not load the chart library.</div>'; return; }
+  const L = window.LightweightCharts, { bars, day } = proBars(PRO.tf); if (!bars.length) { box.innerHTML = '<div class="empty">Waiting for NIFTY candles</div>'; return; }
+  if (!PRO.chart) {
+    box.innerHTML = '';
+    PRO.chart = L.createChart(box, { autoSize: true, layout: { background: { color: '#050c19' }, textColor: '#8ea3c4', fontFamily: 'JetBrains Mono, monospace' },
+      grid: { vertLines: { color: 'rgba(79,140,255,.06)' }, horzLines: { color: 'rgba(79,140,255,.06)' } }, rightPriceScale: { borderColor: '#1d2f52' },
+      timeScale: { borderColor: '#1d2f52', timeVisible: true, secondsVisible: false, rightOffset: 12 }, crosshair: { mode: 0 } });
+    PRO.s.c = PRO.chart.addCandlestickSeries({ upColor: '#2de3a5', downColor: '#ff5f75', borderVisible: false, wickUpColor: '#2de3a5', wickDownColor: '#ff5f75' });
+    PRO.s.v = PRO.chart.addHistogramSeries({ priceScaleId: 'vol', priceFormat: { type: 'volume' }, priceLineVisible: false, lastValueVisible: false });
+    PRO.chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+    PRO.s.e9 = PRO.chart.addLineSeries({ color: '#ffcf5a', lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false });
+    PRO.s.e21 = PRO.chart.addLineSeries({ color: '#a78bfa', lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false });
+    PRO.s.path = PRO.chart.addLineSeries({ color: '#5ff0b9', lineWidth: 2, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
+  }
+  const closes = bars.map((b) => b.close), e9 = emaS(closes, 9), e21 = emaS(closes, 21), vs = bars.map((b) => b.v), haveV = vs.some((x) => x > 0);
+  PRO.s.c.setData(bars.map(({ time, open, high, low, close }) => ({ time, open, high, low, close })));
+  PRO.s.v.setData(bars.map((b, i) => { const avg = vs.slice(Math.max(0, i - 20), i).reduce((a, x) => a + x, 0) / Math.max(1, Math.min(20, i)), strong = i > 5 && b.v > 1.5 * avg;
+    return { time: b.time, value: b.v || 0, color: b.close >= b.open ? (strong ? 'rgba(45,227,165,.85)' : 'rgba(45,227,165,.35)') : (strong ? 'rgba(255,95,117,.85)' : 'rgba(255,95,117,.35)') }; }));
+  PRO.s.e9.setData(bars.map((b, i) => ({ time: b.time, value: e9[i] }))); PRO.s.e21.setData(bars.map((b, i) => ({ time: b.time, value: e21[i] })));
+  const mk = [];
+  for (let i = 1; i < bars.length; i++) { if (e9[i - 1] <= e21[i - 1] && e9[i] > e21[i]) mk.push({ time: bars[i].time, position: 'belowBar', color: '#ffcf5a', shape: 'arrowUp', text: 'EMA 9/21 ↑' }); if (e9[i - 1] >= e21[i - 1] && e9[i] < e21[i]) mk.push({ time: bars[i].time, position: 'aboveBar', color: '#a78bfa', shape: 'arrowDown', text: 'EMA 9/21 ↓' }); }
+  const traps = proTraps(day), toBar = (ep) => { const t = ep + 19800; let b = bars[0].time; bars.forEach((x) => { if (x.time <= t) b = x.time; }); return b; };
+  traps.forEach((tp) => mk.push({ time: toBar(tp.time), position: tp.side > 0 ? 'aboveBar' : 'belowBar', color: '#ff8fa3', shape: 'circle', text: tp.side > 0 ? 'Bull trap' : 'Bear trap' }));
+  const d = today();
+  const at = (hhmm) => { const m = +hhmm.slice(0, 2) * 60 + +hhmm.slice(3, 5); let b = null; bars.forEach((x) => { const xm = Math.floor((x.time % 86400) / 60); if (xm <= m) b = x.time; }); return b; };
+  (S.trades || []).filter((t) => t.desk === 'FNO' && t.day === d && t.opened).forEach((t) => { const legs = (t.legs || []).map((l) => `${l.side === 'S' ? 'S' : 'B'} ${fnum(l.strike)}${l.kind}`).join('+'); const a = at(t.opened); if (a) mk.push({ time: a, position: 'belowBar', color: '#4f8cff', shape: 'arrowUp', text: 'Desk ' + legs });
+    if (t.closed && (t.status === 'WIN' || t.status === 'LOSS')) { const b_ = at(t.closed); if (b_) mk.push({ time: b_, position: 'aboveBar', color: t.status === 'WIN' ? '#2de3a5' : '#ff5f75', shape: 'square', text: 'Exit ' + sg(Math.round(+t.pnl_rs || 0)) }); } });
+  const D = (DCS && DCS.day === d) ? DCS : {};
+  (D.positions || []).forEach((p) => { const a = at(p.opened); if (a) mk.push({ time: a, position: 'belowBar', color: '#ffd27a', shape: 'arrowUp', text: 'Agent ' + String(p.name || '').replace(/_/g, ' ') });
+    if (p.exit_time) { const b_ = at(p.exit_time); if (b_) mk.push({ time: b_, position: 'aboveBar', color: (p.r || 0) > 0 ? '#2de3a5' : '#ff5f75', shape: 'square', text: `Agent exit ${p.r}R` }); } });
+  mk.sort((a, b) => a.time - b.time); PRO.s.c.setMarkers(mk);
+  PRO.lines.forEach((l) => { try { PRO.s.c.removePriceLine(l); } catch (e) {} }); PRO.lines = [];
+  const line = (price, color, title, style) => { if (price == null || !isFinite(price)) return; PRO.lines.push(PRO.s.c.createPriceLine({ price, color, lineWidth: 1, lineStyle: style == null ? 2 : style, axisLabelVisible: true, title })); };
+  const Z = D.zones, W = walls(), hiD = Math.max(...day.map((c) => c[2])), loD = Math.min(...day.map((c) => c[3]));
+  if (Z) { line(Z.resistance[0], 'rgba(255,95,117,.6)', 'resistance zone'); line(Z.resistance[1], '#ff5f75', 'breakout above', 0); line(Z.support[1], 'rgba(45,227,165,.6)', 'support zone'); line(Z.support[0], '#2de3a5', 'breakdown below', 0); line(Z.prev_close, 'rgba(200,215,240,.5)', 'prev close', 3); }
+  if (W) { line(W.res, 'rgba(255,143,163,.9)', 'call wall', 1); line(W.sup, 'rgba(95,240,185,.9)', 'put wall', 1); }
+  line(hiD, 'rgba(156,194,255,.6)', 'day high', 3); line(loD, 'rgba(156,194,255,.6)', 'day low', 3);
+  const pos = (D.positions || []).find((p) => p.status === 'open'), pay = pos ? (D.payloads || []).find((p) => p.id === pos.id) : null;
+  if (pay && pay.underlying) { line(pay.underlying.expected_move_target, '#5ff0b9', 'agent target', 0); line(pay.underlying.stop_loss, '#ff5f75', 'agent stop', 0); }
+  const P = pay && pay.projected_path ? pay.projected_path.map(([h, v]) => { const m = +h.slice(0, 2) * 60 + +h.slice(3, 5); return { time: bars[0].time - (Math.floor((bars[0].time % 86400) / 60) - m) * 60, value: v }; }).filter((x) => x.time > bars[bars.length - 1].time) : [];
+  PRO.s.path.setData(P.length ? [{ time: bars[bars.length - 1].time, value: bars[bars.length - 1].close }, ...P] : []);
+  if (force) PRO.chart.timeScale().fitContent();
+  $('pro-leg').textContent = `candles: NIFTY ${PRO.tf}-minute · volume: NIFTY future (bright = 1.5x the recent average) · yellow EMA 9 · purple EMA 21 · ● traps · ▲ entries · ■ exits${haveV ? '' : ' · volume appears in market hours'}`;
+  $('pro-note').textContent = `${bars.length} candles · updated ${new Date().toTimeString().slice(0, 5)}`;
+  proSit(bars, e9, e21, traps, hiD, loD);
+}
+function proSit(bars, e9, e21, traps, hiD, loD) {
+  const n = bars.length - 1, c = bars[n].close, trend = e9[n] > e21[n] && c > e21[n] ? 'up' : e9[n] < e21[n] && c < e21[n] ? 'down' : 'range';
+  const D = (DCS && DCS.day === today()) ? DCS : {}, M = D.mc, IR = OC && OC.iv_rank, cz = (S.macro || {}).day === today() ? (S.macro || {}).caution : null, Z = D.zones;
+  const vs = bars.map((b) => b.v), avg = vs.slice(Math.max(0, n - 20), n).reduce((a, x) => a + x, 0) / Math.max(1, Math.min(20, n)), rv = avg ? vs[n] / avg : null;
+  const lastTrap = traps[traps.length - 1], sig = (D.payloads || []).filter((p) => p.schema && (p.type === 'setup' || p.type === 'breakout')).slice(-1)[0];
+  let fit, why;
+  if (cz && cz.level === 'HIGH') { fit = 'No calls. Puts only through a hedged structure the agent prices positive'; why = 'A shock is building against Indian shares (CAUTION).'; }
+  else if (trend === 'range') { fit = 'Stand aside: no directional buys'; why = `EMA 9 and 21 are tangled: a range. Range days eat option buyers (a 09:20-15:15 straddle had profit factor 0.65; one-side buys lose to time decay). Wait for a close beyond ${Z ? fnum(Z.resistance[1]) + ' / ' + fnum(Z.support[0]) : 'the EPM zone'}.`; }
+  else if (IR && IR.label === 'expensive') { fit = `Trend ${trend}, but options are expensive: only a hedged ${trend === 'up' ? 'call' : 'put'} buy if the agent's expectancy is positive`; why = `ATM IV is higher than on ${Math.round(IR.pct)}% of the last ${IR.sessions} sessions: the move must be bigger to pay.`; }
+  else { fit = `Hedged ${trend === 'up' ? 'call' : 'put'} buy (with an opposite protective buy), entries on pullbacks to EMA 21, not on breakouts`; why = `Trend ${trend}: EMA 9 ${trend === 'up' ? 'above' : 'below'} EMA 21 with price on the same side${IR ? `; IV ${IR.label}` : ''}.`; }
+  const cards = [['Trend', trend === 'up' ? '▲ Up' : trend === 'down' ? '▼ Down' : '◆ Range', trend === 'up' ? 'up' : trend === 'down' ? 'down' : ''], ['Volume now', rv ? rv.toFixed(1) + 'x recent' : '—', rv && rv > 1.5 ? 'up' : ''],
+    ['Options', IR ? `${IR.label} (IV ${IR.iv}%)` : '—', ''], ['Close beyond range', M ? `▲${Math.round(M.p_break_up * 100)}% · ▼${Math.round(M.p_break_down * 100)}%` : '—', ''], ['Day range', `${fnum(loD)} – ${fnum(hiD)}`, '']];
+  $('pro-sit').innerHTML = `<div class="n50-k">${cards.map(([a, b, cl_]) => `<div><small>${a}</small><b class="${cl_}">${b}</b></div>`).join('')}</div>` +
+    `<div class="mv"><span class="vb ${trend === 'up' && !(cz && cz.level === 'HIGH') ? 'buyc' : trend === 'down' || (cz && cz.level === 'HIGH') ? 'buyp' : 'wait'}">BEST FIT NOW</span><span class="ins">${fit}</span><div class="why">${why} ${sig ? `Latest agent signal ${sig.time}: ${(sig.strategy_structure || {}).name || ''} (${(sig.strategy_structure || {}).status || ''}).` : D.last_skip ? `Agent at ${D.last_skip.time}: ${D.last_skip.why}.` : ''}</div></div>` +
+    (lastTrap ? `<div class="n50-warn">⚠ ${lastTrap.side > 0 ? 'Bull' : 'Bear'} trap at ${new Date((lastTrap.time + 19800) * 1000).toISOString().slice(11, 16)}: NIFTY broke the day's ${lastTrap.side > 0 ? 'high' : 'low'} ${fnum(lastTrap.lvl)} and snapped back. ${lastTrap.side > 0 ? 'Buyers' : 'Sellers'} who chased are trapped. Tested on 2 years: after a trap, and after a breakout that held, the next hour was a coin flip, so the rule is simple: do not chase breaks of the day's high or low.</div>` : '') +
+    `<div class="why">Tested context: EMA crossovers on 60-minute candles made the lab's best strategies (EMA 13/34: profit factor 1.84, but they depend on a few big trades); on 1-5 minute candles crossovers alone lose to costs. Volume did not tell real moves from fake ones (a 15-minute push carried on 46% of the time on heavy volume).</div>`;
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('#pro-tf button'); if (!b) return; PRO.tf = +b.dataset.tf; document.querySelectorAll('#pro-tf button').forEach((x) => x.classList.toggle('on', x === b)); proDraw(true); });
+setInterval(() => { if (!$('t-fno').hidden) proDraw(false); }, 15000);
+
 /* ---------------- World ---------------- */
 const GROUP = { usdinr: 'Currency', dxy: 'Currency', brent: 'Energy', wti: 'Energy', mcx_crude: 'Energy', natgas: 'Energy', es: 'United States', nq: 'United States', us10y: 'United States', vix_us: 'United States', n225: 'Asia', hsi: 'Asia', sse: 'Asia', stoxx: 'Europe', gold: 'Metals', silver: 'Metals', copper: 'Metals' };
 const GCOL = { Currency: '#29d3ee', Energy: '#f59e0b', 'United States': '#4f8cff', Asia: '#a78bfa', Europe: '#84cc16', Metals: '#ffcf5a' };
@@ -882,7 +969,7 @@ window.setTab = setTab = function (t) {
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'over') { drawOv(); alDraw(); eaDraw(); decDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(pmcDraw, 60); }
+  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }

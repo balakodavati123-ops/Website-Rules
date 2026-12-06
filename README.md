@@ -459,6 +459,31 @@ It signals **only when prices confirm**: the "long" stocks must beat the "short"
 
 **Masters:** the retail-traders tab is removed.
 
+### NIFTY 50 pro chart and the "trapped buyers" test (6 Dec 2026)
+
+**The chart** (NIFTY Today, top) is drawn with TradingView's open-source Lightweight Charts library (v4.1.3):
+- NIFTY candles at 1, 3, 5 or 15 minutes;
+- the NIFTY future's volume (bright when 1.5× the recent average);
+- EMA 9 and EMA 21 with crossover markers;
+- price lines for the EPM resistance zone and "breakout above", the support zone and "breakdown below", the previous close, the call and put walls, and the day's high and low;
+- the agent's target, stop and projected path when it has a position;
+- markers for the desk's and the agent's entries and exits;
+- **bull and bear trap markers.**
+
+**Under the chart**, a situation panel shows the trend (EMA 9 vs 21 and price), volume against its recent average, the IV level, the chance of closing beyond the range, and a **best fit now** verdict:
+- a range day: stand aside;
+- a trend with options not expensive: a hedged buy on pullbacks to EMA 21, never on breakouts;
+- expensive options: only if the agent prices positive expectancy;
+- a CAUTION: no calls.
+
+It also shows the agent's latest signal or skip reason.
+
+**Traps** (`quant/run_traps.py`, NIFTY 1-minute, Oct 2024 to Dec 2026):
+- **The definition:** the day's high or low broken by a close, then a close back inside within 5 minutes.
+- **After 237 bull traps and 297 bear traps,** the next 30–60 minutes continued in the breakout's direction 48–50% of the time.
+- **Breaks that held** continued 50–53% of the time; the average moves on both were about ±0.02%.
+- **What it means:** neither a trap nor a held break predicts the next hour, so the chart's rule is simple: **do not chase breaks of the day's high or low.**
+
 ### Gamma index (GEX) and "next high / next low" calculations, tested (6 Dec 2026)
 
 **GEX** (`quant/run_oi.py`, 328 sessions of real NIFTY option prices with per-strike OI):
