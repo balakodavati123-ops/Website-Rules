@@ -1,5 +1,83 @@
 {
  "day": "2026-12-07",
- "watch": {},
- "signals": []
+ "watch": {
+  "rbi_hike": {
+   "pid": "rbi_hike",
+   "seen": "09:15",
+   "headline": "RBI hikes repo rate by 50 bps to 6% to fight stubborn inflation: What it means for loans and savings - The Pamphlet",
+   "base": -0.617,
+   "status": "confirmed",
+   "spread_now": 0.29,
+   "at": "09:34",
+   "spread_at_signal": 0.36,
+   "best": 0.5053333333333333,
+   "close": -0.07
+  },
+  "crude_spike": {
+   "pid": "crude_spike",
+   "seen": "09:15",
+   "headline": "Oil surges further as crisis in Hormuz intensifies, Brent around $96",
+   "base": 0.773,
+   "status": "confirmed",
+   "spread_now": 0.66,
+   "at": "09:28",
+   "spread_at_signal": 0.31,
+   "best": 0.6563333333333335,
+   "close": 0.35
+  },
+  "us_yields": {
+   "pid": "us_yields",
+   "seen": "09:15",
+   "headline": "Gold Steadies as Traders Assess Fed\u2019s Appetite for Rate Hikes",
+   "base": -0.993,
+   "status": "not confirmed",
+   "spread_now": -2.17
+  }
+ },
+ "signals": [
+  {
+   "id": "crude_spike-09:28",
+   "pid": "crude_spike",
+   "index_side": -1,
+   "name": "Crude spike / Gulf shipping attack",
+   "at": "09:28",
+   "headline": "Oil surges further as crisis in Hormuz intensifies, Brent around $96",
+   "spread": 0.31,
+   "why": "Dearer crude helps producers and hurts airlines, paints and oil marketers",
+   "buy": "puts on IndiGo, Asian Paints or the oil marketers; calls on ONGC",
+   "strongest": [
+    "OIL",
+    "ONGC",
+    "COALINDIA"
+   ],
+   "weakest": [
+    "INDIGO",
+    "BPCL",
+    "HINDPETRO"
+   ],
+   "exit": "Exit when the gap between the two groups gives back a third of its best since the signal, or by 15:15."
+  },
+  {
+   "id": "rbi_hike-09:34",
+   "pid": "rbi_hike",
+   "index_side": 1,
+   "name": "RBI rate hike",
+   "at": "09:34",
+   "headline": "RBI hikes repo rate by 50 bps to 6% to fight stubborn inflation: What it means for loans and savings - The Pamphlet",
+   "spread": 0.36,
+   "why": "A hike lifts banks' lending margins quickly, while lenders that borrow from banks (NBFCs) pay more for funds",
+   "buy": "calls on the big banks (HDFC Bank, ICICI Bank, SBI) or a BANKNIFTY ATM call; puts on NBFCs (Bajaj Finance, Shriram Finance)",
+   "strongest": [
+    "INDUSINDBK",
+    "HDFCBANK",
+    "SBIN"
+   ],
+   "weakest": [
+    "LICHSGFIN",
+    "BAJAJFINSV",
+    "CHOLAFIN"
+   ],
+   "exit": "Exit when the gap between the two groups gives back a third of its best since the signal, or by 15:15."
+  }
+ ]
 }

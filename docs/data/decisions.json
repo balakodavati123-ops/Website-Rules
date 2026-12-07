@@ -2,17 +2,190 @@
  "calib": {
   "mc_days": 0,
   "mc_inside_10_90": 0,
-  "pm_days": 0,
+  "pm_days": 1,
   "pm_dir_right": 0,
-  "pm_in_range": 0,
+  "pm_in_range": 1,
   "setups": 0,
   "r_total": 0.0,
-  "wins": 0
+  "wins": 0,
+  "streak": 0
  },
  "day": "2026-12-07",
- "payloads": [],
+ "payloads": [
+  {
+   "id": "2026-12-07-premarket",
+   "type": "premarket",
+   "agent": "pre-market",
+   "time": "09:00",
+   "directional_bias": "NEUTRAL",
+   "expected_gap_pts": -30,
+   "expected_gap_pct": -0.12,
+   "first_10min_range": [
+    25562,
+    25856
+   ],
+   "extreme_gap": false,
+   "entry_window": "No early entry: wait for 09:45 and the live call",
+   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+   "paper_only": true
+  }
+ ],
  "positions": [],
- "mc": null,
+ "mc": {
+  "paths": 1000,
+  "p5": 25499.4,
+  "p10": 25552.6,
+  "p25": 25632.9,
+  "p50": 25719.1,
+  "p75": 25811.4,
+  "p90": 25893.2,
+  "p95": 25945.4,
+  "p_break_up": 0.284,
+  "p_break_down": 0.393,
+  "p_inside": 0.323,
+  "exp_range": 181.2,
+  "hist": {
+   "from": 25357.8,
+   "step": 27.88,
+   "counts": [
+    4,
+    7,
+    4,
+    3,
+    22,
+    18,
+    33,
+    42,
+    50,
+    72,
+    67,
+    69,
+    101,
+    79,
+    83,
+    71,
+    65,
+    45,
+    49,
+    33,
+    22,
+    24,
+    9,
+    8
+   ]
+  },
+  "at": "09:55",
+  "spot": 25764.2,
+  "day_high": 25796.5,
+  "day_low": 25688.4,
+  "drift_pts": -37.6,
+  "drift_parts": {
+   "caution": -28.1,
+   "flow": 2.5,
+   "news": -12.0
+  },
+  "minutes_left": 335,
+  "iv": 12.2,
+  "flow": 0.066,
+  "atr15": 60.0
+ },
  "mc10": null,
- "pm": null
+ "pm": {
+  "directional_bias": "NEUTRAL",
+  "expected_gap_pts": -30,
+  "expected_gap_pct": -0.12,
+  "first_10min_range": [
+   25562,
+   25856
+  ],
+  "extreme_gap": false,
+  "entry_window": "No early entry: wait for 09:45 and the live call",
+  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+  "made_at": "09:00",
+  "prev_close": 25739.35
+ },
+ "zones": {
+  "prev_close": 25698.9,
+  "day_sigma": 197.5,
+  "resistance": [
+   25856.9,
+   25935.9
+  ],
+  "support": [
+   25461.9,
+   25540.9
+  ],
+  "session_sigma": 187.1,
+  "call_wall": 25800.0,
+  "put_wall": 25700.0
+ },
+ "streak_mc": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71
+ },
+ "risk": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71,
+  "current_losing_streak": 0,
+  "streak_loss_rs": 0,
+  "streak_used_pct": 0.0,
+  "halted": false,
+  "equity_rs": 31045,
+  "capital_source": "INDmoney buying power",
+  "streak_risk_remaining_rs": 3105
+ },
+ "pm_scored": {
+  "actual_pts": 6,
+  "in_range": true
+ },
+ "used_ev": [
+  "rbi_hike-09:34"
+ ],
+ "last_skip": {
+  "time": "09:49",
+  "agent": "layered-trend",
+  "why": "no hedged structure had positive expectancy with reward at least equal to risk",
+  "rejected": [
+   {
+    "structure": "single-leg naked buy",
+    "reason": "rejected: one bought leg without a protective opposite leg"
+   },
+   {
+    "structure": "unhedged directional spread",
+    "reason": "rejected: bought legs on one side only"
+   },
+   {
+    "structure": "net credit structures",
+    "reason": "rejected: live allows net-debit structures only"
+   },
+   {
+    "structure": "hedged_call",
+    "reason": "negative expectancy over the 1,000 paths (Rs -4,731 a lot)"
+   },
+   {
+    "structure": "straddle",
+    "reason": "negative expectancy over the 1,000 paths (Rs -4,346 a lot)"
+   },
+   {
+    "structure": "strangle_100",
+    "reason": "negative expectancy over the 1,000 paths (Rs -4,259 a lot)"
+   },
+   {
+    "structure": "strangle_200",
+    "reason": "negative expectancy over the 1,000 paths (Rs -3,933 a lot)"
+   },
+   {
+    "structure": "rev_iron_fly",
+    "reason": "negative expectancy over the 1,000 paths (Rs -613 a lot)"
+   },
+   {
+    "structure": "rev_iron_condor",
+    "reason": "negative expectancy over the 1,000 paths (Rs -1,012 a lot)"
+   }
+  ]
+ }
 }

@@ -1,6 +1,183 @@
 {
- "updated_at": "2026-12-06T22:34:57+05:30",
- "today": {},
+ "updated_at": "2026-12-07T09:55:28+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,260",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1260.4,
+   "win_rate": 25.0,
+   "dates": [
+    "2025-01-08",
+    "2024-11-28",
+    "2024-12-04",
+    "2024-10-09",
+    "2025-01-09"
+   ]
+  },
+  "features": {
+   "vix": 15.06,
+   "vix_pct": 60.3,
+   "rv_iv": 1.17,
+   "gap": 0.11,
+   "vix_chg": 0.53,
+   "dte": 1,
+   "prev_close": 25698.9
+  },
+  "strike": 25750,
+  "expiry": "2026-12-08",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 476,
+   "avg_rs": -1662.9,
+   "win_rate": 15.8,
+   "pf": 0.22
+  },
+  "at": "09:55",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.15%)",
+  "confidence": "Normal",
+  "news_support": 0,
+  "news_against": 1,
+  "reasons": [
+   "market-wide news today: Yes Bank, PNB Share Price Gain as Bank Nifty Rises Over 800 Points After RBI Rate Hike - K; Two More Rate Hikes Ahead? Morgan Stanley Sees Repo Rate At 6.5% By April"
+  ],
+  "go_signals": [
+   "market-wide news today: Yes Bank, PNB Share Price Gain as Bank Nifty Rises Over 800 Points After RBI Rate Hike - K; Two More Rate Hikes Ahead? Morgan Stanley Sees Repo Rate At 6.5% By April"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 0,
+   "net": 0,
+   "macro": [
+    "Yes Bank, PNB Share Price Gain as Bank Nifty Rises Over 800 Points After RBI Rate Hike - K",
+    "Two More Rate Hikes Ahead? Morgan Stanley Sees Repo Rate At 6.5% By April",
+    "'Rich Dad Poor Dad\u2019 Author Robert Kiyosaki Exits Crypto Over AI Hacking Fears: 'Massive Cr"
+   ],
+   "mood": "mixed",
+   "fc": -0.2
+  }
+ },
+ "sheet": {},
+ "live": {
+  "n": 11,
+  "wins": 5,
+  "total_rs": 7203,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-05 19:13",
   "data": {
