@@ -14,7 +14,7 @@ Expectancy: the structure's value at the close over the 1,000 simulated paths of
 what NIFTY actually delivered against implied (REALIZED_TO_IMPLIED, measured in quant/results/ivrank.json: NIFTY moved about 0.57 of the priced move,
 i.e. a realized sigma of about 0.71 of implied), minus slippage and charges. Break-evens are at expiry.
 Expiry day (the chain expires today): after 12:30 no non-directional structure that bets on an option 150+ points from the ATM strike
-(on 108 expiry days since Oct 2024 such options bought after 12:30 expired worthless about 99% of the time; quant/results/zero_dte.json).
+(on 113 expiry days since Oct 2024 such options bought after 12:30 expired worthless 98.9% of the time; quant/results/zero_dte.json).
 Sizing: lots of 65; net debit within capital; loss at the stop within the per-trade streak budget; at most 2 lots. When no structure fits,
 0 lots and the exact capital one lot of the best structure needs. Nothing here places an order.
 """
@@ -29,7 +29,7 @@ LOT = 65
 REALIZED_TO_IMPLIED = 0.71
 EXPIRY_FAR_OTM_PTS = 150               # expiry day: no bet on a bought option this far from the ATM strike after EXPIRY_FAR_OTM_AFTER
 EXPIRY_FAR_OTM_AFTER = "12:30"
-EXPIRY_WORTHLESS_NOTE = "on 99% of tries over 108 expiry days since Oct 2024"
+EXPIRY_WORTHLESS_NOTE = "on 98.9% of 8,459 tries over 113 expiry days since Oct 2024"
 COST_PER_LEG = 25.0                    # brokerage, taxes and slippage per leg per lot, in rupees (round trip about 2 x this)
 
 

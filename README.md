@@ -506,6 +506,78 @@ It also shows the agent's latest signal or skip reason.
 - **A faint hint:** the 1.272 extension and AB = CD came out about 5 points better on both sides. It is not enough to trade, but it is tracked as the data grows.
 - **Not resolved by the close:** about 30–40% of setups.
 
+### Expiry day (0DTE): is there a high-win-rate "cheat code"? (7 Dec 2026)
+
+**The test** (`quant/run_0dte.py` → `quant/results/zero_dte.json`; Backtest tab → *Expiry day (0DTE)* card):
+- **Data:** every NIFTY expiry day from 3 Oct 2024 to 1 Dec 2026, 113 days in all: 26 monthly; 66 on Tuesdays, 47 on Thursdays.
+- **Prices:** real option 1-minute prices from Upstox, including open interest.
+- **Entries:** 09:30, 11:00, 12:30, 13:30 and 14:30, at strikes 100–500 points from the ATM strike.
+- **Exit:** held to settlement at NIFTY's closing price, modelled as the mean of the last 30 minutes.
+- **Costs:** lot 65, slippage against every fill, full charges, and STT on in-the-money exercise.
+- **Skipped trades:** a credit spread that pays nothing after slippage is not placed (3,634 such cases).
+
+| What was tested | Trades | Won | Profit factor | What it means |
+|---|---|---|---|---|
+| Buy far OTM (150+ points), any time | 14,105 | 2.2% | 0.33 | 97.4% expired at zero; only 0.6% returned 10× |
+| Buy far OTM after 12:30 | 8,459 | 0.8% | 0.12 | 98.9% expired at zero |
+| Buy 100 points out | 2,825 | 11.8% | 0.59 | loses in every year |
+| Sell a hedged spread 100–200 out, 09:30 / 11:00 | 2,710 | **84.7%** | 0.95 | average win ₹532 vs average loss ₹3,100: one loss wipes out about 6 wins |
+| Sell a hedged **put** spread 100–200 out, 12:30 / 13:30 | 666 | 71.3% | **1.37** | +₹48 a lot per trade after costs; worst −₹6,189 |
+
+- **Far OTM buying is the losing side.** It lost in both halves, in every year (2024, 2025, 2026), on Thursday and Tuesday expiries, and on weekly and monthly expiries. The "hero" days are real, but too rare to pay for the zeros.
+- **The high win rate sits with the sellers of far OTM options.** It is not a profit by itself: the morning spreads won 85% of the time and still lost money.
+- **The one family that held up: put spreads sold at 12:30–13:30.** Its profit factor was:
+  - 1.42 in the first half and 1.34 in the second half;
+  - 1.79 / 1.34 / 1.33 by year (2024 / 2025 / 2026);
+  - 1.6 on Thursday expiries and 1.26 on Tuesday expiries;
+  - 1.36 weekly and 1.43 monthly.
+  It stays positive without its 5 best trades.
+- **The walk-forward check agrees.** The 5 best cells picked by profit factor on the first half were all put spreads, and every one stayed above 1.3 on the second half. The 5 cells picked by **win rate** went 0.7–2.4: choosing by win rate does not work.
+- **Why put spreads:** a likely reason is that sellers are paid for fear on expiry afternoons (puts carry extra premium).
+- **The amount is small:** about ₹50–90 a lot per expiry day.
+
+**Monte Carlo** (1,000 outcomes at every entry). The draws come only from how NIFTY finished on *earlier* expiry days at the same time of day, in units of the ATM straddle.
+
+| Monte Carlo's chance of a win | Trades | Actually won |
+|---|---|---|
+| 90–100% | 3,563 | 95.6% (said 95.8%) |
+| 80–90% | 1,399 | 86.8% (said 85.8%) |
+| 60–80% | 530 | 76.0% (said 73.6%) |
+| 0–20% | 17,151 | 2.7% (said 2.7%) |
+
+- **It finds the most probable outcome accurately, but the option price already contains it.** Trades it rated 90%+ likely to win averaged −₹5.
+- **Trading only when Monte Carlo's expected value was positive did not help:** buys still had a profit factor of 0.41, and sells 1.02 against 1.05 for all sells.
+
+**Buyer/seller ratio (PCR = put OI ÷ call OI) at entry:** no consistent help.
+- Far OTM buys lost in every PCR third (profit factor 0.17–0.47).
+- Credit spreads had profit factors of 1.13, 0.98 and 1.12 by PCR third.
+- **A more useful sign was the premium itself.** Put spreads paid when the straddle was rich (top third: profit factor 2.28) and not when it was thin (0.61), because a thin credit does not cover the charges.
+- This is a lead to keep testing, not a rule yet.
+
+**One trade or several on the same day?** One. Same-day entries all settle at the same closing price.
+- The best single entry beat three entries (11:00 + 12:30 + 14:30):
+  - condor 200 points out: profit factor 2.62 for one entry vs 1.47 for three;
+  - far-side spread 150 points out: 2.17 vs 1.41.
+- Three entries made the worst day worse (−₹7,292 vs −₹5,573).
+- Win probability builds across many expiry days, not within one.
+
+**NSE / SEBI rules now in code** (`backend/expiry.py`, checked Dec 2026):
+- NIFTY is NSE's only weekly index option. It expires on Tuesday (since 1 Sep 2025), or on the previous trading day when Tuesday is a holiday (Mon 19 Oct and Mon 23 Nov 2026).
+- The monthly is the month's last expiry.
+- Contracts trade until 15:30 and settle at the closing price.
+- Lot 65; premium is paid in full.
+- **Every option sold on expiry day needs an extra 2% margin**: about ₹33,700 a lot at 25,900, on top of the normal margin. Calendar spreads get no margin relief that day.
+- STT is 0.125% of intrinsic value on a bought option left in the money, so sell it before 15:30.
+
+**What the desk does on expiry day** (when the live chain expires today):
+- **At most one new trade** (three on other days).
+- **After 12:30, no non-directional structure that bets on an option 150+ points from the money.** The protective leg of a hedged pair is still allowed.
+- No new entry after 14:30.
+- A phone alert at about 09:05 lists the day's rules.
+- The NIFTY Today tab shows an *EXPIRY DAY* card.
+
+**Not switched on (your decision):** the put-spread family is a **credit** structure. The live gate allows hedged debit structures only. The extra 2% expiry-day margin (about ₹34k a lot) is also more than a ₹25–30k account holds.
+
 ### Hedged-structure agent (8 Dec 2026): capital ₹20,000–30,000, target ₹50,000 cumulative profit
 
 **Structures** (`backend/structures.py`): all net debit, every sold leg covered, bought legs on both sides. Each is priced from the live chain on its legs' own IV:
