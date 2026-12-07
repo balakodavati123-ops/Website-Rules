@@ -37,6 +37,7 @@ import structures as STR
 
 N_PATHS, STEP = 1000, 5
 STREAK_CAP_PCT, MAX_LOTS = 10.0, 2
+EXPIRY_DAY_TRADES = 1                  # on the day the chain expires, at most one new trade (quant/results/zero_dte.json: one vs three entries)
 
 
 def _m(t: str) -> int:
@@ -320,7 +321,9 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
     # new setups and breakouts
     last = max((_m(p["time"]) for p in st["payloads"] if p["type"] in ("setup", "breakout")), default=-999)
     n_today = sum(1 for p in st["payloads"] if p["type"] in ("setup", "breakout"))
-    if halted or not ("09:45" <= hm <= "14:30") or n_today >= 3 or _m(hm) - last < 45 or any(p["status"] == "open" for p in st["positions"]):
+    expiry_today = (ctx.get("chain") or {}).get("expiry") == day
+    cap = EXPIRY_DAY_TRADES if expiry_today else 3                   # expiry day: one trade (same-day entries move together; quant/results/zero_dte.json)
+    if halted or not ("09:45" <= hm <= "14:30") or n_today >= cap or _m(hm) - last < 45 or any(p["status"] == "open" for p in st["positions"]):
         return new
     call = ctx.get("call") or {}
     side, agent, kind, rat, layers = 0, "", "setup", [], {}

@@ -482,6 +482,66 @@ function n50Det() {
 setInterval(() => { if (!$('t-n50').hidden || !$('t-fno').hidden || !$('t-co').hidden) n50Load(); }, 20000);
 window.addEventListener('resize', () => { if (!$('t-n50').hidden) n50Draw(); });
 
+/* ---------------- Expiry day (0DTE): the study (quant/results/zero_dte.json) and today's rules ---------------- */
+let XD = null, XDd = 150;
+async function xdLoad() { if (!XD) XD = await jfetch(RAWQ + 'zero_dte.json'); xdDraw(); xpDraw(); }
+const XDN = { buy_call: 'Buy far call', buy_put: 'Buy far put', buy_strangle: 'Buy far call + put', buy_trend: 'Buy with the morning move', buy_fade: 'Buy against the morning move',
+  sell_call_spread: 'Sell call spread (+100 hedge)', sell_put_spread: 'Sell put spread (+100 hedge)', sell_condor: 'Sell both spreads (condor)', sell_trend_spread: 'Sell the spread on the far side' };
+const XDT = ['09:30', '11:00', '12:30', '13:30', '14:30'];
+function xdPf(x) { return x == null ? '—' : (+x).toFixed(2); }
+function xdDraw() {
+  const box = $('xd'); if (!box || !XD) return;
+  const P = XD.playbook || {}, f = P.far_otm_buys || {}, la = P.far_otm_buys_after_1230 || {}, cs = P.credit_spreads_100_200 || {}, ps = P.put_spreads_midday || {};
+  const cal = ((XD.monte_carlo || {}).calibration) || [], c9 = cal.find((c) => c.mc_win_prob === '90-100%') || {};
+  $('xd-note').textContent = `${XD.expiry_days} expiry days, ${XD.period} · real NIFTY option prices · lot ${XD.lot} · held to settlement, after slippage and charges`;
+  const ratio = cs.avg_loss_rs && cs.avg_win_rs ? Math.round(-cs.avg_loss_rs / cs.avg_win_rs) : null;
+  let h = `<div class="xd-t">` +
+    `<div class="kpi"><div class="l">Buying far out of the money</div><div class="v down">${f.expired_worthless_pct ?? '—'}% expired at 0</div><div class="s">${fnum(f.trades)} trades 150+ points out · won ${f.win_rate ?? '—'}% · profit factor ${xdPf(f.profit_factor)} · net ${inr(f.net_rs)}. Bought after 12:30: ${la.expired_worthless_pct ?? '—'}% worthless.</div></div>` +
+    `<div class="kpi"><div class="l">Selling far out (100-pt hedge)</div><div class="v" style="color:var(--amber)">wins ${cs.win_rate ?? '—'}%</div><div class="s">${fnum(cs.trades)} spreads 100–200 points out · profit factor ${xdPf(cs.profit_factor)} · average win ${inr(cs.avg_win_rs)}, average loss ${inr(cs.avg_loss_rs)}${ratio ? ` — one loss wipes out about ${ratio} wins` : ''}.</div></div>` +
+    `<div class="kpi"><div class="l">Monte Carlo (1,000 outcomes)</div><div class="v up">said ${c9.mc_said_pct ?? '—'}% → won ${c9.actual_win_pct ?? '—'}%</div><div class="s">It predicts the most probable finish well — but the market already prices it: trades it rated 90%+ likely to win averaged ${inr(c9.actual_avg_rs)} each.</div></div>` +
+    `<div class="kpi"><div class="l">Best family found: put spreads 12:30–13:30</div><div class="v ${(ps.profit_factor || 0) >= 1.2 ? 'up' : ''}">PF ${xdPf(ps.profit_factor)} · won ${ps.win_rate ?? '—'}%</div><div class="s">${fnum(ps.trades)} trades · first half PF ${xdPf(((ps.by_half || {}).first || {}).profit_factor)}, second half PF ${xdPf(((ps.by_half || {}).second || {}).profit_factor)} · worst ${inr(ps.worst_rs)} · needs the 2% expiry-day margin; not enabled (live allows debit structures only).</div></div></div>`;
+  h += `<div class="xd-ctl">Strike distance from NIFTY: ${[100, 150, 200, 300, 500].map((d) => `<button data-d="${d}" class="${d === XDd ? 'on' : ''}">${d} pts</button>`).join('')}<span>· each cell: how often it won, and its profit factor (above 1 = made money) · ⚑ = the profit came from its 5 best days (without them it lost)</span></div>`;
+  const G = {}; (XD.grid || []).forEach((r) => { G[r.strategy + '|' + r.time + '|' + r.dist] = r; });
+  h += `<div class="tw"><table class="xdg"><thead><tr><th class="s">Entered at →</th>${XDT.map((t) => `<th>${t}</th>`).join('')}</tr></thead><tbody>` +
+    Object.keys(XDN).map((k) => `<tr><th class="s">${XDN[k]}</th>${XDT.map((t) => {
+      const r = G[k + '|' + t + '|' + XDd]; if (!r || r.trades < 30) return `<td class="c n"><b>—</b><span>${r ? r.trades + ' trades' : 'no credit'}</span></td>`;
+      const pf = r.profit_factor ?? 0, luck = pf >= 1 && (r.net_without_best5_rs ?? 0) < 0, cl = luck ? 'a' : pf >= 1.3 ? 'g' : pf >= 0.9 ? 'a' : 'r';
+      return `<td class="c ${cl}" title="${r.trades} trades · avg ${inr(r.avg_rs)} · worst ${inr(r.worst_rs)} · best ${inr(r.best_rs)} · without the 5 best: ${inr(r.net_without_best5_rs)}"><b>${r.win_rate}%</b><span>PF ${xdPf(r.profit_factor)}${luck ? ' ⚑' : ''}</span></td>`;
+    }).join('')}</tr>`).join('') + `</tbody></table></div>`;
+  const pcrRow = (nm, F) => { const B = (F || {}).by_pcr || {}; if (!B.low) return '';
+    return `<tr><td>${nm}</td>${['low', 'middle', 'high'].map((k) => { const x = B[k] || {}; return `<td class="r num">won ${x.win_rate ?? '—'}% · PF ${xdPf(x.profit_factor)}</td>`; }).join('')}</tr>`; };
+  const pc = (cs.by_pcr || {}).cut || [];
+  h += `<div class="xd-h">Does the buyer/seller ratio help? (PCR = put OI ÷ call OI at entry)</div><div class="tw"><table><thead><tr><th>Family</th><th class="r">PCR lowest third</th><th class="r">PCR middle third</th><th class="r">PCR highest third</th></tr></thead><tbody>` +
+    pcrRow('Far-OTM buys (150+ pts)', f) + pcrRow('Credit spreads 100–200 pts', cs) + pcrRow('Put spreads 12:30–13:30', ps) + `</tbody></table></div>` +
+    (pc.length ? `<div class="mut" style="font-size:11.5px;margin-top:4px">For the credit spreads, "low" is PCR up to ${pc[0]} and "high" above ${pc[1]}. High PCR = writers selling puts (seen as support).</div>` : '');
+  h += `<div class="xd-h">Monte Carlo: what it said vs what happened</div><div class="xd-cal">${cal.map((c) => `<span class="mut">${c.mc_win_prob} · ${fnum(c.trades)}</span><span title="Monte Carlo said"><i style="width:${c.mc_said_pct}%"></i></span><span title="actually won"><i class="a" style="width:${c.actual_win_pct}%"></i></span>`).join('')}</div>` +
+    `<div class="mut" style="font-size:11.5px;margin-top:4px">Blue: the chance Monte Carlo gave · green: how often those trades actually won. The two match — the probability is right; the price already contains it.</div>`;
+  const M = XD.one_vs_many || {};
+  h += `<div class="xd-h">One trade or three on the same expiry day?</div><div class="tw"><table><thead><tr><th>Structure</th><th class="r">One trade at 12:30</th><th class="r">Three trades (11:00, 12:30, 14:30)</th><th class="r">Worst day, three trades</th><th class="r">Entries move together</th></tr></thead><tbody>` +
+    Object.entries(M).map(([k, v]) => { const o = v['one_trade_12:30'] || {}, t = v.three_trades_same_day || {}, cr = Object.values(v.outcome_correlation_between_entries || {}).filter((x) => x != null);
+      return `<tr><td>${XDN[k.split(' ')[0]] || k} · ${k.split(' ')[1]} pts</td><td class="r num">won ${o.win_rate}% · PF ${xdPf(o.profit_factor)}</td><td class="r num">won ${t.win_rate}% · PF ${xdPf(t.profit_factor)}</td><td class="r num">${inr(t.worst_rs)}</td><td class="r num">${cr.length ? Math.max(...cr).toFixed(2) : '—'}</td></tr>`; }).join('') + `</tbody></table></div>` +
+    `<div class="mut" style="font-size:11.5px;margin-top:4px">More entries on the same day do not raise the chance of a winning day: they all settle at the same closing price, so they win and lose together and three bad entries hurt three times. Probability grows across many expiry days, not within one.</div>`;
+  const R = XD.rules || {};
+  const RL = { weekly_expiry: 'Weekly expiry', monthly_expiry: 'Monthly expiry', close: 'Last trade', settlement: 'Settlement', lot: 'Lot size', premium: 'Premium',
+    extra_elm_short_expiry_day: 'Extra margin on options sold', calendar_spread: 'Calendar spreads', stt: 'STT' };
+  h += `<div class="xd-h">NSE / SEBI rules applied</div><ul class="xd-l">${Object.keys(RL).filter((k) => R[k]).map((k) => `<li><b>${RL[k]}:</b> ${R[k]}</li>`).join('')}</ul>` +
+    `<div class="xd-h">What the desk does on expiry day</div><ul class="xd-l"><li><b>One trade</b> at most (other days: three).</li><li><b>No far-OTM lottery buys after 12:30</b>: a structure betting on an option 150+ points from the money is rejected (insurance legs of a hedged pair are allowed).</li><li>No new entry after 14:30; an option bought and left in the money is sold before 15:30 to avoid 0.125% STT on its value.</li><li>Selling spreads stays <b>off</b>: live allows hedged debit structures only, and every option sold on expiry day needs an extra 2% margin (more than a ₹25–30k account has). Turning it on is your decision.</li></ul>`;
+  box.innerHTML = h;
+  box.querySelectorAll('.xd-ctl button').forEach((b) => b.onclick = () => { XDd = +b.dataset.d; xdDraw(); });
+}
+function xpDraw() {
+  const card = $('xp-card'); if (!card) return;
+  const on = OC && OC.expiry === today(); card.hidden = !on; if (!on) return;
+  const P = (XD && XD.playbook) || {}, la = P.far_otm_buys_after_1230 || {}, S0 = OC.spot, elm = S0 ? Math.round(0.02 * S0 * 65) : null;
+  const R = (XD && XD.rules) || {};
+  $('xp-note').textContent = R.monthly_expiry && XD ? `${XD.expiry_days} past expiry days measured` : '';
+  $('xp').innerHTML = `<ul class="xd-l"><li>NIFTY options expiring today trade until <b>15:30</b> and settle in cash at NIFTY's <b>closing price</b> (average of the last 30 minutes).</li>` +
+    `<li>Every option <b>sold</b> today needs an extra <b>2% margin</b>${elm ? ` — about <b>${inr(elm)}</b> a lot at ${fnum(S0)}` : ''}. Calendar spreads get no margin relief today.</li>` +
+    `<li>A bought option left in the money pays <b>0.125% STT</b> on its value at settlement — sell it before 15:30.</li>` +
+    `<li>Desk today: <b>one trade</b> at most, nothing new after 14:30, and <b>no lottery tickets after 12:30</b>${la.expired_worthless_pct != null ? ` (options 150+ points out bought after 12:30 expired at zero on ${la.expired_worthless_pct}% of ${fnum(la.trades)} tries)` : ''}.</li></ul>`;
+}
+setInterval(() => { if (!$('t-fno').hidden) xpDraw(); }, 10000);
+
 /* ---------------- IV rank: are options cheap or expensive today? ---------------- */
 let IVRES = null;
 async function ivLoad() { if (!IVRES) IVRES = await jfetch(RAWQ + 'ivrank.json'); ivDraw(); }
@@ -969,12 +1029,12 @@ window.setTab = setTab = function (t) {
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'over') { drawOv(); alDraw(); eaDraw(); decDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
+  if (t === 'fno') { xdLoad(); setTimeout(xpDraw, 1500); gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }
-  if (t === 'bt') { setTimeout(() => { labStart(); slDraw(); }, 300); const dm = $('bt-more'); if (dm && !dm._w) { dm._w = 1; dm.addEventListener('toggle', () => { if (dm.open) labStart(); }); } }
+  if (t === 'bt') { xdLoad(); setTimeout(() => { labStart(); slDraw(); }, 300); const dm = $('bt-more'); if (dm && !dm._w) { dm._w = 1; dm.addEventListener('toggle', () => { if (dm.open) labStart(); }); } }
   if (t === 'audit') { drawAudit2(); }
   if (t === 'live') { drawLive(); }
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);

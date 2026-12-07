@@ -32,6 +32,7 @@ import smart_money as SM    # noqa: E402
 import nifty50 as N50       # noqa: E402
 import event_agent as EA    # noqa: E402
 import decision as DEC       # noqa: E402
+import expiry as XP         # noqa: E402
 import structures as STRX    # noqa: E402
 import epm as EPM           # noqa: E402
 import horizons as HZ       # noqa: E402
@@ -779,6 +780,11 @@ def run() -> None:
                            if p_["type"] in ("setup", "breakout") else f"PROFIT ZONE: {ss_.get('name', '')} - stop moved to cost {p_.get('stop_moved_to', '')}" if p_["type"] == "profit_zone"
                            else f"PRE-MARKET {p_.get('directional_bias')}: gap {p_.get('expected_gap_pts')} pts" + (" (EXTREME)" if p_.get("extreme_gap") else ""))
                     N.push(ti_[:200], json.dumps(p_, separators=(",", ":"))[:3800], 5 if p_["type"] != "premarket" else 4, "dart")
+                xc_ = XP.day_card(now.date(), qn_.get("last"), None, chain_expiry=live_ch_.get("expiry"))     # NSE expiry-day rules for the page
+                mac["dec"]["expiry"] = xc_
+                if xc_["expiry_today"] and wk and "09:05" <= hm <= "09:30" and mac.get("xp_pushed") != td_:
+                    mac["xp_pushed"] = td_
+                    N.push("EXPIRY DAY: NIFTY " + ("monthly" if xc_["monthly"] else "weekly") + " options expire at 15:30", "\n".join(xc_["rules"]), 3, "hourglass")
                 save("decisions.json", mac["dec"])
             except Exception as e:
                 status["desks"]["decision"] = f"error: {str(e)[:100]}"

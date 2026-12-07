@@ -110,3 +110,31 @@ def test_capital_follows_indmoney_buying_power_without_paper_compounding():
     assert st["risk"]["equity_rs"] == 31000 and st["risk"]["capital_source"] == "INDmoney buying power"
     DEC.step(T(11, 1), _ctx(S=S, hi=S, lo=25700, bars=bars, chain=_chain(S), capital=25000.0, capital_source="DESK_CAPITAL"), st)
     assert st["risk"]["equity_rs"] == 30000                      # base + paper P&L when not using the real account
+
+
+def test_expiry_day_afternoon_rejects_far_otm_lottery_buys():
+    import structures as STR
+    S = 25812.0
+    ch = {**_chain(S), "expiry": "2026-12-07"}                       # the chain expires today (T's date)
+    sel = STR.select(ch, S, 1, 60, 150, T(13, 0), 400000.0, 1.0, [S + d for d in range(-100, 101, 10)])
+    why = {r["structure"]: r["reason"] for r in sel["rejected"]}
+    assert "expiry-day rule" in why.get("strangle_200", "") and "expiry-day rule" not in why.get("strangle_100", "")
+    assert "expiry-day rule" not in why.get("hedged_call", "")         # the protective leg of a hedged pair is allowed
+    sel_am = STR.select(ch, S, 1, 60, 300, T(11, 0), 400000.0, 1.0, [S + d for d in range(-100, 101, 10)])
+    assert not any("expiry-day rule" in r["reason"] for r in sel_am["rejected"])
+
+
+def test_expiry_day_allows_one_trade(monkeypatch):
+    import structures as STR
+    monkeypatch.setattr(STR, "REALIZED_TO_IMPLIED", 2.2)
+    bars = _bars(330)
+    S = bars[-1][4]
+    kw = dict(S=S, hi=S, lo=25000, bars=bars, prev=S - 400, call={}, quote=None, capital=400000.0)
+    earlier = {"id": "x", "type": "setup", "time": "10:00"}
+    for expiry, expect in (("2026-12-07", 0), ("2026-12-08", 1)):
+        st = {}
+        DEC.step(T(12, 59), _ctx(**kw, chain={**_chain(S), "expiry": expiry}), st)
+        st["payloads"] = [p for p in st["payloads"] if p["type"] not in ("setup", "breakout")] + [earlier]
+        st["positions"] = []
+        new = DEC.step(T(13, 0), _ctx(**kw, chain={**_chain(S), "expiry": expiry}), st)
+        assert len([x for x in new if x["type"] in ("setup", "breakout")]) == expect, expiry
