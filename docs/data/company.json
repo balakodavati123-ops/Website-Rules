@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T09:55:33+05:30",
+ "updated_at": "2026-12-07T15:36:02+05:30",
  "ceo": {
   "name": "Balaji",
   "title": "CEO"
@@ -12,7 +12,22 @@
    {
     "team": "scalp",
     "level": "warn",
-    "text": "Scalping desk: targets hit 4 times against 23.5 expected by pure chance (z -5.32): no edge so far."
+    "text": "Scalping desk: targets hit 5 times against 25.8 expected by pure chance (z -5.43): no edge so far."
+   },
+   {
+    "team": "scalp",
+    "level": "info",
+    "text": "The gateway refused 5 scalping orders today: target is less than 1.2 times the risk. Dev (Quant) is reviewing the stop and size rules."
+   },
+   {
+    "team": null,
+    "level": "warn",
+    "text": "Data problem at the intraday desk: error: The read operation timed out. Trades there wait until it clears."
+   },
+   {
+    "team": "fno",
+    "level": "info",
+    "text": "3 trades were skipped today because the broker's margin did not fit the account: the desks only trade what is viable."
    },
    {
     "team": "fno",
@@ -34,6 +49,22 @@
     "status": "pending",
     "created": "26 Nov 10:29",
     "text": "Scalping desk keeps losing: 20 closed trades, net \u2212\u20b91,138, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close."
+   },
+   {
+    "id": "R261207-scalp-5",
+    "team": "scalp",
+    "strategy": "scalp_vwap_pullback_v2",
+    "status": "pending",
+    "created": "07 Dec 11:16",
+    "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target.",
+    "variant": {
+     "name": "scalp_vwap_pullback_v3",
+     "params": {
+      "vol_x": 1.8,
+      "rr": 1.2
+     },
+     "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
+    }
    },
    {
     "id": "R261121-crypto-1",
@@ -73,438 +104,438 @@
     "decided": "26 Nov 23:17"
    }
   ],
-  "doing": "Supervising 8 teams: 0 traded today, company \u20b90. 1 request waiting for you.",
+  "doing": "Supervising 8 teams: 2 traded today, company \u2212\u20b9615. 2 requests waiting for you.",
   "hires": [],
   "designation": "COO"
  },
  "pnl": {
-  "today_rs": 0,
+  "today_rs": -615.18,
   "open_rs": -155.99,
-  "closed_rs": 0,
-  "trades": 0,
+  "closed_rs": -615.18,
+  "trades": 7,
   "open": 13,
-  "equity_rs": 110316.54
+  "equity_rs": 109701.36
  },
  "flows": [
   {
-   "t": "09:48:02",
-   "from": "src:github",
-   "to": "lab-4",
-   "kind": "data",
-   "text": "Data gaps: indmoney"
-  },
-  {
-   "t": "09:48:02",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
-  },
-  {
-   "t": "09:48:45",
-   "from": "src:upstox",
-   "to": "scalp-0",
-   "kind": "data",
-   "text": "28 liquid names on 1-minute bars"
-  },
-  {
-   "t": "09:48:45",
-   "from": "src:upstox",
-   "to": "swing-2",
-   "kind": "data",
-   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
-  },
-  {
-   "t": "09:48:45",
-   "from": "src:upstox",
-   "to": "fno-2",
-   "kind": "data",
-   "text": "FIIs net -89,206 index futures, +192,061 puts"
-  },
-  {
-   "t": "09:48:45",
-   "from": "src:yahoo",
-   "to": "intel-1",
-   "kind": "data",
-   "text": "NSE participant positions for 2026-12-04"
-  },
-  {
-   "t": "09:48:55",
-   "from": "src:yahoo",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,797.30 (+3.7%); Silver $46.09 (+6.0%). A jump means investors are runnin"
-  },
-  {
-   "t": "09:48:55",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "09:48:55",
-   "from": "src:claude",
-   "to": "news-2",
-   "kind": "data",
-   "text": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morg"
-  },
-  {
-   "t": "09:49:39",
-   "from": "src:upstox",
-   "to": "scalp-0",
-   "kind": "data",
-   "text": "30 liquid names on 1-minute bars"
-  },
-  {
-   "t": "09:49:39",
-   "from": "src:upstox",
-   "to": "swing-0",
-   "kind": "data",
-   "text": "5 open position(s): GAIL, PETRONET, PNB"
-  },
-  {
-   "t": "09:49:39",
-   "from": "src:upstox",
-   "to": "fno-0",
-   "kind": "data",
-   "text": "2026-12-08: put-to-call 1.02, call wall 25,800, put wall 25,700"
-  },
-  {
-   "t": "09:49:39",
-   "from": "src:upstox",
-   "to": "intel-3",
-   "kind": "data",
-   "text": "Claude read the headlines: mixed. Nifty 50 looks indecisive near 25,500 support "
-  },
-  {
-   "t": "09:49:50",
-   "from": "src:upstox",
-   "to": "mcx-4",
-   "kind": "data",
-   "text": "In India now: oil marketers -0.3%, oil producers +1.2%"
-  },
-  {
-   "t": "09:49:50",
-   "from": "src:github",
-   "to": "lab-4",
-   "kind": "data",
-   "text": "Data gaps: indmoney"
-  },
-  {
-   "t": "09:49:50",
+   "t": "15:28:27",
    "from": "src:yahoo",
    "to": "news-1",
    "kind": "data",
-   "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
+   "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
   },
   {
-   "t": "09:50:11",
-   "from": "coo",
-   "to": "ceo",
-   "kind": "report",
-   "text": "Company today \u20b90; 1 request(s) for you"
-  },
-  {
-   "t": "09:50:31",
-   "from": "src:indmoney",
-   "to": "scalp-2",
+   "t": "15:29:13",
+   "from": "src:upstox",
+   "to": "scalp-0",
    "kind": "data",
-   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   "text": "71 liquid names on 1-minute bars"
   },
   {
-   "t": "09:50:31",
+   "t": "15:29:13",
    "from": "src:nse",
    "to": "swing-3",
    "kind": "data",
    "text": "1 open position(s): PNB"
   },
   {
-   "t": "09:50:31",
+   "t": "15:29:13",
    "from": "src:nse",
    "to": "fno-3",
    "kind": "data",
-   "text": "ATM straddle 217.1 points: the market prices about \u00b10.84% to 2026-12-08"
+   "text": "ATM straddle 181.2 points: the market prices about \u00b10.70% to 2026-12-08"
   },
   {
-   "t": "09:50:31",
-   "from": "src:yahoo",
-   "to": "intel-1",
-   "kind": "data",
-   "text": "NSE participant positions for 2026-12-04"
-  },
-  {
-   "t": "09:50:43",
+   "t": "15:29:13",
    "from": "src:upstox",
    "to": "mcx-2",
    "kind": "data",
-   "text": "Copper $5.60 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   "text": "Copper $5.63 (+1.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
   },
   {
-   "t": "09:50:43",
-   "from": "src:github",
-   "to": "lab-2",
-   "kind": "data",
-   "text": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate"
-  },
-  {
-   "t": "09:50:43",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
-  },
-  {
-   "t": "09:51:24",
-   "from": "src:upstox",
-   "to": "scalp-0",
-   "kind": "data",
-   "text": "32 liquid names on 1-minute bars"
-  },
-  {
-   "t": "09:51:24",
-   "from": "src:upstox",
-   "to": "swing-2",
-   "kind": "data",
-   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
-  },
-  {
-   "t": "09:51:24",
-   "from": "src:upstox",
-   "to": "fno-2",
-   "kind": "data",
-   "text": "FIIs net -89,206 index futures, +192,061 puts"
-  },
-  {
-   "t": "09:51:24",
-   "from": "src:claude",
-   "to": "intel-4",
-   "kind": "data",
-   "text": "Nifty bearish, range 25,433 to 25,934"
-  },
-  {
-   "t": "09:51:35",
-   "from": "src:upstox",
-   "to": "mcx-4",
-   "kind": "data",
-   "text": "In India now: oil marketers -0.4%, oil producers +1.2%"
-  },
-  {
-   "t": "09:51:35",
-   "from": "src:github",
-   "to": "lab-4",
-   "kind": "data",
-   "text": "Data gaps: indmoney"
-  },
-  {
-   "t": "09:51:35",
-   "from": "src:claude",
-   "to": "news-2",
-   "kind": "data",
-   "text": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morg"
-  },
-  {
-   "t": "09:52:19",
-   "from": "src:upstox",
-   "to": "scalp-0",
-   "kind": "data",
-   "text": "32 liquid names on 1-minute bars"
-  },
-  {
-   "t": "09:52:19",
-   "from": "src:upstox",
-   "to": "swing-0",
-   "kind": "data",
-   "text": "5 open position(s): GAIL, PETRONET, PNB"
-  },
-  {
-   "t": "09:52:19",
-   "from": "src:upstox",
-   "to": "fno-0",
-   "kind": "data",
-   "text": "2026-12-08: put-to-call 1.02, call wall 25,800, put wall 25,700"
-  },
-  {
-   "t": "09:52:19",
-   "from": "src:yahoo",
-   "to": "intel-1",
-   "kind": "data",
-   "text": "NSE participant positions for 2026-12-04"
-  },
-  {
-   "t": "09:52:28",
-   "from": "src:upstox",
-   "to": "mcx-2",
-   "kind": "data",
-   "text": "Copper $5.59 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
-  },
-  {
-   "t": "09:52:28",
-   "from": "src:github",
-   "to": "lab-2",
-   "kind": "data",
-   "text": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate"
-  },
-  {
-   "t": "09:52:28",
-   "from": "src:yahoo",
-   "to": "news-1",
-   "kind": "data",
-   "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
-  },
-  {
-   "t": "09:53:13",
-   "from": "src:indmoney",
-   "to": "scalp-2",
-   "kind": "data",
-   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
-  },
-  {
-   "t": "09:53:13",
-   "from": "src:nse",
-   "to": "swing-3",
-   "kind": "data",
-   "text": "1 open position(s): PNB"
-  },
-  {
-   "t": "09:53:13",
-   "from": "src:nse",
-   "to": "fno-3",
-   "kind": "data",
-   "text": "ATM straddle 221.8 points: the market prices about \u00b10.86% to 2026-12-08"
-  },
-  {
-   "t": "09:53:13",
-   "from": "src:claude",
-   "to": "intel-4",
-   "kind": "data",
-   "text": "Nifty bearish, range 25,433 to 25,934"
-  },
-  {
-   "t": "09:53:23",
-   "from": "src:upstox",
-   "to": "mcx-0",
-   "kind": "data",
-   "text": "Brent crude $92.98 (+2.2%); WTI crude $84.37 (+2.0%); MCX crude (rupees) Rs 7,85"
-  },
-  {
-   "t": "09:53:23",
-   "from": "src:github",
-   "to": "lab-0",
-   "kind": "data",
-   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
-  },
-  {
-   "t": "09:53:23",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
-  },
-  {
-   "t": "09:54:05",
-   "from": "src:upstox",
-   "to": "scalp-0",
-   "kind": "data",
-   "text": "32 liquid names on 1-minute bars"
-  },
-  {
-   "t": "09:54:05",
-   "from": "src:upstox",
-   "to": "swing-2",
-   "kind": "data",
-   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
-  },
-  {
-   "t": "09:54:05",
-   "from": "src:upstox",
-   "to": "fno-2",
-   "kind": "data",
-   "text": "FIIs net -89,206 index futures, +192,061 puts"
-  },
-  {
-   "t": "09:54:05",
+   "t": "15:29:13",
    "from": "src:news",
    "to": "intel-2",
    "kind": "data",
    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
   },
   {
-   "t": "09:54:15",
-   "from": "src:upstox",
-   "to": "mcx-2",
-   "kind": "data",
-   "text": "Copper $5.59 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
-  },
-  {
-   "t": "09:54:15",
+   "t": "15:29:13",
    "from": "src:github",
    "to": "lab-2",
    "kind": "data",
-   "text": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate"
+   "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
   },
   {
-   "t": "09:54:15",
-   "from": "src:claude",
-   "to": "news-2",
+   "t": "15:29:13",
+   "from": "src:news",
+   "to": "news-3",
    "kind": "data",
-   "text": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morg"
+   "text": "11 alert(s) today; latest 13:52: Gold +4.1%"
   },
   {
-   "t": "09:55:00",
-   "from": "src:indmoney",
+   "t": "15:29:58",
+   "from": "src:upstox",
    "to": "scalp-2",
    "kind": "data",
    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
   },
   {
-   "t": "09:55:00",
+   "t": "15:29:58",
    "from": "src:nse",
    "to": "swing-1",
    "kind": "data",
    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
   },
   {
-   "t": "09:55:00",
+   "t": "15:29:58",
    "from": "src:nse",
    "to": "fno-1",
    "kind": "data",
-   "text": "2026-12-29: put-to-call 0.94, call wall 66,000, put wall 65,000"
+   "text": "2026-12-29: put-to-call 0.92, call wall 66,000, put wall 65,000"
   },
   {
-   "t": "09:55:00",
+   "t": "15:29:58",
+   "from": "src:upstox",
+   "to": "mcx-4",
+   "kind": "data",
+   "text": "In India now: oil marketers +0.2%, oil producers +1.6%"
+  },
+  {
+   "t": "15:29:58",
+   "from": "src:claude",
+   "to": "intel-4",
+   "kind": "data",
+   "text": "Nifty sideways, range 25,441 to 25,931"
+  },
+  {
+   "t": "15:29:58",
+   "from": "src:github",
+   "to": "lab-4",
+   "kind": "data",
+   "text": "Data gaps: indmoney"
+  },
+  {
+   "t": "15:29:58",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:upstox",
+   "to": "scalp-2",
+   "kind": "data",
+   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:upstox",
+   "to": "swing-0",
+   "kind": "data",
+   "text": "5 open position(s): GAIL, PETRONET, PNB"
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:upstox",
+   "to": "fno-0",
+   "kind": "data",
+   "text": "2026-12-08: put-to-call 1.23, call wall 26,000, put wall 25,700"
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:upstox",
+   "to": "mcx-2",
+   "kind": "data",
+   "text": "Copper $5.63 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:news",
+   "to": "intel-2",
+   "kind": "data",
+   "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+  },
+  {
+   "t": "15:30:53",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "101 market-moving headlines today: 23 bad, 13 good for Indian shares"
+  },
+  {
+   "t": "15:31:21",
+   "from": "coo",
+   "to": "ceo",
+   "kind": "report",
+   "text": "Company today \u2212\u20b9615; 2 request(s) for you"
+  },
+  {
+   "t": "15:31:39",
+   "from": "src:indmoney",
+   "to": "scalp-1",
+   "kind": "data",
+   "text": "5 setup(s) traded today"
+  },
+  {
+   "t": "15:31:39",
+   "from": "src:upstox",
+   "to": "swing-2",
+   "kind": "data",
+   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+  },
+  {
+   "t": "15:31:39",
+   "from": "src:upstox",
+   "to": "mcx-4",
+   "kind": "data",
+   "text": "In India now: oil marketers +0.1%, oil producers +1.5%"
+  },
+  {
+   "t": "15:31:39",
+   "from": "src:claude",
+   "to": "intel-4",
+   "kind": "data",
+   "text": "Nifty sideways, range 25,441 to 25,931"
+  },
+  {
+   "t": "15:31:39",
+   "from": "src:github",
+   "to": "lab-4",
+   "kind": "data",
+   "text": "Data gaps: indmoney"
+  },
+  {
+   "t": "15:31:39",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "111 on RBI, the Fed, rates and inflation. Latest: Sensex, Nifty end in green as "
+  },
+  {
+   "t": "15:31:52",
+   "from": "src:news",
+   "to": "intraday-1",
+   "kind": "data",
+   "text": "Optimism \u00b7 WOCKPHARMA: Wockhardt shares rally 4.5% ahead of Zaynich India launch; sees $2 "
+  },
+  {
+   "t": "15:32:28",
+   "from": "src:indmoney",
+   "to": "scalp-1",
+   "kind": "data",
+   "text": "5 setup(s) traded today"
+  },
+  {
+   "t": "15:32:28",
+   "from": "src:nse",
+   "to": "swing-1",
+   "kind": "data",
+   "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+  },
+  {
+   "t": "15:32:28",
+   "from": "src:upstox",
+   "to": "mcx-2",
+   "kind": "data",
+   "text": "Copper $5.63 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+  },
+  {
+   "t": "15:32:28",
+   "from": "src:news",
+   "to": "intel-2",
+   "kind": "data",
+   "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+  },
+  {
+   "t": "15:32:28",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+  },
+  {
+   "t": "15:32:28",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
+  },
+  {
+   "t": "15:33:22",
+   "from": "src:indmoney",
+   "to": "scalp-1",
+   "kind": "data",
+   "text": "5 setup(s) traded today"
+  },
+  {
+   "t": "15:33:22",
+   "from": "src:upstox",
+   "to": "swing-0",
+   "kind": "data",
+   "text": "5 open position(s): GAIL, PETRONET, PNB"
+  },
+  {
+   "t": "15:33:22",
+   "from": "src:upstox",
+   "to": "mcx-0",
+   "kind": "data",
+   "text": "Brent crude $92.73 (+0.0%); WTI crude $84.01 (+0.0%); MCX crude (rupees) Rs 7,79"
+  },
+  {
+   "t": "15:33:22",
    "from": "src:nse",
    "to": "intel-0",
    "kind": "data",
    "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
   },
   {
-   "t": "09:55:11",
-   "from": "src:upstox",
-   "to": "mcx-0",
-   "kind": "data",
-   "text": "Brent crude $92.95 (+2.2%); WTI crude $84.36 (+2.0%); MCX crude (rupees) Rs 7,84"
-  },
-  {
-   "t": "09:55:11",
+   "t": "15:33:22",
    "from": "src:github",
    "to": "lab-0",
    "kind": "data",
    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
   },
   {
-   "t": "09:55:11",
+   "t": "15:33:22",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "101 market-moving headlines today: 23 bad, 13 good for Indian shares"
+  },
+  {
+   "t": "15:34:16",
+   "from": "src:upstox",
+   "to": "scalp-0",
+   "kind": "data",
+   "text": "71 liquid names on 1-minute bars"
+  },
+  {
+   "t": "15:34:16",
+   "from": "src:upstox",
+   "to": "swing-2",
+   "kind": "data",
+   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+  },
+  {
+   "t": "15:34:16",
+   "from": "src:upstox",
+   "to": "mcx-2",
+   "kind": "data",
+   "text": "Copper $5.62 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+  },
+  {
+   "t": "15:34:16",
+   "from": "src:news",
+   "to": "intel-2",
+   "kind": "data",
+   "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+  },
+  {
+   "t": "15:34:16",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+  },
+  {
+   "t": "15:34:16",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "111 on RBI, the Fed, rates and inflation. Latest: RBI may raise repo rate to 6.2"
+  },
+  {
+   "t": "15:35:03",
+   "from": "src:upstox",
+   "to": "scalp-0",
+   "kind": "data",
+   "text": "71 liquid names on 1-minute bars"
+  },
+  {
+   "t": "15:35:03",
+   "from": "src:nse",
+   "to": "swing-1",
+   "kind": "data",
+   "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+  },
+  {
+   "t": "15:35:03",
+   "from": "src:upstox",
+   "to": "mcx-0",
+   "kind": "data",
+   "text": "Brent crude $92.72 (+0.0%); WTI crude $83.87 (+0.0%); MCX crude (rupees) Rs 7,80"
+  },
+  {
+   "t": "15:35:03",
+   "from": "src:nse",
+   "to": "intel-0",
+   "kind": "data",
+   "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
+  },
+  {
+   "t": "15:35:03",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "15:35:03",
    "from": "src:yahoo",
    "to": "news-1",
    "kind": "data",
-   "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
+   "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
   },
   {
-   "t": "09:55:11",
-   "from": "coo",
-   "to": "ceo",
-   "kind": "report",
-   "text": "Company today \u20b90; 1 request(s) for you"
+   "t": "15:35:51",
+   "from": "src:upstox",
+   "to": "scalp-2",
+   "kind": "data",
+   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+  },
+  {
+   "t": "15:35:51",
+   "from": "src:nse",
+   "to": "swing-3",
+   "kind": "data",
+   "text": "1 open position(s): PNB"
+  },
+  {
+   "t": "15:35:51",
+   "from": "src:upstox",
+   "to": "mcx-2",
+   "kind": "data",
+   "text": "Copper $5.62 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+  },
+  {
+   "t": "15:35:51",
+   "from": "src:news",
+   "to": "intel-2",
+   "kind": "data",
+   "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+  },
+  {
+   "t": "15:35:51",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+  },
+  {
+   "t": "15:35:51",
+   "from": "src:news",
+   "to": "intel-2",
+   "kind": "data",
+   "text": "11 alert(s) today; latest 13:52: Gold +4.1%"
   }
  ],
  "teams": [
@@ -522,19 +553,19 @@
     {
      "name": "Riya",
      "role": "Lead analyst",
-     "doing": "Scanning the 33 most liquid stocks on 1-minute bars for VWAP pullbacks.",
+     "doing": "Scanning the 71 most liquid stocks on 1-minute bars for VWAP pullbacks.",
      "tokens": 0
     },
     {
      "name": "Dev",
      "role": "Quant analyst",
-     "doing": "Record: 55 closed, 18.2% won, average \u2212\u20b963, target hits 4 vs 23.5 by chance (z -5.32).",
+     "doing": "NETWEB long: reward 1.2\u00d7 the risk; a random walk reaches the target first 46% of the time; break-even needs 61% wins after charges; stop is 1.14\u03c3 of noise.",
      "tokens": 0
     },
     {
      "name": "Kabir",
      "role": "Trading manager",
-     "doing": "Waiting: no setup has met the rules yet today.",
+     "doing": "Closed RBLBANK short (stop): \u2212\u20b9163.",
      "tokens": 0
     }
    ],
@@ -548,11 +579,11 @@
      "role": "Universe scanner",
      "kind": "data",
      "status": "active",
-     "doing": "33 liquid names on 1-minute bars",
+     "doing": "71 liquid names on 1-minute bars",
      "record": {
-      "trades": 55,
-      "wins": 10,
-      "pnl_rs": -3454.22,
+      "trades": 60,
+      "wins": 12,
+      "pnl_rs": -3649.8,
       "basis": "team record"
      }
     },
@@ -562,12 +593,12 @@
      "designation": "Associate",
      "role": "VWAP pullback hunter",
      "kind": "research",
-     "status": "idle",
-     "doing": "No pullback has met the rule yet today",
+     "status": "active",
+     "doing": "5 setup(s) traded today",
      "record": {
-      "trades": 55,
-      "wins": 10,
-      "pnl_rs": -3454.22,
+      "trades": 60,
+      "wins": 12,
+      "pnl_rs": -3649.8,
       "basis": "own trades"
      }
     },
@@ -580,9 +611,9 @@
      "status": "active",
      "doing": "Keeps every stop at least one standard deviation of 10-minute noise away",
      "record": {
-      "trades": 55,
-      "wins": 10,
-      "pnl_rs": -3454.22,
+      "trades": 60,
+      "wins": 12,
+      "pnl_rs": -3649.8,
       "basis": "team record"
      }
     },
@@ -595,9 +626,9 @@
      "status": "idle",
      "doing": "Skips any setup whose charges would eat more than a third of the target",
      "record": {
-      "trades": 55,
-      "wins": 10,
-      "pnl_rs": -3454.22,
+      "trades": 60,
+      "wins": 12,
+      "pnl_rs": -3649.8,
       "basis": "team record"
      }
     },
@@ -607,36 +638,36 @@
      "designation": "Manager",
      "role": "Trading manager",
      "kind": "trader",
-     "status": "idle",
-     "doing": "Waiting: no setup has met the rules yet today.",
+     "status": "active",
+     "doing": "Closed RBLBANK short (stop): \u2212\u20b9163.",
      "record": {
-      "trades": 55,
-      "wins": 10,
-      "pnl_rs": -3454.22,
+      "trades": 60,
+      "wins": 12,
+      "pnl_rs": -3649.8,
       "basis": "team record"
      }
     }
    ],
    "manager": "scalp-m",
    "today": {
-    "pnl": 0,
-    "pnl_rs": 0,
-    "trades": 0,
+    "pnl": -195.58,
+    "pnl_rs": -195.58,
+    "trades": 5,
     "open": 0,
-    "closed": 0,
-    "wins": 0
+    "closed": 5,
+    "wins": 2
    },
    "record": {
-    "n": 55,
-    "win_rate": 18.2,
-    "avg_rs": -62.8,
-    "net_rs": -3454.22,
-    "worst_run": 17,
-    "profit_factor": 0.21,
-    "target_hits": 4,
-    "expected_hits": 23.5,
-    "edge_z": -5.32,
-    "hit_rate": 0.073
+    "n": 60,
+    "win_rate": 20.0,
+    "avg_rs": -60.83,
+    "net_rs": -3649.8,
+    "worst_run": 19,
+    "profit_factor": 0.23,
+    "target_hits": 5,
+    "expected_hits": 25.8,
+    "edge_z": -5.43,
+    "hit_rate": 0.083
    },
    "verdicts": [
     {
@@ -648,10 +679,10 @@
     },
     {
      "strategy": "scalp_vwap_pullback_v2",
-     "closed": 25,
-     "win_rate": 8.0,
-     "pnl_rs": -2047.31,
-     "verdict": "WEAK"
+     "closed": 30,
+     "win_rate": 13.3,
+     "pnl_rs": -2242.89,
+     "verdict": "PAUSED"
     }
    ],
    "activity": 0,
@@ -687,13 +718,13 @@
     {
      "name": "Ishaan",
      "role": "Quant analyst",
-     "doing": "Record: 78 closed, 39.7% won, average +\u20b9212, target hits 3 vs 4.3 by chance (z -0.78).",
+     "doing": "Record: 80 closed, 40.0% won, average +\u20b9202, target hits 3 vs 4.3 by chance (z -0.78).",
      "tokens": 0
     },
     {
      "name": "Vikram",
      "role": "Trading manager",
-     "doing": "Waiting: no setup has met the rules yet today.",
+     "doing": "Closed NIFTY long straddle \u00b7 12-08 (time): \u2212\u20b9613.",
      "tokens": 0
     }
    ],
@@ -707,7 +738,7 @@
      "role": "Filings & headlines hunter",
      "kind": "research",
      "status": "vacant",
-     "doing": "0 filings and 9 headline signal(s) lean one way: SKIPPER (positive), YESBANK (positive), HOMEFIRST (Optimism). Latest 07:46: Home First Shares May Rally Up To 25% On Strong Growth Outlo",
+     "doing": "16 filings and 3 headline signal(s) lean one way: EMPOWER (negative), PRAJIND (negative), WOCKPHARMA (Optimism). Latest 15:31: Wockhardt shares rally 4.5% ahead of Zaynich India launch; s",
      "record": {
       "trades": 5,
       "wins": 2,
@@ -737,11 +768,11 @@
      "role": "F&O intraday trader",
      "kind": "research",
      "status": "vacant",
-     "doing": "Today's NIFTY option trades: the 10:00 trade and the EMA9 / VWAP book, all closed by 15:15",
+     "doing": "2 NIFTY option trade(s) today; NIFTY 25,750 PE \u00b7 EMA9/VWAP \u00b7 12-08 win +\u20b9193; NIFTY long straddle \u00b7 12-08 loss \u2212\u20b9613",
      "record": {
-      "trades": 42,
-      "wins": 20,
-      "pnl_rs": 17582.67,
+      "trades": 44,
+      "wins": 21,
+      "pnl_rs": 17163.07,
       "basis": "own trades"
      }
     },
@@ -752,11 +783,11 @@
      "role": "Scalping link",
      "kind": "research",
      "status": "vacant",
-     "doing": "Takes the scalping desk's 1-minute VWAP and volume reads for timing entries",
+     "doing": "The scalping desk's 1-minute setups today: 5 trade(s), \u2212\u20b9196; their VWAP and volume reads feed our entries",
      "record": {
-      "trades": 78,
-      "wins": 31,
-      "pnl_rs": 16565.07,
+      "trades": 80,
+      "wins": 32,
+      "pnl_rs": 16145.47,
       "basis": "team record"
      }
     },
@@ -769,9 +800,9 @@
      "status": "vacant",
      "doing": "Sizes each trade from the stop distance; stop beyond VWAP, target 2R, stop to entry after 1R; every trade closed by 15:15",
      "record": {
-      "trades": 78,
-      "wins": 31,
-      "pnl_rs": 16565.07,
+      "trades": 80,
+      "wins": 32,
+      "pnl_rs": 16145.47,
       "basis": "team record"
      }
     },
@@ -782,31 +813,31 @@
      "role": "Trading manager",
      "kind": "trader",
      "status": "vacant",
-     "doing": "Waiting: no setup has met the rules yet today.",
+     "doing": "Closed NIFTY long straddle \u00b7 12-08 (time): \u2212\u20b9613.",
      "record": {
-      "trades": 78,
-      "wins": 31,
-      "pnl_rs": 16565.07,
+      "trades": 80,
+      "wins": 32,
+      "pnl_rs": 16145.47,
       "basis": "team record"
      }
     }
    ],
    "manager": "intraday-m",
    "today": {
-    "pnl": 0,
-    "pnl_rs": 0,
-    "trades": 0,
+    "pnl": -419.6,
+    "pnl_rs": -419.6,
+    "trades": 2,
     "open": 0,
-    "closed": 0,
-    "wins": 0
+    "closed": 2,
+    "wins": 1
    },
    "record": {
-    "n": 78,
-    "win_rate": 39.7,
-    "avg_rs": 212.37,
-    "net_rs": 16565.07,
-    "worst_run": 6,
-    "profit_factor": 1.51,
+    "n": 80,
+    "win_rate": 40.0,
+    "avg_rs": 201.82,
+    "net_rs": 16145.47,
+    "worst_run": 7,
+    "profit_factor": 1.49,
     "target_hits": 3,
     "expected_hits": 4.3,
     "edge_z": -0.78,
@@ -829,9 +860,9 @@
     },
     {
      "strategy": "ema_vwap_cross",
-     "closed": 14,
-     "win_rate": 28.6,
-     "pnl_rs": -6698.33,
+     "closed": 15,
+     "win_rate": 33.3,
+     "pnl_rs": -6504.93,
      "verdict": "COLLECTING"
     },
     {
@@ -864,9 +895,9 @@
     },
     {
      "strategy": "long_straddle",
-     "closed": 11,
-     "win_rate": 45.5,
-     "pnl_rs": 7202.75,
+     "closed": 12,
+     "win_rate": 41.7,
+     "pnl_rs": 6589.75,
      "verdict": "COLLECTING"
     },
     {
@@ -912,7 +943,7 @@
      "verdict": "COLLECTING"
     }
    ],
-   "activity": 0,
+   "activity": 1,
    "variant": null
   },
   {
@@ -1082,7 +1113,7 @@
     {
      "name": "Neha",
      "role": "Lead analyst",
-     "doing": "NIFTY 2026-12-08: put-to-call 1.03, call wall 25,800, put wall 25,700.",
+     "doing": "NIFTY 2026-12-08: put-to-call 1.22, call wall 26,000, put wall 25,700.",
      "tokens": 0
     },
     {
@@ -1107,8 +1138,8 @@
      "designation": "Associate",
      "role": "NIFTY chain reader",
      "kind": "research",
-     "status": "active",
-     "doing": "2026-12-08: put-to-call 1.03, call wall 25,800, put wall 25,700",
+     "status": "idle",
+     "doing": "Market closed: 2026-12-08: put-to-call 1.22, call wall 26,000, put wall 25,700",
      "record": {
       "trades": 1,
       "wins": 0,
@@ -1122,8 +1153,8 @@
      "designation": "Associate",
      "role": "Bank Nifty chain reader",
      "kind": "research",
-     "status": "active",
-     "doing": "2026-12-29: put-to-call 0.94, call wall 66,000, put wall 65,000",
+     "status": "idle",
+     "doing": "Market closed: 2026-12-29: put-to-call 0.92, call wall 66,000, put wall 65,000",
      "record": {
       "trades": 1,
       "wins": 0,
@@ -1152,8 +1183,8 @@
      "designation": "Associate",
      "role": "IV vs realised quant",
      "kind": "quant",
-     "status": "active",
-     "doing": "ATM straddle 222.1 points: the market prices about \u00b10.86% to 2026-12-08",
+     "status": "idle",
+     "doing": "Market closed: aTM straddle 178.7 points: the market prices about \u00b10.69% to 2026-12-08",
      "record": {
       "trades": 2,
       "wins": 0,
@@ -1242,7 +1273,7 @@
     {
      "name": "Pooja",
      "role": "Lead analyst",
-     "doing": "Big commodity moves since NIFTY's close: Brent crude +2.2%, WTI crude +2.0%, Gold +3.5%, Silver +5.8%.",
+     "doing": "Watching crude, gold, silver, copper and natural gas live for anything that can move Indian shares.",
      "tokens": 0
     },
     {
@@ -1254,7 +1285,7 @@
     {
      "name": "Zoya",
      "role": "Desk manager",
-     "doing": "6 commodity alert(s) sent today; latest: WTI crude +2.0%.",
+     "doing": "6 commodity alert(s) sent today; latest: Gold +4.1%.",
      "tokens": 0
     }
    ],
@@ -1267,8 +1298,8 @@
      "designation": "Associate",
      "role": "Crude oil analyst",
      "kind": "research",
-     "status": "alert",
-     "doing": "Brent crude $92.95 (+2.2%); WTI crude $84.36 (+2.0%); MCX crude (rupees) Rs 7,852.00 (+1.7%). About -8 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
+     "status": "active",
+     "doing": "Brent crude $92.60 (+0.0%); WTI crude $83.86 (+0.0%); MCX crude (rupees) Rs 7,796.00 (+1.0%). About +0 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1282,8 +1313,8 @@
      "designation": "Associate",
      "role": "Precious metals analyst",
      "kind": "research",
-     "status": "alert",
-     "doing": "Gold $3,792.60 (+3.5%); Silver $45.97 (+5.8%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
+     "status": "active",
+     "doing": "Gold $3,798.80 (+0.0%); Silver $45.99 (+0.0%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1298,7 +1329,7 @@
      "role": "Base metals analyst",
      "kind": "research",
      "status": "active",
-     "doing": "Copper $5.59 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
+     "doing": "Copper $5.62 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1312,8 +1343,8 @@
      "designation": "Associate",
      "role": "Energy analyst",
      "kind": "research",
-     "status": "alert",
-     "doing": "Natural gas $3.52 (-3.5%). Natural gas moves city gas and fertiliser companies",
+     "status": "active",
+     "doing": "Natural gas $3.49 (+0.0%). Natural gas moves city gas and fertiliser companies",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1328,7 +1359,7 @@
      "role": "Impact quant",
      "kind": "quant",
      "status": "active",
-     "doing": "In India now: oil marketers -0.6%, oil producers +1.1%",
+     "doing": "In India now: oil marketers +0.1%, oil producers +1.5%",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1343,7 +1374,7 @@
      "role": "Desk manager",
      "kind": "trader",
      "status": "idle",
-     "doing": "6 commodity alert(s) sent today; latest: WTI crude +2.0%.",
+     "doing": "6 commodity alert(s) sent today; latest: Gold +4.1%.",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1385,7 +1416,7 @@
     {
      "name": "Priya",
      "role": "Lead analyst",
-     "doing": "Nifty forecast bearish (score -0.20), range 25,433 to 25,934. FIIs net -89,206 index futures.",
+     "doing": "Nifty forecast sideways (score -0.17), range 25,441 to 25,931. FIIs net -89,206 index futures.",
      "tokens": 0
     },
     {
@@ -1456,7 +1487,7 @@
      "role": "Headlines desk",
      "kind": "research",
      "status": "active",
-     "doing": "Claude read the headlines: mixed. Nifty 50 looks indecisive near 25,500 support as traders weigh the RBI repo hike to 6.00% and a hawkish Fed outlook. Asia is s",
+     "doing": "Claude read the headlines: mixed. Sensex pared gains to about 100 points and Nifty hovers around 25,750, with IT surging as much as 4.4% to a 9 to 10-month high",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1471,7 +1502,7 @@
      "role": "Forecast quant",
      "kind": "quant",
      "status": "active",
-     "doing": "Nifty bearish, range 25,433 to 25,934",
+     "doing": "Nifty sideways, range 25,441 to 25,931",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1581,7 +1612,7 @@
      "role": "Evaluation agent",
      "kind": "backtest",
      "status": "active",
-     "doing": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate",
+     "doing": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1666,7 +1697,7 @@
     {
      "name": "Kavya",
      "role": "Lead editor",
-     "doing": "74 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
+     "doing": "101 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
      "tokens": 0
     },
     {
@@ -1692,7 +1723,7 @@
      "role": "Global headlines reader",
      "kind": "research",
      "status": "active",
-     "doing": "74 market-moving headlines today: 15 bad, 7 good for Indian shares",
+     "doing": "101 market-moving headlines today: 23 bad, 13 good for Indian shares",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1707,7 +1738,7 @@
      "role": "Geopolitics watcher",
      "kind": "research",
      "status": "alert",
-     "doing": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as enterprises reprioritise cybersecurity spending amid AI attacks: JM Financial",
+     "doing": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMCO powers US Navy drone in global first",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1722,7 +1753,7 @@
      "role": "Central banks watcher",
      "kind": "research",
      "status": "active",
-     "doing": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morgan Stanley Sees Repo Rate At 6.5% By April",
+     "doing": "111 on RBI, the Fed, rates and inflation. Latest: RBI may raise repo rate to 6.25% in February after recent hike: Poll - Business Standard",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1737,7 +1768,7 @@
      "role": "Impact scorer",
      "kind": "research",
      "status": "alert",
-     "doing": "10 alert(s) today; latest 09:50: WTI crude +2.0%",
+     "doing": "11 alert(s) today; latest 13:52: Gold +4.1%",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1783,13 +1814,13 @@
    "id": "nse",
    "name": "NSE",
    "status": "ok",
-   "detail": "0 filings lean one way today; participant positions for 2026-12-04"
+   "detail": "16 filings lean one way today; participant positions for 2026-12-04"
   },
   {
    "id": "upstox",
    "name": "Upstox",
    "status": "ok",
-   "detail": "2725 stocks, real time"
+   "detail": "2803 stocks, real time"
   },
   {
    "id": "indmoney",
@@ -1801,19 +1832,19 @@
    "id": "yahoo",
    "name": "Yahoo Finance",
    "status": "ok",
-   "detail": "world markets refreshed 52 min ago"
+   "detail": "world markets refreshed 95 min ago"
   },
   {
    "id": "news",
    "name": "News feeds",
    "status": "ok",
-   "detail": "news pulse: 8 feeds read every minute in market hours, 1 signals today; 9 with the hunters now"
+   "detail": "news pulse: 8 feeds read every minute in market hours, 46 signals today; 3 with the hunters now"
   },
   {
    "id": "claude",
    "name": "Claude AI",
    "status": "ok",
-   "detail": "scheduled Claude analyst (your plan): last round 07 Dec 09:21, next on the hour's :20 from 09:20 to 16:20 IST on weekdays"
+   "detail": "scheduled Claude analyst (your plan): last round 07 Dec 15:20, next on the hour's :20 from 09:20 to 16:20 IST on weekdays"
   },
   {
    "id": "github",
@@ -1889,6 +1920,12 @@
   }
  ],
  "messages": [
+  {
+   "t": "07 Dec 11:16",
+   "from": "Raghav (COO)",
+   "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target. (request R261207-scalp-5)",
+   "kind": "request"
+  },
   {
    "t": "04 Dec 15:45",
    "from": "Raghav (COO)",
@@ -2062,21 +2099,15 @@
    "from": "Raghav (COO)",
    "text": "Promoted Tanvi (Margin checker) to Senior Associate: 22 closed trades, +\u20b929,896.",
    "kind": "promotion"
-  },
-  {
-   "t": "24 Nov 00:00",
-   "from": "Raghav (COO)",
-   "text": "Promoted Siddharth (IV vs realised quant) to Senior Associate: 22 closed trades, +\u20b929,896.",
-   "kind": "promotion"
   }
  ],
  "company": {
-  "pnl_today": 0,
-  "nifty_chg": 0.25429103969430594,
-  "equity": 110316.54,
+  "pnl_today": -615.18,
+  "nifty_chg": 0.5805695963640467,
+  "equity": 109701.36,
   "sessions": {
    "equity": true,
-   "fno": true,
+   "fno": false,
    "mcx": true,
    "crypto": false
   }
@@ -2087,10 +2118,84 @@
  },
  "execution": {
   "mode": "dry",
-  "intents": 0,
-  "refused": 0
+  "intents": 5,
+  "refused": 5
  },
  "quant": {
+  "K261207-158": {
+   "risk_rs": 102.99,
+   "reward_rs": 120.26,
+   "rr": 1.17,
+   "base_p": 0.461,
+   "breakeven_p": 0.63,
+   "used_p": 0.083,
+   "p_source": "team record",
+   "ev_rs": -122.1,
+   "kelly": -0.702,
+   "stop_sigma": 1.52,
+   "target_sigma": 1.78,
+   "warnings": []
+  },
+  "K261207-157": {
+   "risk_rs": 140.97,
+   "reward_rs": 168.43,
+   "rr": 1.19,
+   "base_p": 0.456,
+   "breakeven_p": 0.577,
+   "used_p": 0.083,
+   "p_source": "team record",
+   "ev_rs": -152.89,
+   "kelly": -0.685,
+   "stop_sigma": 2.41,
+   "target_sigma": 2.88,
+   "warnings": [
+    "target is more than 2.5 standard deviations away for the holding time: unlikely to be reached in time"
+   ]
+  },
+  "K261207-156": {
+   "risk_rs": 119.98,
+   "reward_rs": 140.02,
+   "rr": 1.17,
+   "base_p": 0.461,
+   "breakeven_p": 0.606,
+   "used_p": 0.083,
+   "p_source": "team record",
+   "ev_rs": -136.11,
+   "kelly": -0.703,
+   "stop_sigma": 2.17,
+   "target_sigma": 2.53,
+   "warnings": [
+    "target is more than 2.5 standard deviations away for the holding time: unlikely to be reached in time"
+   ]
+  },
+  "K261207-155": {
+   "risk_rs": 119.17,
+   "reward_rs": 142.73,
+   "rr": 1.2,
+   "base_p": 0.455,
+   "breakeven_p": 0.596,
+   "used_p": 0.083,
+   "p_source": "team record",
+   "ev_rs": -134.34,
+   "kelly": -0.683,
+   "stop_sigma": 1.83,
+   "target_sigma": 2.19,
+   "warnings": []
+  },
+  "K261207-154": {
+   "risk_rs": 111.83,
+   "reward_rs": 133.87,
+   "rr": 1.2,
+   "base_p": 0.455,
+   "breakeven_p": 0.608,
+   "used_p": 0.083,
+   "p_source": "team record",
+   "ev_rs": -128.97,
+   "kelly": -0.683,
+   "stop_sigma": 1.14,
+   "target_sigma": 1.37,
+   "warnings": []
+  },
   "S3": {
    "risk_rs": 242.15
   },
@@ -2277,9 +2382,31 @@
      "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
     },
     "decided": "26 Nov 23:17"
+   },
+   {
+    "id": "R261207-scalp-5",
+    "team": "scalp",
+    "strategy": "scalp_vwap_pullback_v2",
+    "status": "pending",
+    "created": "07 Dec 11:16",
+    "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target.",
+    "variant": {
+     "name": "scalp_vwap_pullback_v3",
+     "params": {
+      "vol_x": 1.8,
+      "rr": 1.2
+     },
+     "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
+    }
    }
   ],
   "messages": [
+   {
+    "t": "07 Dec 11:16",
+    "from": "Raghav (COO)",
+    "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target. (request R261207-scalp-5)",
+    "kind": "request"
+   },
    {
     "t": "04 Dec 15:45",
     "from": "Raghav (COO)",
@@ -2530,7 +2657,8 @@
     "R261121-crypto-1",
     "R261124-intraday-2",
     "R261126-scalp-3",
-    "R261126-scalp-4"
+    "R261126-scalp-4",
+    "R261207-scalp-5"
    ]
   },
   "effort": {
@@ -2607,564 +2735,564 @@
   },
   "flows": [
    {
-    "t": "09:45:31",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
-   },
-   {
-    "t": "09:46:02",
+    "t": "15:26:41",
     "from": "src:upstox",
-    "to": "scalp-0",
+    "to": "scalp-2",
     "kind": "data",
-    "text": "28 liquid names on 1-minute bars"
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
    },
    {
-    "t": "09:46:02",
-    "from": "src:upstox",
-    "to": "swing-2",
-    "kind": "data",
-    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
-   },
-   {
-    "t": "09:46:02",
-    "from": "src:upstox",
-    "to": "fno-2",
-    "kind": "data",
-    "text": "FIIs net -89,206 index futures, +192,061 puts"
-   },
-   {
-    "t": "09:46:02",
-    "from": "src:upstox",
-    "to": "intel-3",
-    "kind": "data",
-    "text": "Claude read the headlines: mixed. Nifty 50 looks indecisive near 25,500 support "
-   },
-   {
-    "t": "09:46:25",
-    "from": "src:upstox",
-    "to": "mcx-4",
-    "kind": "data",
-    "text": "In India now: oil marketers -0.2%, oil producers +1.3%"
-   },
-   {
-    "t": "09:46:25",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "09:46:25",
-    "from": "src:news",
-    "to": "news-3",
-    "kind": "data",
-    "text": "9 alert(s) today; latest 09:21: Live call: NIFTY up"
-   },
-   {
-    "t": "09:46:57",
-    "from": "src:upstox",
-    "to": "scalp-0",
-    "kind": "data",
-    "text": "28 liquid names on 1-minute bars"
-   },
-   {
-    "t": "09:46:57",
+    "t": "15:26:41",
     "from": "src:upstox",
     "to": "swing-0",
     "kind": "data",
     "text": "5 open position(s): GAIL, PETRONET, PNB"
    },
    {
-    "t": "09:46:57",
+    "t": "15:26:41",
     "from": "src:upstox",
     "to": "fno-0",
     "kind": "data",
-    "text": "2026-12-08: put-to-call 1.03, call wall 26,000, put wall 25,700"
+    "text": "2026-12-08: put-to-call 1.21, call wall 26,000, put wall 25,700"
    },
    {
-    "t": "09:46:57",
+    "t": "15:26:41",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $92.43 (+1.6%); WTI crude $83.73 (+1.2%); MCX crude (rupees) Rs 7,79"
+   },
+   {
+    "t": "15:26:41",
     "from": "src:nse",
     "to": "intel-0",
     "kind": "data",
     "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
    },
    {
-    "t": "09:47:17",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,795.30 (+3.6%); Silver $46.06 (+6.0%). A jump means investors are runnin"
-   },
-   {
-    "t": "09:47:17",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "09:47:17",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
-   },
-   {
-    "t": "09:47:51",
-    "from": "src:indmoney",
-    "to": "scalp-2",
-    "kind": "data",
-    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
-   },
-   {
-    "t": "09:47:51",
-    "from": "src:nse",
-    "to": "swing-3",
-    "kind": "data",
-    "text": "1 open position(s): PNB"
-   },
-   {
-    "t": "09:47:51",
-    "from": "src:nse",
-    "to": "fno-3",
-    "kind": "data",
-    "text": "ATM straddle 218.9 points: the market prices about \u00b10.85% to 2026-12-08"
-   },
-   {
-    "t": "09:47:51",
-    "from": "src:upstox",
-    "to": "intel-3",
-    "kind": "data",
-    "text": "Claude read the headlines: mixed. Nifty 50 looks indecisive near 25,500 support "
-   },
-   {
-    "t": "09:48:02",
-    "from": "src:upstox",
-    "to": "mcx-4",
-    "kind": "data",
-    "text": "In India now: oil marketers -0.2%, oil producers +1.2%"
-   },
-   {
-    "t": "09:48:02",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "09:48:02",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
-   },
-   {
-    "t": "09:48:45",
-    "from": "src:upstox",
-    "to": "scalp-0",
-    "kind": "data",
-    "text": "28 liquid names on 1-minute bars"
-   },
-   {
-    "t": "09:48:45",
-    "from": "src:upstox",
-    "to": "swing-2",
-    "kind": "data",
-    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
-   },
-   {
-    "t": "09:48:45",
-    "from": "src:upstox",
-    "to": "fno-2",
-    "kind": "data",
-    "text": "FIIs net -89,206 index futures, +192,061 puts"
-   },
-   {
-    "t": "09:48:45",
-    "from": "src:yahoo",
-    "to": "intel-1",
-    "kind": "data",
-    "text": "NSE participant positions for 2026-12-04"
-   },
-   {
-    "t": "09:48:55",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,797.30 (+3.7%); Silver $46.09 (+6.0%). A jump means investors are runnin"
-   },
-   {
-    "t": "09:48:55",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "09:48:55",
-    "from": "src:claude",
-    "to": "news-2",
-    "kind": "data",
-    "text": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morg"
-   },
-   {
-    "t": "09:49:39",
-    "from": "src:upstox",
-    "to": "scalp-0",
-    "kind": "data",
-    "text": "30 liquid names on 1-minute bars"
-   },
-   {
-    "t": "09:49:39",
-    "from": "src:upstox",
-    "to": "swing-0",
-    "kind": "data",
-    "text": "5 open position(s): GAIL, PETRONET, PNB"
-   },
-   {
-    "t": "09:49:39",
-    "from": "src:upstox",
-    "to": "fno-0",
-    "kind": "data",
-    "text": "2026-12-08: put-to-call 1.02, call wall 25,800, put wall 25,700"
-   },
-   {
-    "t": "09:49:39",
-    "from": "src:upstox",
-    "to": "intel-3",
-    "kind": "data",
-    "text": "Claude read the headlines: mixed. Nifty 50 looks indecisive near 25,500 support "
-   },
-   {
-    "t": "09:49:50",
-    "from": "src:upstox",
-    "to": "mcx-4",
-    "kind": "data",
-    "text": "In India now: oil marketers -0.3%, oil producers +1.2%"
-   },
-   {
-    "t": "09:49:50",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "09:49:50",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
-   },
-   {
-    "t": "09:50:11",
-    "from": "coo",
-    "to": "ceo",
-    "kind": "report",
-    "text": "Company today \u20b90; 1 request(s) for you"
-   },
-   {
-    "t": "09:50:31",
-    "from": "src:indmoney",
-    "to": "scalp-2",
-    "kind": "data",
-    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
-   },
-   {
-    "t": "09:50:31",
-    "from": "src:nse",
-    "to": "swing-3",
-    "kind": "data",
-    "text": "1 open position(s): PNB"
-   },
-   {
-    "t": "09:50:31",
-    "from": "src:nse",
-    "to": "fno-3",
-    "kind": "data",
-    "text": "ATM straddle 217.1 points: the market prices about \u00b10.84% to 2026-12-08"
-   },
-   {
-    "t": "09:50:31",
-    "from": "src:yahoo",
-    "to": "intel-1",
-    "kind": "data",
-    "text": "NSE participant positions for 2026-12-04"
-   },
-   {
-    "t": "09:50:43",
-    "from": "src:upstox",
-    "to": "mcx-2",
-    "kind": "data",
-    "text": "Copper $5.60 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
-   },
-   {
-    "t": "09:50:43",
-    "from": "src:github",
-    "to": "lab-2",
-    "kind": "data",
-    "text": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate"
-   },
-   {
-    "t": "09:50:43",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
-   },
-   {
-    "t": "09:51:24",
-    "from": "src:upstox",
-    "to": "scalp-0",
-    "kind": "data",
-    "text": "32 liquid names on 1-minute bars"
-   },
-   {
-    "t": "09:51:24",
-    "from": "src:upstox",
-    "to": "swing-2",
-    "kind": "data",
-    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
-   },
-   {
-    "t": "09:51:24",
-    "from": "src:upstox",
-    "to": "fno-2",
-    "kind": "data",
-    "text": "FIIs net -89,206 index futures, +192,061 puts"
-   },
-   {
-    "t": "09:51:24",
-    "from": "src:claude",
-    "to": "intel-4",
-    "kind": "data",
-    "text": "Nifty bearish, range 25,433 to 25,934"
-   },
-   {
-    "t": "09:51:35",
-    "from": "src:upstox",
-    "to": "mcx-4",
-    "kind": "data",
-    "text": "In India now: oil marketers -0.4%, oil producers +1.2%"
-   },
-   {
-    "t": "09:51:35",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "09:51:35",
-    "from": "src:claude",
-    "to": "news-2",
-    "kind": "data",
-    "text": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morg"
-   },
-   {
-    "t": "09:52:19",
-    "from": "src:upstox",
-    "to": "scalp-0",
-    "kind": "data",
-    "text": "32 liquid names on 1-minute bars"
-   },
-   {
-    "t": "09:52:19",
-    "from": "src:upstox",
-    "to": "swing-0",
-    "kind": "data",
-    "text": "5 open position(s): GAIL, PETRONET, PNB"
-   },
-   {
-    "t": "09:52:19",
-    "from": "src:upstox",
-    "to": "fno-0",
-    "kind": "data",
-    "text": "2026-12-08: put-to-call 1.02, call wall 25,800, put wall 25,700"
-   },
-   {
-    "t": "09:52:19",
-    "from": "src:yahoo",
-    "to": "intel-1",
-    "kind": "data",
-    "text": "NSE participant positions for 2026-12-04"
-   },
-   {
-    "t": "09:52:28",
-    "from": "src:upstox",
-    "to": "mcx-2",
-    "kind": "data",
-    "text": "Copper $5.59 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
-   },
-   {
-    "t": "09:52:28",
-    "from": "src:github",
-    "to": "lab-2",
-    "kind": "data",
-    "text": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate"
-   },
-   {
-    "t": "09:52:28",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
-   },
-   {
-    "t": "09:53:13",
-    "from": "src:indmoney",
-    "to": "scalp-2",
-    "kind": "data",
-    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
-   },
-   {
-    "t": "09:53:13",
-    "from": "src:nse",
-    "to": "swing-3",
-    "kind": "data",
-    "text": "1 open position(s): PNB"
-   },
-   {
-    "t": "09:53:13",
-    "from": "src:nse",
-    "to": "fno-3",
-    "kind": "data",
-    "text": "ATM straddle 221.8 points: the market prices about \u00b10.86% to 2026-12-08"
-   },
-   {
-    "t": "09:53:13",
-    "from": "src:claude",
-    "to": "intel-4",
-    "kind": "data",
-    "text": "Nifty bearish, range 25,433 to 25,934"
-   },
-   {
-    "t": "09:53:23",
-    "from": "src:upstox",
-    "to": "mcx-0",
-    "kind": "data",
-    "text": "Brent crude $92.98 (+2.2%); WTI crude $84.37 (+2.0%); MCX crude (rupees) Rs 7,85"
-   },
-   {
-    "t": "09:53:23",
+    "t": "15:26:41",
     "from": "src:github",
     "to": "lab-0",
     "kind": "data",
     "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
    },
    {
-    "t": "09:53:23",
+    "t": "15:26:41",
     "from": "src:news",
     "to": "news-0",
     "kind": "data",
-    "text": "74 market-moving headlines today: 15 bad, 7 good for Indian shares"
+    "text": "101 market-moving headlines today: 23 bad, 13 good for Indian shares"
    },
    {
-    "t": "09:54:05",
-    "from": "src:upstox",
-    "to": "scalp-0",
+    "t": "15:27:34",
+    "from": "src:indmoney",
+    "to": "scalp-1",
     "kind": "data",
-    "text": "32 liquid names on 1-minute bars"
+    "text": "5 setup(s) traded today"
    },
    {
-    "t": "09:54:05",
+    "t": "15:27:34",
     "from": "src:upstox",
     "to": "swing-2",
     "kind": "data",
     "text": "3 open position(s): HAL, HCLTECH, PAYTM"
    },
    {
-    "t": "09:54:05",
+    "t": "15:27:34",
     "from": "src:upstox",
     "to": "fno-2",
     "kind": "data",
     "text": "FIIs net -89,206 index futures, +192,061 puts"
    },
    {
-    "t": "09:54:05",
+    "t": "15:27:34",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.63 (+1.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "15:27:34",
     "from": "src:news",
     "to": "intel-2",
     "kind": "data",
     "text": "Largest call and put open interest on NIFTY and Bank Nifty"
    },
    {
-    "t": "09:54:15",
-    "from": "src:upstox",
-    "to": "mcx-2",
-    "kind": "data",
-    "text": "Copper $5.59 (+0.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
-   },
-   {
-    "t": "09:54:15",
+    "t": "15:27:34",
     "from": "src:github",
     "to": "lab-2",
     "kind": "data",
-    "text": "Paper records of 29 strategies: 7 tested, 0 approved, 0 to investigate"
+    "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
    },
    {
-    "t": "09:54:15",
+    "t": "15:27:34",
     "from": "src:claude",
     "to": "news-2",
     "kind": "data",
-    "text": "84 on RBI, the Fed, rates and inflation. Latest: Two More Rate Hikes Ahead? Morg"
+    "text": "111 on RBI, the Fed, rates and inflation. Latest: Sensex, Nifty end in green as "
    },
    {
-    "t": "09:55:00",
+    "t": "15:28:27",
     "from": "src:indmoney",
-    "to": "scalp-2",
+    "to": "scalp-1",
     "kind": "data",
-    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+    "text": "5 setup(s) traded today"
    },
    {
-    "t": "09:55:00",
+    "t": "15:28:27",
     "from": "src:nse",
     "to": "swing-1",
     "kind": "data",
     "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
    },
    {
-    "t": "09:55:00",
+    "t": "15:28:27",
     "from": "src:nse",
     "to": "fno-1",
     "kind": "data",
-    "text": "2026-12-29: put-to-call 0.94, call wall 66,000, put wall 65,000"
+    "text": "2026-12-29: put-to-call 0.92, call wall 66,000, put wall 65,000"
    },
    {
-    "t": "09:55:00",
+    "t": "15:28:27",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $92.71 (+1.9%); WTI crude $83.99 (+1.5%); MCX crude (rupees) Rs 7,80"
+   },
+   {
+    "t": "15:28:27",
     "from": "src:nse",
     "to": "intel-0",
     "kind": "data",
     "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
    },
    {
-    "t": "09:55:11",
-    "from": "src:upstox",
-    "to": "mcx-0",
-    "kind": "data",
-    "text": "Brent crude $92.95 (+2.2%); WTI crude $84.36 (+2.0%); MCX crude (rupees) Rs 7,84"
-   },
-   {
-    "t": "09:55:11",
+    "t": "15:28:27",
     "from": "src:github",
     "to": "lab-0",
     "kind": "data",
     "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
    },
    {
-    "t": "09:55:11",
+    "t": "15:28:27",
     "from": "src:yahoo",
     "to": "news-1",
     "kind": "data",
-    "text": "7 on wars, attacks, sanctions and tariffs. Latest: Indian IT firms to gain as en"
+    "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
    },
    {
-    "t": "09:55:11",
+    "t": "15:29:13",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "71 liquid names on 1-minute bars"
+   },
+   {
+    "t": "15:29:13",
+    "from": "src:nse",
+    "to": "swing-3",
+    "kind": "data",
+    "text": "1 open position(s): PNB"
+   },
+   {
+    "t": "15:29:13",
+    "from": "src:nse",
+    "to": "fno-3",
+    "kind": "data",
+    "text": "ATM straddle 181.2 points: the market prices about \u00b10.70% to 2026-12-08"
+   },
+   {
+    "t": "15:29:13",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.63 (+1.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "15:29:13",
+    "from": "src:news",
+    "to": "intel-2",
+    "kind": "data",
+    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+   },
+   {
+    "t": "15:29:13",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+   },
+   {
+    "t": "15:29:13",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "11 alert(s) today; latest 13:52: Gold +4.1%"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:upstox",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:nse",
+    "to": "swing-1",
+    "kind": "data",
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:nse",
+    "to": "fno-1",
+    "kind": "data",
+    "text": "2026-12-29: put-to-call 0.92, call wall 66,000, put wall 65,000"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:upstox",
+    "to": "mcx-4",
+    "kind": "data",
+    "text": "In India now: oil marketers +0.2%, oil producers +1.6%"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:claude",
+    "to": "intel-4",
+    "kind": "data",
+    "text": "Nifty sideways, range 25,441 to 25,931"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "15:29:58",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:upstox",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:upstox",
+    "to": "swing-0",
+    "kind": "data",
+    "text": "5 open position(s): GAIL, PETRONET, PNB"
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:upstox",
+    "to": "fno-0",
+    "kind": "data",
+    "text": "2026-12-08: put-to-call 1.23, call wall 26,000, put wall 25,700"
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.63 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:news",
+    "to": "intel-2",
+    "kind": "data",
+    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+   },
+   {
+    "t": "15:30:53",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "101 market-moving headlines today: 23 bad, 13 good for Indian shares"
+   },
+   {
+    "t": "15:31:21",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
-    "text": "Company today \u20b90; 1 request(s) for you"
+    "text": "Company today \u2212\u20b9615; 2 request(s) for you"
+   },
+   {
+    "t": "15:31:39",
+    "from": "src:indmoney",
+    "to": "scalp-1",
+    "kind": "data",
+    "text": "5 setup(s) traded today"
+   },
+   {
+    "t": "15:31:39",
+    "from": "src:upstox",
+    "to": "swing-2",
+    "kind": "data",
+    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+   },
+   {
+    "t": "15:31:39",
+    "from": "src:upstox",
+    "to": "mcx-4",
+    "kind": "data",
+    "text": "In India now: oil marketers +0.1%, oil producers +1.5%"
+   },
+   {
+    "t": "15:31:39",
+    "from": "src:claude",
+    "to": "intel-4",
+    "kind": "data",
+    "text": "Nifty sideways, range 25,441 to 25,931"
+   },
+   {
+    "t": "15:31:39",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "15:31:39",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "111 on RBI, the Fed, rates and inflation. Latest: Sensex, Nifty end in green as "
+   },
+   {
+    "t": "15:31:52",
+    "from": "src:news",
+    "to": "intraday-1",
+    "kind": "data",
+    "text": "Optimism \u00b7 WOCKPHARMA: Wockhardt shares rally 4.5% ahead of Zaynich India launch; sees $2 "
+   },
+   {
+    "t": "15:32:28",
+    "from": "src:indmoney",
+    "to": "scalp-1",
+    "kind": "data",
+    "text": "5 setup(s) traded today"
+   },
+   {
+    "t": "15:32:28",
+    "from": "src:nse",
+    "to": "swing-1",
+    "kind": "data",
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+   },
+   {
+    "t": "15:32:28",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.63 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "15:32:28",
+    "from": "src:news",
+    "to": "intel-2",
+    "kind": "data",
+    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+   },
+   {
+    "t": "15:32:28",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+   },
+   {
+    "t": "15:32:28",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
+   },
+   {
+    "t": "15:33:22",
+    "from": "src:indmoney",
+    "to": "scalp-1",
+    "kind": "data",
+    "text": "5 setup(s) traded today"
+   },
+   {
+    "t": "15:33:22",
+    "from": "src:upstox",
+    "to": "swing-0",
+    "kind": "data",
+    "text": "5 open position(s): GAIL, PETRONET, PNB"
+   },
+   {
+    "t": "15:33:22",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $92.73 (+0.0%); WTI crude $84.01 (+0.0%); MCX crude (rupees) Rs 7,79"
+   },
+   {
+    "t": "15:33:22",
+    "from": "src:nse",
+    "to": "intel-0",
+    "kind": "data",
+    "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
+   },
+   {
+    "t": "15:33:22",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "15:33:22",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "101 market-moving headlines today: 23 bad, 13 good for Indian shares"
+   },
+   {
+    "t": "15:34:16",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "71 liquid names on 1-minute bars"
+   },
+   {
+    "t": "15:34:16",
+    "from": "src:upstox",
+    "to": "swing-2",
+    "kind": "data",
+    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+   },
+   {
+    "t": "15:34:16",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.62 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "15:34:16",
+    "from": "src:news",
+    "to": "intel-2",
+    "kind": "data",
+    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+   },
+   {
+    "t": "15:34:16",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+   },
+   {
+    "t": "15:34:16",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "111 on RBI, the Fed, rates and inflation. Latest: RBI may raise repo rate to 6.2"
+   },
+   {
+    "t": "15:35:03",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "71 liquid names on 1-minute bars"
+   },
+   {
+    "t": "15:35:03",
+    "from": "src:nse",
+    "to": "swing-1",
+    "kind": "data",
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+   },
+   {
+    "t": "15:35:03",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $92.72 (+0.0%); WTI crude $83.87 (+0.0%); MCX crude (rupees) Rs 7,80"
+   },
+   {
+    "t": "15:35:03",
+    "from": "src:nse",
+    "to": "intel-0",
+    "kind": "data",
+    "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
+   },
+   {
+    "t": "15:35:03",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "15:35:03",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "12 on wars, attacks, sanctions and tariffs. Latest: Praj Industries\u2019 biofuel DMC"
+   },
+   {
+    "t": "15:35:51",
+    "from": "src:upstox",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "15:35:51",
+    "from": "src:nse",
+    "to": "swing-3",
+    "kind": "data",
+    "text": "1 open position(s): PNB"
+   },
+   {
+    "t": "15:35:51",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.62 (+0.0%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "15:35:51",
+    "from": "src:news",
+    "to": "intel-2",
+    "kind": "data",
+    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+   },
+   {
+    "t": "15:35:51",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 30 strategies: 6 tested, 0 approved, 0 to investigate"
+   },
+   {
+    "t": "15:35:51",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "11 alert(s) today; latest 13:52: Gold +4.1%"
    }
   ],
   "flow_seen": {
@@ -3182,20 +3310,79 @@
    "sig:N160514-12": "2026-12-07",
    "sig:N171427-13": "2026-12-07",
    "sig:N202529-14": "2026-12-07",
-   "sig:N074654-1": "2026-12-07"
+   "sig:N074654-1": "2026-12-07",
+   "F261207-152:OPEN": "2026-12-07",
+   "sig:N100134-2": "2026-12-07",
+   "sig:N100905-3": "2026-12-07",
+   "F261207-153:OPEN": "2026-12-07",
+   "sig:N101320-4": "2026-12-07",
+   "F261207-153:WIN": "2026-12-07",
+   "sig:N103707-5": "2026-12-07",
+   "K261207-154:OPEN": "2026-12-07",
+   "K261207-155:OPEN": "2026-12-07",
+   "K261207-155:LOSS": "2026-12-07",
+   "K261207-156:OPEN": "2026-12-07",
+   "K261207-154:LOSS": "2026-12-07",
+   "K261207-157:OPEN": "2026-12-07",
+   "K261207-156:WIN": "2026-12-07",
+   "sig:N110210-6": "2026-12-07",
+   "sig:N110524-7": "2026-12-07",
+   "K261207-158:OPEN": "2026-12-07",
+   "K261207-157:WIN": "2026-12-07",
+   "sig:N111053-8": "2026-12-07",
+   "K261207-158:LOSS": "2026-12-07",
+   "sig:N112049-9": "2026-12-07",
+   "sig:N112833-10": "2026-12-07",
+   "sig:N112833-11": "2026-12-07",
+   "sig:N113202-12": "2026-12-07",
+   "sig:N113415-13": "2026-12-07",
+   "sig:N113520-14": "2026-12-07",
+   "sig:N114039-15": "2026-12-07",
+   "sig:N114144-16": "2026-12-07",
+   "sig:N114456-17": "2026-12-07",
+   "sig:N115018-18": "2026-12-07",
+   "sig:N115850-19": "2026-12-07",
+   "sig:N120058-20": "2026-12-07",
+   "sig:N121243-21": "2026-12-07",
+   "sig:N122844-22": "2026-12-07",
+   "sig:N123404-23": "2026-12-07",
+   "sig:N124450-24": "2026-12-07",
+   "sig:N125321-25": "2026-12-07",
+   "sig:N125839-26": "2026-12-07",
+   "sig:N131556-27": "2026-12-07",
+   "sig:N131807-28": "2026-12-07",
+   "sig:N132319-29": "2026-12-07",
+   "sig:N132936-30": "2026-12-07",
+   "sig:N134118-31": "2026-12-07",
+   "sig:N135618-32": "2026-12-07",
+   "sig:N141746-33": "2026-12-07",
+   "sig:N143041-34": "2026-12-07",
+   "sig:N144452-35": "2026-12-07",
+   "sig:N145114-36": "2026-12-07",
+   "sig:N145325-37": "2026-12-07",
+   "sig:N145325-38": "2026-12-07",
+   "sig:N145432-39": "2026-12-07",
+   "sig:N145855-40": "2026-12-07",
+   "sig:N150322-41": "2026-12-07",
+   "sig:N150428-42": "2026-12-07",
+   "sig:N150958-43": "2026-12-07",
+   "sig:N151208-44": "2026-12-07",
+   "F261207-152:LOSS": "2026-12-07",
+   "sig:N151622-45": "2026-12-07",
+   "sig:N153136-46": "2026-12-07"
   },
   "flow_at": {
    "crypto": 1795229124.147547,
-   "lab": 1796617511.840095,
-   "ceo": 1796617511.840095,
-   "mcx": 1796617511.840095,
-   "scalp": 1796617500.63814,
+   "lab": 1796637951.55928,
+   "ceo": 1796637681.81374,
+   "mcx": 1796637951.55928,
+   "scalp": 1796637951.55928,
    "intraday": 1795405911.526052,
-   "swing": 1796617500.63814,
-   "intel": 1796617500.63814,
+   "swing": 1796637951.55928,
+   "intel": 1796637951.55928,
    "ipo": 1795774263.123947,
-   "fno": 1796617500.63814,
-   "news": 1796617511.840095
+   "fno": 1796637653.179145,
+   "news": 1796637951.55928
   },
   "done_cmds": [
    "C261123-1"
