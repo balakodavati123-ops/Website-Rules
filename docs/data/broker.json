@@ -1,22 +1,22 @@
 {
  "ok": true,
  "broker": "INDmoney",
- "at": "2026-12-07T15:34:57+05:30",
- "buying_power": 8940.639799999999,
+ "at": "2026-12-07T21:15:40+05:30",
+ "buying_power": 23516.3824,
  "funds": {
   "start_of_day": 18483.19,
-  "withdrawable": 8940.63,
-  "option_buy": 8940.639799999999,
-  "option_sell": 8940.639799999999,
-  "future": 8940.639799999999,
-  "eq_intraday": 8940.639799999999,
-  "eq_delivery": 8940.639799999999,
-  "realized_pnl": 0.0,
-  "unrealized_pnl": -26032.5,
+  "withdrawable": 11359.24,
+  "option_buy": 23516.3824,
+  "option_sell": 23370.1324,
+  "future": 23370.1324,
+  "eq_intraday": 23370.1324,
+  "eq_delivery": 11359.25,
+  "realized_pnl": 7819.500000000001,
+  "unrealized_pnl": -33933.25,
   "fno_charges": 0,
   "brokerage": 0
  },
- "pnl_today": -26032.5,
+ "pnl_today": -26113.75,
  "positions": [
   {
    "symbol": "NIFTY",
@@ -32,8 +32,25 @@
    "buy_qty": 130,
    "sell_qty": 0,
    "name": "NIFTY 2026-12-08 25750 PE",
-   "ltp": 43.5,
-   "pnl": -20065.5
+   "ltp": null,
+   "pnl": null
+  },
+  {
+   "symbol": "NIFTY",
+   "segment": "DERIVATIVE",
+   "product": "MARGIN",
+   "security_id": "42796",
+   "kind": "CE",
+   "strike": 26350,
+   "expiry": "2026-12-08",
+   "qty": 65.0,
+   "avg": 2.8,
+   "realized": 0.0,
+   "buy_qty": 65,
+   "sell_qty": 0,
+   "name": "NIFTY 2026-12-08 26350 CE",
+   "ltp": null,
+   "pnl": null
   },
   {
    "symbol": "NIFTY",
@@ -43,14 +60,14 @@
    "kind": "CE",
    "strike": 25750,
    "expiry": "2026-12-08",
-   "qty": 130.0,
-   "avg": 112.35,
-   "realized": 0.0,
-   "buy_qty": 130,
-   "sell_qty": 0,
+   "qty": 0.0,
+   "avg": 172.5,
+   "realized": 7819.5,
+   "buy_qty": 65,
+   "sell_qty": 65,
    "name": "NIFTY 2026-12-08 25750 CE",
-   "ltp": 163.45,
-   "pnl": 6643.0
+   "ltp": null,
+   "pnl": null
   },
   {
    "symbol": "NIFTY",
@@ -66,8 +83,8 @@
    "buy_qty": 130,
    "sell_qty": 0,
    "name": "NIFTY 2026-12-08 25500 PE",
-   "ltp": 9.1,
-   "pnl": -12876.5
+   "ltp": null,
+   "pnl": null
   }
  ],
  "open": [
@@ -85,25 +102,25 @@
    "buy_qty": 130,
    "sell_qty": 0,
    "name": "NIFTY 2026-12-08 25750 PE",
-   "ltp": 43.5,
-   "pnl": -20065.5
+   "ltp": null,
+   "pnl": null
   },
   {
    "symbol": "NIFTY",
    "segment": "DERIVATIVE",
    "product": "MARGIN",
-   "security_id": "42752",
+   "security_id": "42796",
    "kind": "CE",
-   "strike": 25750,
+   "strike": 26350,
    "expiry": "2026-12-08",
-   "qty": 130.0,
-   "avg": 112.35,
+   "qty": 65.0,
+   "avg": 2.8,
    "realized": 0.0,
-   "buy_qty": 130,
+   "buy_qty": 65,
    "sell_qty": 0,
-   "name": "NIFTY 2026-12-08 25750 CE",
-   "ltp": 163.45,
-   "pnl": 6643.0
+   "name": "NIFTY 2026-12-08 26350 CE",
+   "ltp": null,
+   "pnl": null
   },
   {
    "symbol": "NIFTY",
@@ -119,11 +136,50 @@
    "buy_qty": 130,
    "sell_qty": 0,
    "name": "NIFTY 2026-12-08 25500 PE",
-   "ltp": 9.1,
-   "pnl": -12876.5
+   "ltp": null,
+   "pnl": null
   }
  ],
  "orders": [
+  {
+   "id": "DRV-122733860",
+   "time": "15:53:09",
+   "name": "NIFTY 8 DEC 26200 CE",
+   "side": "BUY",
+   "type": "LIMIT",
+   "qty": 65,
+   "filled": 0,
+   "price": "8.950000000000001",
+   "status": "O-PENDING",
+   "segment": "DERIVATIVE",
+   "security_id": "42785"
+  },
+  {
+   "id": "DRV-122733279",
+   "time": "15:43:41",
+   "name": "NIFTY 8 DEC 26350 CE",
+   "side": "BUY",
+   "type": "MARKET",
+   "qty": 65,
+   "filled": 65,
+   "price": "2.80",
+   "status": "SUCCESS",
+   "segment": "DERIVATIVE",
+   "security_id": "42796"
+  },
+  {
+   "id": "DRV-122730767",
+   "time": "15:37:20",
+   "name": "NIFTY 8 DEC 25750 CE",
+   "side": "SELL",
+   "type": "MARKET",
+   "qty": 130,
+   "filled": 130,
+   "price": "172.50",
+   "status": "SUCCESS",
+   "segment": "DERIVATIVE",
+   "security_id": "42752"
+  },
   {
    "id": "DRV-122544755",
    "time": "11:55:01",
@@ -166,5 +222,5 @@
  ],
  "positions_ok": true,
  "orders_ok": true,
- "token_status": "token generated at 09:56 from your authenticator secret"
+ "token_status": "token generated at 15:36 from your authenticator secret"
 }
