@@ -103,7 +103,7 @@ function hz() { return open_() && OC && OC.epm && OC.epm.moves && OC.epm.moves.t
 function callOf() { const M = S.macro || {}; return M.day === today() ? M.call : null; }
 
 /* ---------------- loaders ---------------- */
-async function imLoad() { const [b, rt] = await Promise.all([get('broker'), get('real_trades')]); if (b) S.im = b; if (rt) S.rt = rt; drawOv(); if (!$('t-audit').hidden) drawAudit2(); }
+async function imLoad() { const [b, rt, ex] = await Promise.all([get('broker'), get('real_trades'), get('exit_plan')]); if (b) S.im = b; if (rt) S.rt = rt; if (ex) S.ex = ex; drawOv(); if (!$('t-audit').hidden) drawAudit2(); }
 async function lcLoad2() { if ($('t-co').hidden && $('t-fno').hidden && $('t-over').hidden) return; const c = await get('candles'); if (c) S.lc = c; }
 async function ocLoad() { const c = await get('fno_chain'); if (c) { OC = c; } }
 setInterval(imLoad, 20000); imLoad(); setInterval(lcLoad2, 30000); setTimeout(lcLoad2, 1500);
@@ -134,15 +134,17 @@ function drawOv() {
   $('im-pos-note').textContent = B && B.ok ? `${pos.length} open · prices from Upstox` : 'shown once INDmoney is connected';
   $('im-pos').tBodies[0].replaceChildren(...(pos.length ? pos.map((p) => {
     const r = epmRow(p.strike), e = r && p.expiry === (OC && OC.expiry) ? ((r[String(p.kind || '').toLowerCase()] || {}).epm || {})[hz()] : null, long = p.qty > 0;
+    const xp = ((S.ex && S.ex.positions) || []).find((x) => x.expiry === p.expiry && +x.strike === +p.strike && x.kind === p.kind);
+    const tg = xp ? (xp.target ? fnum(xp.target, 2) : 'none') : e ? fnum(long ? e.target : e.stop, 2) + ' EPM' : '—', sp = xp ? fnum(xp.stop, 2) : e ? fnum(long ? e.stop : e.target, 2) + ' EPM' : '—';
     const tr = E('tr'); tr.append(E('td', '', p.name), E('td', 'r num', fnum(p.qty)), E('td', 'r num', fnum(p.avg, 2)), E('td', 'r num', p.ltp == null ? '—' : fnum(p.ltp, 2)),
-      E('td', 'r num ' + cl(p.pnl || 0), p.pnl == null ? '—' : sg(Math.round(p.pnl))), E('td', 'r num up', e ? fnum(long ? e.target : e.stop, 2) : '—'), E('td', 'r num down', e ? fnum(long ? e.stop : e.target, 2) : '—'));
+      E('td', 'r num ' + cl(p.pnl || 0), p.pnl == null ? '—' : sg(Math.round(p.pnl))), E('td', 'r num up', tg), E('td', 'r num down', sp));
     return tr;
   }) : [(() => { const r = E('tr'), c = E('td', 'empty', B && B.ok ? 'No open position in INDmoney' : 'Connect INDmoney to see your positions'); c.colSpan = 7; r.appendChild(c); return r; })()]));
   const od = (B && B.ok && B.orders) || [];
   $('im-ord-note').textContent = od.length ? `${od.length} today` : '—';
   $('im-ord').tBodies[0].replaceChildren(...(od.length ? od.slice(0, 20).map((o) => { const tr = E('tr'); tr.append(E('td', 'num', o.time || ''), E('td', '', o.name || ''), E('td', o.side === 'BUY' ? 'up' : 'down', o.side || ''), E('td', 'r num', fnum(o.qty)), E('td', 'r num', fnum(o.filled)), E('td', 'r num', o.price || '—'), E('td', '', o.status || '')); return tr; })
     : [(() => { const r = E('tr'), c = E('td', 'empty', 'No orders today'); c.colSpan = 7; r.appendChild(c); return r; })()]));
-  drawMoves();
+  drawMoves(); exDraw();
 }
 function lotsFor(cost) { const b = bp(); if (!b || !cost) return null; return Math.max(0, Math.min(2, Math.floor(0.9 * b / cost))); }
 function moveCard(verb, cls, ins, rows, why) {
@@ -543,6 +545,50 @@ function xpDraw() {
 setInterval(() => { if (!$('t-fno').hidden) xpDraw(); }, 10000);
 
 /* ---------------- Why NIFTY moves: the daily analyst (docs/data/why.json, docs/models/why_model.json) ---------------- */
+/* ---------------- Exit plan: the options you hold (backend/exit_plan.py, quant/run_exit_plan.py) ---------------- */
+let EXM = null, EXL = false;
+function exDraw() {
+  const box = $('ex-body'); if (!box) return;
+  if (!EXM && !EXL) { EXL = true; jfetch(RAWM + 'exit_model.json').then((m) => { if (m) { EXM = m; exDraw(); } }); }
+  const X = S.ex || {}, P = X.positions || [];
+  const rs = (x) => x == null ? '—' : '₹' + fnum(x, x < 100 ? 2 : 0), pc = (x) => x == null ? '—' : Math.round(x) + '%';
+  const dt = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' }) : '—';
+  $('ex-note').textContent = X.at ? `updated ${String(X.at).slice(11, 16)} IST · NIFTY ${fnum(X.spot, 0)} · alerts only, never an order` : 'shown once you hold a NIFTY option in INDmoney';
+  let h = '';
+  if (!P.length) h += '<div class="mut">No open NIFTY option in INDmoney right now. When you buy one, the desk sends its exit plan to your phone within a minute, then watches the stop and the time stop.</div>';
+  P.forEach((p) => {
+    const s = p.state || {}, o = p.odds || {}, ts = p.time_stop || {};
+    h += `<div class="ex-pos"><div class="ex-t"><b>${p.name}</b> <span class="mut">· ${fnum(p.qty)} qty · paid ${rs(p.avg)} · now ${rs(p.ltp)} · ${s.left} session${s.left === 1 ? '' : 's'} to expiry · ${Math.abs(s.otm)} pts ${s.itm ? 'in' : 'out of'} the money</span></div><div class="wy-k">` +
+      `<div class="kpi"><div class="l">Stop</div><div class="v down">${rs(p.stop)}</div><div class="s">${p.mode === 'expiry_day' ? '30%' : '40%'} below ${rs(p.ref)}, ${p.basis}</div></div>` +
+      `<div class="kpi"><div class="l">Target</div><div class="v ${p.target ? 'up' : 'mut'}">${p.target ? rs(p.target) : 'none'}</div><div class="s">${p.target ? '+30%, the expiry-day plan' : 'a fixed target sells the few big winners that pay for the losers'}</div></div>` +
+      `<div class="kpi"><div class="l">Time stop</div><div class="v">${dt(ts.date)} ${ts.at || ''}</div><div class="s">${ts.rule || ''}</div></div>` +
+      `<div class="kpi"><div class="l">Held to expiry</div><div class="v">${pc(o.expires_worthless_pct)}</div><div class="s">of ${fnum(o.n)} cases like this expired worthless; ${pc(o.settles_above_now_pct)} settled above ${rs(p.ltp)}</div></div></div>`;
+    if ((p.ladder || []).length) h += '<div class="tw"><table class="wyt"><thead><tr><th>Price</th><th class="r">From now</th><th class="r">Before expiry</th><th class="r">Before the stop</th></tr></thead><tbody>' +
+      p.ladder.map((x) => `<tr><td>${x.name === 'stop' ? '<span class="down">the stop</span>' : x.name} <b class="num">${rs(x.price)}</b></td><td class="r num ${x.pct >= 0 ? 'up' : 'down'}">${x.pct > 0 ? '+' : ''}${x.pct}%</td><td class="r num">${pc(x.touch)}</td><td class="r num">${x.name === 'stop' ? '' : pc(x.before_stop)}</td></tr>`).join('') + '</tbody></table></div>';
+    if (p.odds_note) h += `<div class="mut" style="font-size:11.5px;margin-top:4px">${p.odds_note}</div>`;
+    h += '</div>';
+  });
+  if (P.length) h += '<div class="mut" style="font-size:11.5px">Chances are how often options in the same state (sessions to expiry, time of day, distance from NIFTY) traded at each price, Oct 2024 – Dec 2026; a price and the stop in the same minute count as the stop. What you paid does not change what the option does next.</div>';
+  box.innerHTML = h;
+  const how = $('ex-how'); if (!how || !EXM) return;
+  const M = EXM, PL = (M.plans || {}).overall || {}, BS = (M.plans || {}).by_situation || [], best = Object.values(M.best || {}), held = best.filter((b) => b.held_up).length;
+  const half = (v) => v && v.trades ? `<td class="r num ${v.avg_return_pct >= 0 ? 'up' : 'down'}">${v.avg_return_pct > 0 ? '+' : ''}${v.avg_return_pct}%</td>` : '<td class="r">—</td>';
+  let g = `<div class="mut" style="font-size:12px;margin:6px 0">${fnum(M.entries)} option buys (${M.expiries} weekly expiries, ${M.period}): calls and puts from 200 points in the money to 400 out, bought at 09:30, 11:30 and 13:30 on each of the last five sessions, followed minute by minute on real Upstox prices with full charges. First half: up to ${M.split}; second half: after it.</div>` +
+    '<div class="tw"><table class="wyt"><thead><tr><th>Exit plan</th><th class="r">Avg, first half</th><th class="r">Avg, second half</th><th class="r">₹ a lot, 2nd half</th><th class="r">Win rate</th><th class="r">Profit factor</th></tr></thead><tbody>' +
+    Object.entries(PL).map(([k, v]) => `<tr${k === 'desk plan' ? ' style="font-weight:600"' : ''}><td>${k}</td>${half(v.first)}${half(v.second)}<td class="r num">${v.second ? sg(v.second.avg_rs) : '—'}</td><td class="r num">${v.second ? v.second.win_rate + '%' : '—'}</td><td class="r num">${v.second && v.second.profit_factor != null ? v.second.profit_factor : '—'}</td></tr>`).join('') + '</tbody></table></div>';
+  g += '<div class="wy-h">By situation: the desk plan against holding to expiry (first half / second half)</div><div class="tw"><table class="wyt"><thead><tr><th>Bought with</th><th>Strike</th><th class="r">Desk plan</th><th class="r">Hold to expiry</th></tr></thead><tbody>' +
+    BS.map((r) => { const d = r['desk plan'] || {}, x = r['hold to expiry'] || {}, f = (v) => v && v.trades ? (v.avg_return_pct > 0 ? '+' : '') + v.avg_return_pct + '%' : '—';
+      return `<tr><td>${r.sessions_left}</td><td>${r.strike}</td><td class="r num">${f(d.first)} / ${f(d.second)}</td><td class="r num">${f(x.first)} / ${f(x.second)}</td></tr>`; }).join('') + '</tbody></table></div>';
+  const dp = PL['desk plan'] || {}, ho = PL['hold to expiry'] || {}, tg = PL['desk plan + sell at +100%'] || {}, sgp = (x) => x == null ? '—' : (x > 0 ? '+' : '') + x + '%';
+  g += '<ul class="wy-l">' +
+    `<li><b>Holding to expiry was the worst choice in every situation, in both halves</b> (${sgp((ho.first || {}).avg_return_pct)} and ${sgp((ho.second || {}).avg_return_pct)} a trade). Worst of all: an out-of-the-money option carried into expiry day.</li>` +
+    `<li>A stop on the premium did most of the work. A fixed profit target made results worse (+100% target: ${sgp((tg.first || {}).avg_return_pct)} / ${sgp((tg.second || {}).avg_return_pct)}), because it sells the few big winners that pay for the many small losses. Moving the stop to cost after +50% did not help either.</li>` +
+    `<li><b>No exit plan turns a random option buy into a profit</b>: the desk plan averaged ${sgp((dp.first || {}).avg_return_pct)} and ${sgp((dp.second || {}).avg_return_pct)} a trade. The exit decides how much you lose when wrong; the edge has to come from the entry.</li>` +
+    `<li>Fine-tuning per situation did not survive: of ${best.length} situations, the best of 420 plans picked on the first half held up on the second half in only ${held}. So the desk uses one simple plan everywhere, and gives you the odds for your option's state instead.</li></ul>` +
+    '<div class="mut" style="font-size:11.5px">quant/run_exit_plan.py · docs/models/exit_model.json · Upstox expired option 1-minute candles. Past odds, not a forecast; not investment advice.</div>';
+  how.innerHTML = g;
+}
+
 let WY = null, WYM = null, WYt = 'today';
 async function wyLoad() { const d = await get('why'); if (d) WY = d; if (!WYM) WYM = await jfetch(RAWM + 'why_model.json'); wyDraw(); }
 function wyPct(r) { return r && r.right_pct != null ? `${r.right_pct}%` : '—'; }

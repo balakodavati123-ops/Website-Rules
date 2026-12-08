@@ -1,0 +1,133 @@
+{
+ "at": "2026-12-08T19:58:47+05:30",
+ "spot": 25935.3,
+ "rule": "Stop 40% below the plan price. No fixed target. At 15:15 on the session before expiry day, sell if the option is out of the money then; keep an in-the-money one with its stop. First seen on expiry day: stop 30% below, sell at +30%, out by 15:15.",
+ "positions": [
+  {
+   "key": "NIFTY|2026-12-15|25950|CE",
+   "name": "NIFTY 2026-12-15 25950 CE",
+   "security_id": "52816",
+   "kind": "CE",
+   "strike": 25950.0,
+   "expiry": "2026-12-15",
+   "qty": 65.0,
+   "avg": 339.0,
+   "ltp": 237.3,
+   "spot": 25935.3,
+   "ref": 237.3,
+   "basis": "the price when the desk first saw it",
+   "mode": "desk",
+   "made": "2026-12-08T19:58+05:30",
+   "stop": 142.38,
+   "target": null,
+   "time_stop": {
+    "date": "2026-12-14",
+    "at": "15:15",
+    "rule": "sell if still out of the money"
+   },
+   "state": {
+    "left": 6,
+    "time": "afternoon",
+    "otm": 15,
+    "money": "ATM",
+    "expiry_day": false,
+    "itm": false
+   },
+   "odds_note": "6 sessions left; the study covers the last 5, so these are the 5-session odds",
+   "ladder": [
+    {
+     "name": "stop",
+     "price": 142.38,
+     "pct": -40.0,
+     "touch": 81.9
+    },
+    {
+     "name": "your buy price",
+     "price": 339.0,
+     "pct": 42.9,
+     "touch": 59.3,
+     "before_stop": 45.4
+    },
+    {
+     "name": "+30% from now",
+     "price": 308.49,
+     "pct": 30.0,
+     "touch": 67.4,
+     "before_stop": 52.9
+    },
+    {
+     "name": "+50% from now",
+     "price": 355.95,
+     "pct": 50.0,
+     "touch": 54.8,
+     "before_stop": 41.2
+    },
+    {
+     "name": "+100% from now",
+     "price": 474.6,
+     "pct": 100.0,
+     "touch": 39.4,
+     "before_stop": 30.3
+    },
+    {
+     "name": "+200% from now",
+     "price": 711.9,
+     "pct": 200.0,
+     "touch": 22.6,
+     "before_stop": 15.8
+    }
+   ],
+   "odds": {
+    "n": 221,
+    "expires_worthless_pct": 52.0,
+    "settles_above_now_pct": 31.7,
+    "hold_avg_pct": -1.7,
+    "hold_median_pct": -100.0,
+    "median_best_pct": 58.6,
+    "halves_before_up50_pct": 56.1
+   }
+  }
+ ],
+ "sent": {
+  "NIFTY|2026-12-15|25950|CE": []
+ },
+ "tested": {
+  "desk plan": {
+   "first": {
+    "trades": 11081,
+    "avg_return_pct": 1.4,
+    "avg_rs": 113,
+    "win_rate": 22.4,
+    "profit_factor": 1.06,
+    "worst_rs": -20745
+   },
+   "second": {
+    "trades": 11896,
+    "avg_return_pct": -2.3,
+    "avg_rs": -468,
+    "win_rate": 22.6,
+    "profit_factor": 0.81,
+    "worst_rs": -26499
+   }
+  },
+  "hold to expiry": {
+   "first": {
+    "trades": 11081,
+    "avg_return_pct": -10.6,
+    "avg_rs": -342,
+    "win_rate": 24.6,
+    "profit_factor": 0.9,
+    "worst_rs": -26765
+   },
+   "second": {
+    "trades": 11896,
+    "avg_return_pct": -17.6,
+    "avg_rs": -963,
+    "win_rate": 25.2,
+    "profit_factor": 0.76,
+    "worst_rs": -36419
+   }
+  }
+ },
+ "status": "plan from VERIFIED_HISTORICAL option prices; positions from INDmoney; alerts only"
+}

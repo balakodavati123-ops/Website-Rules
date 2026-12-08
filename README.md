@@ -506,6 +506,50 @@ It also shows the agent's latest signal or skip reason.
 - **A faint hint:** the 1.272 extension and AB = CD came out about 5 points better on both sides. It is not enough to trade, but it is tracked as the data grows.
 - **Not resolved by the close:** about 30–40% of setups.
 
+### Exit plans for the options you hold, with the odds of each price (8 Dec 2026)
+
+**What you get.** For every NIFTY call or put you hold in INDmoney, the desk writes an exit plan within a minute and sends it to your phone:
+the stop, the time stop, and the chance the option trades at your buy price, +30%, +50%, +100% and +200% before expiry, and before the stop.
+It then sends one alert per event: stop traded, time stop (15:05 on the session before expiry, if still out of the money), expiry-day
+warning at 12:30 for an out-of-the-money option, and "back at your buy price". **Alerts only: nothing places, changes or cancels an order.**
+Dashboard: Overview → *Exit plan · the options you hold* (and the Target / Stop columns of your INDmoney positions).
+
+**The plan** (backend/exit_plan.py): stop 40% below the plan price; no fixed target; at 15:15 on the session before expiry day, sell if the
+option is out of the money then, keep an in-the-money one with its stop. An option first seen on expiry day: stop 30%, sell at +30%, out by 15:15.
+The plan price is your buy price while the option is within 15% of it; otherwise the price when the desk first saw it. What you paid does not
+change what the option does next, so the odds always start from the price now.
+
+**How it was chosen** (quant/run_exit_plan.py, docs/models/exit_model.json): 22,977 option buys on real Upstox 1-minute option prices,
+114 weekly expiries from Oct 2024 to Dec 2026: calls and puts from 200 points in the money to 400 out, bought at 09:30, 11:30 and 13:30 on
+each of the last five sessions, full charges and slippage. 420 combinations of target, stop, time stop and protection, plus the plan above
+tested whole, each on the first half (to 15 Oct 2025) and the second half separately.
+
+| Exit plan | Avg a trade, first half | Second half | ₹ a lot, second half | Profit factor |
+|---|---|---|---|---|
+| **Desk plan** (above) | **+1.4%** | **−2.3%** | −468 | 0.81 |
+| Desk plan with a 30% stop | −0.2% | −1.9% | −345 | 0.84 |
+| Desk plan + sell at +100% | −5.0% | −4.5% | −413 | 0.82 |
+| Desk plan + stop to cost after +50% | +0.4% | −3.6% | −376 | 0.81 |
+| Always out before expiry day | −4.7% | −2.3% | −313 | 0.86 |
+| Stop 40% only, no time stop | −0.2% | −3.9% | −507 | 0.80 |
+| Hold to expiry | −10.6% | −17.6% | −963 | 0.76 |
+
+What held in both halves:
+- **Holding to expiry was the worst choice in all 16 situations** (sessions left × strike). Worst: out-of-the-money options carried into
+  expiry day (bought 200+ points out on expiry day and held: −59% and −81%; with the plan: −14% and −16%, mostly charges on cheap premiums).
+- **A stop on the premium did most of the work.** A fixed profit target made results worse: it sells the few big winners that pay for many small losses.
+- **No exit plan turned random option buys into a profit.** The exit decides how much a wrong trade costs; the edge has to come from the entry.
+- **Fine-tuning per situation did not survive.** Of 16 situations, the best of 420 plans picked on the first half held up on the second half in
+  only 3. So the desk uses one plan everywhere and gives the odds for your option's exact state instead.
+- A 40% stop is wide for a reason, and it still trades often: an at-the-money weekly option five sessions out touched −40% at some point
+  in 82% of cases. The odds table shows this for every state, so you know what you are signing up for.
+
+The odds table: 70 states (sessions to expiry 1–5 × morning/afternoon × 7 distances from NIFTY), each from 62 to 452 cases, with the chance of
+touching each level up and down and of reaching a level before a stop. Cases in the same expiry week share price paths, so treat them
+as a few hundred loosely independent weeks, not thousands. Not conditioned on events (Fed, CPI, RBI) or India VIX: on a big-event week the
+real odds of a large move are higher than shown. Refresh by hand: `python quant/run_exit_plan.py` (needs the option-price cache).
+Your plan and alert state are written to docs/data/exit_plan.json, next to broker.json, which already shows your positions publicly.
+
 ### Why NIFTY moves, and what can be known before it moves (8 Dec 2026)
 
 Your question after the 8 Dec expiry: can the desk see a move coming, explain every move, and tell you in time? The desk now has a **daily analyst** (`backend/market_why.py`). It is built on a study of every session since 2022 (`quant/run_why.py` → `quant/results/why_moves.json` and `docs/models/why_model.json`; NIFTY Today tab → *Why NIFTY moves*).

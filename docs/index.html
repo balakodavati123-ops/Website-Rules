@@ -188,6 +188,7 @@ td.c.g{background:#0c2a24;color:var(--green)}td.c.a{background:#2a200c;color:var
 .wy-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}.wy-k .kpi .v{font-size:17px}
 .wy-l{margin:4px 0 8px 18px;padding:0;line-height:1.55}.wy-l li{margin:3px 0}.wy-h{margin:12px 0 6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--cyan)}
 table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(--green)}table.wyt .c{color:var(--mut)}table.wyt .x{color:var(--amber)}
+.ex-pos{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}.ex-t{margin:0 0 8px;line-height:1.5}.ex-how{margin-top:8px}.ex-how summary{cursor:pointer;color:var(--cyan);font-size:12.5px}#ex-card table.wyt td:first-child{white-space:nowrap}
 .wy-j{border-left:3px solid var(--amber);background:var(--panel2);border-radius:6px;padding:7px 10px;margin:6px 0;font-size:12.5px;line-height:1.5}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></head><body><div class="wrap">
 <header><div class="logo"></div><div><h1>Balaji's Trading Desk</h1><small>Algorithmic desk · Equity &amp; F&amp;O · NSE</small></div>
@@ -199,7 +200,8 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
  <div class="card im" id="im-card"><h2>INDmoney · your account <em id="im-note">—</em></h2><div class="kpis" id="im-k"></div><div class="im-msg" id="im-msg"></div></div>
  <div class="card brain" id="ai-card"><h2>Your next move <em id="ai-note">AI is the brain · you are the hands</em></h2><div id="ai-moves"></div><div class="al-row" id="al-row"></div></div>
 </div>
-<div class="card" id="im-pos-card"><h2>Open positions · INDmoney <em id="im-pos-note">—</em></h2><div class="tw"><table id="im-pos"><thead><tr><th>Position</th><th class="r">Qty</th><th class="r">Avg</th><th class="r">Now</th><th class="r">P/L</th><th class="r">EPM target</th><th class="r">EPM stop</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card" id="im-pos-card"><h2>Open positions · INDmoney <em id="im-pos-note">—</em></h2><div class="tw"><table id="im-pos"><thead><tr><th>Position</th><th class="r">Qty</th><th class="r">Avg</th><th class="r">Now</th><th class="r">P/L</th><th class="r" title="Exit plan for options you hold; EPM for anything else">Target</th><th class="r" title="Exit plan for options you hold; EPM for anything else">Stop</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card wy" id="ex-card"><h2>Exit plan · the options you hold <em id="ex-note">—</em></h2><div id="ex-body"></div><details class="ex-how"><summary>How this plan was chosen: 22,977 option buys on real prices</summary><div id="ex-how"></div></details></div>
 <div class="card mx" id="mx-over"><h2>NIFTY right now · all factors <em id="mxo-note">—</em></h2><div class="kpis fv-k" id="mxo-k"></div><ul class="fv-why" id="mxo-why"></ul></div>
 <div class="card" id="im-ord-card"><h2>Orders today · INDmoney <em id="im-ord-note">—</em></h2><div class="tw"><table id="im-ord"><thead><tr><th>Time</th><th>Order</th><th>Side</th><th class="r">Qty</th><th class="r">Filled</th><th class="r">Price</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
 <div hidden id="ov-legacy"><div class="hero3">
@@ -1251,7 +1253,7 @@ function drawMV(){const M=MACRO;if(!M)return;const note=(M.day!==today()?`from $
  $('mx-a').replaceChildren(...((M.alerts||[]).length?M.alerts.slice(0,10).map((a)=>{const d=E('div','mx-th');d.append(E('b','',a.at+' · '+a.title),E('div','q',a.body));return d}):[E('div','empty','No big moves today.')]))}
 /* broker account: the real one when connected, the paper one otherwise */
 async function brLoad(){const [b,a]=await Promise.all([get('broker'),get('account')]);if(b)S.broker=b;if(a)S.account=a;drawBroker()}
-function drawBroker(){const k=$('brk-k');if(!k||$('t-over').hidden)return;const B=S.broker,A=S.account||{},rows=(id,R)=>$(id).tBodies[0].replaceChildren(...(R.length?R:[(()=>{const r=E('tr'),c=E('td','empty','—');c.colSpan=6;r.appendChild(c);return r})()]));
+function drawBroker(){const k=$('brk-k');if(!k||$('t-over').hidden)return;const B=S.broker,A=S.account||{};{const c=k.closest('.card');if(c)c.hidden=!!(B&&B.broker==='INDmoney');if(B&&B.broker==='INDmoney')return}const rows=(id,R)=>$(id).tBodies[0].replaceChildren(...(R.length?R:[(()=>{const r=E('tr'),c=E('td','empty','—');c.colSpan=6;r.appendChild(c);return r})()]));
  if(B&&B.ok){$('brk-note').textContent=`${B.broker} · live · ${String(B.at).slice(11,16)}`;const W=B.wallet||{};
   k.replaceChildren(kv2('Wallet available',inr(W.available),`in use ${inr(W.used)}`),kv2('Holdings value',inr(B.holdings_value),`${B.holdings.length} stocks`),kv2('Holdings P/L',sg(Math.round(B.holdings_pnl)),'',cl(B.holdings_pnl)),kv2('Positions P/L today',sg(Math.round(B.positions_pnl)),`${B.positions.length} positions`,cl(B.positions_pnl)));
   rows('brk-h',B.holdings.map((x)=>{const r=E('tr');r.append(E('td','',x.symbol),E('td','r num',fnum(x.qty)),E('td','r num',fnum(x.avg,2)),E('td','r num',fnum(x.ltp,2)),E('td','r num',inr(x.value)),E('td','r num '+cl(x.pnl||0),sg(Math.round(x.pnl||0))));return r}));

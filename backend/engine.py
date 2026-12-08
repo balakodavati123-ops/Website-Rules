@@ -56,6 +56,7 @@ import indmoney as IM       # noqa: E402
 import macro as MAC         # noqa: E402
 import events as EVT        # noqa: E402
 import market_why as MW      # noqa: E402
+import exit_plan as EXT      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -1032,6 +1033,31 @@ def run() -> None:
                                     "reference": via_ref["rows"], "ref_day": via_ref["day"],
                                     "limits": {k: v["budget"] for k, v in summ["buckets"].items()}})
 
+    XH: dict = {}                                                       # date -> NSE F&O closed that day (Upstox holiday calendar)
+
+    def exit_desk(now, bs_: dict) -> None:
+        """Exit plans and alerts for the NIFTY options you hold in INDmoney (backend/exit_plan.py). Alerts only; never an order."""
+        if "exit_model" not in mac:
+            mac["exit_model"] = EXT.load_model(ROOT / "docs/models/exit_model.json")
+        rows_, book_ = EXT.long_options(bs_), load("exit_plan.json", {})
+        if not rows_ and not book_.get("positions"):
+            return
+        d_, last_ = now.date(), max([r_["expiry"] for r_ in rows_], default=now.strftime("%Y-%m-%d"))
+        while token and d_.isoformat() <= last_:                       # sessions to expiry need the holidays in between
+            if d_.weekday() < 5 and d_.isoformat() not in XH:
+                try:
+                    h_ = U.holiday(token, d_.isoformat())
+                    XH[d_.isoformat()] = bool({"NFO", "NSE"} & set(h_.get("closed") or []))
+                except Exception:
+                    break                                               # unknown: counted as a trading day, asked again next minute
+            d_ += timedelta(days=1)
+        spot_ = ((mac.get("india") or {}).get("nifty") or {}).get("last")
+        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_})
+        save("exit_plan.json", book_)
+        for ti_, bo_, pr_, tg_ in pushes_:
+            N.push(ti_, bo_, pr_, tg_)
+        status["desks"]["exit"] = f"{len(book_.get('positions') or [])} exit plans, {len(pushes_)} alerts at {now.strftime('%H:%M')}"
+
     nonlocal_state: dict = {}
     last_pub = 0.0
     while True:
@@ -1066,6 +1092,11 @@ def run() -> None:
                     bs_ = {"ok": False, "broker": "INDmoney", "at": now.isoformat(timespec="seconds"), "reason": ind_auth.status}
                 save("broker.json", bs_)
                 status["desks"]["broker"] = ("INDmoney connected, F&O buying power " + str(bs_.get("buying_power"))) if bs_.get("ok") else f"INDmoney not connected: {bs_.get('reason')}"
+                if bs_.get("ok"):
+                    try:                                                # exit plans for the options you hold: alerts only
+                        exit_desk(now, bs_)
+                    except Exception as e:
+                        status["desks"]["exit"] = f"error: {str(e)[:100]}"
             except Exception as e:
                 status["desks"]["broker"] = f"error: {str(e)[:80]}"
         elif time.time() - nonlocal_state.get("broker_at", 0) >= 60:          # no INDmoney: the Upstox account, read-only
