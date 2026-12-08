@@ -10,112 +10,16 @@
   "wins": 0,
   "streak": 0
  },
- "day": "2026-12-08",
- "payloads": [
-  {
-   "id": "2026-12-08-premarket",
-   "type": "premarket",
-   "agent": "pre-market",
-   "time": "09:00",
-   "directional_bias": "NEUTRAL",
-   "expected_gap_pts": -17,
-   "expected_gap_pct": -0.06,
-   "first_10min_range": [
-    25876,
-    26172
-   ],
-   "extreme_gap": false,
-   "entry_window": "No early entry: wait for 09:45 and the live call",
-   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
-   "paper_only": true
-  }
- ],
+ "day": "2026-12-09",
+ "payloads": [],
  "positions": [],
- "mc": {
-  "paths": 1000,
-  "p5": 25898.5,
-  "p10": 25907.4,
-  "p25": 25918.3,
-  "p50": 25930.7,
-  "p75": 25942.7,
-  "p90": 25954.6,
-  "p95": 25960.3,
-  "p_break_up": 0.0,
-  "p_break_down": 0.006,
-  "p_inside": 0.994,
-  "exp_range": 12.3,
-  "hist": {
-   "from": 25887.1,
-   "step": 3.63,
-   "counts": [
-    8,
-    9,
-    23,
-    11,
-    25,
-    35,
-    42,
-    58,
-    70,
-    56,
-    69,
-    84,
-    85,
-    76,
-    71,
-    63,
-    47,
-    42,
-    33,
-    29,
-    16,
-    12,
-    8,
-    8
-   ]
-  },
-  "at": "15:30",
-  "spot": 25931.2,
-  "day_high": 26142.0,
-  "day_low": 25874.0,
-  "drift_pts": -1.2,
-  "drift_parts": {
-   "flow": -0.2,
-   "news": -0.9
-  },
-  "minutes_left": 5,
-  "iv": 14.0,
-  "flow": -0.046,
-  "atr15": 47.4
- },
- "mc10": {
-  "p10": 25858.1,
-  "p50": 25981.3,
-  "p90": 26107.2,
-  "p_break_up": 0.46,
-  "p_break_down": 0.129,
-  "p_inside": 0.411,
-  "day_high": 25989.5,
-  "day_low": 25874.0
- },
- "pm": {
-  "directional_bias": "NEUTRAL",
-  "expected_gap_pts": -17,
-  "expected_gap_pct": -0.06,
-  "first_10min_range": [
-   25876,
-   26172
-  ],
-  "extreme_gap": false,
-  "entry_window": "No early entry: wait for 09:45 and the live call",
-  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
-  "made_at": "09:00",
-  "prev_close": 26040.3
- },
+ "mc": null,
+ "mc10": null,
+ "pm": null,
  "expiry": {
-  "expiry_today": true,
+  "expiry_today": false,
   "monthly": false,
-  "next_expiry": "2026-12-08",
+  "next_expiry": "2026-12-15",
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
@@ -123,90 +27,5 @@
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
- },
- "zones": {
-  "prev_close": 25921.2,
-  "day_sigma": 228.6,
-  "resistance": [
-   26104.1,
-   26195.5
-  ],
-  "support": [
-   25646.9,
-   25738.3
-  ],
-  "session_sigma": 26.4,
-  "call_wall": 25950.0,
-  "put_wall": 25900.0
- },
- "streak_mc": {
-  "p_win": 0.35,
-  "streak_p50": 8,
-  "streak_p95": 14,
-  "risk_per_trade_pct": 0.71
- },
- "risk": {
-  "p_win": 0.35,
-  "streak_p50": 8,
-  "streak_p95": 14,
-  "risk_per_trade_pct": 0.71,
-  "current_losing_streak": 0,
-  "streak_loss_rs": 0,
-  "streak_used_pct": 0.0,
-  "halted": false,
-  "equity_rs": 1284,
-  "capital_source": "INDmoney buying power",
-  "streak_risk_remaining_rs": 128
- },
- "pm_scored": {
-  "actual_pts": -102,
-  "in_range": true
- },
- "last_skip": {
-  "time": "11:47",
-  "agent": "breakout",
-  "why": "no hedged structure had positive expectancy with reward at least equal to risk",
-  "rejected": [
-   {
-    "structure": "single-leg naked buy",
-    "reason": "rejected: one bought leg without a protective opposite leg"
-   },
-   {
-    "structure": "unhedged directional spread",
-    "reason": "rejected: bought legs on one side only"
-   },
-   {
-    "structure": "net credit structures",
-    "reason": "rejected: live allows net-debit structures only"
-   },
-   {
-    "structure": "hedged_call",
-    "reason": "negative expectancy over the 1,000 paths (Rs -10,652 a lot)"
-   },
-   {
-    "structure": "straddle",
-    "reason": "negative expectancy over the 1,000 paths (Rs -11,257 a lot)"
-   },
-   {
-    "structure": "strangle_100",
-    "reason": "negative expectancy over the 1,000 paths (Rs -9,907 a lot)"
-   },
-   {
-    "structure": "strangle_200",
-    "reason": "negative expectancy over the 1,000 paths (Rs -7,999 a lot)"
-   },
-   {
-    "structure": "rev_iron_fly",
-    "reason": "negative expectancy over the 1,000 paths (Rs -3,458 a lot)"
-   },
-   {
-    "structure": "rev_iron_condor",
-    "reason": "negative expectancy over the 1,000 paths (Rs -3,083 a lot)"
-   }
-  ]
- },
- "mc_scored": {
-  "close": 25916.8,
-  "inside_10_90": true
  }
 }
