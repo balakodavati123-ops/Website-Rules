@@ -1,4 +1,39 @@
 {
+ "F261208-159": {
+  "horizon": "intraday",
+  "headline": "NIFTY 25,950 CE: EMA9 crossed above VWAP at 09:39",
+  "news": [],
+  "data": [
+   "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 09:36-09:39: close 26,073.7, EMA9 26,051.3, session VWAP 26,051.3.",
+   "VWAP moved +10.1 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+   "Bought the at-the-money call (2026-12-15 expiry) at the ask 233.20; bid 232.60. NIFTY 25,957.6, India VIX 14.37.",
+   "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+  ],
+  "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+  "why": [
+   "A call gains if NIFTY keeps moving up after the crossover; the exits cut it the moment the 3-minute trend breaks."
+  ],
+  "numbers": [
+   [
+    "Premium",
+    "Rs 15,158"
+   ],
+   [
+    "Stop",
+    "-25% (Rs 3,790)"
+   ],
+   [
+    "Target",
+    "none: held while candles close on the right side of EMA9"
+   ],
+   [
+    "Exit",
+    "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+   ]
+  ],
+  "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+  "viability": "Paper only, run beside the straddle for comparison."
+ },
  "K261207-158": {
   "horizon": "scalp",
   "headline": "RBLBANK short",
@@ -7303,13 +7338,13 @@
   "horizon": "swing",
   "headline": "HAL long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 4,843.00, stop 4,600.85; 1 shares worth \u20b94,843.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7319,7 +7354,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9242",
-    "0.22% of the account"
+    "0.21% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7329,13 +7364,13 @@
   "horizon": "swing",
   "headline": "HCLTECH long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 1,380.70, stop 1,311.66; 2 shares worth \u20b92,761.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7345,7 +7380,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9138",
-    "0.13% of the account"
+    "0.12% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7355,13 +7390,13 @@
   "horizon": "swing",
   "headline": "KALYANKJIL long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 718.00, stop 689.28, target 861.60; 11 shares worth \u20b97,898.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7371,7 +7406,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9316",
-    "0.29% of the account"
+    "0.27% of the account"
    ],
    [
     "Reward at the target",
@@ -7386,13 +7421,13 @@
   "horizon": "swing",
   "headline": "PAYTM long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 1,920.00, stop 1,843.20, target 2,304.00; 2 shares worth \u20b93,840.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7402,7 +7437,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9154",
-    "0.14% of the account"
+    "0.13% of the account"
    ],
    [
     "Reward at the target",
@@ -7417,13 +7452,13 @@
   "horizon": "swing",
   "headline": "LAURUSLABS long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 2,400.00, stop 2,304.00, target 2,880.00; 1 shares worth \u20b92,400.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7433,7 +7468,7 @@
    [
     "Risk if the stop is hit",
     "\u20b996",
-    "0.09% of the account"
+    "0.08% of the account"
    ],
    [
     "Reward at the target",
@@ -7448,13 +7483,13 @@
   "horizon": "swing",
   "headline": "SONACOMS long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 925.00, stop 888.00, target 1,110.00; 4 shares worth \u20b93,700.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7479,13 +7514,13 @@
   "horizon": "swing",
   "headline": "PETRONET long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 332.00, stop 315.40, target 398.40; 11 shares worth \u20b93,652.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7495,7 +7530,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9183",
-    "0.17% of the account"
+    "0.16% of the account"
    ],
    [
     "Reward at the target",
@@ -7510,13 +7545,13 @@
   "horizon": "swing",
   "headline": "PNB long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 141.70, stop 134.62; 26 shares worth \u20b93,684.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7526,7 +7561,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9184",
-    "0.17% of the account"
+    "0.16% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7536,13 +7571,13 @@
   "horizon": "swing",
   "headline": "PETRONET long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 332.00, stop 315.40; 11 shares worth \u20b93,652.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7552,7 +7587,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9183",
-    "0.17% of the account"
+    "0.16% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7562,13 +7597,13 @@
   "horizon": "swing",
   "headline": "SONACOMS long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 925.00, stop 878.75; 3 shares worth \u20b92,775.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7578,7 +7613,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9139",
-    "0.13% of the account"
+    "0.12% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7588,13 +7623,13 @@
   "horizon": "swing",
   "headline": "MAHABANK long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 91.30, stop 86.73; 41 shares worth \u20b93,743.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7604,7 +7639,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9187",
-    "0.17% of the account"
+    "0.16% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7614,13 +7649,13 @@
   "horizon": "signal",
   "headline": "PNB long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 141.70, stop 136.08; 56 shares worth \u20b97,935.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7630,7 +7665,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9315",
-    "0.29% of the account"
+    "0.27% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -7640,13 +7675,13 @@
   "horizon": "swing",
   "headline": "PNB long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 138.70, stop 131.76, target 166.44; 13 shares worth \u20b91,803.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7671,13 +7706,13 @@
   "horizon": "swing",
   "headline": "GAIL long",
   "news": [
-   "US markets averaged -1.54% at the 04/12 close.",
-   "Asia averaged -1.94%.",
-   "Brent crude 91.63 (-1.41%)."
+   "US markets averaged -1.06% at the 07/12 close.",
+   "Asia averaged +0.12%.",
+   "Brent crude 89.62 (-2.19%)."
   ],
   "data": [
    "Entry 188.99, stop 179.54, target 226.79; 9 shares worth \u20b91,701.",
-   "Market tone this morning: Weak. US markets averaged -1.54% at the 04/12 close. Asia averaged -1.94%."
+   "Market tone this morning: Weak. US markets averaged -1.06% at the 07/12 close. Asia averaged +0.12%."
   ],
   "strategy": "",
   "why": [
@@ -7687,7 +7722,7 @@
    [
     "Risk if the stop is hit",
     "\u20b985",
-    "0.08% of the account"
+    "0.07% of the account"
    ],
    [
     "Reward at the target",

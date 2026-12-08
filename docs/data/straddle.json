@@ -1,6 +1,316 @@
 {
- "updated_at": "2026-12-08T02:57:54+05:30",
- "today": {},
+ "updated_at": "2026-12-08T14:18:21+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,374",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1373.5,
+   "win_rate": 12.5,
+   "dates": [
+    "2024-10-11",
+    "2025-06-20",
+    "2026-06-24",
+    "2026-05-27",
+    "2025-05-30"
+   ]
+  },
+  "features": {
+   "vix": 14.96,
+   "vix_pct": 59.5,
+   "rv_iv": 0.73,
+   "gap": -0.14,
+   "vix_chg": -3.61,
+   "dte": 7,
+   "prev_close": 25921.2
+  },
+  "strike": 26000,
+  "expiry": "2026-12-15",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 476,
+   "avg_rs": -1662.9,
+   "win_rate": 15.8,
+   "pf": 0.22
+  },
+  "at": "14:18",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.35%)",
+  "confidence": "High",
+  "news_support": 0,
+  "news_against": 0,
+  "reasons": [
+   "the first 45 minutes covered 1.03% (high to low): the market is moving",
+   "market-wide news today: RBI\u2019s 50-bps rate hike signals decisive fight against inflation; terminal rate may reach 6; RBI Rate Hike: Should You Renew Your FD? - Rediff.com"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 1.03% (high to low): the market is moving",
+   "market-wide news today: RBI\u2019s 50-bps rate hike signals decisive fight against inflation; terminal rate may reach 6; RBI Rate Hike: Should You Renew Your FD? - Rediff.com"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 2,
+   "net": 0,
+   "macro": [
+    "RBI\u2019s 50-bps rate hike signals decisive fight against inflation; terminal rate may reach 6",
+    "RBI Rate Hike: Should You Renew Your FD? - Rediff.com",
+    "Praj Industries\u2019 biofuel DMCO powers US Navy drone in global first"
+   ],
+   "mood": "mixed",
+   "fc": -0.12
+  }
+ },
+ "sheet": {
+  "day": "2026-12-08",
+  "at": "11:00",
+  "expiry": "2026-12-15",
+  "spot": 26098.25,
+  "sheet": [
+   {
+    "strike": 26000.0,
+    "cost": 433.85,
+    "call": 307.0,
+    "put": 126.85,
+    "be_up": 26434,
+    "be_dn": 25566,
+    "need_up_pct": 1.29,
+    "need_dn_pct": 2.04,
+    "net_delta": 0.23,
+    "spread_pct": 0.2,
+    "oi": 3962725,
+    "pop_expiry": 40.4,
+    "cost_vs_move": 0.85,
+    "score": 0.925,
+    "chosen": true
+   },
+   {
+    "strike": 26050.0,
+    "cost": 419.55,
+    "call": 274.9,
+    "put": 144.65,
+    "be_up": 26470,
+    "be_dn": 25630,
+    "need_up_pct": 1.42,
+    "need_dn_pct": 1.79,
+    "net_delta": 0.16,
+    "spread_pct": 0.3,
+    "oi": 370890,
+    "pop_expiry": 41.3,
+    "cost_vs_move": 0.82,
+    "score": 0.864,
+    "chosen": false
+   },
+   {
+    "strike": 26100.0,
+    "cost": 409.75,
+    "call": 247.2,
+    "put": 162.55,
+    "be_up": 26510,
+    "be_dn": 25690,
+    "need_up_pct": 1.58,
+    "need_dn_pct": 1.56,
+    "net_delta": 0.08,
+    "spread_pct": 0.2,
+    "oi": 2057900,
+    "pop_expiry": 42.2,
+    "cost_vs_move": 0.8,
+    "score": 0.81,
+    "chosen": false
+   },
+   {
+    "strike": 26150.0,
+    "cost": 401.15,
+    "call": 217.1,
+    "put": 184.05,
+    "be_up": 26551,
+    "be_dn": 25749,
+    "need_up_pct": 1.74,
+    "need_dn_pct": 1.34,
+    "net_delta": 0.0,
+    "spread_pct": 0.3,
+    "oi": 290420,
+    "pop_expiry": 43.4,
+    "cost_vs_move": 0.79,
+    "score": 1.833,
+    "chosen": false
+   },
+   {
+    "strike": 26200.0,
+    "cost": 396.9,
+    "call": 190.1,
+    "put": 206.8,
+    "be_up": 26597,
+    "be_dn": 25803,
+    "need_up_pct": 1.91,
+    "need_dn_pct": 1.13,
+    "net_delta": -0.08,
+    "spread_pct": 0.3,
+    "oi": 928590,
+    "pop_expiry": 44.6,
+    "cost_vs_move": 0.78,
+    "score": 1.862,
+    "chosen": false
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": 1,
+   "steps": 2,
+   "basis": "the morning's move from the open (+0.82%)",
+   "confidence": "High",
+   "news_support": 0,
+   "news_against": 0,
+   "reasons": [
+    "the first 45 minutes covered 0.99% (high to low): the market is moving",
+    "NIFTY is +0.82% from its open by 10:00",
+    "market-wide news today: RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate H; RBI repo rate hike: Which banks are offering the highest FD rates now - CNBC TV18 - Linked"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.99% (high to low): the market is moving",
+    "NIFTY is +0.82% from its open by 10:00",
+    "market-wide news today: RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate H; RBI repo rate hike: Which banks are offering the highest FD rates now - CNBC TV18 - Linked"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 0,
+    "net": 0,
+    "macro": [
+     "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate H",
+     "RBI repo rate hike: Which banks are offering the highest FD rates now - CNBC TV18 - Linked",
+     "HDFC Bank, Bank of Maharashtra & CSB Bank revise FD rates; check latest returns after RBI "
+    ],
+    "mood": "mixed",
+    "fc": -0.12
+   }
+  }
+ },
+ "live": {
+  "n": 12,
+  "wins": 5,
+  "total_rs": 6590,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-05 19:13",
   "data": {

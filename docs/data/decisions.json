@@ -2,20 +2,116 @@
  "calib": {
   "mc_days": 1,
   "mc_inside_10_90": 1,
-  "pm_days": 1,
-  "pm_dir_right": 0,
-  "pm_in_range": 1,
+  "pm_days": 2,
+  "pm_dir_right": 1,
+  "pm_in_range": 2,
   "setups": 0,
   "r_total": 0.0,
   "wins": 0,
   "streak": 0
  },
  "day": "2026-12-08",
- "payloads": [],
+ "payloads": [
+  {
+   "id": "2026-12-08-premarket",
+   "type": "premarket",
+   "agent": "pre-market",
+   "time": "09:00",
+   "directional_bias": "NEUTRAL",
+   "expected_gap_pts": -17,
+   "expected_gap_pct": -0.06,
+   "first_10min_range": [
+    25876,
+    26172
+   ],
+   "extreme_gap": false,
+   "entry_window": "No early entry: wait for 09:45 and the live call",
+   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+   "paper_only": true
+  }
+ ],
  "positions": [],
- "mc": null,
- "mc10": null,
- "pm": null,
+ "mc": {
+  "paths": 1000,
+  "p5": 25900.0,
+  "p10": 25917.4,
+  "p25": 25944.2,
+  "p50": 25976.9,
+  "p75": 26006.3,
+  "p90": 26034.4,
+  "p95": 26056.8,
+  "p_break_up": 0.002,
+  "p_break_down": 0.015,
+  "p_inside": 0.983,
+  "exp_range": 55.9,
+  "hist": {
+   "from": 25859.4,
+   "step": 10.0,
+   "counts": [
+    3,
+    5,
+    8,
+    23,
+    29,
+    30,
+    40,
+    68,
+    70,
+    72,
+    79,
+    85,
+    91,
+    85,
+    71,
+    60,
+    53,
+    32,
+    20,
+    20,
+    12,
+    15,
+    4,
+    5
+   ]
+  },
+  "at": "14:18",
+  "spot": 25977.0,
+  "day_high": 26142.0,
+  "day_low": 25874.0,
+  "drift_pts": -0.2,
+  "drift_parts": {
+   "flow": 2.7,
+   "news": -2.9
+  },
+  "minutes_left": 72,
+  "iv": 9.2,
+  "flow": 0.202,
+  "atr15": 46.9
+ },
+ "mc10": {
+  "p10": 25858.1,
+  "p50": 25981.3,
+  "p90": 26107.2,
+  "p_break_up": 0.46,
+  "p_break_down": 0.129,
+  "p_inside": 0.411,
+  "day_high": 25989.5,
+  "day_low": 25874.0
+ },
+ "pm": {
+  "directional_bias": "NEUTRAL",
+  "expected_gap_pts": -17,
+  "expected_gap_pct": -0.06,
+  "first_10min_range": [
+   25876,
+   26172
+  ],
+  "extreme_gap": false,
+  "entry_window": "No early entry: wait for 09:45 and the live call",
+  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+  "made_at": "09:00",
+  "prev_close": 26040.3
+ },
  "expiry": {
   "expiry_today": true,
   "monthly": false,
@@ -23,9 +119,90 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin; calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,770 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
+  ]
+ },
+ "zones": {
+  "prev_close": 25921.2,
+  "day_sigma": 150.2,
+  "resistance": [
+   26041.4,
+   26101.5
+  ],
+  "support": [
+   25740.9,
+   25801.0
+  ],
+  "session_sigma": 66.0,
+  "call_wall": 26100.0,
+  "put_wall": 25900.0
+ },
+ "streak_mc": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71
+ },
+ "risk": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71,
+  "current_losing_streak": 0,
+  "streak_loss_rs": 0,
+  "streak_used_pct": 0.0,
+  "halted": false,
+  "equity_rs": 1347,
+  "capital_source": "INDmoney buying power",
+  "streak_risk_remaining_rs": 135
+ },
+ "pm_scored": {
+  "actual_pts": -102,
+  "in_range": true
+ },
+ "last_skip": {
+  "time": "11:47",
+  "agent": "breakout",
+  "why": "no hedged structure had positive expectancy with reward at least equal to risk",
+  "rejected": [
+   {
+    "structure": "single-leg naked buy",
+    "reason": "rejected: one bought leg without a protective opposite leg"
+   },
+   {
+    "structure": "unhedged directional spread",
+    "reason": "rejected: bought legs on one side only"
+   },
+   {
+    "structure": "net credit structures",
+    "reason": "rejected: live allows net-debit structures only"
+   },
+   {
+    "structure": "hedged_call",
+    "reason": "negative expectancy over the 1,000 paths (Rs -10,652 a lot)"
+   },
+   {
+    "structure": "straddle",
+    "reason": "negative expectancy over the 1,000 paths (Rs -11,257 a lot)"
+   },
+   {
+    "structure": "strangle_100",
+    "reason": "negative expectancy over the 1,000 paths (Rs -9,907 a lot)"
+   },
+   {
+    "structure": "strangle_200",
+    "reason": "negative expectancy over the 1,000 paths (Rs -7,999 a lot)"
+   },
+   {
+    "structure": "rev_iron_fly",
+    "reason": "negative expectancy over the 1,000 paths (Rs -3,458 a lot)"
+   },
+   {
+    "structure": "rev_iron_condor",
+    "reason": "negative expectancy over the 1,000 paths (Rs -3,083 a lot)"
+   }
   ]
  }
 }

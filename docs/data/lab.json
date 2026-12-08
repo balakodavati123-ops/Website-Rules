@@ -1425,35 +1425,35 @@
    "team": "intraday",
    "desk": "FNO",
    "stage": "TESTED",
-   "closed": 15,
+   "closed": 16,
    "open": 0,
-   "net_rs": -6504.93,
-   "win_rate": 33.3,
+   "net_rs": -1050.14,
+   "win_rate": 37.5,
    "since": "2026-11-25",
-   "passed": 1,
+   "passed": 2,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "15 closed",
+     "value": "16 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-6,505",
+     "value": "\u20b9-1,050",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-7,705",
+     "value": "\u20b9-2,330",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
-     "ok": false,
-     "value": "\u20b9-1,837 on the latest 5",
+     "ok": true,
+     "value": "\u20b92,780 on the latest 5",
      "need": "the most recent 30% of trades still profitable"
     },
     {
@@ -1465,7 +1465,7 @@
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "2 of 8 days",
+     "value": "3 of 9 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1476,8 +1476,8 @@
     }
    ],
    "lessons": [
-    "13 of 15 trades ended at the EMA9 breach.",
-    "Average win \u20b9824 against average loss \u20b91,062."
+    "14 of 16 trades ended at the EMA9 breach.",
+    "Average win \u20b91,596 against average loss \u20b91,062."
    ]
   },
   {
@@ -1745,7 +1745,7 @@
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "07 Dec 16:21",
+  "last": "08 Dec 13:20",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
