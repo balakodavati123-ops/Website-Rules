@@ -134,7 +134,7 @@ def fetch_world(get=_http) -> dict:
 
 def fetch_daily(get=_http) -> dict:
     """Daily closes for the pre-open model (a month), and two years of USD/INR for the rupee's record."""
-    syms = sorted(set(PRE.values()))
+    syms = sorted(set(PRE.values()) | {"GC=F", "^INDIAVIX"})          # gold and India VIX: the daily analyst's pre-open signs (backend/market_why.py)
     with ThreadPoolExecutor(7) as ex:
         res = dict(zip(syms, ex.map(lambda s: _chart(s, "2y" if s == "INR=X" else "1mo", "1d", get), syms)))
     out = {}

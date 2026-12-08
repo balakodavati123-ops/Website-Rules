@@ -506,6 +506,74 @@ It also shows the agent's latest signal or skip reason.
 - **A faint hint:** the 1.272 extension and AB = CD came out about 5 points better on both sides. It is not enough to trade, but it is tracked as the data grows.
 - **Not resolved by the close:** about 30–40% of setups.
 
+### Why NIFTY moves, and what can be known before it moves (8 Dec 2026)
+
+Your question after the 8 Dec expiry: can the desk see a move coming, explain every move, and tell you in time? The desk now has a **daily analyst** (`backend/market_why.py`). It is built on a study of every session since 2022 (`quant/run_why.py` → `quant/results/why_moves.json` and `docs/models/why_model.json`; NIFTY Today tab → *Why NIFTY moves*).
+
+**The study**
+- **Data:** 1,101 NIFTY sessions from 3 Feb 2022 to 4 Dec 2026.
+  - NIFTY: Upstox 1-minute candles, so the open, high, low and close, and the time of each, are exact.
+  - World markets: Yahoo Finance daily closes.
+  - Foreign funds: NSE participant open interest.
+- **Signs tested:** only what is public before 09:15. That is last night's S&P 500, Nasdaq and US VIX; yesterday's crude, rupee, dollar, US yields, gold and India VIX; foreign funds' index futures; and NIFTY's own trend and close.
+- **What each sign is scored on:** three moves.
+  - The gap: the previous close to the 09:15 open.
+  - The session: 09:15 to the close.
+  - The full day: close to close.
+- **When a sign counts as an edge:** only if it held in both 2022–2024 and 2025–2026 and its 95% interval clears 50%.
+
+**What it found**
+- **About 40% of NIFTY's daily movement happens overnight**, in the opening gap, before anyone in India can trade.
+- **Overnight US markets call the gap, not the day.**
+  - Last night's S&P 500 called the gap's direction **71.8%** of 823 days. Nasdaq did so 69.4% of the time and US VIX 72.0%. Gaps were up 59.5% of all days anyway.
+  - On the full day the same signs were right 58–59% of the time; after a 1%+ US night, 67%.
+  - **After 09:15 they were no help (46–47%).** The gap has already priced them in.
+- **Nothing measured calls the session's direction reliably.** The signs were chosen on 2022–2024 only and then voted on 2025–2026. On the session that vote was right **54.2%** of the time; its interval (49.4–58.9%) includes a coin toss. On the gap the same method was right 63.0%, and on the full day 55.3%.
+- **Two fades after the open:**
+  - After a 1%+ day, the next session went the other way 60% of 200 times.
+  - With NIFTY 2%+ above its 20-day average, the session went the other way 58% of 338 times. Both held in both halves of the history.
+- **The size of a day is easier to predict than its direction.** A 1%+ day came on 18% of all days. The rate rose with these warnings:
+  - India VIX at 17 or more: 37.7%.
+  - NIFTY moved 1%+ yesterday: 31.5%.
+  - US VIX up 10%+: 31.9%.
+  - S&P 500 moved 1%+ last night: 28.3%.
+  - RBI and Fed days were no bigger than normal (17.5%).
+- **After two sessions up 1%+, NIFTY kept going.**
+  - It rose again the next day 59% of 205 times.
+  - It fell 1%+ within three days only 15.6% of the time.
+  - Buying puts to catch a quick reversal after a rally has been the losing side.
+- **How far NIFTY travels:** over four sessions it fell 1%+ 21.5% of the time and rose 1%+ 29.8%. An out-of-the-money option bought four days before expiry needs one of those, and soon.
+- **A caution on the results:** with 16 signs and 3 targets tested, one or two small "edges" can be luck. The big, steady ones (overnight US → the gap; India VIX → the size of the day) are the ones to trust.
+
+**What the analyst does every trading day.** Each item below is pushed to your phone (ntfy) and saved to `docs/data/why.json`:
+- **08:50 · Before the open.** It covers:
+  - every sign that is on, which way it points, and its 2022–2026 record on the gap, the session and the full day;
+  - the gap lean and the full-day lean, with their tested rates;
+  - a plain "after the open: no tested edge";
+  - the size of the day from India VIX, with the big-day warnings that are on;
+  - events today and in the next three days;
+  - what happened after runs like the current one;
+  - how often NIFTY has moved 1%+ in the sessions left to the next expiry.
+- **09:15–15:30 · Jolts.** When NIFTY moves 0.35%+ inside 15 minutes, or 0.6%+ inside an hour, you get:
+  - the move;
+  - the headlines of the last 30 minutes, with live blogs ranked last;
+  - the heavyweights pulling the index;
+  - Bank Nifty;
+  - the world prices moving the same way.
+  - At most one alert per direction per half hour.
+- **15:40 · Why NIFTY moved.** It covers:
+  - the gap against the session;
+  - the high and low with their times;
+  - the day's swings, with the headlines published around each;
+  - the stocks and sectors that made the points, and breadth;
+  - world prices, India VIX and foreign funds;
+  - the jolts;
+  - a scorecard of the morning's signs and the desk's forecast.
+- **The record.** Every day is added to `docs/data/why_history.json`, so each sign's live record builds up next to its 2022–2026 one (card → *Live record*).
+- **No orders.** Nothing here places an order.
+
+8 Dec itself was rebuilt after the close, using only the data that was available before 09:15. The overnight US signs pointed to a lower open (S&P 500 −1.0%), and NIFTY opened 38 points down. The desk's vote across all signs leaned up, 6 signs to 5, and was wrong. NIFTY then ran +246 points to 26,129 by 10:27 and reached 26,142 at 11:32. From there it gave the gain back and closed +11.
+
 ### Expiry day (0DTE): is there a high-win-rate "cheat code"? (7 Dec 2026)
 
 **The test** (`quant/run_0dte.py` → `quant/results/zero_dte.json`; Backtest tab → *Expiry day (0DTE)* card):

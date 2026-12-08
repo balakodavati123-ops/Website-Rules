@@ -542,6 +542,73 @@ function xpDraw() {
 }
 setInterval(() => { if (!$('t-fno').hidden) xpDraw(); }, 10000);
 
+/* ---------------- Why NIFTY moves: the daily analyst (docs/data/why.json, docs/models/why_model.json) ---------------- */
+let WY = null, WYM = null, WYt = 'today';
+async function wyLoad() { const d = await get('why'); if (d) WY = d; if (!WYM) WYM = await jfetch(RAWM + 'why_model.json'); wyDraw(); }
+function wyPct(r) { return r && r.right_pct != null ? `${r.right_pct}%` : '—'; }
+function wyCls(r) { return !r ? 'c' : r.verdict === 'edge' ? 'e' : r.verdict === 'reversed' ? 'x' : 'c'; }
+function wyRec(r) { return r ? `<span class="${wyCls(r)}" title="${r.days} days · ${r.verdict}">${wyPct(r)}</span>` : '—'; }
+function wyDraw() {
+  const box = $('why'); if (!box) return;
+  const M = WYM || {}, W = WY || {}, B = W.brief || {}, R = W.review || {}, st = W.stats || {};
+  $('why-note').textContent = W.day ? `${W.day}${B.at ? ' · before the open ' + B.at : ''}${R.at ? ' · after the close ' + R.at : ''} · measured on ${fnum(M.days)} sessions ${M.from || ''} – ${M.to || ''}` : (M.days ? `measured on ${fnum(M.days)} sessions` : '—');
+  document.querySelectorAll('#why-tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.w === WYt); b.onclick = () => { WYt = b.dataset.w; wyDraw(); }; });
+  const S = M.signals || {}, wm = M.where_it_moves || {}, sz = M.size || {}, wf = M.walk_forward_vote || {}, ar = M.after_a_run || {};
+  let h = '';
+  if (WYt === 'today') {
+    if (!B.day && !R.day) { box.innerHTML = '<div class="mut">The first note arrives at 08:50 on the next trading day; the why-it-moved review at 15:40.</div>'; return; }
+    const lg = B.lean_gap || {}, ld = B.lean_day || {}, z = B.size || {};
+    const dir = (x) => x === 'UP' ? '<span class="up">▲ up</span>' : x === 'DOWN' ? '<span class="down">▼ down</span>' : '<span class="mut">no lean</span>';
+    if (B.day) h += `<div class="wy-k">` +
+      `<div class="kpi"><div class="l">Opening gap</div><div class="v">${dir(lg.direction)}</div><div class="s">${lg.direction !== 'NONE' && lg.direction ? `${lg.for} signs to ${lg.against} · right ${lg.tested_right_pct}% in 2025–26 tests` : 'overnight signs quiet or split'}</div></div>` +
+      `<div class="kpi"><div class="l">Full day</div><div class="v">${dir(ld.direction)}</div><div class="s">${ld.direction !== 'NONE' && ld.direction ? `right ${ld.tested_right_pct}% in tests — a small edge, mostly the gap` : 'no lean'}</div></div>` +
+      `<div class="kpi"><div class="l">After 09:15</div><div class="v mut">no tested edge</div><div class="s">best combination ${((wf.session || {}).test_right_pct) ?? '—'}%: could be luck</div></div>` +
+      `<div class="kpi"><div class="l">Size of the day</div><div class="v">±${fnum(z.sigma_pts)} pts</div><div class="s">India VIX ${z.vix ? (+z.vix).toFixed(1) : '—'} · 1%+ day chance ${z.big_day_odds_pct ?? '—'}% (normal ${sz.base_big_day_pct ?? 18}%)</div></div></div>`;
+    const nt = [B.note, R.note].filter(Boolean); if (nt.length) h += `<div class="mut" style="font-size:11.5px;margin:-4px 0 6px">${nt.join(' ')}</div>`;
+    if (R.day) h += `<div class="wy-h">Why NIFTY moved today · ${R.at}</div><ul class="wy-l">${(R.lines || []).map((l) => `<li>${l}</li>`).join('')}</ul>`;
+    const J = W.jolts || [];
+    if (J.length) h += `<div class="wy-h">Jolts today · sudden moves and what was around them</div>` + J.slice(-6).reverse().map((j) => `<div class="wy-j"><b class="${j.pts > 0 ? 'up' : 'down'}">${j.pts > 0 ? '+' : ''}${j.pts} pts in ${j.window_min} min</b> <span class="mut">${j.from}–${j.at} · NIFTY ${fnum(j.price)}</span><br>${(j.why || []).join('<br>')}</div>`).join('');
+    if (B.day) h += `<div class="wy-h">Before the open · ${B.at}</div><ul class="wy-l">${(B.lines || []).map((l) => `<li>${l}</li>`).join('')}</ul>` +
+      `<div class="tw"><table class="wyt"><thead><tr><th>Sign known before 09:15</th><th>Reading</th><th>Points</th><th class="r">Right on the gap</th><th class="r">Right on the day</th><th class="r">Right after 09:15</th></tr></thead><tbody>` +
+      (B.signs || []).map((g) => `<tr><td>${g.label}${g.strong ? ' <b class="x">strong</b>' : ''}</td><td class="num">${g.reading}</td><td>${g.points === 'UP' ? '<span class="up">▲</span>' : g.points === 'DOWN' ? '<span class="down">▼</span>' : '<span class="mut">–</span>'}</td>` +
+        `<td class="r num">${wyRec(g.record.gap)}</td><td class="r num">${wyRec(g.record.day)}</td><td class="r num">${wyRec(g.record.session)}</td></tr>`).join('') + `</tbody></table></div>` +
+      `<div class="mut" style="font-size:11.5px;margin-top:4px">How often each sign pointed the right way, Feb 2022 – Dec 2026 (strong readings use the strong-day record). <span class="up">Green</span> = an edge in both halves of the history; amber = right less than half the time (the opposite reading worked); grey = a coin toss. Gaps were up ${M.base_rates ? M.base_rates.gap_up_pct : '—'}% of days anyway.</div>`;
+    if (R.day && (R.big_legs || []).length) h += `<div class="wy-h">The day's swings</div><div class="tw"><table class="wyt"><thead><tr><th>When</th><th class="r">Points</th><th>From → to</th><th>Headlines around it</th></tr></thead><tbody>` +
+      (R.legs || []).filter((l) => Math.abs(l.pts) >= 40).map((l) => { const b = (R.big_legs || []).find((x) => x.from === l.from && x.to === l.to) || {};
+        return `<tr><td class="num">${l.from}–${l.to}</td><td class="r num ${l.pts > 0 ? 'up' : 'down'}">${l.pts > 0 ? '+' : ''}${fnum(l.pts)}</td><td class="num">${fnum(l.start)} → ${fnum(l.end)}</td><td style="font-size:11.5px">${(b.headlines || []).map((x) => `<span class="mut">${x.hm}</span> ${x.headline}`).join('<br>') || '<span class="mut">—</span>'}</td></tr>`; }).join('') + `</tbody></table></div>`;
+  } else if (WYt === 'hist') {
+    const ss = S.spx || {}, au = ar.two_sessions_up_1pct || {}, ad = ar.two_sessions_down_1pct || {}, vh = (sz.warnings || {}).india_vix_high || {};
+    h += `<div class="wy-k">` +
+      `<div class="kpi"><div class="l">Decided overnight</div><div class="v">${wm.gap_share_of_variance_pct ?? '—'}%</div><div class="s">of NIFTY's daily movement is in the opening gap, before anyone in India can trade</div></div>` +
+      `<div class="kpi"><div class="l">Last night's S&amp;P 500 → the gap</div><div class="v up">${wyPct(ss.gap)}</div><div class="s">right on ${fnum((ss.gap || {}).days)} days · on the full day ${wyPct(ss.day)} · after 09:15 ${wyPct(ss.session)}</div></div>` +
+      `<div class="kpi"><div class="l">Direction after 09:15</div><div class="v mut">${((wf.session || {}).test_right_pct) ?? '—'}%</div><div class="s">best combination, tested on 2025–26 (interval ${((wf.session || {}).ci95 || []).join('–')}%): no reliable edge</div></div>` +
+      `<div class="kpi"><div class="l">Size is more predictable</div><div class="v" style="color:var(--amber)">${vh.big_day_pct ?? '—'}% vs ${sz.base_big_day_pct ?? '—'}%</div><div class="s">chance of a 1%+ day with India VIX at 17+, against an average day</div></div></div>`;
+    h += `<div class="tw"><table class="wyt"><thead><tr><th>Sign known before 09:15</th><th class="r">Right on the gap</th><th class="r">Right on the day</th><th class="r">Right after 09:15</th><th class="r">Days</th></tr></thead><tbody>` +
+      Object.entries(S).filter(([k]) => k !== 'gap').sort((a, b) => ((b[1].day || {}).right_pct || 0) - ((a[1].day || {}).right_pct || 0)).map(([k, v]) => `<tr><td>${v.label}</td><td class="r num">${wyRec(v.gap)}</td><td class="r num">${wyRec(v.day)}</td><td class="r num">${wyRec(v.session)}</td><td class="r num">${fnum((v.day || {}).days)}</td></tr>`).join('') +
+      (S.gap ? `<tr><td>${S.gap.label}</td><td class="r">—</td><td class="r">—</td><td class="r num">${wyRec(S.gap.session)}</td><td class="r num">${fnum((S.gap.session || {}).days)}</td></tr>` : '') + `</tbody></table></div>`;
+    const W8 = sz.warnings || {};
+    h += `<div class="wy-h">Big-day warnings (a 1%+ close-to-close move; ${sz.base_big_day_pct}% of all days)</div><div class="tw"><table class="wyt"><thead><tr><th>Warning before 09:15</th><th class="r">Days</th><th class="r">Big day followed</th><th class="r">× normal</th></tr></thead><tbody>` +
+      Object.values(W8).map((w) => `<tr><td>${w.label}</td><td class="r num">${fnum(w.days)}</td><td class="r num">${w.big_day_pct}%</td><td class="r num ${w.lift >= 1.5 ? 'up' : ''}">${w.lift}×</td></tr>`).join('') + `</tbody></table></div>`;
+    h += `<ul class="wy-l"><li>After two sessions up 1%+, NIFTY rose again the next day ${au.next_day_same_way_pct}% of ${au.days} times and fell 1%+ within three days only ${au.next3_reverse_1pct_pct}% of the time. Betting on a quick reversal after a rally has been the losing side.</li>` +
+      `<li>After two sessions down 1%+, the next three days were a coin toss (${ad.next3_same_way_pct}% kept falling).</li>` +
+      `<li>The day's high or low came in the first 30 minutes on about a third of days (high ${(wm.high_made_pct || {})['09:15-09:44']}%, low ${(wm.low_made_pct || {})['09:15-09:44']}%), and in the last hour on about a quarter.</li>` +
+      `<li>A strong first hour (0.4%+) carried on for the rest of the day ${wm.after_strong_first_hour_rest_continues_pct}% of ${wm.after_strong_first_hour_days} times: barely better than a coin.</li>` +
+      `<li>Over four sessions NIFTY fell 1%+ ${((M.n_session_moves || {})['4'] || {})['fall_1pct_or_more']}% of the time and rose 1%+ ${((M.n_session_moves || {})['4'] || {})['rise_1pct_or_more']}%. An out-of-the-money option bought four days before expiry needs one of those, and quickly.</li></ul>` +
+      `<div class="mut" style="font-size:11.5px">quant/run_why.py · NIFTY 1-minute candles (Upstox), Yahoo Finance daily closes, NSE participant open interest. With 16 signs and 3 targets tested, one or two small "edges" can be luck: trust the big, steady ones (overnight US → gap; India VIX → size).</div>`;
+  } else {
+    const lg = st.lean_gap || {}, ld = st.lean_day || {};
+    h += `<div class="wy-k"><div class="kpi"><div class="l">Days recorded</div><div class="v">${st.days || 0}</div><div class="s">since the analyst started</div></div>` +
+      `<div class="kpi"><div class="l">Gap lean right</div><div class="v">${lg.days ? `${lg.right} of ${lg.days}` : '—'}</div><div class="s">tested on 2025–26: ${(wf.gap || {}).test_right_pct ?? '—'}%</div></div>` +
+      `<div class="kpi"><div class="l">Day lean right</div><div class="v">${ld.days ? `${ld.right} of ${ld.days}` : '—'}</div><div class="s">tested on 2025–26: ${(wf.day || {}).test_right_pct ?? '—'}%</div></div>` +
+      `<div class="kpi"><div class="l">Day inside ±1 VIX move</div><div class="v">${st.inside_sigma_pct ?? '—'}%</div><div class="s">${st.big_days || 0} big (1%+) days so far</div></div></div>`;
+    h += (st.signs || []).length ? `<div class="tw"><table class="wyt"><thead><tr><th>Sign</th><th class="r">Days on</th><th class="r">Right on the gap</th><th class="r">Right on the day</th><th class="r">Right after 09:15</th><th class="r">2022–26 (day)</th></tr></thead><tbody>` +
+      st.signs.map((r) => `<tr><td>${r.label}</td><td class="r num">${r.days}</td><td class="r num">${r.gap_right_pct}%</td><td class="r num">${r.day_right_pct}%</td><td class="r num">${r.session_right_pct}%</td><td class="r num mut">${r.hist_day_pct ?? '—'}%</td></tr>`).join('') + `</tbody></table></div>` +
+      `<div class="mut" style="font-size:11.5px;margin-top:4px">A few weeks of live days prove nothing either way; the 2022–26 column is the one with enough days behind it.</div>` : '<div class="mut">The live record starts with the first review at 15:40.</div>';
+  }
+  box.innerHTML = h;
+}
+setInterval(() => { if (!$('t-fno').hidden) wyLoad(); }, 60000);
+
 /* ---------------- IV rank: are options cheap or expensive today? ---------------- */
 let IVRES = null;
 async function ivLoad() { if (!IVRES) IVRES = await jfetch(RAWQ + 'ivrank.json'); ivDraw(); }
@@ -1029,7 +1096,7 @@ window.setTab = setTab = function (t) {
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'over') { drawOv(); alDraw(); eaDraw(); decDraw(); }
   if (t === 'co') { hbStart(); lcLoad2(); }
-  if (t === 'fno') { xdLoad(); setTimeout(xpDraw, 1500); gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
+  if (t === 'fno') { xdLoad(); wyLoad(); setTimeout(xpDraw, 1500); gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
   if (t === 'world') { drawWorld(); }

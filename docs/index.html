@@ -184,6 +184,11 @@ td.c.g{background:#0c2a24;color:var(--green)}td.c.a{background:#2a200c;color:var
 .xd-h{margin:12px 0 6px;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.xd-l{margin:4px 0 0 18px;padding:0;line-height:1.55;font-size:12.5px}
 .xd-cal{display:grid;grid-template-columns:110px 1fr 1fr;gap:4px 10px;font-size:12px;align-items:center}.xd-cal i{display:block;height:8px;border-radius:4px;background:var(--blue)}.xd-cal i.a{background:var(--green)}
 .card.xp{border-color:#6b501c;background:linear-gradient(180deg,#2a200c,var(--panel))}.card.xp h2{color:var(--amber)}
+.wy-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.wy-tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}.wy-tabs button.on{color:var(--fg);border-color:var(--blue)}
+.wy-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}.wy-k .kpi .v{font-size:17px}
+.wy-l{margin:4px 0 8px 18px;padding:0;line-height:1.55}.wy-l li{margin:3px 0}.wy-h{margin:12px 0 6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--cyan)}
+table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(--green)}table.wyt .c{color:var(--mut)}table.wyt .x{color:var(--amber)}
+.wy-j{border-left:3px solid var(--amber);background:var(--panel2);border-radius:6px;padding:7px 10px;margin:6px 0;font-size:12.5px;line-height:1.5}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></head><body><div class="wrap">
 <header><div class="logo"></div><div><h1>Balaji's Trading Desk</h1><small>Algorithmic desk · Equity &amp; F&amp;O · NSE</small></div>
 <div class="sp"><button class="btn ghost" id="live-btn" type="button" style="padding:3px 12px;font-size:11.5px">⚡ Live prices on this device</button><button class="btn ghost" id="ceo-btn" type="button" style="padding:3px 12px;font-size:11.5px">🔑 Approve from here</button><span class="chip wait" id="chip"><i></i><span>connecting…</span></span><span class="chip" id="s-eq">Equities</span><span class="chip" id="s-fno">F&amp;O</span><span class="chip" id="s-mcx">MCX</span><span class="chip" id="s-cry">Crypto</span></div></header>
@@ -358,6 +363,7 @@ td.c.g{background:#0c2a24;color:var(--green)}td.c.a{background:#2a200c;color:var
 </section>
 <section id="t-fno" hidden>
 <div class="card xp" id="xp-card" hidden><h2>EXPIRY DAY · NSE rules today and the desk's playbook <em id="xp-note"></em></h2><div id="xp"></div></div>
+<div class="card wy" id="why-card"><h2>Why NIFTY moves · the desk's daily analyst <em id="why-note">—</em></h2><div class="wy-tabs" id="why-tabs"><button data-w="today" class="on">Today</button><button data-w="hist">What 2022–2026 says</button><button data-w="live">Live record</button></div><div id="why"></div></div>
 <div class="card" id="pro-card"><h2>NIFTY 50 · pro chart <em id="pro-note">—</em></h2><div class="pro-tf" id="pro-tf"><button data-tf="1">1m</button><button data-tf="3">3m</button><button data-tf="5" class="on">5m</button><button data-tf="15">15m</button><span class="mut" id="pro-leg"></span></div><div class="pro-box" id="pro-box"></div><div class="pro-sit" id="pro-sit"></div></div>
 <div class="card" id="mc-card"><h2>Session map · 1,000 simulated paths to the close <em id="mc-note">—</em></h2><div id="mc"></div></div>
 <div class="card gw" id="gw-card"><h2>NIFTY today · the golden words <em id="gw-note">—</em></h2><div class="gw-call" id="gw-call"></div><ol class="gw-list" id="gw-list"></ol></div>

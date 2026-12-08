@@ -55,6 +55,7 @@ import broker as BR         # noqa: E402
 import indmoney as IM       # noqa: E402
 import macro as MAC         # noqa: E402
 import events as EVT        # noqa: E402
+import market_why as MW      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -311,7 +312,8 @@ def run() -> None:
     live_at, orders_lock = [0.0], threading.Lock()                                                    # the order desk (backend/executor.py): your approval on every order
     macro_at, macro_thread = [0.0], [None]                              # world markets, crude, the rupee, breadth, news themes: the live all-factor call
     mac = {"world": None, "daily": None, "model": MAC.load_models(ROOT / "docs" / "models"), "state": load("macro_state.json", {}), "india": {}, "last": {},
-           "events": EVT.load(ROOT / "docs" / "models" / "events.json"), "study": EVT.load(ROOT / "docs" / "models" / "event_study.json")}       # big scheduled days
+           "events": EVT.load(ROOT / "docs" / "models" / "events.json"), "study": EVT.load(ROOT / "docs" / "models" / "event_study.json"),       # big scheduled days
+           "why": load("why.json", {}), "why_hist": load("why_history.json", []), "why_jolt": {}, "why_model": MW.load_model(), "why_try": 0.0, "why_nd": {}}   # the daily analyst
     inbox_at, inbox_thread = [0.0], [None]
     try:                                                              # the straddle desk's trained playbook (backend/straddle_lab.py, retrained weekly)
         playbook = json.loads((ROOT / "docs" / "models" / "straddle_playbook.json").read_text())
@@ -701,6 +703,54 @@ def run() -> None:
             pass
         return rs_cache["v"]
 
+    def why_desk(now, out: dict) -> None:
+        """The daily analyst (backend/market_why.py): 08:50 before-the-open note, jolt alerts in market hours, 15:40 why NIFTY moved."""
+        today, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+        if now.weekday() >= 5 or (HOL["day"] == today and "NSE" in HOL["closed"]):
+            return
+        w, model = mac["why"], mac["why_model"]
+        if (w.get("brief") or {}).get("day") != today and "08:50" <= hm < "15:40":
+            nd = mac["why_nd"]
+            if nd.get("day") != today and token:
+                nd.update(day=today, rows=hist_cache.get(("Nifty 50", today)) or FC.daily(token, NIFTY, now.date()))
+            sm_ = load("smart_money.json", {})
+            fii_ = next((p_ for p_ in sm_.get("participants") or [] if p_.get("who") == "FII"), {})
+            closes_ = (mac["daily"] or {}).get("closes") or {}
+            vx_ = closes_.get("^INDIAVIX") or {}
+            vk_ = sorted(k_ for k_ in vx_ if k_ < today)
+            vix_ = vx_[vk_[-1]] if vk_ else (out.get("vix") or {}).get("prev")
+            fv_ = ((fc.get("views") or {}).get("Nifty 50")) if fc.get("day") == today else None
+            br_ = MW.brief(now, closes_, nd.get("rows") or [], fii_.get("series_fut"), vix_, model, out.get("events"), fv_,
+                           ((mac.get("dec") or {}).get("expiry") or {}).get("next_expiry"))
+            w.clear()
+            w.update({"day": today, "brief": br_, "review": None, "jolts": [], "stats": MW.ledger_stats(mac["why_hist"], model)})
+            save("why.json", w)
+            if hm <= "09:30":
+                N.push(*MW.brief_text(br_), 3, "crystal_ball")
+        q_ = mac["india"].get("nifty") or {}
+        if "09:15" <= hm <= "15:30" and q_.get("last"):
+            nf_ = MW.news_items(today, load("news_wire.json", []), load("news_feed.json", []))
+            bk_ = mac["india"].get("banknifty") or out.get("banknifty") or {}
+            a_ = MW.jolt(mac["why_jolt"], now, q_["last"], q_.get("prev"), nf_, (out.get("india") or {}).get("heavy"), out.get("factors"),
+                         ((bk_["last"] / bk_["prev"] - 1) * 100) if bk_.get("last") and bk_.get("prev") else None)
+            if a_:
+                w.setdefault("jolts", []).append(a_)
+                save("why.json", w)
+                N.push(*MW.jolt_text(a_), 4, "zap")
+        if hm >= "15:40" and hm <= "18:00" and (w.get("review") or {}).get("day") != today and token and time.time() - mac["why_try"] > 120:
+            mac["why_try"] = time.time()
+            bars_ = [b_ for b_ in U.intraday(token, NIFTY, 1) if "09:15" <= b_[0] <= "15:29"]
+            if len(bars_) >= 300:
+                nf_ = MW.news_items(today, load("news_wire.json", []), load("news_feed.json", []))
+                br_ = w.get("brief") if (w.get("brief") or {}).get("day") == today else None
+                rv_ = MW.review(now, bars_, (mac["india"].get("nifty") or {}).get("prev"), br_, out, load("nifty50.json", {}), load("smart_money.json", {}),
+                                nf_, fc.get("result") if fc.get("day") == today else None, w.get("jolts"), model)
+                mac["why_hist"] = MW.ledger_add(mac["why_hist"], br_, rv_)
+                save("why_history.json", mac["why_hist"])
+                w.update({"day": today, "review": rv_, "stats": MW.ledger_stats(mac["why_hist"], model)})
+                save("why.json", w)
+                N.push(*MW.review_text(rv_), 3, "mag")
+
     def macro_scan(now) -> None:
         """What is moving NIFTY and Sensex now (backend/macro.py): world prices about every two minutes, the call and reasons every minute."""
         try:
@@ -746,6 +796,11 @@ def run() -> None:
                     save("nifty50.json", n50_)
             except Exception as e:
                 status["desks"]["nifty50"] = f"error: {str(e)[:100]}"
+            try:                                                             # the daily analyst: why NIFTY moves, before and after
+                why_desk(now, out)
+                status["desks"]["why"] = f"brief {((mac['why'].get('brief') or {}).get('at')) or '-'}, {len(mac['why'].get('jolts') or [])} jolts, review {((mac['why'].get('review') or {}).get('at')) or '-'}"
+            except Exception as e:
+                status["desks"]["why"] = f"error: {str(e)[:100]}"
             try:                                                             # event agent: headline -> playbook -> price confirmation -> instant alert
                 if "ev_state" not in mac:
                     mac["ev_state"] = load("event_signals.json", {})
