@@ -1,6 +1,316 @@
 {
- "updated_at": "2026-12-09T01:40:18+05:30",
- "today": {},
+ "updated_at": "2026-12-09T13:00:53+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,172",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1172.0,
+   "win_rate": 17.5,
+   "dates": [
+    "2025-06-06",
+    "2024-08-23",
+    "2026-06-24",
+    "2026-07-01",
+    "2025-02-14"
+   ]
+  },
+  "features": {
+   "vix": 14.43,
+   "vix_pct": 56.3,
+   "rv_iv": 0.61,
+   "gap": 0.01,
+   "vix_chg": -0.28,
+   "dte": 6,
+   "prev_close": 25935.35
+  },
+  "strike": 25950,
+  "expiry": "2026-12-15",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 476,
+   "avg_rs": -1662.9,
+   "win_rate": 15.8,
+   "pf": 0.22
+  },
+  "at": "13:00",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": 0,
+  "steps": 0,
+  "basis": "a flat market: at the money",
+  "confidence": "High",
+  "news_support": 0,
+  "news_against": 0,
+  "reasons": [
+   "the first 45 minutes covered 0.60% (high to low): the market is moving",
+   "market-wide news today: Trump Demands Rate Cut in Reported Email Appeal to Fed Governors - Bloomberg; Ranbir Kapoor, Alia Bhatt, Vicky Kaushal's Love & War Drops New Update Ahead Of Trailer La"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.60% (high to low): the market is moving",
+   "market-wide news today: Trump Demands Rate Cut in Reported Email Appeal to Fed Governors - Bloomberg; Ranbir Kapoor, Alia Bhatt, Vicky Kaushal's Love & War Drops New Update Ahead Of Trailer La"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 2,
+   "net": 2,
+   "macro": [
+    "Trump Demands Rate Cut in Reported Email Appeal to Fed Governors - Bloomberg",
+    "Ranbir Kapoor, Alia Bhatt, Vicky Kaushal's Love & War Drops New Update Ahead Of Trailer La",
+    "Gold, Silver Erase Early Gains As Fed Decision Looms. Will Warsh's Guidance Trigger A Fres"
+   ],
+   "mood": "mixed",
+   "fc": -0.02
+  }
+ },
+ "sheet": {
+  "day": "2026-12-09",
+  "at": "11:00",
+  "expiry": "2026-12-15",
+  "spot": 25908.9,
+  "sheet": [
+   {
+    "strike": 25800.0,
+    "cost": 412.0,
+    "call": 289.1,
+    "put": 122.9,
+    "be_up": 26212,
+    "be_dn": 25388,
+    "need_up_pct": 1.17,
+    "need_dn_pct": 2.01,
+    "net_delta": 0.25,
+    "spread_pct": 0.3,
+    "oi": 2312375,
+    "pop_expiry": 41.0,
+    "cost_vs_move": 0.85,
+    "score": 1.245,
+    "chosen": false
+   },
+   {
+    "strike": 25850.0,
+    "cost": 399.45,
+    "call": 257.8,
+    "put": 141.65,
+    "be_up": 26249,
+    "be_dn": 25451,
+    "need_up_pct": 1.31,
+    "need_dn_pct": 1.77,
+    "net_delta": 0.18,
+    "spread_pct": 0.2,
+    "oi": 919620,
+    "pop_expiry": 41.6,
+    "cost_vs_move": 0.82,
+    "score": 1.058,
+    "chosen": false
+   },
+   {
+    "strike": 25900.0,
+    "cost": 391.35,
+    "call": 229.0,
+    "put": 162.35,
+    "be_up": 26291,
+    "be_dn": 25509,
+    "need_up_pct": 1.48,
+    "need_dn_pct": 1.54,
+    "net_delta": 0.1,
+    "spread_pct": 0.3,
+    "oi": 4527705,
+    "pop_expiry": 42.2,
+    "cost_vs_move": 0.8,
+    "score": 0.869,
+    "chosen": true
+   },
+   {
+    "strike": 25950.0,
+    "cost": 386.55,
+    "call": 201.6,
+    "put": 184.95,
+    "be_up": 26337,
+    "be_dn": 25563,
+    "need_up_pct": 1.65,
+    "need_dn_pct": 1.33,
+    "net_delta": 0.01,
+    "spread_pct": 0.3,
+    "oi": 3927950,
+    "pop_expiry": 42.9,
+    "cost_vs_move": 0.79,
+    "score": 0.932,
+    "chosen": false
+   },
+   {
+    "strike": 26000.0,
+    "cost": 386.0,
+    "call": 176.3,
+    "put": 209.7,
+    "be_up": 26386,
+    "be_dn": 25614,
+    "need_up_pct": 1.84,
+    "need_dn_pct": 1.14,
+    "net_delta": -0.07,
+    "spread_pct": 0.3,
+    "oi": 9533160,
+    "pop_expiry": 43.6,
+    "cost_vs_move": 0.79,
+    "score": 1.104,
+    "chosen": false
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": 0,
+   "steps": 0,
+   "basis": "a flat market: at the money",
+   "confidence": "High",
+   "news_support": 0,
+   "news_against": 0,
+   "reasons": [
+    "the first 45 minutes covered 0.60% (high to low): the market is moving",
+    "3 strong news signals in the last hour",
+    "market-wide news today: Ola Electric shares jump 8% after brutal losing streak: Can this EV stock recover from its; Crude oil prices edge higher on reports of continued attacks on vessels, energy infrastruc"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.60% (high to low): the market is moving",
+    "3 strong news signals in the last hour",
+    "market-wide news today: Ola Electric shares jump 8% after brutal losing streak: Can this EV stock recover from its; Crude oil prices edge higher on reports of continued attacks on vessels, energy infrastruc"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 3,
+    "net": 3,
+    "macro": [
+     "Ola Electric shares jump 8% after brutal losing streak: Can this EV stock recover from its",
+     "Crude oil prices edge higher on reports of continued attacks on vessels, energy infrastruc",
+     "Gold, Silver Prices Today: Bullion Extends Recovery Ahead Of Fed Decision. Will Warsh's Gu"
+    ],
+    "mood": "bullish",
+    "fc": -0.02
+   }
+  }
+ },
+ "live": {
+  "n": 12,
+  "wins": 5,
+  "total_rs": 6590,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-05 19:13",
   "data": {

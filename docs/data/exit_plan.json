@@ -1,6 +1,6 @@
 {
- "at": "2026-12-08T19:58:47+05:30",
- "spot": 25935.3,
+ "at": "2026-12-09T13:00:18+05:30",
+ "spot": 25944.4,
  "rule": "Stop 40% below the plan price. No fixed target. At 15:15 on the session before expiry day, sell if the option is out of the money then; keep an in-the-money one with its stop. First seen on expiry day: stop 30% below, sell at +30%, out by 15:15.",
  "positions": [
   {
@@ -12,13 +12,13 @@
    "expiry": "2026-12-15",
    "qty": 65.0,
    "avg": 339.0,
-   "ltp": 237.3,
-   "spot": 25935.3,
-   "ref": 237.3,
+   "ltp": 215.35,
+   "spot": 25944.4,
+   "ref": 220.85,
    "basis": "the price when the desk first saw it",
    "mode": "desk",
-   "made": "2026-12-08T19:58+05:30",
-   "stop": 142.38,
+   "made": "2026-12-09T09:15+05:30",
+   "stop": 132.51,
    "target": null,
    "time_stop": {
     "date": "2026-12-14",
@@ -26,55 +26,55 @@
     "rule": "sell if still out of the money"
    },
    "state": {
-    "left": 6,
+    "left": 5,
     "time": "afternoon",
-    "otm": 15,
+    "otm": 6,
     "money": "ATM",
     "expiry_day": false,
     "itm": false
    },
-   "odds_note": "6 sessions left; the study covers the last 5, so these are the 5-session odds",
+   "odds_note": "",
    "ladder": [
     {
      "name": "stop",
-     "price": 142.38,
-     "pct": -40.0,
-     "touch": 81.9
+     "price": 132.51,
+     "pct": -38.5,
+     "touch": 82.5
     },
     {
      "name": "your buy price",
      "price": 339.0,
-     "pct": 42.9,
-     "touch": 59.3,
-     "before_stop": 45.4
+     "pct": 57.4,
+     "touch": 51.6,
+     "before_stop": 37.6
     },
     {
      "name": "+30% from now",
-     "price": 308.49,
+     "price": 279.95,
      "pct": 30.0,
      "touch": 67.4,
-     "before_stop": 52.9
+     "before_stop": 51.8
     },
     {
      "name": "+50% from now",
-     "price": 355.95,
+     "price": 323.02,
      "pct": 50.0,
      "touch": 54.8,
-     "before_stop": 41.2
+     "before_stop": 40.0
     },
     {
      "name": "+100% from now",
-     "price": 474.6,
+     "price": 430.7,
      "pct": 100.0,
      "touch": 39.4,
-     "before_stop": 30.3
+     "before_stop": 29.3
     },
     {
      "name": "+200% from now",
-     "price": 711.9,
+     "price": 646.05,
      "pct": 200.0,
      "touch": 22.6,
-     "before_stop": 15.8
+     "before_stop": 15.3
     }
    ],
    "odds": {
@@ -89,7 +89,9 @@
   }
  ],
  "sent": {
-  "NIFTY|2026-12-15|25950|CE": []
+  "NIFTY|2026-12-15|25950|CE": [
+   "plan:2026-12-09T09:15+05:30"
+  ]
  },
  "tested": {
   "desk plan": {
