@@ -1,6 +1,6 @@
 {
- "at": "2026-12-09T13:00:18+05:30",
- "spot": 25944.4,
+ "at": "2026-12-09T18:41:39+05:30",
+ "spot": 25963.3,
  "rule": "Stop 40% below the plan price. No fixed target. At 15:15 on the session before expiry day, sell if the option is out of the money then; keep an in-the-money one with its stop. First seen on expiry day: stop 30% below, sell at +30%, out by 15:15.",
  "positions": [
   {
@@ -12,8 +12,8 @@
    "expiry": "2026-12-15",
    "qty": 65.0,
    "avg": 339.0,
-   "ltp": 215.35,
-   "spot": 25944.4,
+   "ltp": 205.2,
+   "spot": 25963.3,
    "ref": 220.85,
    "basis": "the price when the desk first saw it",
    "mode": "desk",
@@ -28,55 +28,61 @@
    "state": {
     "left": 5,
     "time": "afternoon",
-    "otm": 6,
+    "otm": -13,
     "money": "ATM",
     "expiry_day": false,
-    "itm": false
+    "itm": true
    },
    "odds_note": "",
    "ladder": [
     {
      "name": "stop",
      "price": 132.51,
-     "pct": -38.5,
-     "touch": 82.5
+     "pct": -35.4,
+     "touch": 83.8
     },
     {
      "name": "your buy price",
      "price": 339.0,
-     "pct": 57.4,
-     "touch": 51.6,
-     "before_stop": 37.6
+     "pct": 65.2,
+     "touch": 48.2,
+     "before_stop": 32.8
     },
     {
      "name": "+30% from now",
-     "price": 279.95,
+     "price": 266.76,
      "pct": 30.0,
      "touch": 67.4,
-     "before_stop": 51.8
+     "before_stop": 49.6
     },
     {
      "name": "+50% from now",
-     "price": 323.02,
+     "price": 307.8,
      "pct": 50.0,
      "touch": 54.8,
-     "before_stop": 40.0
+     "before_stop": 37.7
     },
     {
      "name": "+100% from now",
-     "price": 430.7,
+     "price": 410.4,
      "pct": 100.0,
      "touch": 39.4,
-     "before_stop": 29.3
+     "before_stop": 27.4
     },
     {
      "name": "+200% from now",
-     "price": 646.05,
+     "price": 615.6,
      "pct": 200.0,
      "touch": 22.6,
-     "before_stop": 15.3
+     "before_stop": 14.4
     }
    ],
+   "open": true,
+   "seen": "2026-12-09T18:41+05:30",
+   "cost_rs": 22035.0,
+   "pnl_rs": -8697.0,
+   "charges_rs": 75.86,
+   "pnl_net_rs": -8772.86,
    "odds": {
     "n": 221,
     "expires_worthless_pct": 52.0,
@@ -85,6 +91,72 @@
     "hold_median_pct": -100.0,
     "median_best_pct": 58.6,
     "halves_before_up50_pct": 56.1
+   },
+   "stopped": false,
+   "advice": {
+    "action": "HOLD",
+    "why": "the tested plan: keep it with the stop Rs 133, sell at 15:15 on Mon 14 Dec if still out of the money",
+    "note": "Do not buy more to average down: holding and adding to losers was the costliest choice in the tests.",
+    "conditions": [
+     {
+      "sign": "NIFTY today",
+      "reading": "+0.11% (+28 pts)",
+      "vote": 0,
+      "record": "what has happened, not a forecast"
+     },
+     {
+      "sign": "Since the open",
+      "reading": "+0.10% (+25 pts)",
+      "vote": 0,
+      "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Pre-open lean for the day",
+      "reading": "UP (5 signs to 0)",
+      "vote": 1,
+      "record": "right 55.7% of 327 tested days (up days: 48.5%)"
+     },
+     {
+      "sign": "India VIX today",
+      "reading": "14.45 (+0.1%)",
+      "vote": 0,
+      "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
+     },
+     {
+      "sign": "Caution mode",
+      "reading": "WATCH: a shock building down",
+      "vote": -1,
+      "record": "headline and price alarm, no tested hit rate"
+     }
+    ],
+    "for": 1,
+    "against": 1,
+    "risks": [
+     "US Fed decision (rate now 3.75-4.00%), Thu 00:30 IST: afterwards India VIX fell on 69% of 39 such sessions (normal days 52%), which cheapens bought options; NIFTY moved 0.7% on average, up on 51%.",
+     "US consumer prices for November, Thu 19:00 IST: expect a bigger move than usual, direction unknown before the release."
+    ],
+    "at": "18:41",
+    "back_to_cost": {
+     "price": 339.0,
+     "touch": 48.2,
+     "before_stop": 32.8
+    }
+   },
+   "flip": {
+    "day": "2026-12-09",
+    "n": 0,
+    "state": "red",
+    "band_rs": 110,
+    "told": "red"
+   },
+   "coach": {
+    "day": "2026-12-09",
+    "n": 0,
+    "checks": [
+     "13:00",
+     "14:45"
+    ],
+    "told": "HOLD"
    }
   }
  ],

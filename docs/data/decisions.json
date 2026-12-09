@@ -1,7 +1,7 @@
 {
  "calib": {
-  "mc_days": 2,
-  "mc_inside_10_90": 2,
+  "mc_days": 3,
+  "mc_inside_10_90": 3,
   "pm_days": 3,
   "pm_dir_right": 1,
   "pm_in_range": 3,
@@ -33,60 +33,60 @@
  "positions": [],
  "mc": {
   "paths": 1000,
-  "p5": 25773.2,
-  "p10": 25810.6,
-  "p25": 25865.7,
-  "p50": 25923.2,
-  "p75": 25985.7,
-  "p90": 26054.7,
-  "p95": 26103.0,
-  "p_break_up": 0.12,
-  "p_break_down": 0.338,
-  "p_inside": 0.542,
-  "exp_range": 126.0,
+  "p5": 25878.5,
+  "p10": 25887.4,
+  "p25": 25898.3,
+  "p50": 25910.7,
+  "p75": 25922.6,
+  "p90": 25934.5,
+  "p95": 25940.2,
+  "p_break_up": 0.0,
+  "p_break_down": 0.003,
+  "p_inside": 0.997,
+  "exp_range": 12.4,
   "hist": {
-   "from": 25678.1,
-   "step": 21.15,
+   "from": 25867.1,
+   "step": 3.63,
    "counts": [
-    2,
-    7,
-    7,
-    17,
-    21,
-    27,
-    46,
-    59,
-    63,
-    88,
-    86,
-    101,
-    83,
-    96,
-    61,
-    54,
-    47,
-    32,
-    29,
-    14,
-    16,
+    8,
     9,
+    23,
     11,
-    4
+    25,
+    35,
+    42,
+    58,
+    70,
+    56,
+    69,
+    84,
+    85,
+    76,
+    71,
+    63,
+    47,
+    42,
+    33,
+    29,
+    16,
+    12,
+    8,
+    8
    ]
   },
-  "at": "13:00",
-  "spot": 25943.5,
+  "at": "15:30",
+  "spot": 25911.4,
   "day_high": 26041.8,
-  "day_low": 25887.0,
-  "drift_pts": -16.0,
+  "day_low": 25840.2,
+  "drift_pts": -1.4,
   "drift_parts": {
-   "flow": -6.5,
-   "news": -9.6
+   "flow": 0.6,
+   "news": -2.0
   },
-  "minutes_left": 150,
-  "iv": 13.4,
-  "flow": -0.233,
-  "atr15": 48.1
+  "minutes_left": 5,
+  "iv": 14.0,
+  "flow": 0.116,
+  "atr15": 40.3
  },
  "mc10": {
   "p10": 25811.1,
@@ -119,25 +119,25 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin (about Rs 33,726 a lot now); calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,752 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
  },
  "zones": {
   "prev_close": 25935.4,
-  "day_sigma": 218.9,
+  "day_sigma": 228.7,
   "resistance": [
-   26110.5,
-   26198.1
+   26118.3,
+   26209.8
   ],
   "support": [
-   25672.6,
-   25760.2
+   25660.9,
+   25752.4
   ],
-  "session_sigma": 138.5,
+  "session_sigma": 26.4,
   "call_wall": 26000.0,
-  "put_wall": 25900.0
+  "put_wall": 25700.0
  },
  "streak_mc": {
   "p_win": 0.35,
@@ -154,9 +154,9 @@
   "streak_loss_rs": 0,
   "streak_used_pct": 0.0,
   "halted": false,
-  "equity_rs": 1355,
+  "equity_rs": 1338,
   "capital_source": "INDmoney buying power",
-  "streak_risk_remaining_rs": 135
+  "streak_risk_remaining_rs": 134
  },
  "pm_scored": {
   "actual_pts": 72,
@@ -166,8 +166,8 @@
   "crude_spike-09:32"
  ],
  "last_skip": {
-  "time": "09:45",
-  "agent": "event-agent",
+  "time": "14:01",
+  "agent": "layered-trend",
   "why": "no hedged structure had positive expectancy with reward at least equal to risk",
   "rejected": [
    {
@@ -184,28 +184,32 @@
    },
    {
     "structure": "hedged_put",
-    "reason": "negative expectancy over the 1,000 paths (Rs -1,499 a lot)"
+    "reason": "negative expectancy over the 1,000 paths (Rs -11 a lot)"
    },
    {
     "structure": "straddle",
-    "reason": "negative expectancy over the 1,000 paths (Rs -1,591 a lot)"
+    "reason": "negative expectancy over the 1,000 paths (Rs -402 a lot)"
    },
    {
     "structure": "strangle_100",
-    "reason": "negative expectancy over the 1,000 paths (Rs -1,565 a lot)"
+    "reason": "negative expectancy over the 1,000 paths (Rs -407 a lot)"
    },
    {
     "structure": "strangle_200",
-    "reason": "negative expectancy over the 1,000 paths (Rs -1,482 a lot)"
+    "reason": "negative expectancy over the 1,000 paths (Rs -390 a lot)"
    },
    {
     "structure": "rev_iron_fly",
-    "reason": "negative expectancy over the 1,000 paths (Rs -309 a lot)"
+    "reason": "negative expectancy over the 1,000 paths (Rs -212 a lot)"
    },
    {
     "structure": "rev_iron_condor",
-    "reason": "negative expectancy over the 1,000 paths (Rs -401 a lot)"
+    "reason": "negative expectancy over the 1,000 paths (Rs -245 a lot)"
    }
   ]
+ },
+ "mc_scored": {
+  "close": 25906.2,
+  "inside_10_90": true
  }
 }
