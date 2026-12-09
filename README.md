@@ -550,6 +550,27 @@ as a few hundred loosely independent weeks, not thousands. Not conditioned on ev
 real odds of a large move are higher than shown. Refresh by hand: `python quant/run_exit_plan.py` (needs the option-price cache).
 Your plan and alert state are written to docs/data/exit_plan.json, next to broker.json, which already shows your positions publicly.
 
+**Position coach (added 9 Dec 2026): green / red alerts and what to do.** For each NIFTY option you hold:
+- **Turned green / Turned red:** a phone alert when your P&L after charges to sell (₹20 an order, STT, exchange fees, GST) crosses
+  zero. A band of ₹100 or 0.5% of what you paid (whichever is bigger), a 10-minute gap and at most 6 a day for each position stop it
+  from flickering around cost.
+- **Recommendation:** HOLD, HOLD, CAUTION or SELL, with the reasons, in every alert and on the Overview card.
+  - **SELL** comes only from the tested plan: the stop traded (and stays SELL even if the price comes back), the time stop, the
+    expiry-day target, or out of the money after 14:30 on expiry day.
+  - **Market signs** are listed with what is known about each: NIFTY's move today and since the open, the desk's live call, the
+    pre-open lean (right about 56% of tested days), India VIX, caution mode, and the desk's own trade setups. Three or more against
+    and none for turns HOLD into **HOLD, CAUTION**. They never make it SELL or BUY MORE: none has a tested edge on direction after 09:15.
+  - **Event risk:** a Fed or RBI decision within 30 hours is flagged with the measured result (India VIX fell the session after 69%
+    of 39 Fed decisions, against 52% of normal days, which cheapens bought options).
+  - **Never averaging down:** adding to a losing option is not recommended; holding losers was the costliest choice in the tests.
+    When the option is green, the coach says so plainly: selling winners early did worse than holding with the stop.
+- **Position checks** at 09:30, 13:00 and 14:45, and an alert when the recommendation changes (at most 4 a day, 30 minutes apart).
+- **Buy ideas** stay with the decision engine (section *Decision engine* below): its setups arrive as their own alerts, in the JSON
+  format chosen on 6 Dec. They only fire when its gates pass, so on many days there is none, on purpose. The coach shows today's
+  setup as one of the signs, so you see when the desk leans against an option you hold.
+- A position missing from one INDmoney snapshot (before the open, or a blip) keeps its plan until expiry, so a blip cannot reset the
+  stop or repeat the plan alert. (On 9 Dec this happened once before the fix: the plan restarted at 09:15 from ₹220.85, stop ₹132.51.)
+
 ### Why NIFTY moves, and what can be known before it moves (8 Dec 2026)
 
 Your question after the 8 Dec expiry: can the desk see a move coming, explain every move, and tell you in time? The desk now has a **daily analyst** (`backend/market_why.py`). It is built on a study of every session since 2022 (`quant/run_why.py` → `quant/results/why_moves.json` and `docs/models/why_model.json`; NIFTY Today tab → *Why NIFTY moves*).

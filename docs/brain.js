@@ -134,7 +134,7 @@ function drawOv() {
   $('im-pos-note').textContent = B && B.ok ? `${pos.length} open · prices from Upstox` : 'shown once INDmoney is connected';
   $('im-pos').tBodies[0].replaceChildren(...(pos.length ? pos.map((p) => {
     const r = epmRow(p.strike), e = r && p.expiry === (OC && OC.expiry) ? ((r[String(p.kind || '').toLowerCase()] || {}).epm || {})[hz()] : null, long = p.qty > 0;
-    const xp = ((S.ex && S.ex.positions) || []).find((x) => x.expiry === p.expiry && +x.strike === +p.strike && x.kind === p.kind);
+    const xp = ((S.ex && S.ex.positions) || []).find((x) => x.open !== false && x.expiry === p.expiry && +x.strike === +p.strike && x.kind === p.kind);
     const tg = xp ? (xp.target ? fnum(xp.target, 2) : 'none') : e ? fnum(long ? e.target : e.stop, 2) + ' EPM' : '—', sp = xp ? fnum(xp.stop, 2) : e ? fnum(long ? e.stop : e.target, 2) + ' EPM' : '—';
     const tr = E('tr'); tr.append(E('td', '', p.name), E('td', 'r num', fnum(p.qty)), E('td', 'r num', fnum(p.avg, 2)), E('td', 'r num', p.ltp == null ? '—' : fnum(p.ltp, 2)),
       E('td', 'r num ' + cl(p.pnl || 0), p.pnl == null ? '—' : sg(Math.round(p.pnl))), E('td', 'r num up', tg), E('td', 'r num down', sp));
@@ -550,15 +550,22 @@ let EXM = null, EXL = false;
 function exDraw() {
   const box = $('ex-body'); if (!box) return;
   if (!EXM && !EXL) { EXL = true; jfetch(RAWM + 'exit_model.json').then((m) => { if (m) { EXM = m; exDraw(); } }); }
-  const X = S.ex || {}, P = X.positions || [];
+  const X = S.ex || {}, P = (X.positions || []).filter((p) => p.open !== false);
   const rs = (x) => x == null ? '—' : '₹' + fnum(x, x < 100 ? 2 : 0), pc = (x) => x == null ? '—' : Math.round(x) + '%';
   const dt = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' }) : '—';
   $('ex-note').textContent = X.at ? `updated ${String(X.at).slice(11, 16)} IST · NIFTY ${fnum(X.spot, 0)} · alerts only, never an order` : 'shown once you hold a NIFTY option in INDmoney';
   let h = '';
-  if (!P.length) h += '<div class="mut">No open NIFTY option in INDmoney right now. When you buy one, the desk sends its exit plan to your phone within a minute, then watches the stop and the time stop.</div>';
+  if (!P.length) h += '<div class="mut">No open NIFTY option in INDmoney right now. When you buy one, the desk sends its exit plan to your phone within a minute, then tells you when it turns green or red, checks it at 09:30, 13:00 and 14:45, and watches the stop and the time stop.</div>';
   P.forEach((p) => {
     const s = p.state || {}, o = p.odds || {}, ts = p.time_stop || {};
-    h += `<div class="ex-pos"><div class="ex-t"><b>${p.name}</b> <span class="mut">· ${fnum(p.qty)} qty · paid ${rs(p.avg)} · now ${rs(p.ltp)} · ${s.left} session${s.left === 1 ? '' : 's'} to expiry · ${Math.abs(s.otm)} pts ${s.itm ? 'in' : 'out of'} the money</span></div><div class="wy-k">` +
+    const fl = p.flip || {}, a = p.advice || null, net = p.pnl_net_rs;
+    h += `<div class="ex-pos"><div class="ex-t"><b>${p.name}</b>${net != null ? `<span class="ex-pill ${fl.state === 'green' || (!fl.state && net >= 0) ? 'g' : 'r'}">${(fl.state || (net >= 0 ? 'green' : 'red')).toUpperCase()} ${net >= 0 ? '+' : '−'}₹${fnum(Math.abs(Math.round(net)))} after charges</span>` : ''} <span class="mut">· ${fnum(p.qty)} qty · paid ${rs(p.avg)} · now ${rs(p.ltp)} · ${s.left} session${s.left === 1 ? '' : 's'} to expiry · ${Math.abs(s.otm)} pts ${s.itm ? 'in' : 'out of'} the money</span></div>`;
+    if (a) h += `<div class="ex-rec ${a.action === 'SELL' ? 'sell' : a.action === 'HOLD' ? '' : 'caution'}"><span class="ex-act ${a.action === 'SELL' ? 'down' : a.action === 'HOLD' ? 'up' : ''}">${a.action}</span>${a.why}.${a.note ? `<div style="margin-top:3px">${a.note}</div>` : ''}` +
+      ((a.conditions || []).length ? `<div class="mut" style="margin-top:6px">Market at ${a.at}: ${a.for} sign${a.for === 1 ? '' : 's'} for this ${p.kind}, ${a.against} against</div><ul class="ex-c">` +
+        a.conditions.map((c) => `<li><span class="v ${c.vote > 0 ? 'up' : c.vote < 0 ? 'down' : 'mut'}">${c.vote > 0 ? '+' : c.vote < 0 ? '−' : '·'}</span>${c.sign}: <b>${c.reading}</b> <span class="mut">— ${c.record}</span></li>`).join('') + '</ul>' : '') +
+      (a.risks || []).map((r) => `<div style="margin-top:4px"><b style="color:var(--amber)">Risk</b> ${r}</div>`).join('') +
+      '<div class="mut" style="margin-top:6px;font-size:11.5px">SELL comes only from the tested plan (stop, time stop, expiry-day rules). Market signs can turn HOLD into HOLD, CAUTION; none has a tested edge on direction after 09:15.</div></div>';
+    h += `<div class="wy-k">` +
       `<div class="kpi"><div class="l">Stop</div><div class="v down">${rs(p.stop)}</div><div class="s">${p.mode === 'expiry_day' ? '30%' : '40%'} below ${rs(p.ref)}, ${p.basis}</div></div>` +
       `<div class="kpi"><div class="l">Target</div><div class="v ${p.target ? 'up' : 'mut'}">${p.target ? rs(p.target) : 'none'}</div><div class="s">${p.target ? '+30%, the expiry-day plan' : 'a fixed target sells the few big winners that pay for the losers'}</div></div>` +
       `<div class="kpi"><div class="l">Time stop</div><div class="v">${dt(ts.date)} ${ts.at || ''}</div><div class="s">${ts.rule || ''}</div></div>` +

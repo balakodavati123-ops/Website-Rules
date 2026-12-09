@@ -1051,12 +1051,21 @@ def run() -> None:
                 except Exception:
                     break                                               # unknown: counted as a trading day, asked again next minute
             d_ += timedelta(days=1)
-        spot_ = ((mac.get("india") or {}).get("nifty") or {}).get("last")
-        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_})
+        if "event_study" not in mac:
+            mac["event_study"] = EXT.load_model(ROOT / "docs/models/event_study.json")
+        ind_, out_, dec_, why_ = mac.get("india") or {}, mac.get("last") or {}, mac.get("dec") or {}, mac.get("why") or {}
+        td_ = now.strftime("%Y-%m-%d")
+        mkt_ = {"nifty": ind_.get("nifty"), "vix": ind_.get("vix") or out_.get("vix"), "call": out_.get("call"), "events": out_.get("events"),
+                "caution": out_.get("caution"), "lean": (why_.get("brief") or {}).get("lean_day") if why_.get("day") == td_ else None,
+                "setups": [p_ for p_ in dec_.get("payloads") or [] if p_.get("type") in ("setup", "breakout")] if dec_.get("day") == td_ else []}
+        spot_ = (ind_.get("nifty") or {}).get("last")
+        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_}, mkt_, mac["event_study"])
         save("exit_plan.json", book_)
         for ti_, bo_, pr_, tg_ in pushes_:
             N.push(ti_, bo_, pr_, tg_)
-        status["desks"]["exit"] = f"{len(book_.get('positions') or [])} exit plans, {len(pushes_)} alerts at {now.strftime('%H:%M')}"
+        op_ = [p_ for p_ in book_.get("positions") or [] if p_.get("open", True)]
+        status["desks"]["exit"] = (f"{len(op_)} open positions: " + ", ".join(f"{(p_.get('advice') or {}).get('action', '?')} {(p_.get('flip') or {}).get('state', '?')}"
+                                                                          for p_ in op_) + f"; {len(pushes_)} alerts at {now.strftime('%H:%M')}")
 
     nonlocal_state: dict = {}
     last_pub = 0.0

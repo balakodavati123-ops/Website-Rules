@@ -133,3 +133,62 @@ def test_study_plan_stops_time_stops_and_expiry_day_rule():
     hi, lo, cl, ss, mm = _path([100, 131, 90], [0, 0, 0], [600, 610, 620])
     px, settled = RX.plan_exit(100, hi, lo, cl, ss, mm, 0, 50.0, False, desk)         # bought on expiry day: +30% target
     assert not settled and px == 130.0
+
+
+MKT_DOWN = {"nifty": {"last": 25800.0, "prev": 25935.0, "open": 25950.0}, "vix": {"last": 14.0, "prev": 14.6},
+            "call": {"direction": "DOWN", "headline": "Lower into the close", "measured": "right 55 in 100 in tests"},
+            "caution": {"level": "WATCH", "side": "DOWN"}, "lean": None, "setups": [],
+            "events": [{"title": "US Fed decision", "at": "2026-12-10T00:30"}]}
+EV = {"fed_next_session": {"days": 39, "vix_fell_pct": 69.2, "avg_abs_move_pct": 0.7, "up_pct": 51.3}, "normal_day": {"vix_fell_pct": 52.0}}
+
+
+def test_advice_sells_only_on_tested_rules_and_cautions_on_market_signs():
+    now = _at("2026-12-09T13:00")
+    pl = XP.make_plan(_pos(avg=300, ltp=300), now, 25935, MODEL, set())
+    a = XP.advise(pl, MKT_DOWN, now, EV)
+    assert a["action"] == "HOLD, CAUTION" and a["against"] >= 3 and a["for"] == 0
+    assert any("69%" in r for r in a["risks"])                                   # Fed: VIX fell after 69% of them
+    calm = XP.advise(pl, {}, now, EV)
+    assert calm["action"] == "HOLD" and calm["conditions"] == []
+    pl_low = dict(pl, ltp=pl["stop"] - 1)
+    assert XP.advise(pl_low, {}, now)["action"] == "SELL"
+    assert XP.advise(dict(pl, stopped=True), {}, now)["action"] == "SELL"     # the stop traded earlier: still out, even after a bounce
+    puts = XP.make_plan(_pos(kind="PE", strike=25900, avg=300, ltp=300), now, 25935, MODEL, set())
+    assert XP.advise(puts, MKT_DOWN, now, EV)["for"] >= 3                       # the same signs help a put
+
+
+def test_green_red_alerts_have_a_band_a_gap_and_a_daily_cap():
+    b = {"ok": True, "open": [_pos(avg=300, ltp=300)]}
+    book, _ = XP.step(_at("2026-12-09T10:00"), b, 25935, MODEL, {}, set())
+    assert book["positions"][0]["flip"]["told"] == "red"                         # at cost: charges make it red, and the plan alert says so
+    seq = [("10:01", 302, False), ("10:02", 305, True), ("10:05", 290, False), ("10:13", 290, True), ("10:14", 301, False)]
+    for hm, px, expect in seq:
+        b = {"ok": True, "open": [_pos(avg=300, ltp=px)]}
+        book, pushes = XP.step(_at(f"2026-12-09T{hm}"), b, 25935, MODEL, book, set())
+        flips = [t for t, *_ in pushes if t.startswith("Turned")]
+        assert bool(flips) == expect, (hm, px, pushes)
+    fl = book["positions"][0]["flip"]
+    assert fl["n"] == 2 and fl["told"] == "red"
+
+
+def test_position_checks_fire_once_in_their_window():
+    b = {"ok": True, "open": [_pos()]}
+    book, pushes = XP.step(_at("2026-12-09T09:31"), b, 25935, MODEL, {}, set())
+    assert sum(t.startswith("Position check 09:30") for t, *_ in pushes) == 1
+    book, pushes = XP.step(_at("2026-12-09T09:40"), b, 25935, MODEL, book, set())
+    assert not any(t.startswith("Position check") for t, *_ in pushes)
+    book, pushes = XP.step(_at("2026-12-09T14:00"), b, 25935, MODEL, book, set())   # 13:00 window passed: no late check
+    assert not any(t.startswith("Position check") for t, *_ in pushes)
+
+
+def test_a_position_missing_from_one_snapshot_keeps_its_plan():
+    b = {"ok": True, "open": [_pos(ltp=237.3)]}
+    book, pushes = XP.step(_at("2026-12-08T15:20"), b, 25935, MODEL, {}, set())
+    assert any(t.startswith("Exit plan") for t, *_ in pushes)
+    made = book["positions"][0]["made"]
+    book, pushes = XP.step(_at("2026-12-09T08:00"), {"ok": True, "open": []}, 25935, MODEL, book, set())
+    assert book["positions"][0]["open"] is False and pushes == []
+    book, pushes = XP.step(_at("2026-12-09T09:15"), {"ok": True, "open": [_pos(ltp=220.85)]}, 25935, MODEL, book, set())
+    p = book["positions"][0]
+    assert p["made"] == made and p["ref"] == 237.3 and p["open"] is True
+    assert not any(t.startswith("Exit plan") for t, *_ in pushes)               # the 8 Dec plan alert is not sent again

@@ -11,6 +11,12 @@ The plan price is your buy price when the option is within 15% of it; otherwise 
 The odds come from the study's table for the option's state now (sessions left, morning or afternoon, how far in or out of the money):
 the chance it trades at a price before the stop, the chance it expires worthless, what holding to expiry returned.
 
+Position coach (added 9 Dec 2026): the P&L after charges with a green/red alert when it crosses over (a small band and a 10-minute
+gap stop it from flickering; at most 6 a day for each position), a HOLD / HOLD, CAUTION / SELL recommendation, and position checks at
+09:30, 13:00 and 14:45. SELL comes only from the tested plan (stop, time stop, expiry-day rules). The live market signs (NIFTY's move,
+the desk's live call and pre-open lean, India VIX, caution mode, the desk's own trade setups) are shown with their tested records and can
+turn HOLD into HOLD, CAUTION, never into SELL or BUY MORE: none of them has a tested edge on direction after 09:15.
+
 Nothing here places, changes or cancels an order. It writes docs/data/exit_plan.json and returns alert texts for the engine to push.
 """
 from __future__ import annotations
@@ -21,6 +27,9 @@ from pathlib import Path
 
 STOP, STOP_0DTE, TARGET_0DTE, FRESH = 0.40, 0.30, 0.30, 0.15
 OPEN_HM, CLOSE_HM = "09:15", "15:30"
+BAND_RS, BAND_PCT, FLIP_GAP_MIN, FLIP_CAP = 100.0, 0.005, 10, 6       # green/red: band around zero, minutes between alerts, alerts a day
+CHECKS = ("09:30", "13:00", "14:45")                                  # position checks, each sent within 30 minutes of its time
+ADVICE_GAP_MIN, ADVICE_CAP = 30, 4
 PLAN_TXT = ("Stop 40% below the plan price. No fixed target. At 15:15 on the session before expiry day, sell if the option is out of "
             "the money then; keep an in-the-money one with its stop. First seen on expiry day: stop 30% below, sell at +30%, out by 15:15.")
 
@@ -171,9 +180,18 @@ def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, p
             "expiry": p["expiry"], "qty": qty, "avg": round(avg, 2), "ltp": round(ltp, 2), "spot": round(spot, 1), "ref": ref, "basis": basis, "mode": mode,
             "made": made, "stop": stop, "target": target, "time_stop": {"date": tday.isoformat(), "at": "15:15",
                                                                          "rule": "sell if still out of the money" if mode == "desk" else "sell whatever it is"},
-            "state": st, "odds_note": note, "ladder": ladder,
+            "state": st, "odds_note": note, "ladder": ladder, "open": True, "seen": now.isoformat(timespec="minutes"),
+            "cost_rs": round(avg * qty, 2), "pnl_rs": round((ltp - avg) * qty, 2), "charges_rs": charges(avg, ltp, qty),
+            "pnl_net_rs": round((ltp - avg) * qty - charges(avg, ltp, qty), 2),
             "odds": {k: row.get(k) for k in ("n", "expires_worthless_pct", "settles_above_now_pct", "hold_avg_pct", "hold_median_pct", "median_best_pct",
                                               "halves_before_up50_pct")} if row else None}
+
+
+def charges(avg: float, ltp: float, qty: float) -> float:
+    """Round-trip charges if sold at ltp: Rs 20 an order, STT 0.1% of the sale, exchange and SEBI fees, stamp duty, GST."""
+    b, s_ = avg * qty, ltp * qty
+    brok, txn, sebi = 40.0, 0.0003503 * (b + s_), 0.000001 * (b + s_)
+    return round(brok + txn + sebi + 0.001 * s_ + 0.00003 * b + 0.18 * (brok + txn + sebi), 2)
 
 
 def p_touch_down(row: dict, down: float) -> float | None:
@@ -223,18 +241,209 @@ def plan_text(pl: dict) -> str:
     return "\n".join(lines)
 
 
+# ---------------- position coach: green / red, and what to do ----------------
+
+def colour(pl: dict, prev_state: str | None) -> tuple[str, float]:
+    """green / red after charges, with a band around zero so a position at cost does not flicker."""
+    band = max(BAND_RS, BAND_PCT * pl["cost_rs"])
+    net = pl["pnl_net_rs"]
+    if net >= band:
+        return "green", band
+    if net <= -band:
+        return "red", band
+    return prev_state or ("green" if net >= 0 else "red"), band
+
+
+def conditions(pl: dict, mkt: dict) -> list[dict]:
+    """Live market signs for this option (vote +1 helps it, -1 hurts it, 0 neutral), each with what is known about it."""
+    d, out = (1 if pl["kind"] == "CE" else -1), []
+    n = mkt.get("nifty") or {}
+    last, prev, opn = n.get("last"), n.get("prev"), n.get("open")
+    if last and prev:
+        c = (last / prev - 1) * 100
+        out.append({"sign": "NIFTY today", "reading": f"{c:+.2f}% ({last - prev:+.0f} pts)", "vote": d * (1 if c >= 0.2 else -1 if c <= -0.2 else 0),
+                    "record": "what has happened, not a forecast"})
+    if last and opn:
+        c = (last / opn - 1) * 100
+        out.append({"sign": "Since the open", "reading": f"{c:+.2f}% ({last - opn:+.0f} pts)", "vote": d * (1 if c >= 0.15 else -1 if c <= -0.15 else 0),
+                    "record": "a strong first hour carried on barely better than a coin toss (2022-26)"})
+    call = mkt.get("call") or {}
+    if call.get("direction"):
+        v = d * (1 if call["direction"] == "UP" else -1 if call["direction"] == "DOWN" else 0)
+        out.append({"sign": "Desk's live call", "reading": call.get("headline") or call["direction"], "vote": v, "record": call.get("measured") or "no tested record"})
+    lean = mkt.get("lean") or {}
+    if lean.get("direction") in ("UP", "DOWN"):
+        out.append({"sign": "Pre-open lean for the day", "reading": f"{lean['direction']} ({lean.get('for')} signs to {lean.get('against')})",
+                    "vote": d * (1 if lean["direction"] == "UP" else -1),
+                    "record": f"right {lean.get('tested_right_pct')}% of {lean.get('tested_days')} tested days (up days: {lean.get('base_up_pct')}%)"})
+    vx = mkt.get("vix") or {}
+    if vx.get("last") and vx.get("prev"):
+        c = (vx["last"] / vx["prev"] - 1) * 100
+        out.append({"sign": "India VIX today", "reading": f"{vx['last']:.2f} ({c:+.1f}%)", "vote": 1 if c >= 3 else -1 if c <= -3 else 0,
+                    "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"})
+    cau = mkt.get("caution") or {}
+    if cau.get("level") and cau.get("side") in ("UP", "DOWN"):
+        out.append({"sign": "Caution mode", "reading": f"{cau['level']}: a shock building {'down' if cau['side'] == 'DOWN' else 'up'}",
+                    "vote": d * (1 if cau["side"] == "UP" else -1), "record": "headline and price alarm, no tested hit rate"})
+    st_ = [x for x in mkt.get("setups") or [] if x.get("directional_bias") in ("BULLISH", "BEARISH")]
+    if st_:
+        x = st_[-1]
+        nm = (x.get("strategy_structure") or {}).get("name") if isinstance(x.get("strategy_structure"), dict) else x.get("strategy_structure")
+        out.append({"sign": "Desk's trade setup today", "reading": f"{x['directional_bias'].lower()} {nm or ''} at {x.get('time', '')} (paper)".replace("  ", " "),
+                    "vote": d * (1 if x["directional_bias"] == "BULLISH" else -1), "record": "new combined rule, scored live since 6 Dec"})
+    return out
+
+
+def _event_risks(now: datetime, mkt: dict, ev_model: dict | None) -> list[str]:
+    out, nv = [], now.replace(tzinfo=None)
+    norm = (ev_model or {}).get("normal_day") or {}
+    for e in mkt.get("events") or []:
+        try:
+            at = datetime.fromisoformat(str(e.get("at"))[:16])
+        except ValueError:
+            continue
+        if not (nv - timedelta(hours=2) <= at <= nv + timedelta(hours=30)):
+            continue
+        t = str(e.get("title") or "event")
+        k = "fed_next_session" if "Fed" in t else "rbi_day" if "RBI" in t else None
+        s = (ev_model or {}).get(k) or {} if k else {}
+        when = at.strftime("%a %H:%M")
+        if s.get("vix_fell_pct") is not None:
+            out.append(f"{t}, {when} IST: afterwards India VIX fell on {s['vix_fell_pct']:.0f}% of {s.get('days')} such sessions "
+                       f"(normal days {norm.get('vix_fell_pct', 52):.0f}%), which cheapens bought options; NIFTY moved {s.get('avg_abs_move_pct')}% on average, "
+                       f"up on {s.get('up_pct'):.0f}%.")
+        else:
+            out.append(f"{t}, {when} IST: expect a bigger move than usual, direction unknown before the release.")
+    return out
+
+
+def advise(pl: dict, mkt: dict | None, now: datetime, ev_model: dict | None = None) -> dict:
+    """HOLD / HOLD, CAUTION / SELL for one position. SELL only from the tested plan."""
+    mkt, hm, today = mkt or {}, now.strftime("%H:%M"), now.date().isoformat()
+    st, ltp, od = pl["state"], pl["ltp"], pl.get("odds") or {}
+    if ltp <= pl["stop"] or pl.get("stopped"):
+        action, why = "SELL", (f"the plan's stop {_r(pl['stop'])} has traded (tested rule)" if ltp <= pl["stop"] else
+                               f"the plan's stop {_r(pl['stop'])} traded earlier; the tested plan is out of this trade even though the price came back")
+    elif pl["target"] and ltp >= pl["target"]:
+        action, why = "SELL", f"the expiry-day target {_r(pl['target'])} (+30%) has traded (tested rule)"
+    elif pl["time_stop"]["date"] == today and hm >= "15:00" and (pl["mode"] == "expiry_day" or not st["itm"]):
+        action, why = "SELL", "time stop: out by 15:15; an out-of-the-money option carried into expiry day lost the most in the tests"
+    elif st["expiry_day"] and not st["itm"] and hm >= "14:30":
+        action, why = "SELL", (f"out of the money on expiry afternoon: {od.get('expires_worthless_pct', 0):.0f}% of cases like it expired worthless "
+                               "(tested: holding these to the close lost the most)")
+    else:
+        action = "HOLD"
+        why = (f"the tested plan: keep it with the stop {_r(pl['stop'])}" +
+               (f", sell at 15:15 on {_d(pl['time_stop']['date'])} if still out of the money" if pl["mode"] == "desk" else f", target {_r(pl['target'])}, out by 15:15"))
+    cond = conditions(pl, mkt)
+    f, a = sum(c["vote"] > 0 for c in cond), sum(c["vote"] < 0 for c in cond)
+    note = ""
+    if action == "HOLD" and a >= 3 and f == 0:
+        action = "HOLD, CAUTION"
+        note = ("The market signs are against this position. Booking part of the profit now is a reasonable judgment call, but it is not a tested "
+                "rule; the stop is." if pl["pnl_net_rs"] > 0 else
+                "The market signs are against this position. The tested exit is still the stop: selling early on these signs has no tested edge.")
+    elif action == "HOLD" and f >= 3 and a == 0:
+        note = "The market signs are with this position. That is not a reason to buy more: adding was not tested, and the stop stays."
+    elif action == "HOLD" and pl["pnl_net_rs"] < 0:
+        note = "Do not buy more to average down: holding and adding to losers was the costliest choice in the tests."
+    elif action == "HOLD":
+        note = ("In profit: selling now is your call, but in the tests selling winners early (a fixed target) did worse than holding with the stop, "
+                "because the few big winners pay for the many losers.")
+    risks = _event_risks(now, mkt, ev_model)
+    if action.startswith("HOLD") and not st["itm"] and st["left"] <= 3:
+        risks.append(f"{st['left']} session{'s' if st['left'] != 1 else ''} to expiry and out of the money: every quiet hour costs time value.")
+    back = next((x for x in pl.get("ladder") or [] if x["name"] == "your buy price"), None)
+    return {"action": action, "why": why, "note": note, "conditions": cond, "for": f, "against": a, "risks": risks, "at": hm,
+            "back_to_cost": {"price": back["price"], "touch": back.get("touch"), "before_stop": back.get("before_stop")} if back else None}
+
+
+def _rs(x: float) -> str:
+    return ("+" if x > 0 else "-" if x < 0 else "") + f"Rs {abs(x):,.0f}"
+
+
+def pnl_line(pl: dict) -> str:
+    return (f"P&L {_rs(pl['pnl_rs'])} ({_r(pl['ltp'])} vs your {_r(pl['avg'])}, {pl['qty']:.0f} qty); after charges to sell now "
+            f"{_rs(pl['pnl_net_rs'])}.")
+
+
+def advice_text(pl: dict, adv: dict) -> str:
+    lines = [f"Recommendation: {adv['action']}. {adv['why'][0].upper() + adv['why'][1:]}."]
+    if adv.get("note"):
+        lines.append(adv["note"])
+    if adv["conditions"]:
+        lines.append(f"Market now: {adv['for']} sign{'s' if adv['for'] != 1 else ''} for this {pl['kind']}, {adv['against']} against.")
+        for c in adv["conditions"]:
+            lines.append(f"  {'+' if c['vote'] > 0 else '-' if c['vote'] < 0 else '.'} {c['sign']}: {c['reading']} [{c['record']}]")
+    for r in adv["risks"]:
+        lines.append(f"Risk: {r}")
+    b = adv.get("back_to_cost")
+    if b and b.get("before_stop") is not None:
+        lines.append(f"Back to your buy price {_r(b['price'])} before the stop: {b['before_stop']:.0f}% of tested cases.")
+    lines.append("Directions from market signs are not tested edges; only the stop and time stop are. Alert only, no order placed.")
+    return "\n".join(lines)
+
+
+def _mins(a: str, b: datetime) -> float:
+    try:
+        return (b - datetime.fromisoformat(a)).total_seconds() / 60
+    except (TypeError, ValueError):
+        return 1e9
+
+
+def coach(pl: dict, prev: dict | None, now: datetime, mkt: dict | None, ev_model: dict | None, live: bool) -> list[tuple[str, str, int, str]]:
+    """Green/red, recommendation changes and position checks for one plan (updates pl['flip'] / pl['coach']). live: market hours."""
+    today, hm, out = now.date().isoformat(), now.strftime("%H:%M"), []
+    short = _short(pl)
+    adv = advise(pl, mkt, now, ev_model)
+    pl["advice"] = adv
+    fl = dict((prev or {}).get("flip") or {})
+    state, band = colour(pl, fl.get("state"))
+    if fl.get("day") != today:
+        fl.update(day=today, n=0)
+    fl.update(state=state, band_rs=round(band))
+    if fl.get("told") is None:
+        fl["told"] = state                                            # first sight: the plan alert carries the P&L
+    if live and state != fl["told"] and fl["n"] < FLIP_CAP and _mins(fl.get("last"), now) >= FLIP_GAP_MIN:
+        fl.update(told=state, n=fl["n"] + 1, last=now.isoformat(timespec="minutes"))
+        word = "green" if state == "green" else "red"
+        out.append((f"Turned {word}: {short} {_rs(pl['pnl_net_rs'])}", pnl_line(pl) + "\n" + advice_text(pl, adv), 4,
+                    "green_circle" if state == "green" else "red_circle"))
+    pl["flip"] = fl
+    co = dict((prev or {}).get("coach") or {})
+    if co.get("day") != today:
+        co.update(day=today, n=0, checks=[])
+    if co.get("told") is None:
+        co["told"] = adv["action"]
+    if live and adv["action"] != co["told"] and adv["action"] != "SELL" and co["n"] < ADVICE_CAP and _mins(co.get("last"), now) >= ADVICE_GAP_MIN:
+        co.update(told=adv["action"], n=co["n"] + 1, last=now.isoformat(timespec="minutes"))
+        out.append((f"Now {adv['action']}: {short}", pnl_line(pl) + "\n" + advice_text(pl, adv), 4 if adv["action"] == "HOLD, CAUTION" else 3, "compass"))
+    elif adv["action"] == "SELL":
+        co["told"] = "SELL"                                           # the stop / time-stop alerts say it
+    for t in CHECKS:
+        if live and t <= hm and _mins(f"{today}T{t}", now.replace(tzinfo=None)) < 30 and t not in co["checks"]:
+            co["checks"].append(t)
+            out.append((f"Position check {t}: {short} {adv['action']}", pnl_line(pl) + "\n" + advice_text(pl, adv), 3, "clipboard"))
+    pl["coach"] = co
+    return out
+
+
+def _short(pl: dict) -> str:
+    return pl["name"].replace("NIFTY ", "").replace(f"{pl['expiry']} ", date.fromisoformat(pl["expiry"]).strftime("%d %b "))
+
+
 def alerts(pl: dict, now: datetime, sent: list[str], holidays: set) -> list[tuple[str, str, str, int, str]]:
     """(id, title, body, priority, tags) for alerts not yet sent. Market hours on trading days only."""
     hm, today = now.strftime("%H:%M"), now.date().isoformat()
     if not _trading(now.date(), holidays) or not (OPEN_HM <= hm <= CLOSE_HM):
         return []
-    out, ltp, st, nm = [], pl["ltp"], pl["state"], pl["name"]
-    short = nm.replace("NIFTY ", "").replace(f"{pl['expiry']} ", date.fromisoformat(pl["expiry"]).strftime("%d %b "))
+    out, ltp, st = [], pl["ltp"], pl["state"]
+    short = _short(pl)
 
     def add(i, title, body, pr, tag):
         if i not in sent:
             out.append((i, title, body, pr, tag))
-    add(f"plan:{pl['made']}", f"Exit plan: {short}", plan_text(pl), 3, "dart")
+    add(f"plan:{pl['made']}", f"Exit plan: {short}", pnl_line(pl) + "\n" + plan_text(pl), 3, "dart")
     if ltp <= pl["stop"]:
         add(f"stop:{pl['made']}", f"Stop hit: {short} at {_r(ltp)}",
             f"The plan's stop {_r(pl['stop'])} has traded. Tested plan: sell here; holding losers to expiry cost the most in every situation "
@@ -251,29 +460,45 @@ def alerts(pl: dict, now: datetime, sent: list[str], holidays: set) -> list[tupl
         add(f"noon:{today}", f"Expiry day: {short} still out of the money",
             f"{st['otm']} pts out of the money at {hm}. From here {od.get('expires_worthless_pct', 0):.0f}% of cases like it expired worthless. "
             f"Plan stop {_r(pl['stop'])}. Alert only, no order placed.", 4, "hourglass")
+    if st["expiry_day"] and not st["itm"] and hm >= "14:30" and pl["mode"] == "desk" and ltp > pl["stop"]:
+        od = pl.get("odds") or {}
+        add(f"late:{today}", f"Sell: {short}, out of the money on expiry afternoon",
+            f"{st['otm']} pts out of the money at {hm}; {od.get('expires_worthless_pct', 0):.0f}% of cases like it expired worthless. "
+            f"Tested: holding these into the close lost the most. Alert only, no order placed.", 5, "hourglass")
     if pl["avg"] > pl["ref"] * 1.02 and ltp >= pl["avg"]:
         add(f"cost:{pl['made']}", f"Back at your buy price: {short}", f"{_r(ltp)} vs your {_r(pl['avg'])}. The plan keeps its stop {_r(pl['stop'])}; "
             f"the price you paid is not a reason to sell or to hold. Alert only, no order placed.", 3, "leftwards_arrow_with_hook")
     return out
 
 
-def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dict, holidays: set) -> tuple[dict, list]:
-    """One pass: plans for every open long NIFTY option, the alerts to push. book: the last exit_plan.json."""
+def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dict, holidays: set,
+         mkt: dict | None = None, ev_model: dict | None = None) -> tuple[dict, list]:
+    """One pass: plans for every open long NIFTY option, the alerts to push. book: the last exit_plan.json; mkt: live market signs
+    (nifty, vix, call, lean, events, caution, setups); ev_model: docs/models/event_study.json."""
     if not spot or not broker.get("ok"):
         return book, []
     prev = {p["key"]: p for p in book.get("positions") or []}
     sent = book.get("sent") or {}
+    today, hm = now.date().isoformat(), now.strftime("%H:%M")
+    live = _trading(now.date(), holidays) and OPEN_HM <= hm <= CLOSE_HM
     plans, pushes = [], []
     for p in long_options(broker):
-        if p["expiry"] < now.date().isoformat() or (p["expiry"] == now.date().isoformat() and now.strftime("%H:%M") > CLOSE_HM):
+        if p["expiry"] < today or (p["expiry"] == today and hm > CLOSE_HM):
             continue                                                  # expired: settled at the close, nothing left to plan
-        pl = make_plan(p, now, float(spot), model, holidays, prev.get(pos_key(p)))
+        pv = prev.get(pos_key(p))
+        pl = make_plan(p, now, float(spot), model, holidays, pv)
         plans.append(pl)
         s = sent.setdefault(pl["key"], [])
         for i, ti, bo, pr, tg in alerts(pl, now, s, holidays):
             s.append(i)
             pushes.append((ti, bo, pr, tg))
+        pl["stopped"] = f"stop:{pl['made']}" in s
+        pushes += coach(pl, pv if pv and pv.get("made") == pl["made"] else None, now, mkt, ev_model, live)
     keys = {p["key"] for p in plans}
+    for k, old in prev.items():                                       # not in this snapshot (sold, or the broker briefly listed nothing):
+        if k not in keys and old.get("expiry", "") >= today:          # keep the plan quietly until expiry, so a blip cannot reset it
+            plans.append(dict(old, open=False))
+            keys.add(k)
     book = {"at": now.isoformat(timespec="seconds"), "spot": round(float(spot), 1), "rule": PLAN_TXT, "positions": plans,
             "sent": {k: v[-30:] for k, v in sent.items() if k in keys},
             "tested": {nm: v for nm, v in ((model.get("plans") or {}).get("overall") or {}).items() if nm in ("desk plan", "hold to expiry")},
