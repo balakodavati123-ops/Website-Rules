@@ -912,6 +912,26 @@ The desk follows a calendar of big scheduled days (`docs/models/events.json`). E
 - **A direction call alone is not a reason to buy.**
 - **No naked option selling:** you trade the calls and puts you buy.
 
+## 4e. Footprint charts: can the inside of a candle tell the next candle?
+
+A popular reel says Virtu Financial lost money on only one day in 1,238 (2009–2013, from its 2014 listing papers), and that you can read the same "inside the candle" flow on a footprint chart: if sellers keep hitting the low with market orders and price still won't fall, a big buyer is absorbing, so don't sell. The Virtu figure is real, but it comes from **market making**: quoting both a buy and a sell price and earning the small gap between them, at huge speed and scale. That is not predicting the next candle. A trader who sends market orders pays that gap.
+
+**The test** (`quant/run_footprint.py`, results in `quant/results/footprint.json`). NSE has no free trade-by-trade history that says who was the aggressor, so we used Binance BTC and ETH futures: 156 million aggregated trades, each tagged as aggressive buying or selling, 11 Nov to 8 Dec 2026 (28 days). We built footprint candles at 15 seconds, 1 minute and 5 minutes. Each pattern was compared with plain candles of the same shape and checked on the first and second half of the days.
+
+| What we checked | Result |
+|---|---|
+| Net buying minus selling inside a candle, against **that** candle's move | Strong link (correlation 0.42–0.47) |
+| The same, against the **next** candle's move | None (−0.005 to 0.013) |
+| The reel's pattern: heavy selling at the low of a big red candle | The next candle made a new low 57–69% of the time, against 56–61% for plain big red candles. Not better; worse on BTC 1-minute |
+| The same, with price closing off the low | New low 24–39% of the time, against 30–37% for plain candles with the same wick. The wick does most of the work. A small extra effect on ETH (one of three tests clears chance), none on BTC |
+| Stacked imbalances, delta divergence | No reliable edge. At 1 minute, divergence went the opposite way to the claim |
+| The strongest 10% of net buying or selling in 15 seconds | A real follow-through in both coins and both halves, but only 0.1–0.2 bps: about 1/60 of the 10 bps a market-order trader pays per round trip |
+| Every pattern after costs | Lost 5–15 bps per trade |
+
+**Verdict:** a footprint shows clearly who pushed the candle you are looking at. It does not tell you where the next candle goes. The one real effect is far smaller than trading costs; it is the market maker's edge, not something a market-order trader can collect. Even NIFTY futures cost far more than 0.2 bps per round trip, and options cost more. This matches published research (Cont, Kukanov and Stoikov, 2014): order-flow imbalance explains the price move in the same interval and very little ahead.
+
+**Limits:** crypto, not NIFTY; four weeks; fixed rules. Footprint traders add judgement (levels, VWAP, time of day) that a script cannot copy. **The desk does not use footprint signals.**
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
