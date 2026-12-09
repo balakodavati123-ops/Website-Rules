@@ -1,0 +1,3260 @@
+{
+ "generated": "2026-12-09T20:50",
+ "status": "VERIFIED_HISTORICAL",
+ "source": "Upstox expired NIFTY weekly options, 1-minute traded prices (trades_ledger); NIFTY daily closes from Yahoo ^NSEI",
+ "days": 519,
+ "from": "2024-10-01",
+ "to": "2026-11-17",
+ "lot": "1 lot per trade (25 to Dec 2024, 75 in 2025, 65 in 2026); straddles are 1 lot of each leg",
+ "rules": {
+  "trend_efficiency_threshold": 0.315,
+  "shock_open_pct": 1.0,
+  "min_months_before_testing": 6
+ },
+ "day_counts": {
+  "big: news shock open": 34,
+  "big: normal": 452,
+  "big: scheduled event": 33,
+  "event: RBI policy": 13,
+  "event: Union Budget": 2,
+  "event: after Fed decision": 18,
+  "month: SIDEWAYS": 384,
+  "month: TRENDING DOWN": 96,
+  "month: TRENDING UP": 39
+ },
+ "versions": {
+  "one_rule": {
+   "name": "One rule for every day",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 324,
+   "trades": 324,
+   "won_pct": 45.1,
+   "profit_factor": 0.9,
+   "avg_win_to_avg_loss": 1.1,
+   "net": -39892,
+   "avg": -123,
+   "t": -0.75,
+   "net_without_5_best_each_year": -108399,
+   "max_drawdown": -70936,
+   "lowest_account_from_1L": 58334,
+   "longest_losing_run": 11,
+   "by_year": {
+    "2025": {
+     "trades": 155,
+     "net": -6838,
+     "without_5_best": -34488
+    },
+    "2026": {
+     "trades": 169,
+     "net": -33054,
+     "without_5_best": -73911
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 61,
+     "won_pct": 50.8,
+     "net": 5012,
+     "profit_factor": 1.1,
+     "max_drawdown": -14933,
+     "worst_trade": -2834
+    },
+    "1": {
+     "trades": 75,
+     "won_pct": 45.3,
+     "net": -6336,
+     "profit_factor": 0.93,
+     "max_drawdown": -27587,
+     "worst_trade": -5419
+    },
+    "2": {
+     "trades": 68,
+     "won_pct": 48.5,
+     "net": 10040,
+     "profit_factor": 1.11,
+     "max_drawdown": -17827,
+     "worst_trade": -7758
+    },
+    "3": {
+     "trades": 66,
+     "won_pct": 36.4,
+     "net": -59717,
+     "profit_factor": 0.47,
+     "max_drawdown": -60056,
+     "worst_trade": -6262
+    },
+    "4": {
+     "trades": 54,
+     "won_pct": 44.4,
+     "net": 11108,
+     "profit_factor": 1.17,
+     "max_drawdown": -17031,
+     "worst_trade": -6140
+    }
+   },
+   "on_big_days": {
+    "trades": 49,
+    "won_pct": 42.9,
+    "profit_factor": 0.88,
+    "avg_win_to_avg_loss": 1.17,
+    "net": -10265,
+    "avg": -209,
+    "t": -0.38,
+    "net_without_5_best_each_year": -62307,
+    "max_drawdown": -32541,
+    "lowest_account_from_1L": 81970,
+    "longest_losing_run": 5,
+    "by_year": {
+     "2025": {
+      "trades": 17,
+      "net": 8866,
+      "without_5_best": -12041
+     },
+     "2026": {
+      "trades": 32,
+      "net": -19131,
+      "without_5_best": -50266
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 7,
+      "won_pct": 57.1,
+      "net": -1080,
+      "profit_factor": 0.85,
+      "max_drawdown": -4465,
+      "worst_trade": -2834
+     },
+     "1": {
+      "trades": 10,
+      "won_pct": 60.0,
+      "net": 8755,
+      "profit_factor": 1.71,
+      "max_drawdown": -6972,
+      "worst_trade": -5419
+     },
+     "2": {
+      "trades": 11,
+      "won_pct": 45.5,
+      "net": 9020,
+      "profit_factor": 1.48,
+      "max_drawdown": -10941,
+      "worst_trade": -5535
+     },
+     "3": {
+      "trades": 14,
+      "won_pct": 21.4,
+      "net": -31382,
+      "profit_factor": 0.19,
+      "max_drawdown": -33389,
+      "worst_trade": -6262
+     },
+     "4": {
+      "trades": 7,
+      "won_pct": 42.9,
+      "net": 4422,
+      "profit_factor": 1.58,
+      "max_drawdown": -6974,
+      "worst_trade": -4501
+     }
+    }
+   },
+   "per_cell": {
+    "ALL": {
+     "trades": 324,
+     "won_pct": 45.1,
+     "profit_factor": 0.9,
+     "net": -39892,
+     "max_drawdown": -70936
+    }
+   },
+   "rules_from_all_data": {
+    "ALL": {
+     "rule": "dir_against|11:00|TP80|SL50",
+     "past_record": {
+      "n": 428,
+      "avg": 136,
+      "pf": 1.11,
+      "won_pct": 37.9
+     }
+    }
+   }
+  },
+  "vix_dte": {
+   "name": "India VIX mode x DTE (earlier desk study)",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 253,
+   "trades": 253,
+   "won_pct": 45.1,
+   "profit_factor": 0.97,
+   "avg_win_to_avg_loss": 1.19,
+   "net": -9224,
+   "avg": -36,
+   "t": -0.18,
+   "net_without_5_best_each_year": -79658,
+   "max_drawdown": -47763,
+   "lowest_account_from_1L": 74143,
+   "longest_losing_run": 7,
+   "by_year": {
+    "2025": {
+     "trades": 97,
+     "net": -13458,
+     "without_5_best": -42109
+    },
+    "2026": {
+     "trades": 156,
+     "net": 4234,
+     "without_5_best": -37549
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 58,
+     "won_pct": 36.2,
+     "net": -24087,
+     "profit_factor": 0.71,
+     "max_drawdown": -32393,
+     "worst_trade": -6658
+    },
+    "1": {
+     "trades": 54,
+     "won_pct": 51.9,
+     "net": 16389,
+     "profit_factor": 1.24,
+     "max_drawdown": -18457,
+     "worst_trade": -4807
+    },
+    "2": {
+     "trades": 57,
+     "won_pct": 45.6,
+     "net": 5681,
+     "profit_factor": 1.07,
+     "max_drawdown": -22232,
+     "worst_trade": -7758
+    },
+    "3": {
+     "trades": 45,
+     "won_pct": 53.3,
+     "net": 7018,
+     "profit_factor": 1.12,
+     "max_drawdown": -17956,
+     "worst_trade": -5204
+    },
+    "4": {
+     "trades": 39,
+     "won_pct": 38.5,
+     "net": -14226,
+     "profit_factor": 0.77,
+     "max_drawdown": -25292,
+     "worst_trade": -8190
+    }
+   },
+   "on_big_days": {
+    "trades": 32,
+    "won_pct": 56.2,
+    "profit_factor": 1.49,
+    "avg_win_to_avg_loss": 1.16,
+    "net": 22683,
+    "avg": 709,
+    "t": 0.94,
+    "net_without_5_best_each_year": -21815,
+    "max_drawdown": -9355,
+    "lowest_account_from_1L": 95792,
+    "longest_losing_run": 2,
+    "by_year": {
+     "2025": {
+      "trades": 8,
+      "net": 346,
+      "without_5_best": -9124
+     },
+     "2026": {
+      "trades": 24,
+      "net": 22337,
+      "without_5_best": -12690
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 2,
+      "won_pct": 50.0,
+      "net": -2484,
+      "profit_factor": 0.34,
+      "max_drawdown": -3752,
+      "worst_trade": -3752
+     },
+     "1": {
+      "trades": 9,
+      "won_pct": 66.7,
+      "net": 6852,
+      "profit_factor": 1.71,
+      "max_drawdown": -9587,
+      "worst_trade": -4331
+     },
+     "2": {
+      "trades": 8,
+      "won_pct": 75.0,
+      "net": 25552,
+      "profit_factor": 3.47,
+      "max_drawdown": -7048,
+      "worst_trade": -7048
+     },
+     "3": {
+      "trades": 7,
+      "won_pct": 57.1,
+      "net": 1145,
+      "profit_factor": 1.11,
+      "max_drawdown": -5785,
+      "worst_trade": -4277
+     },
+     "4": {
+      "trades": 6,
+      "won_pct": 16.7,
+      "net": -8382,
+      "profit_factor": 0.33,
+      "max_drawdown": -8382,
+      "worst_trade": -7238
+     }
+    }
+   },
+   "per_cell": {
+    "MODE_1_QUIET | DTE 0": {
+     "trades": 33,
+     "won_pct": 30.3,
+     "profit_factor": 0.59,
+     "net": -18155,
+     "max_drawdown": -22765
+    },
+    "MODE_1_QUIET | DTE 1-2": {
+     "trades": 56,
+     "won_pct": 42.9,
+     "profit_factor": 0.78,
+     "net": -14800,
+     "max_drawdown": -26228
+    },
+    "MODE_1_QUIET | DTE 3-4": {
+     "trades": 35,
+     "won_pct": 54.3,
+     "profit_factor": 1.12,
+     "net": 6170,
+     "max_drawdown": -15805
+    },
+    "MODE_2_VOLATILE | DTE 0": {
+     "trades": 21,
+     "won_pct": 47.6,
+     "profit_factor": 0.88,
+     "net": -4121,
+     "max_drawdown": -13059
+    },
+    "MODE_2_VOLATILE | DTE 1-2": {
+     "trades": 37,
+     "won_pct": 54.1,
+     "profit_factor": 1.14,
+     "net": 8324,
+     "max_drawdown": -32625
+    },
+    "MODE_2_VOLATILE | DTE 3-4": {
+     "trades": 39,
+     "won_pct": 41.0,
+     "profit_factor": 0.96,
+     "net": -1942,
+     "max_drawdown": -16434
+    },
+    "MODE_3_HIGH_VOLATILITY | DTE 0": {
+     "trades": 4,
+     "won_pct": 25.0,
+     "profit_factor": 0.58,
+     "net": -1811,
+     "max_drawdown": -4353
+    },
+    "MODE_3_HIGH_VOLATILITY | DTE 1-2": {
+     "trades": 18,
+     "won_pct": 55.6,
+     "profit_factor": 2.31,
+     "net": 28546,
+     "max_drawdown": -7570
+    },
+    "MODE_3_HIGH_VOLATILITY | DTE 3-4": {
+     "trades": 10,
+     "won_pct": 40.0,
+     "profit_factor": 0.37,
+     "net": -11436,
+     "max_drawdown": -18030
+    }
+   },
+   "rules_from_all_data": {
+    "MODE_1_QUIET | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL25",
+     "past_record": {
+      "n": 40,
+      "avg": 392,
+      "pf": 2.2,
+      "won_pct": 50.0
+     }
+    },
+    "MODE_1_QUIET | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL50",
+     "past_record": {
+      "n": 50,
+      "avg": 426,
+      "pf": 1.58,
+      "won_pct": 62.0
+     }
+    },
+    "MODE_1_QUIET | DTE 3-4": {
+     "rule": "dir_with|09:20|TP30|SL50",
+     "past_record": {
+      "n": 46,
+      "avg": 501,
+      "pf": 1.43,
+      "won_pct": 58.7
+     }
+    },
+    "MODE_2_VOLATILE | DTE 0": {
+     "rule": "lean_100|10:30|TP80|SL35",
+     "past_record": {
+      "n": 39,
+      "avg": 1332,
+      "pf": 1.93,
+      "won_pct": 43.6
+     }
+    },
+    "MODE_2_VOLATILE | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL35",
+     "past_record": {
+      "n": 52,
+      "avg": 571,
+      "pf": 1.45,
+      "won_pct": 59.6
+     }
+    },
+    "MODE_2_VOLATILE | DTE 3-4": {
+     "rule": "dir_against|11:00|TP30|SL35",
+     "past_record": {
+      "n": 65,
+      "avg": 195,
+      "pf": 1.17,
+      "won_pct": 43.1
+     }
+    },
+    "MODE_3_HIGH_VOLATILITY | DTE 0": {
+     "rule": "atm|11:00|TP30|SL25",
+     "past_record": {
+      "n": 19,
+      "avg": 859,
+      "pf": 2.16,
+      "won_pct": 63.2
+     }
+    },
+    "MODE_3_HIGH_VOLATILITY | DTE 1-2": {
+     "rule": "dir_against|11:00|TP80|SL25",
+     "past_record": {
+      "n": 36,
+      "avg": 1999,
+      "pf": 2.91,
+      "won_pct": 47.2
+     }
+    },
+    "MODE_3_HIGH_VOLATILITY | DTE 3-4": {
+     "rule": "dir_against|11:00|TP80|SL50",
+     "past_record": {
+      "n": 23,
+      "avg": 1037,
+      "pf": 1.81,
+      "won_pct": 52.2
+     }
+    }
+   }
+  },
+  "month_dte": {
+   "name": "Last month's market type x DTE",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 283,
+   "trades": 283,
+   "won_pct": 39.9,
+   "profit_factor": 0.84,
+   "avg_win_to_avg_loss": 1.27,
+   "net": -57741,
+   "avg": -204,
+   "t": -1.2,
+   "net_without_5_best_each_year": -123400,
+   "max_drawdown": -70051,
+   "lowest_account_from_1L": 40528,
+   "longest_losing_run": 12,
+   "by_year": {
+    "2025": {
+     "trades": 121,
+     "net": -45000,
+     "without_5_best": -75744
+    },
+    "2026": {
+     "trades": 162,
+     "net": -12741,
+     "without_5_best": -47657
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 60,
+     "won_pct": 45.0,
+     "net": -522,
+     "profit_factor": 0.99,
+     "max_drawdown": -22698,
+     "worst_trade": -6416
+    },
+    "1": {
+     "trades": 64,
+     "won_pct": 42.2,
+     "net": -15363,
+     "profit_factor": 0.82,
+     "max_drawdown": -41603,
+     "worst_trade": -4259
+    },
+    "2": {
+     "trades": 59,
+     "won_pct": 37.3,
+     "net": -14517,
+     "profit_factor": 0.82,
+     "max_drawdown": -29554,
+     "worst_trade": -9941
+    },
+    "3": {
+     "trades": 58,
+     "won_pct": 39.7,
+     "net": -19832,
+     "profit_factor": 0.76,
+     "max_drawdown": -19832,
+     "worst_trade": -4636
+    },
+    "4": {
+     "trades": 42,
+     "won_pct": 33.3,
+     "net": -7506,
+     "profit_factor": 0.88,
+     "max_drawdown": -18296,
+     "worst_trade": -6140
+    }
+   },
+   "on_big_days": {
+    "trades": 41,
+    "won_pct": 31.7,
+    "profit_factor": 0.46,
+    "avg_win_to_avg_loss": 0.98,
+    "net": -45062,
+    "avg": -1099,
+    "t": -2.09,
+    "net_without_5_best_each_year": -80527,
+    "max_drawdown": -55641,
+    "lowest_account_from_1L": 54938,
+    "longest_losing_run": 8,
+    "by_year": {
+     "2025": {
+      "trades": 14,
+      "net": -7891,
+      "without_5_best": -26275
+     },
+     "2026": {
+      "trades": 27,
+      "net": -37171,
+      "without_5_best": -54252
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 4,
+      "won_pct": 50.0,
+      "net": -1811,
+      "profit_factor": 0.76,
+      "max_drawdown": -6416,
+      "worst_trade": -6416
+     },
+     "1": {
+      "trades": 10,
+      "won_pct": 30.0,
+      "net": -11404,
+      "profit_factor": 0.38,
+      "max_drawdown": -15623,
+      "worst_trade": -4130
+     },
+     "2": {
+      "trades": 10,
+      "won_pct": 40.0,
+      "net": -9638,
+      "profit_factor": 0.59,
+      "max_drawdown": -15999,
+      "worst_trade": -9941
+     },
+     "3": {
+      "trades": 11,
+      "won_pct": 18.2,
+      "net": -24598,
+      "profit_factor": 0.07,
+      "max_drawdown": -24598,
+      "worst_trade": -4636
+     },
+     "4": {
+      "trades": 6,
+      "won_pct": 33.3,
+      "net": 2389,
+      "profit_factor": 1.35,
+      "max_drawdown": -4491,
+      "worst_trade": -3339
+     }
+    }
+   },
+   "per_cell": {
+    "SIDEWAYS | DTE 0": {
+     "trades": 53,
+     "won_pct": 47.2,
+     "profit_factor": 1.01,
+     "net": 661,
+     "max_drawdown": -22698
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "trades": 100,
+     "won_pct": 40.0,
+     "profit_factor": 0.86,
+     "net": -16750,
+     "max_drawdown": -36226
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "trades": 84,
+     "won_pct": 39.3,
+     "profit_factor": 0.95,
+     "net": -6109,
+     "max_drawdown": -26788
+    },
+    "TRENDING DOWN | DTE 0": {
+     "trades": 7,
+     "won_pct": 28.6,
+     "profit_factor": 0.84,
+     "net": -1183,
+     "max_drawdown": -5561
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "trades": 23,
+     "won_pct": 39.1,
+     "profit_factor": 0.69,
+     "net": -13130,
+     "max_drawdown": -29170
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "trades": 16,
+     "won_pct": 25.0,
+     "profit_factor": 0.2,
+     "net": -21230,
+     "max_drawdown": -23206
+    }
+   },
+   "rules_from_all_data": {
+    "SIDEWAYS | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL35",
+     "past_record": {
+      "n": 63,
+      "avg": 437,
+      "pf": 1.98,
+      "won_pct": 50.8
+     }
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "rule": "dir_against|11:00|TP80|SL25",
+     "past_record": {
+      "n": 129,
+      "avg": 452,
+      "pf": 1.4,
+      "won_pct": 35.7
+     }
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "rule": "dir_against|09:20|TP30|SL50",
+     "past_record": {
+      "n": 97,
+      "avg": 435,
+      "pf": 1.32,
+      "won_pct": 57.7
+     }
+    },
+    "TRENDING DOWN | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL25",
+     "past_record": {
+      "n": 19,
+      "avg": 487,
+      "pf": 2.19,
+      "won_pct": 52.6
+     }
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "rule": "dir_with|09:20|TP50|SL50",
+     "past_record": {
+      "n": 28,
+      "avg": 1276,
+      "pf": 1.74,
+      "won_pct": 60.7
+     }
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "rule": "dir_with|12:45|TP50|SL25",
+     "past_record": {
+      "n": 29,
+      "avg": 478,
+      "pf": 1.45,
+      "won_pct": 44.8
+     }
+    },
+    "TRENDING UP | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL50",
+     "past_record": {
+      "n": 15,
+      "avg": 1716,
+      "pf": 5.79,
+      "won_pct": 66.7
+     }
+    },
+    "TRENDING UP | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    }
+   }
+  },
+  "month_dte_skip_big": {
+   "name": "Market type x DTE, no trade on big days",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 227,
+   "trades": 227,
+   "won_pct": 43.6,
+   "profit_factor": 0.98,
+   "avg_win_to_avg_loss": 1.27,
+   "net": -5264,
+   "avg": -23,
+   "t": -0.12,
+   "net_without_5_best_each_year": -69178,
+   "max_drawdown": -68307,
+   "lowest_account_from_1L": 33061,
+   "longest_losing_run": 10,
+   "by_year": {
+    "2025": {
+     "trades": 99,
+     "net": -48133,
+     "without_5_best": -74303
+    },
+    "2026": {
+     "trades": 128,
+     "net": 42869,
+     "without_5_best": 5125
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 49,
+     "won_pct": 44.9,
+     "net": -10601,
+     "profit_factor": 0.8,
+     "max_drawdown": -19738,
+     "worst_trade": -6573
+    },
+    "1": {
+     "trades": 48,
+     "won_pct": 47.9,
+     "net": -7920,
+     "profit_factor": 0.84,
+     "max_drawdown": -15955,
+     "worst_trade": -4058
+    },
+    "2": {
+     "trades": 45,
+     "won_pct": 44.4,
+     "net": 5080,
+     "profit_factor": 1.1,
+     "max_drawdown": -28586,
+     "worst_trade": -5034
+    },
+    "3": {
+     "trades": 50,
+     "won_pct": 44.0,
+     "net": 2619,
+     "profit_factor": 1.04,
+     "max_drawdown": -22595,
+     "worst_trade": -4658
+    },
+    "4": {
+     "trades": 35,
+     "won_pct": 34.3,
+     "net": 5558,
+     "profit_factor": 1.11,
+     "max_drawdown": -10158,
+     "worst_trade": -6140
+    }
+   },
+   "on_big_days": {
+    "trades": 0
+   },
+   "per_cell": {
+    "SIDEWAYS | DTE 0": {
+     "trades": 47,
+     "won_pct": 46.8,
+     "profit_factor": 0.86,
+     "net": -6769,
+     "max_drawdown": -19738
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "trades": 80,
+     "won_pct": 43.8,
+     "profit_factor": 0.77,
+     "net": -21484,
+     "max_drawdown": -38603
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "trades": 74,
+     "won_pct": 40.5,
+     "profit_factor": 1.15,
+     "net": 14943,
+     "max_drawdown": -23709
+    },
+    "TRENDING DOWN | DTE 0": {
+     "trades": 2,
+     "won_pct": 0.0,
+     "profit_factor": 0.0,
+     "net": -3832,
+     "max_drawdown": -3832
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "trades": 13,
+     "won_pct": 61.5,
+     "profit_factor": 3.11,
+     "net": 18643,
+     "max_drawdown": -3844
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "trades": 11,
+     "won_pct": 36.4,
+     "profit_factor": 0.45,
+     "net": -6765,
+     "max_drawdown": -9149
+    }
+   },
+   "rules_from_all_data": {
+    "SIDEWAYS | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL35",
+     "past_record": {
+      "n": 55,
+      "avg": 439,
+      "pf": 1.94,
+      "won_pct": 49.1
+     }
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL25",
+     "past_record": {
+      "n": 86,
+      "avg": 386,
+      "pf": 1.44,
+      "won_pct": 53.5
+     }
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "rule": "dir_against|09:20|TP30|SL50",
+     "past_record": {
+      "n": 83,
+      "avg": 535,
+      "pf": 1.42,
+      "won_pct": 57.8
+     }
+    },
+    "TRENDING DOWN | DTE 0": {
+     "rule": "dir_against|10:30|TP80|SL50",
+     "past_record": {
+      "n": 16,
+      "avg": 1015,
+      "pf": 2.35,
+      "won_pct": 50.0
+     }
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL25",
+     "past_record": {
+      "n": 26,
+      "avg": 1215,
+      "pf": 3.42,
+      "won_pct": 61.5
+     }
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "rule": "dir_with|10:30|TP80|SL25",
+     "past_record": {
+      "n": 24,
+      "avg": 858,
+      "pf": 1.73,
+      "won_pct": 50.0
+     }
+    },
+    "TRENDING UP | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL50",
+     "past_record": {
+      "n": 15,
+      "avg": 1716,
+      "pf": 5.79,
+      "won_pct": 66.7
+     }
+    },
+    "TRENDING UP | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    }
+   }
+  },
+  "month_dte_big_rules": {
+   "name": "Market type x DTE, big days get their own rules",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 268,
+   "trades": 268,
+   "won_pct": 43.3,
+   "profit_factor": 0.96,
+   "avg_win_to_avg_loss": 1.26,
+   "net": -12571,
+   "avg": -47,
+   "t": -0.26,
+   "net_without_5_best_each_year": -76486,
+   "max_drawdown": -72168,
+   "lowest_account_from_1L": 29200,
+   "longest_losing_run": 11,
+   "by_year": {
+    "2025": {
+     "trades": 107,
+     "net": -47792,
+     "without_5_best": -73962
+    },
+    "2026": {
+     "trades": 161,
+     "net": 35221,
+     "without_5_best": -2523
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 55,
+     "won_pct": 45.5,
+     "net": -9806,
+     "profit_factor": 0.84,
+     "max_drawdown": -18997,
+     "worst_trade": -6573
+    },
+    "1": {
+     "trades": 58,
+     "won_pct": 50.0,
+     "net": -3568,
+     "profit_factor": 0.94,
+     "max_drawdown": -17308,
+     "worst_trade": -4130
+    },
+    "2": {
+     "trades": 53,
+     "won_pct": 47.2,
+     "net": 17667,
+     "profit_factor": 1.29,
+     "max_drawdown": -28586,
+     "worst_trade": -5034
+    },
+    "3": {
+     "trades": 61,
+     "won_pct": 37.7,
+     "net": -16401,
+     "profit_factor": 0.81,
+     "max_drawdown": -25976,
+     "worst_trade": -4658
+    },
+    "4": {
+     "trades": 41,
+     "won_pct": 34.1,
+     "net": -464,
+     "profit_factor": 0.99,
+     "max_drawdown": -17594,
+     "worst_trade": -6849
+    }
+   },
+   "on_big_days": {
+    "trades": 41,
+    "won_pct": 41.5,
+    "profit_factor": 0.88,
+    "avg_win_to_avg_loss": 1.25,
+    "net": -7307,
+    "avg": -178,
+    "t": -0.34,
+    "net_without_5_best_each_year": -41760,
+    "max_drawdown": -20034,
+    "lowest_account_from_1L": 80306,
+    "longest_losing_run": 4,
+    "by_year": {
+     "2025": {
+      "trades": 8,
+      "net": 340,
+      "without_5_best": -6897
+     },
+     "2026": {
+      "trades": 33,
+      "net": -7648,
+      "without_5_best": -34863
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 6,
+      "won_pct": 50.0,
+      "net": 795,
+      "profit_factor": 1.1,
+      "max_drawdown": -4961,
+      "worst_trade": -3036
+     },
+     "1": {
+      "trades": 10,
+      "won_pct": 60.0,
+      "net": 4352,
+      "profit_factor": 1.35,
+      "max_drawdown": -7842,
+      "worst_trade": -4130
+     },
+     "2": {
+      "trades": 8,
+      "won_pct": 62.5,
+      "net": 12588,
+      "profit_factor": 2.53,
+      "max_drawdown": -4332,
+      "worst_trade": -3590
+     },
+     "3": {
+      "trades": 11,
+      "won_pct": 9.1,
+      "net": -19020,
+      "profit_factor": 0.14,
+      "max_drawdown": -19088,
+      "worst_trade": -4252
+     },
+     "4": {
+      "trades": 6,
+      "won_pct": 33.3,
+      "net": -6022,
+      "profit_factor": 0.48,
+      "max_drawdown": -10506,
+      "worst_trade": -6849
+     }
+    }
+   },
+   "per_cell": {
+    "BIG: news shock open": {
+     "trades": 25,
+     "won_pct": 52.0,
+     "profit_factor": 1.2,
+     "net": 6776,
+     "max_drawdown": -15521
+    },
+    "BIG: scheduled event": {
+     "trades": 16,
+     "won_pct": 25.0,
+     "profit_factor": 0.5,
+     "net": -14083,
+     "max_drawdown": -17291
+    },
+    "SIDEWAYS | DTE 0": {
+     "trades": 47,
+     "won_pct": 46.8,
+     "profit_factor": 0.86,
+     "net": -6769,
+     "max_drawdown": -19738
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "trades": 80,
+     "won_pct": 43.8,
+     "profit_factor": 0.77,
+     "net": -21484,
+     "max_drawdown": -38603
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "trades": 74,
+     "won_pct": 40.5,
+     "profit_factor": 1.15,
+     "net": 14943,
+     "max_drawdown": -23709
+    },
+    "TRENDING DOWN | DTE 0": {
+     "trades": 2,
+     "won_pct": 0.0,
+     "profit_factor": 0.0,
+     "net": -3832,
+     "max_drawdown": -3832
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "trades": 13,
+     "won_pct": 61.5,
+     "profit_factor": 3.11,
+     "net": 18643,
+     "max_drawdown": -3844
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "trades": 11,
+     "won_pct": 36.4,
+     "profit_factor": 0.45,
+     "net": -6765,
+     "max_drawdown": -9149
+    }
+   },
+   "rules_from_all_data": {
+    "BIG: news shock open": {
+     "rule": "dir_against|11:00|TP80|SL35",
+     "past_record": {
+      "n": 33,
+      "avg": 1667,
+      "pf": 2.44,
+      "won_pct": 54.5
+     }
+    },
+    "BIG: scheduled event": {
+     "rule": "dir_against|11:00|TP30|SL25",
+     "past_record": {
+      "n": 25,
+      "avg": 510,
+      "pf": 1.54,
+      "won_pct": 48.0
+     }
+    },
+    "SIDEWAYS | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL35",
+     "past_record": {
+      "n": 55,
+      "avg": 439,
+      "pf": 1.94,
+      "won_pct": 49.1
+     }
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL25",
+     "past_record": {
+      "n": 86,
+      "avg": 386,
+      "pf": 1.44,
+      "won_pct": 53.5
+     }
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "rule": "dir_against|09:20|TP30|SL50",
+     "past_record": {
+      "n": 83,
+      "avg": 535,
+      "pf": 1.42,
+      "won_pct": 57.8
+     }
+    },
+    "TRENDING DOWN | DTE 0": {
+     "rule": "dir_against|10:30|TP80|SL50",
+     "past_record": {
+      "n": 16,
+      "avg": 1015,
+      "pf": 2.35,
+      "won_pct": 50.0
+     }
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL25",
+     "past_record": {
+      "n": 26,
+      "avg": 1215,
+      "pf": 3.42,
+      "won_pct": 61.5
+     }
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "rule": "dir_with|10:30|TP80|SL25",
+     "past_record": {
+      "n": 24,
+      "avg": 858,
+      "pf": 1.73,
+      "won_pct": 50.0
+     }
+    },
+    "TRENDING UP | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL50",
+     "past_record": {
+      "n": 15,
+      "avg": 1716,
+      "pf": 5.79,
+      "won_pct": 66.7
+     }
+    },
+    "TRENDING UP | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    }
+   }
+  },
+  "month_vix_dte": {
+   "name": "Market type x VIX mode x DTE",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 175,
+   "trades": 175,
+   "won_pct": 36.0,
+   "profit_factor": 0.72,
+   "avg_win_to_avg_loss": 1.28,
+   "net": -70693,
+   "avg": -404,
+   "t": -1.83,
+   "net_without_5_best_each_year": -131660,
+   "max_drawdown": -78775,
+   "lowest_account_from_1L": 26344,
+   "longest_losing_run": 11,
+   "by_year": {
+    "2025": {
+     "trades": 78,
+     "net": -33463,
+     "without_5_best": -60846
+    },
+    "2026": {
+     "trades": 97,
+     "net": -37230,
+     "without_5_best": -70814
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 36,
+     "won_pct": 33.3,
+     "net": -18712,
+     "profit_factor": 0.67,
+     "max_drawdown": -23147,
+     "worst_trade": -5540
+    },
+    "1": {
+     "trades": 39,
+     "won_pct": 35.9,
+     "net": -16414,
+     "profit_factor": 0.71,
+     "max_drawdown": -22127,
+     "worst_trade": -6477
+    },
+    "2": {
+     "trades": 42,
+     "won_pct": 33.3,
+     "net": -21835,
+     "profit_factor": 0.6,
+     "max_drawdown": -25642,
+     "worst_trade": -4174
+    },
+    "3": {
+     "trades": 30,
+     "won_pct": 40.0,
+     "net": -8201,
+     "profit_factor": 0.81,
+     "max_drawdown": -21307,
+     "worst_trade": -4277
+    },
+    "4": {
+     "trades": 28,
+     "won_pct": 39.3,
+     "net": -5531,
+     "profit_factor": 0.87,
+     "max_drawdown": -13287,
+     "worst_trade": -6140
+    }
+   },
+   "on_big_days": {
+    "trades": 15,
+    "won_pct": 40.0,
+    "profit_factor": 1.08,
+    "avg_win_to_avg_loss": 1.62,
+    "net": 1646,
+    "avg": 110,
+    "t": 0.13,
+    "net_without_5_best_each_year": -15524,
+    "max_drawdown": -12184,
+    "lowest_account_from_1L": 95770,
+    "longest_losing_run": 4,
+    "by_year": {
+     "2025": {
+      "trades": 6,
+      "net": 1716,
+      "without_5_best": -3339
+     },
+     "2026": {
+      "trades": 9,
+      "net": -70,
+      "without_5_best": -12184
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 1,
+      "won_pct": 100.0,
+      "net": 1268,
+      "profit_factor": null,
+      "max_drawdown": 0,
+      "worst_trade": 1268
+     },
+     "1": {
+      "trades": 4,
+      "won_pct": 25.0,
+      "net": 399,
+      "profit_factor": 1.06,
+      "max_drawdown": -4601,
+      "worst_trade": -2576
+     },
+     "2": {
+      "trades": 2,
+      "won_pct": 50.0,
+      "net": 1247,
+      "profit_factor": 1.38,
+      "max_drawdown": -3306,
+      "worst_trade": -3306
+     },
+     "3": {
+      "trades": 4,
+      "won_pct": 50.0,
+      "net": -927,
+      "profit_factor": 0.82,
+      "max_drawdown": -4277,
+      "worst_trade": -4277
+     },
+     "4": {
+      "trades": 4,
+      "won_pct": 25.0,
+      "net": -341,
+      "profit_factor": 0.93,
+      "max_drawdown": -4491,
+      "worst_trade": -3339
+     }
+    }
+   },
+   "per_cell": {
+    "SIDEWAYS | MODE_1_QUIET | DTE 0": {
+     "trades": 21,
+     "won_pct": 28.6,
+     "profit_factor": 0.78,
+     "net": -7428,
+     "max_drawdown": -16985
+    },
+    "SIDEWAYS | MODE_1_QUIET | DTE 1-2": {
+     "trades": 46,
+     "won_pct": 28.3,
+     "profit_factor": 0.5,
+     "net": -29342,
+     "max_drawdown": -31653
+    },
+    "SIDEWAYS | MODE_1_QUIET | DTE 3-4": {
+     "trades": 28,
+     "won_pct": 53.6,
+     "profit_factor": 1.33,
+     "net": 10291,
+     "max_drawdown": -13879
+    },
+    "SIDEWAYS | MODE_2_VOLATILE | DTE 0": {
+     "trades": 15,
+     "won_pct": 40.0,
+     "profit_factor": 0.53,
+     "net": -11284,
+     "max_drawdown": -13585
+    },
+    "SIDEWAYS | MODE_2_VOLATILE | DTE 1-2": {
+     "trades": 28,
+     "won_pct": 42.9,
+     "profit_factor": 0.67,
+     "net": -15055,
+     "max_drawdown": -18801
+    },
+    "SIDEWAYS | MODE_2_VOLATILE | DTE 3-4": {
+     "trades": 29,
+     "won_pct": 27.6,
+     "profit_factor": 0.58,
+     "net": -21404,
+     "max_drawdown": -28462
+    },
+    "SIDEWAYS | MODE_3_HIGH_VOLATILITY | DTE 1-2": {
+     "trades": 5,
+     "won_pct": 60.0,
+     "profit_factor": 3.98,
+     "net": 10734,
+     "max_drawdown": -2017
+    },
+    "SIDEWAYS | MODE_3_HIGH_VOLATILITY | DTE 3-4": {
+     "trades": 1,
+     "won_pct": 0.0,
+     "profit_factor": 0.0,
+     "net": -2618,
+     "max_drawdown": -2618
+    },
+    "TRENDING DOWN | MODE_2_VOLATILE | DTE 1-2": {
+     "trades": 2,
+     "won_pct": 0.0,
+     "profit_factor": 0.0,
+     "net": -4586,
+     "max_drawdown": -4586
+    }
+   },
+   "rules_from_all_data": {
+    "SIDEWAYS | MODE_1_QUIET | DTE 0": {
+     "rule": "lean_150_250|09:20|TP80|SL25",
+     "past_record": {
+      "n": 41,
+      "avg": 949,
+      "pf": 1.69,
+      "won_pct": 41.5
+     }
+    },
+    "SIDEWAYS | MODE_1_QUIET | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL50",
+     "past_record": {
+      "n": 45,
+      "avg": 317,
+      "pf": 1.4,
+      "won_pct": 60.0
+     }
+    },
+    "SIDEWAYS | MODE_1_QUIET | DTE 3-4": {
+     "rule": "dir_with|09:20|TP30|SL50",
+     "past_record": {
+      "n": 37,
+      "avg": 952,
+      "pf": 2.08,
+      "won_pct": 64.9
+     }
+    },
+    "SIDEWAYS | MODE_2_VOLATILE | DTE 0": {
+     "rule": "lean_150_250|12:45|TP30|SL25",
+     "past_record": {
+      "n": 30,
+      "avg": 1025,
+      "pf": 1.97,
+      "won_pct": 56.7
+     }
+    },
+    "SIDEWAYS | MODE_2_VOLATILE | DTE 1-2": {
+     "rule": "dir_with|09:20|TP80|SL50",
+     "past_record": {
+      "n": 34,
+      "avg": 682,
+      "pf": 1.41,
+      "won_pct": 50.0
+     }
+    },
+    "SIDEWAYS | MODE_2_VOLATILE | DTE 3-4": {
+     "rule": "dir_against|09:20|TP50|SL25",
+     "past_record": {
+      "n": 44,
+      "avg": 772,
+      "pf": 1.58,
+      "won_pct": 47.7
+     }
+    },
+    "SIDEWAYS | MODE_3_HIGH_VOLATILITY | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "SIDEWAYS | MODE_3_HIGH_VOLATILITY | DTE 1-2": {
+     "rule": "dir_against|11:00|TP80|SL25",
+     "past_record": {
+      "n": 23,
+      "avg": 2785,
+      "pf": 4.26,
+      "won_pct": 52.2
+     }
+    },
+    "SIDEWAYS | MODE_3_HIGH_VOLATILITY | DTE 3-4": {
+     "rule": "dir_against|12:45|TP30|SL35",
+     "past_record": {
+      "n": 15,
+      "avg": 731,
+      "pf": 1.98,
+      "won_pct": 40.0
+     }
+    },
+    "TRENDING DOWN | MODE_1_QUIET | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING DOWN | MODE_1_QUIET | DTE 1-2": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING DOWN | MODE_1_QUIET | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING DOWN | MODE_2_VOLATILE | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING DOWN | MODE_2_VOLATILE | DTE 1-2": {
+     "rule": "dir_against|11:00|TP50|SL50",
+     "past_record": {
+      "n": 16,
+      "avg": 1859,
+      "pf": 3.94,
+      "won_pct": 62.5
+     }
+    },
+    "TRENDING DOWN | MODE_2_VOLATILE | DTE 3-4": {
+     "rule": "dir_against|10:30|TP50|SL50",
+     "past_record": {
+      "n": 15,
+      "avg": 561,
+      "pf": 1.44,
+      "won_pct": 40.0
+     }
+    },
+    "TRENDING DOWN | MODE_3_HIGH_VOLATILITY | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING DOWN | MODE_3_HIGH_VOLATILITY | DTE 1-2": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING DOWN | MODE_3_HIGH_VOLATILITY | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_1_QUIET | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_1_QUIET | DTE 1-2": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_1_QUIET | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_2_VOLATILE | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_2_VOLATILE | DTE 1-2": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_2_VOLATILE | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_3_HIGH_VOLATILITY | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_3_HIGH_VOLATILITY | DTE 1-2": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | MODE_3_HIGH_VOLATILITY | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    }
+   }
+  },
+  "hindsight_month_dte": {
+   "name": "This month's type known in hindsight x DTE (NOT tradable)",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 291,
+   "trades": 291,
+   "won_pct": 44.7,
+   "profit_factor": 0.89,
+   "avg_win_to_avg_loss": 1.1,
+   "net": -44683,
+   "avg": -154,
+   "t": -0.82,
+   "net_without_5_best_each_year": -121309,
+   "max_drawdown": -68424,
+   "lowest_account_from_1L": 43036,
+   "longest_losing_run": 7,
+   "by_year": {
+    "2025": {
+     "trades": 127,
+     "net": -16087,
+     "without_5_best": -48572
+    },
+    "2026": {
+     "trades": 164,
+     "net": -28596,
+     "without_5_best": -72738
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 58,
+     "won_pct": 36.2,
+     "net": -25718,
+     "profit_factor": 0.66,
+     "max_drawdown": -47234,
+     "worst_trade": -5873
+    },
+    "1": {
+     "trades": 61,
+     "won_pct": 50.8,
+     "net": -4293,
+     "profit_factor": 0.95,
+     "max_drawdown": -42837,
+     "worst_trade": -6910
+    },
+    "2": {
+     "trades": 59,
+     "won_pct": 44.1,
+     "net": -16579,
+     "profit_factor": 0.83,
+     "max_drawdown": -47879,
+     "worst_trade": -7758
+    },
+    "3": {
+     "trades": 61,
+     "won_pct": 39.3,
+     "net": -18809,
+     "profit_factor": 0.78,
+     "max_drawdown": -21130,
+     "worst_trade": -5823
+    },
+    "4": {
+     "trades": 52,
+     "won_pct": 53.8,
+     "net": 20716,
+     "profit_factor": 1.39,
+     "max_drawdown": -12540,
+     "worst_trade": -6324
+    }
+   },
+   "on_big_days": {
+    "trades": 42,
+    "won_pct": 45.2,
+    "profit_factor": 0.86,
+    "avg_win_to_avg_loss": 1.04,
+    "net": -11567,
+    "avg": -275,
+    "t": -0.41,
+    "net_without_5_best_each_year": -64900,
+    "max_drawdown": -39711,
+    "lowest_account_from_1L": 88433,
+    "longest_losing_run": 4,
+    "by_year": {
+     "2025": {
+      "trades": 15,
+      "net": 5461,
+      "without_5_best": -17434
+     },
+     "2026": {
+      "trades": 27,
+      "net": -17028,
+      "without_5_best": -47466
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 6,
+      "won_pct": 0.0,
+      "net": -22096,
+      "profit_factor": 0.0,
+      "max_drawdown": -22096,
+      "worst_trade": -5873
+     },
+     "1": {
+      "trades": 10,
+      "won_pct": 70.0,
+      "net": 5168,
+      "profit_factor": 1.35,
+      "max_drawdown": -13845,
+      "worst_trade": -6910
+     },
+     "2": {
+      "trades": 10,
+      "won_pct": 50.0,
+      "net": 4282,
+      "profit_factor": 1.22,
+      "max_drawdown": -11708,
+      "worst_trade": -6783
+     },
+     "3": {
+      "trades": 10,
+      "won_pct": 40.0,
+      "net": 428,
+      "profit_factor": 1.03,
+      "max_drawdown": -9355,
+      "worst_trade": -5823
+     },
+     "4": {
+      "trades": 6,
+      "won_pct": 50.0,
+      "net": 650,
+      "profit_factor": 1.07,
+      "max_drawdown": -8821,
+      "worst_trade": -4501
+     }
+    }
+   },
+   "per_cell": {
+    "SIDEWAYS | DTE 0": {
+     "trades": 48,
+     "won_pct": 37.5,
+     "profit_factor": 0.96,
+     "net": -1712,
+     "max_drawdown": -21486
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "trades": 84,
+     "won_pct": 46.4,
+     "profit_factor": 0.86,
+     "net": -16669,
+     "max_drawdown": -32358
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "trades": 84,
+     "won_pct": 44.0,
+     "profit_factor": 0.94,
+     "net": -6148,
+     "max_drawdown": -22748
+    },
+    "TRENDING DOWN | DTE 0": {
+     "trades": 10,
+     "won_pct": 30.0,
+     "profit_factor": 0.16,
+     "net": -24006,
+     "max_drawdown": -27685
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "trades": 24,
+     "won_pct": 50.0,
+     "profit_factor": 1.17,
+     "net": 6215,
+     "max_drawdown": -12306
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "trades": 25,
+     "won_pct": 52.0,
+     "profit_factor": 1.31,
+     "net": 9359,
+     "max_drawdown": -8438
+    },
+    "TRENDING UP | DTE 1-2": {
+     "trades": 12,
+     "won_pct": 50.0,
+     "profit_factor": 0.61,
+     "net": -10418,
+     "max_drawdown": -15199
+    },
+    "TRENDING UP | DTE 3-4": {
+     "trades": 4,
+     "won_pct": 50.0,
+     "profit_factor": 0.83,
+     "net": -1305,
+     "max_drawdown": -7763
+    }
+   },
+   "rules_from_all_data": {
+    "SIDEWAYS | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL35",
+     "past_record": {
+      "n": 52,
+      "avg": 331,
+      "pf": 1.63,
+      "won_pct": 48.1
+     }
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL50",
+     "past_record": {
+      "n": 88,
+      "avg": 390,
+      "pf": 1.34,
+      "won_pct": 61.4
+     }
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "rule": "dir_against|11:00|TP50|SL35",
+     "past_record": {
+      "n": 94,
+      "avg": 374,
+      "pf": 1.31,
+      "won_pct": 42.6
+     }
+    },
+    "TRENDING DOWN | DTE 0": {
+     "rule": "dir_with|12:45|TP50|SL25",
+     "past_record": {
+      "n": 24,
+      "avg": 482,
+      "pf": 2.4,
+      "won_pct": 45.8
+     }
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "rule": "dir_with|09:20|TP30|SL35",
+     "past_record": {
+      "n": 28,
+      "avg": 1256,
+      "pf": 2.33,
+      "won_pct": 67.9
+     }
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "rule": "dir_against|09:20|TP30|SL25",
+     "past_record": {
+      "n": 31,
+      "avg": 825,
+      "pf": 1.72,
+      "won_pct": 58.1
+     }
+    },
+    "TRENDING UP | DTE 0": {
+     "rule": "atm|12:45|TP30|SL50",
+     "past_record": {
+      "n": 15,
+      "avg": 852,
+      "pf": 2.59,
+      "won_pct": 73.3
+     }
+    },
+    "TRENDING UP | DTE 1-2": {
+     "rule": "atm|09:20|TP50|SL35",
+     "past_record": {
+      "n": 30,
+      "avg": 861,
+      "pf": 1.78,
+      "won_pct": 50.0
+     }
+    },
+    "TRENDING UP | DTE 3-4": {
+     "rule": "dir_against|09:20|TP30|SL50",
+     "past_record": {
+      "n": 19,
+      "avg": 497,
+      "pf": 1.33,
+      "won_pct": 57.9
+     }
+    }
+   }
+  },
+  "with_selling_research": {
+   "name": "Market type x DTE + big-day rules, may also SELL the straddle (research only)",
+   "test_from": "2025-04",
+   "test_to": "2026-11",
+   "days_tested": 401,
+   "days_traded": 323,
+   "trades": 323,
+   "won_pct": 53.6,
+   "profit_factor": 0.99,
+   "avg_win_to_avg_loss": 0.86,
+   "net": -3805,
+   "avg": -12,
+   "t": -0.07,
+   "net_without_5_best_each_year": -75996,
+   "max_drawdown": -62332,
+   "lowest_account_from_1L": 76935,
+   "longest_losing_run": 9,
+   "by_year": {
+    "2025": {
+     "trades": 143,
+     "net": 23814,
+     "without_5_best": -12040
+    },
+    "2026": {
+     "trades": 180,
+     "net": -27618,
+     "without_5_best": -63956
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 60,
+     "won_pct": 53.3,
+     "net": -4741,
+     "profit_factor": 0.94,
+     "max_drawdown": -25593,
+     "worst_trade": -8222
+    },
+    "1": {
+     "trades": 76,
+     "won_pct": 53.9,
+     "net": -7873,
+     "profit_factor": 0.91,
+     "max_drawdown": -26406,
+     "worst_trade": -7368
+    },
+    "2": {
+     "trades": 68,
+     "won_pct": 66.2,
+     "net": 57810,
+     "profit_factor": 2.04,
+     "max_drawdown": -20859,
+     "worst_trade": -14173
+    },
+    "3": {
+     "trades": 68,
+     "won_pct": 50.0,
+     "net": -11524,
+     "profit_factor": 0.77,
+     "max_drawdown": -15348,
+     "worst_trade": -5053
+    },
+    "4": {
+     "trades": 51,
+     "won_pct": 41.2,
+     "net": -37476,
+     "profit_factor": 0.44,
+     "max_drawdown": -43447,
+     "worst_trade": -10402
+    }
+   },
+   "on_big_days": {
+    "trades": 46,
+    "won_pct": 47.8,
+    "profit_factor": 0.84,
+    "avg_win_to_avg_loss": 0.92,
+    "net": -13256,
+    "avg": -288,
+    "t": -0.46,
+    "net_without_5_best_each_year": -59945,
+    "max_drawdown": -37654,
+    "lowest_account_from_1L": 74358,
+    "longest_losing_run": 4,
+    "by_year": {
+     "2025": {
+      "trades": 12,
+      "net": -2352,
+      "without_5_best": -21826
+     },
+     "2026": {
+      "trades": 34,
+      "net": -10904,
+      "without_5_best": -38119
+     }
+    },
+    "by_dte": {
+     "0": {
+      "trades": 9,
+      "won_pct": 55.6,
+      "net": 10581,
+      "profit_factor": 1.81,
+      "max_drawdown": -8127,
+      "worst_trade": -5091
+     },
+     "1": {
+      "trades": 10,
+      "won_pct": 70.0,
+      "net": 7997,
+      "profit_factor": 1.77,
+      "max_drawdown": -7842,
+      "worst_trade": -4130
+     },
+     "2": {
+      "trades": 9,
+      "won_pct": 55.6,
+      "net": -569,
+      "profit_factor": 0.97,
+      "max_drawdown": -14598,
+      "worst_trade": -14173
+     },
+     "3": {
+      "trades": 12,
+      "won_pct": 16.7,
+      "net": -25876,
+      "profit_factor": 0.07,
+      "max_drawdown": -25876,
+      "worst_trade": -5053
+     },
+     "4": {
+      "trades": 6,
+      "won_pct": 50.0,
+      "net": -5389,
+      "profit_factor": 0.52,
+      "max_drawdown": -9873,
+      "worst_trade": -8476
+     }
+    }
+   },
+   "per_cell": {
+    "BIG: news shock open": {
+     "trades": 25,
+     "won_pct": 52.0,
+     "profit_factor": 1.2,
+     "net": 6776,
+     "max_drawdown": -15521
+    },
+    "BIG: scheduled event": {
+     "trades": 21,
+     "won_pct": 42.9,
+     "profit_factor": 0.59,
+     "net": -20032,
+     "max_drawdown": -32044
+    },
+    "SIDEWAYS | DTE 0": {
+     "trades": 49,
+     "won_pct": 53.1,
+     "profit_factor": 0.85,
+     "net": -7752,
+     "max_drawdown": -17466
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "trades": 112,
+     "won_pct": 58.9,
+     "profit_factor": 1.23,
+     "net": 23866,
+     "max_drawdown": -28146
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "trades": 90,
+     "won_pct": 52.2,
+     "profit_factor": 0.95,
+     "net": -2876,
+     "max_drawdown": -17046
+    },
+    "TRENDING DOWN | DTE 0": {
+     "trades": 2,
+     "won_pct": 50.0,
+     "profit_factor": 0.08,
+     "net": -7570,
+     "max_drawdown": -8222
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "trades": 13,
+     "won_pct": 61.5,
+     "profit_factor": 3.11,
+     "net": 18643,
+     "max_drawdown": -3844
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "trades": 11,
+     "won_pct": 27.3,
+     "profit_factor": 0.29,
+     "net": -14859,
+     "max_drawdown": -17857
+    }
+   },
+   "rules_from_all_data": {
+    "BIG: news shock open": {
+     "rule": "dir_against|11:00|TP80|SL35",
+     "past_record": {
+      "n": 33,
+      "avg": 1667,
+      "pf": 2.44,
+      "won_pct": 54.5
+     }
+    },
+    "BIG: scheduled event": {
+     "rule": "short_atm|12:45|TP50|SL80",
+     "past_record": {
+      "n": 33,
+      "avg": 320,
+      "pf": 1.67,
+      "won_pct": 69.7
+     }
+    },
+    "SIDEWAYS | DTE 0": {
+     "rule": "short_atm|12:45|TP25|SL80",
+     "past_record": {
+      "n": 70,
+      "avg": 509,
+      "pf": 2.06,
+      "won_pct": 84.3
+     }
+    },
+    "SIDEWAYS | DTE 1-2": {
+     "rule": "short_atm|10:30|TP35|SL80",
+     "past_record": {
+      "n": 146,
+      "avg": 450,
+      "pf": 1.78,
+      "won_pct": 65.1
+     }
+    },
+    "SIDEWAYS | DTE 3-4": {
+     "rule": "dir_against|09:20|TP30|SL50",
+     "past_record": {
+      "n": 83,
+      "avg": 535,
+      "pf": 1.42,
+      "won_pct": 57.8
+     }
+    },
+    "TRENDING DOWN | DTE 0": {
+     "rule": "short_atm|09:20|TP25|SL50",
+     "past_record": {
+      "n": 19,
+      "avg": 847,
+      "pf": 2.39,
+      "won_pct": 84.2
+     }
+    },
+    "TRENDING DOWN | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL25",
+     "past_record": {
+      "n": 26,
+      "avg": 1215,
+      "pf": 3.42,
+      "won_pct": 61.5
+     }
+    },
+    "TRENDING DOWN | DTE 3-4": {
+     "rule": "dir_with|10:30|TP80|SL25",
+     "past_record": {
+      "n": 24,
+      "avg": 858,
+      "pf": 1.73,
+      "won_pct": 50.0
+     }
+    },
+    "TRENDING UP | DTE 0": {
+     "rule": null,
+     "past_record": {}
+    },
+    "TRENDING UP | DTE 1-2": {
+     "rule": "dir_with|12:45|TP80|SL50",
+     "past_record": {
+      "n": 15,
+      "avg": 1716,
+      "pf": 5.79,
+      "won_pct": 66.7
+     }
+    },
+    "TRENDING UP | DTE 3-4": {
+     "rule": null,
+     "past_record": {}
+    }
+   }
+  }
+ },
+ "structures_all_rules_whole_period": {
+  "atm": {
+   "what": "buy straddle at the money",
+   "DTE 0": {
+    "trades": 3996,
+    "avg": -358,
+    "won_pct": 35.4,
+    "profit_factor": 0.76
+   },
+   "DTE 1": {
+    "trades": 3960,
+    "avg": -442,
+    "won_pct": 30.7,
+    "profit_factor": 0.6
+   },
+   "DTE 2": {
+    "trades": 3960,
+    "avg": -444,
+    "won_pct": 32.3,
+    "profit_factor": 0.65
+   },
+   "DTE 3": {
+    "trades": 3843,
+    "avg": -447,
+    "won_pct": 27.0,
+    "profit_factor": 0.57
+   },
+   "DTE 4": {
+    "trades": 2916,
+    "avg": -527,
+    "won_pct": 28.7,
+    "profit_factor": 0.54
+   },
+   "all days": {
+    "trades": 18675,
+    "avg": -439,
+    "won_pct": 31.0,
+    "profit_factor": 0.64
+   },
+   "day: RBI policy": {
+    "trades": 468,
+    "avg": -841,
+    "won_pct": 29.5,
+    "profit_factor": 0.4
+   },
+   "day: Union Budget": {
+    "trades": 72,
+    "avg": 70,
+    "won_pct": 37.5,
+    "profit_factor": 1.01
+   },
+   "day: after Fed decision": {
+    "trades": 648,
+    "avg": -167,
+    "won_pct": 32.9,
+    "profit_factor": 0.81
+   },
+   "day: news shock open": {
+    "trades": 1224,
+    "avg": 87,
+    "won_pct": 43.3,
+    "profit_factor": 1.06
+   },
+   "day: normal": {
+    "trades": 16263,
+    "avg": -480,
+    "won_pct": 30.0,
+    "profit_factor": 0.6
+   },
+   "month: SIDEWAYS": {
+    "trades": 13815,
+    "avg": -486,
+    "won_pct": 30.8,
+    "profit_factor": 0.59
+   },
+   "month: TRENDING DOWN": {
+    "trades": 3456,
+    "avg": -247,
+    "won_pct": 33.7,
+    "profit_factor": 0.79
+   },
+   "month: TRENDING UP": {
+    "trades": 1404,
+    "avg": -445,
+    "won_pct": 26.2,
+    "profit_factor": 0.72
+   }
+  },
+  "lean_100": {
+   "what": "buy straddle leaning 100 pts with the morning move",
+   "DTE 0": {
+    "trades": 3996,
+    "avg": -271,
+    "won_pct": 39.7,
+    "profit_factor": 0.84
+   },
+   "DTE 1": {
+    "trades": 3960,
+    "avg": -407,
+    "won_pct": 35.0,
+    "profit_factor": 0.69
+   },
+   "DTE 2": {
+    "trades": 3960,
+    "avg": -360,
+    "won_pct": 32.7,
+    "profit_factor": 0.74
+   },
+   "DTE 3": {
+    "trades": 3843,
+    "avg": -409,
+    "won_pct": 29.4,
+    "profit_factor": 0.66
+   },
+   "DTE 4": {
+    "trades": 2916,
+    "avg": -585,
+    "won_pct": 28.8,
+    "profit_factor": 0.54
+   },
+   "all days": {
+    "trades": 18675,
+    "avg": -396,
+    "won_pct": 33.4,
+    "profit_factor": 0.71
+   },
+   "day: RBI policy": {
+    "trades": 468,
+    "avg": -461,
+    "won_pct": 34.6,
+    "profit_factor": 0.65
+   },
+   "day: Union Budget": {
+    "trades": 72,
+    "avg": 487,
+    "won_pct": 50.0,
+    "profit_factor": 1.1
+   },
+   "day: after Fed decision": {
+    "trades": 648,
+    "avg": -288,
+    "won_pct": 27.3,
+    "profit_factor": 0.73
+   },
+   "day: news shock open": {
+    "trades": 1224,
+    "avg": -299,
+    "won_pct": 37.7,
+    "profit_factor": 0.82
+   },
+   "day: normal": {
+    "trades": 16263,
+    "avg": -410,
+    "won_pct": 33.2,
+    "profit_factor": 0.7
+   },
+   "month: SIDEWAYS": {
+    "trades": 13815,
+    "avg": -477,
+    "won_pct": 32.1,
+    "profit_factor": 0.65
+   },
+   "month: TRENDING DOWN": {
+    "trades": 3456,
+    "avg": -225,
+    "won_pct": 38.5,
+    "profit_factor": 0.84
+   },
+   "month: TRENDING UP": {
+    "trades": 1404,
+    "avg": -20,
+    "won_pct": 33.8,
+    "profit_factor": 0.99
+   }
+  },
+  "lean_150_250": {
+   "what": "buy straddle leaning 150-250 pts",
+   "DTE 0": {
+    "trades": 3996,
+    "avg": -269,
+    "won_pct": 41.8,
+    "profit_factor": 0.88
+   },
+   "DTE 1": {
+    "trades": 3960,
+    "avg": -490,
+    "won_pct": 39.5,
+    "profit_factor": 0.72
+   },
+   "DTE 2": {
+    "trades": 3960,
+    "avg": -289,
+    "won_pct": 35.1,
+    "profit_factor": 0.83
+   },
+   "DTE 3": {
+    "trades": 3843,
+    "avg": -440,
+    "won_pct": 36.1,
+    "profit_factor": 0.71
+   },
+   "DTE 4": {
+    "trades": 2916,
+    "avg": -645,
+    "won_pct": 28.9,
+    "profit_factor": 0.59
+   },
+   "all days": {
+    "trades": 18675,
+    "avg": -414,
+    "won_pct": 36.7,
+    "profit_factor": 0.76
+   },
+   "day: RBI policy": {
+    "trades": 468,
+    "avg": -262,
+    "won_pct": 38.5,
+    "profit_factor": 0.82
+   },
+   "day: Union Budget": {
+    "trades": 72,
+    "avg": -917,
+    "won_pct": 45.8,
+    "profit_factor": 0.83
+   },
+   "day: after Fed decision": {
+    "trades": 648,
+    "avg": -513,
+    "won_pct": 25.0,
+    "profit_factor": 0.63
+   },
+   "day: news shock open": {
+    "trades": 1224,
+    "avg": -674,
+    "won_pct": 36.3,
+    "profit_factor": 0.72
+   },
+   "day: normal": {
+    "trades": 16263,
+    "avg": -393,
+    "won_pct": 37.1,
+    "profit_factor": 0.77
+   },
+   "month: SIDEWAYS": {
+    "trades": 13815,
+    "avg": -490,
+    "won_pct": 35.6,
+    "profit_factor": 0.71
+   },
+   "month: TRENDING DOWN": {
+    "trades": 3456,
+    "avg": -302,
+    "won_pct": 40.9,
+    "profit_factor": 0.84
+   },
+   "month: TRENDING UP": {
+    "trades": 1404,
+    "avg": 61,
+    "won_pct": 36.8,
+    "profit_factor": 1.03
+   }
+  },
+  "dir_with": {
+   "what": "buy one option with the morning move",
+   "DTE 0": {
+    "trades": 3033,
+    "avg": -66,
+    "won_pct": 41.6,
+    "profit_factor": 0.92
+   },
+   "DTE 1": {
+    "trades": 3051,
+    "avg": -312,
+    "won_pct": 41.2,
+    "profit_factor": 0.76
+   },
+   "DTE 2": {
+    "trades": 3096,
+    "avg": -95,
+    "won_pct": 42.3,
+    "profit_factor": 0.93
+   },
+   "DTE 3": {
+    "trades": 3078,
+    "avg": -172,
+    "won_pct": 44.4,
+    "profit_factor": 0.88
+   },
+   "DTE 4": {
+    "trades": 2313,
+    "avg": -420,
+    "won_pct": 38.1,
+    "profit_factor": 0.72
+   },
+   "all days": {
+    "trades": 14571,
+    "avg": -202,
+    "won_pct": 41.7,
+    "profit_factor": 0.84
+   },
+   "day: RBI policy": {
+    "trades": 360,
+    "avg": 644,
+    "won_pct": 56.4,
+    "profit_factor": 1.7
+   },
+   "day: Union Budget": {
+    "trades": 54,
+    "avg": -3211,
+    "won_pct": 16.7,
+    "profit_factor": 0.28
+   },
+   "day: after Fed decision": {
+    "trades": 441,
+    "avg": -875,
+    "won_pct": 32.7,
+    "profit_factor": 0.44
+   },
+   "day: news shock open": {
+    "trades": 1197,
+    "avg": -623,
+    "won_pct": 35.9,
+    "profit_factor": 0.7
+   },
+   "day: normal": {
+    "trades": 12519,
+    "avg": -150,
+    "won_pct": 42.3,
+    "profit_factor": 0.87
+   },
+   "month: SIDEWAYS": {
+    "trades": 10584,
+    "avg": -257,
+    "won_pct": 40.5,
+    "profit_factor": 0.79
+   },
+   "month: TRENDING DOWN": {
+    "trades": 2907,
+    "avg": -188,
+    "won_pct": 44.5,
+    "profit_factor": 0.87
+   },
+   "month: TRENDING UP": {
+    "trades": 1080,
+    "avg": 299,
+    "won_pct": 45.6,
+    "profit_factor": 1.26
+   }
+  },
+  "dir_against": {
+   "what": "buy one option against the morning move",
+   "DTE 0": {
+    "trades": 3033,
+    "avg": -194,
+    "won_pct": 35.5,
+    "profit_factor": 0.77
+   },
+   "DTE 1": {
+    "trades": 3051,
+    "avg": 5,
+    "won_pct": 39.6,
+    "profit_factor": 1.0
+   },
+   "DTE 2": {
+    "trades": 3096,
+    "avg": -250,
+    "won_pct": 37.3,
+    "profit_factor": 0.83
+   },
+   "DTE 3": {
+    "trades": 3078,
+    "avg": -230,
+    "won_pct": 38.8,
+    "profit_factor": 0.84
+   },
+   "DTE 4": {
+    "trades": 2313,
+    "avg": -16,
+    "won_pct": 38.3,
+    "profit_factor": 0.99
+   },
+   "all days": {
+    "trades": 14571,
+    "avg": -143,
+    "won_pct": 37.9,
+    "profit_factor": 0.89
+   },
+   "day: RBI policy": {
+    "trades": 360,
+    "avg": -1252,
+    "won_pct": 23.3,
+    "profit_factor": 0.33
+   },
+   "day: Union Budget": {
+    "trades": 54,
+    "avg": 560,
+    "won_pct": 50.0,
+    "profit_factor": 1.26
+   },
+   "day: after Fed decision": {
+    "trades": 441,
+    "avg": 1120,
+    "won_pct": 47.2,
+    "profit_factor": 2.41
+   },
+   "day: news shock open": {
+    "trades": 1197,
+    "avg": 439,
+    "won_pct": 48.3,
+    "profit_factor": 1.27
+   },
+   "day: normal": {
+    "trades": 12519,
+    "avg": -215,
+    "won_pct": 36.9,
+    "profit_factor": 0.82
+   },
+   "month: SIDEWAYS": {
+    "trades": 10584,
+    "avg": -65,
+    "won_pct": 39.0,
+    "profit_factor": 0.94
+   },
+   "month: TRENDING DOWN": {
+    "trades": 2907,
+    "avg": -91,
+    "won_pct": 36.9,
+    "profit_factor": 0.93
+   },
+   "month: TRENDING UP": {
+    "trades": 1080,
+    "avg": -1056,
+    "won_pct": 29.0,
+    "profit_factor": 0.41
+   }
+  },
+  "short_atm": {
+   "what": "SELL straddle at the money (research only)",
+   "DTE 0": {
+    "trades": 3996,
+    "avg": 104,
+    "won_pct": 63.9,
+    "profit_factor": 1.09
+   },
+   "DTE 1": {
+    "trades": 3960,
+    "avg": 135,
+    "won_pct": 63.5,
+    "profit_factor": 1.17
+   },
+   "DTE 2": {
+    "trades": 3960,
+    "avg": 93,
+    "won_pct": 62.7,
+    "profit_factor": 1.1
+   },
+   "DTE 3": {
+    "trades": 3843,
+    "avg": 74,
+    "won_pct": 66.9,
+    "profit_factor": 1.1
+   },
+   "DTE 4": {
+    "trades": 2916,
+    "avg": 133,
+    "won_pct": 63.3,
+    "profit_factor": 1.18
+   },
+   "all days": {
+    "trades": 18675,
+    "avg": 107,
+    "won_pct": 64.1,
+    "profit_factor": 1.12
+   },
+   "day: RBI policy": {
+    "trades": 468,
+    "avg": 490,
+    "won_pct": 68.6,
+    "profit_factor": 1.74
+   },
+   "day: Union Budget": {
+    "trades": 72,
+    "avg": -545,
+    "won_pct": 62.5,
+    "profit_factor": 0.9
+   },
+   "day: after Fed decision": {
+    "trades": 648,
+    "avg": -154,
+    "won_pct": 64.4,
+    "profit_factor": 0.82
+   },
+   "day: news shock open": {
+    "trades": 1224,
+    "avg": -503,
+    "won_pct": 52.3,
+    "profit_factor": 0.7
+   },
+   "day: normal": {
+    "trades": 16263,
+    "avg": 155,
+    "won_pct": 64.8,
+    "profit_factor": 1.19
+   },
+   "month: SIDEWAYS": {
+    "trades": 13815,
+    "avg": 158,
+    "won_pct": 63.7,
+    "profit_factor": 1.2
+   },
+   "month: TRENDING DOWN": {
+    "trades": 3456,
+    "avg": -93,
+    "won_pct": 63.0,
+    "profit_factor": 0.91
+   },
+   "month: TRENDING UP": {
+    "trades": 1404,
+    "avg": 96,
+    "won_pct": 70.4,
+    "profit_factor": 1.08
+   }
+  }
+ },
+ "fixed_rules_whole_period": {
+  "atm|09:20|TP50|SL35": {
+   "what": "buy straddle at the money",
+   "trades": 519,
+   "won_pct": 32.8,
+   "profit_factor": 0.68,
+   "avg_win_to_avg_loss": 1.39,
+   "net": -264446,
+   "avg": -510,
+   "t": -3.41,
+   "net_without_5_best_each_year": -390474,
+   "max_drawdown": -284755,
+   "lowest_account_from_1L": -178159,
+   "longest_losing_run": 15,
+   "by_year": {
+    "2024": {
+     "trades": 57,
+     "net": -13292,
+     "without_5_best": -29648
+    },
+    "2025": {
+     "trades": 247,
+     "net": -178727,
+     "without_5_best": -233821
+    },
+    "2026": {
+     "trades": 215,
+     "net": -72427,
+     "without_5_best": -127005
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 111,
+     "won_pct": 35.1,
+     "net": -76426,
+     "profit_factor": 0.66,
+     "max_drawdown": -86778,
+     "worst_trade": -7249
+    },
+    "1": {
+     "trades": 110,
+     "won_pct": 30.0,
+     "net": -58272,
+     "profit_factor": 0.65,
+     "max_drawdown": -66090,
+     "worst_trade": -10708
+    },
+    "2": {
+     "trades": 110,
+     "won_pct": 35.5,
+     "net": -39541,
+     "profit_factor": 0.77,
+     "max_drawdown": -67171,
+     "worst_trade": -12021
+    },
+    "3": {
+     "trades": 107,
+     "won_pct": 31.8,
+     "net": -49582,
+     "profit_factor": 0.66,
+     "max_drawdown": -62265,
+     "worst_trade": -6449
+    },
+    "4": {
+     "trades": 81,
+     "won_pct": 30.9,
+     "net": -40624,
+     "profit_factor": 0.65,
+     "max_drawdown": -52856,
+     "worst_trade": -12448
+    }
+   },
+   "by_day_type": {
+    "RBI policy": {
+     "days": 13,
+     "won_days": 3,
+     "net": -24444
+    },
+    "Union Budget": {
+     "days": 2,
+     "won_days": 1,
+     "net": 1203
+    },
+    "after Fed decision": {
+     "days": 18,
+     "won_days": 6,
+     "net": -5199
+    },
+    "month: SIDEWAYS": {
+     "days": 384,
+     "won_days": 129,
+     "net": -201745
+    },
+    "month: TRENDING DOWN": {
+     "days": 96,
+     "won_days": 29,
+     "net": -40272
+    },
+    "month: TRENDING UP": {
+     "days": 39,
+     "won_days": 12,
+     "net": -22429
+    },
+    "news shock open": {
+     "days": 34,
+     "won_days": 14,
+     "net": -26535
+    },
+    "normal": {
+     "days": 452,
+     "won_days": 146,
+     "net": -209472
+    }
+   }
+  },
+  "lean_100|10:30|TP50|SL35": {
+   "what": "buy straddle leaning 100 pts with the morning move",
+   "trades": 519,
+   "won_pct": 33.9,
+   "profit_factor": 0.72,
+   "avg_win_to_avg_loss": 1.4,
+   "net": -213980,
+   "avg": -412,
+   "t": -2.91,
+   "net_without_5_best_each_year": -333141,
+   "max_drawdown": -228585,
+   "lowest_account_from_1L": -128189,
+   "longest_losing_run": 17,
+   "by_year": {
+    "2024": {
+     "trades": 57,
+     "net": -20193,
+     "without_5_best": -34912
+    },
+    "2025": {
+     "trades": 247,
+     "net": -139458,
+     "without_5_best": -191688
+    },
+    "2026": {
+     "trades": 215,
+     "net": -54329,
+     "without_5_best": -106541
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 111,
+     "won_pct": 37.8,
+     "net": -27939,
+     "profit_factor": 0.86,
+     "max_drawdown": -53913,
+     "worst_trade": -5855
+    },
+    "1": {
+     "trades": 110,
+     "won_pct": 36.4,
+     "net": -53333,
+     "profit_factor": 0.64,
+     "max_drawdown": -53333,
+     "worst_trade": -6371
+    },
+    "2": {
+     "trades": 110,
+     "won_pct": 32.7,
+     "net": -49858,
+     "profit_factor": 0.7,
+     "max_drawdown": -58683,
+     "worst_trade": -7329
+    },
+    "3": {
+     "trades": 107,
+     "won_pct": 30.8,
+     "net": -38848,
+     "profit_factor": 0.71,
+     "max_drawdown": -51049,
+     "worst_trade": -6376
+    },
+    "4": {
+     "trades": 81,
+     "won_pct": 30.9,
+     "net": -44002,
+     "profit_factor": 0.59,
+     "max_drawdown": -48260,
+     "worst_trade": -12163
+    }
+   },
+   "by_day_type": {
+    "RBI policy": {
+     "days": 13,
+     "won_days": 5,
+     "net": 3283
+    },
+    "Union Budget": {
+     "days": 2,
+     "won_days": 1,
+     "net": 3479
+    },
+    "after Fed decision": {
+     "days": 18,
+     "won_days": 3,
+     "net": -14800
+    },
+    "month: SIDEWAYS": {
+     "days": 384,
+     "won_days": 126,
+     "net": -192581
+    },
+    "month: TRENDING DOWN": {
+     "days": 96,
+     "won_days": 40,
+     "net": -9762
+    },
+    "month: TRENDING UP": {
+     "days": 39,
+     "won_days": 10,
+     "net": -11636
+    },
+    "news shock open": {
+     "days": 34,
+     "won_days": 12,
+     "net": -7176
+    },
+    "normal": {
+     "days": 452,
+     "won_days": 155,
+     "net": -198766
+    }
+   }
+  },
+  "dir_with|09:20|TP50|SL35": {
+   "what": "buy one option with the morning move",
+   "trades": 332,
+   "won_pct": 41.9,
+   "profit_factor": 0.94,
+   "avg_win_to_avg_loss": 1.3,
+   "net": -33720,
+   "avg": -102,
+   "t": -0.52,
+   "net_without_5_best_each_year": -128060,
+   "max_drawdown": -61697,
+   "lowest_account_from_1L": 38540,
+   "longest_losing_run": 10,
+   "by_year": {
+    "2024": {
+     "trades": 35,
+     "net": -17736,
+     "without_5_best": -29685
+    },
+    "2025": {
+     "trades": 140,
+     "net": 18639,
+     "without_5_best": -22243
+    },
+    "2026": {
+     "trades": 157,
+     "net": -34623,
+     "without_5_best": -76131
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 70,
+     "won_pct": 40.0,
+     "net": -16139,
+     "profit_factor": 0.79,
+     "max_drawdown": -29995,
+     "worst_trade": -3840
+    },
+    "1": {
+     "trades": 65,
+     "won_pct": 47.7,
+     "net": 2079,
+     "profit_factor": 1.02,
+     "max_drawdown": -26736,
+     "worst_trade": -5435
+    },
+    "2": {
+     "trades": 68,
+     "won_pct": 45.6,
+     "net": 44599,
+     "profit_factor": 1.45,
+     "max_drawdown": -21121,
+     "worst_trade": -7048
+    },
+    "3": {
+     "trades": 76,
+     "won_pct": 39.5,
+     "net": -26974,
+     "profit_factor": 0.81,
+     "max_drawdown": -48288,
+     "worst_trade": -7602
+    },
+    "4": {
+     "trades": 53,
+     "won_pct": 35.8,
+     "net": -37284,
+     "profit_factor": 0.65,
+     "max_drawdown": -39613,
+     "worst_trade": -7267
+    }
+   },
+   "by_day_type": {
+    "RBI policy": {
+     "days": 6,
+     "won_days": 2,
+     "net": -7102
+    },
+    "Union Budget": {
+     "days": 2,
+     "won_days": 1,
+     "net": 930
+    },
+    "after Fed decision": {
+     "days": 11,
+     "won_days": 3,
+     "net": -8306
+    },
+    "month: SIDEWAYS": {
+     "days": 241,
+     "won_days": 98,
+     "net": -40330
+    },
+    "month: TRENDING DOWN": {
+     "days": 71,
+     "won_days": 31,
+     "net": -835
+    },
+    "month: TRENDING UP": {
+     "days": 20,
+     "won_days": 10,
+     "net": 7446
+    },
+    "news shock open": {
+     "days": 33,
+     "won_days": 13,
+     "net": -17533
+    },
+    "normal": {
+     "days": 280,
+     "won_days": 120,
+     "net": -1708
+    }
+   }
+  },
+  "dir_against|09:20|TP50|SL35": {
+   "what": "buy one option against the morning move",
+   "trades": 332,
+   "won_pct": 35.2,
+   "profit_factor": 0.79,
+   "avg_win_to_avg_loss": 1.45,
+   "net": -120985,
+   "avg": -364,
+   "t": -1.85,
+   "net_without_5_best_each_year": -221940,
+   "max_drawdown": -152775,
+   "lowest_account_from_1L": -37833,
+   "longest_losing_run": 14,
+   "by_year": {
+    "2024": {
+     "trades": 35,
+     "net": 11526,
+     "without_5_best": -5502
+    },
+    "2025": {
+     "trades": 140,
+     "net": -119953,
+     "without_5_best": -159455
+    },
+    "2026": {
+     "trades": 157,
+     "net": -12557,
+     "without_5_best": -56983
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 70,
+     "won_pct": 28.6,
+     "net": -35520,
+     "profit_factor": 0.58,
+     "max_drawdown": -35520,
+     "worst_trade": -3555
+    },
+    "1": {
+     "trades": 65,
+     "won_pct": 36.9,
+     "net": -14918,
+     "profit_factor": 0.86,
+     "max_drawdown": -32194,
+     "worst_trade": -6004
+    },
+    "2": {
+     "trades": 68,
+     "won_pct": 32.4,
+     "net": -44955,
+     "profit_factor": 0.68,
+     "max_drawdown": -56068,
+     "worst_trade": -9375
+    },
+    "3": {
+     "trades": 76,
+     "won_pct": 36.8,
+     "net": -34618,
+     "profit_factor": 0.77,
+     "max_drawdown": -54354,
+     "worst_trade": -6473
+    },
+    "4": {
+     "trades": 53,
+     "won_pct": 43.4,
+     "net": 9026,
+     "profit_factor": 1.1,
+     "max_drawdown": -47615,
+     "worst_trade": -6532
+    }
+   },
+   "by_day_type": {
+    "RBI policy": {
+     "days": 6,
+     "won_days": 0,
+     "net": -21996
+    },
+    "Union Budget": {
+     "days": 2,
+     "won_days": 0,
+     "net": -11247
+    },
+    "after Fed decision": {
+     "days": 11,
+     "won_days": 6,
+     "net": 13954
+    },
+    "month: SIDEWAYS": {
+     "days": 241,
+     "won_days": 90,
+     "net": -61421
+    },
+    "month: TRENDING DOWN": {
+     "days": 71,
+     "won_days": 25,
+     "net": -17780
+    },
+    "month: TRENDING UP": {
+     "days": 20,
+     "won_days": 2,
+     "net": -41783
+    },
+    "news shock open": {
+     "days": 33,
+     "won_days": 13,
+     "net": -7344
+    },
+    "normal": {
+     "days": 280,
+     "won_days": 98,
+     "net": -94352
+    }
+   }
+  },
+  "short_atm|09:20|TP35|SL50": {
+   "what": "SELL straddle at the money (research only)",
+   "trades": 519,
+   "won_pct": 63.0,
+   "profit_factor": 1.14,
+   "avg_win_to_avg_loss": 0.67,
+   "net": 88051,
+   "avg": 170,
+   "t": 1.13,
+   "net_without_5_best_each_year": -1284,
+   "max_drawdown": -59343,
+   "lowest_account_from_1L": 76884,
+   "longest_losing_run": 6,
+   "by_year": {
+    "2024": {
+     "trades": 57,
+     "net": -1521,
+     "without_5_best": -15320
+    },
+    "2025": {
+     "trades": 247,
+     "net": 93466,
+     "without_5_best": 45101
+    },
+    "2026": {
+     "trades": 215,
+     "net": -3894,
+     "without_5_best": -31066
+    }
+   },
+   "by_dte": {
+    "0": {
+     "trades": 111,
+     "won_pct": 64.9,
+     "net": 46726,
+     "profit_factor": 1.3,
+     "max_drawdown": -20631,
+     "worst_trade": -8985
+    },
+    "1": {
+     "trades": 110,
+     "won_pct": 64.5,
+     "net": 23661,
+     "profit_factor": 1.2,
+     "max_drawdown": -29467,
+     "worst_trade": -8763
+    },
+    "2": {
+     "trades": 110,
+     "won_pct": 58.2,
+     "net": 217,
+     "profit_factor": 1.0,
+     "max_drawdown": -39247,
+     "worst_trade": -14173
+    },
+    "3": {
+     "trades": 107,
+     "won_pct": 66.4,
+     "net": 9123,
+     "profit_factor": 1.08,
+     "max_drawdown": -23590,
+     "worst_trade": -14680
+    },
+    "4": {
+     "trades": 81,
+     "won_pct": 60.5,
+     "net": 8324,
+     "profit_factor": 1.1,
+     "max_drawdown": -44709,
+     "worst_trade": -10402
+    }
+   },
+   "by_day_type": {
+    "RBI policy": {
+     "days": 13,
+     "won_days": 9,
+     "net": 19703
+    },
+    "Union Budget": {
+     "days": 2,
+     "won_days": 1,
+     "net": -2179
+    },
+    "after Fed decision": {
+     "days": 18,
+     "won_days": 12,
+     "net": -757
+    },
+    "month: SIDEWAYS": {
+     "days": 384,
+     "won_days": 239,
+     "net": 72667
+    },
+    "month: TRENDING DOWN": {
+     "days": 96,
+     "won_days": 63,
+     "net": 6924
+    },
+    "month: TRENDING UP": {
+     "days": 39,
+     "won_days": 25,
+     "net": 8459
+    },
+    "news shock open": {
+     "days": 34,
+     "won_days": 18,
+     "net": 12126
+    },
+    "normal": {
+     "days": 452,
+     "won_days": 287,
+     "net": 59158
+    }
+   }
+  }
+ },
+ "nifty_0920_to_1520_abs_move_pct": {
+  "RBI policy": {
+   "days": 9,
+   "avg": 0.26
+  },
+  "after Fed decision": {
+   "days": 11,
+   "avg": 0.45
+  },
+  "news shock open": {
+   "days": 25,
+   "avg": 0.63
+  },
+  "normal": {
+   "days": 270,
+   "avg": 0.37
+  }
+ }
+}

@@ -258,6 +258,45 @@ Each open option trade on the F&O tab also shows its P/L if NIFTY rises, falls o
   - **Every exit rule still loses**, because the entry has no edge and the options are priced for moves that rarely come. EPM is a better way to set a target and a stop; it does not make buying options profitable by itself.
 - Data status: VERIFIED_HISTORICAL (Upstox expired-option 1-minute candles). Results: `quant/results/epm_exits.json`.
 
+### Switching strategy by the month's market and by big days (real option prices, Oct 2024 to Nov 2026)
+
+**The question:** does it pay to pick a different NIFTY option trade for each kind of market (trending up, trending down or sideways over the last month) and for big news days?
+
+**How it was tested (`quant/run_combo.py`, results in `quant/results/combo_strategy.json`):**
+- **Menu:** 180 intraday rules a day from the real-price ledger: buy the at-the-money straddle, two leaning straddles, one option with the morning move or one against it; 4 entry times; 9 target/stop pairs; out by 15:20. One lot, slippage and full charges.
+- **Market type, known before the trade:** the last 20 sessions. Trending when NIFTY moved efficiently in one direction (the top third of Jan 2022 to Sep 2024), otherwise sideways. 384 sideways days, 96 trending down, 39 trending up.
+- **Big days:** RBI policy (13), the session after a US Fed decision (18), Budget (2), and news-shock opens where NIFTY was 1%+ from the previous close at 09:20 (34).
+- **Days to expiry:** 0, 1–2, 3–4.
+- **Walk-forward:** each month chooses a rule (or no trade) for each cell using only earlier months. Tested Apr 2025 to Nov 2026 (401 days).
+
+| Version (out of sample) | Trades | Won | Profit factor | Net | Without the 5 best of each year | Worst drawdown | Lowest account (from ₹1 L) |
+|---|---|---|---|---|---|---|---|
+| One rule for every day | 324 | 45% | 0.90 | −₹39.9k | −₹1.08 L | ₹70.9k | ₹58k |
+| India VIX mode × DTE (earlier study) | 253 | 45% | 0.97 | −₹9.2k | −₹79.7k | ₹47.8k | ₹74k |
+| Last month's market type × DTE | 283 | 40% | 0.84 | −₹57.7k | −₹1.23 L | ₹70.1k | ₹41k |
+| The same, no trade on big days | 227 | 44% | **0.98** | −₹5.3k | −₹69.2k | ₹68.3k | ₹33k |
+| The same, big days get their own rules | 268 | 43% | 0.96 | −₹12.6k | −₹76.5k | ₹72.2k | ₹29k |
+| Market type × VIX mode × DTE | 175 | 36% | 0.72 | −₹70.7k | −₹1.32 L | ₹78.8k | ₹26k |
+| This month's type known in hindsight × DTE (not tradable) | 291 | 45% | 0.89 | −₹44.7k | −₹1.21 L | ₹68.4k | ₹43k |
+
+**Worst drawdown by days to expiry, one lot (net in brackets):**
+
+| DTE | Buy the ATM straddle at 09:20, +50% / −35% (whole period) | Buy one option with the morning move, 09:20 (whole period) | Best combination: market type, no trade on big days (out of sample) |
+|---|---|---|---|
+| 0 (expiry day) | ₹86.8k (−₹76.4k) | ₹30.0k (−₹16.1k) | ₹19.7k (−₹10.6k) |
+| 1 | ₹66.1k (−₹58.3k) | ₹26.7k (+₹2.1k) | ₹16.0k (−₹7.9k) |
+| 2 | ₹67.2k (−₹39.5k) | ₹21.1k (+₹44.6k) | ₹28.6k (+₹5.1k) |
+| 3 | ₹62.3k (−₹49.6k) | ₹48.3k (−₹27.0k) | ₹22.6k (+₹2.6k) |
+| 4 | ₹52.9k (−₹40.6k) | ₹39.6k (−₹37.3k) | ₹10.2k (+₹5.6k) |
+
+**What it shows:**
+- **No combination made money out of sample.** The best was close to break-even (profit factor 0.98). Without its 5 best trades of each year it lost ₹69k, and the account fell to ₹33k on the way.
+- **Knowing the month's type does not help, even in hindsight.** The rule that worked best in past sideways (or trending) months did not repeat in the next one, so the differences between cells were mostly luck.
+- **Expiry day has the deepest drawdowns for option buyers** (₹87k for a bought straddle). That rule drew down ₹53–87k at every DTE.
+- **Big days need caution, not a special trade.** On RBI days NIFTY moved only 0.26% from 09:20 to 15:20 (normal days 0.37%), because the news was priced in: a bought straddle won on 3 of 13 RBI days. News-shock opens kept moving (0.63%), but bought options still lost. "Buy against the morning move after a Fed decision" won 6 of 11 days, too few to trust, and the walk-forward big-day rules did not help.
+- **Selling the straddle (research only; naked selling is against the desk's rules):** the plain 09:20 sale (take profit at 35% decay, stop at a 50% rise) made +₹88k, profit factor 1.14, 63% won. But all of it came in 2025 (late 2024 −₹1.5k, 2026 −₹3.9k), and without the 5 best trades of each year it was −₹1.3k. All 36 selling variants made money from Oct 2024 to Sep 2025, but only 16 of 36 since Oct 2025. It also needs far more margin than a ₹1 lakh account. A hedged version (iron fly) has not been tested yet.
+- **Limits:** two years of data and only 13 RBI days. This covers intraday option trades only; the multi-day trend trades are stored as summaries, not trade by trade, so they were not split by market type.
+
 ### About "70–80% profits" on social media
 - Posts show winners and leave out the losers.
 - SEBI's study: **91% of individual F&O traders lost money in FY24**, and 93% over FY22–FY24.
