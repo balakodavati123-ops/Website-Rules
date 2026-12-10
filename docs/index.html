@@ -232,6 +232,7 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
 <section id="t-co">
 <div class="card tv" id="tv">
  <div class="tv-top"><span class="tv-live"><i></i>LIVE</span><b class="tv-brand">BALAJI DESK TV</b><span class="tv-ses" id="tv-ses">—</span><span class="tv-clock" id="tv-clock">—</span><button class="btn ghost" id="tv-fs" type="button" style="padding:2px 10px;font-size:11px">⛶ Full screen</button></div>
+ <div class="tt" id="tv-trade"></div>
  <div class="tv-grid">
   <div class="tv-main">
    <div class="tv-k">Company P&amp;L today · paper desks</div>
@@ -388,15 +389,7 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
  <div class="kpis fv-k" id="fv-k"></div>
  <h3 class="co-h">Why, in plain words</h3><ul class="fv-why" id="fv-why"></ul>
  <p class="fv-plan" id="fv-plan"></p></div>
-<div class="card" id="ot-card"><h2>Open trades <em id="ot-note">paper trades · live P/L after charges</em></h2>
- <div class="kpis" id="ot-k" style="margin-bottom:8px"></div>
- <h3 class="co-h">Today's</h3><div class="tw"><table id="ot-d" class="ot"><tbody></tbody></table></div>
- <h3 class="co-h">Weekly</h3><div class="tw"><table id="ot-w" class="ot"><tbody></tbody></table></div>
- <h3 class="co-h">Monthly</h3><div class="tw"><table id="ot-m" class="ot"><tbody></tbody></table></div></div>
-<div class="card" id="th-card"><h2>Trade history <em id="th-note">closed F&amp;O paper trades, newest first</em></h2>
- <div class="kpis" id="th-k" style="margin-bottom:8px"></div>
- <div class="tw"><table id="th-t"><thead><tr><th>Date</th><th>Book</th><th>Trade</th><th>In → out</th><th class="r">Money put in</th><th class="r">P/L after charges</th><th>Why it closed</th></tr></thead><tbody></tbody></table></div>
- <div class="ctl" style="margin-top:8px"><button id="th-more" class="btn ghost" type="button">Show all</button></div></div></section>
+</section>
 <section id="t-n50" hidden>
 <div class="card" id="n50-card"><h2>NIFTY 50 · the stocks that move the index <em id="n50-note">—</em></h2>
  <div class="n50-sum" id="n50-sum"></div>
@@ -467,6 +460,16 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
 <section id="t-audit" hidden>
 <div class="card" id="au2-card"><h2>Where the money came from <em id="au2-note">—</em></h2><div class="au2" id="au2"></div></div>
 <div class="card" id="rt-card"><h2>Your INDmoney trades <em id="rt-note">—</em></h2><div class="tw"><table id="rt-t"><thead><tr><th>Day</th><th>Time</th><th>Order</th><th>Side</th><th class="r">Qty</th><th class="r">Price</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+<details class="card more" id="paper-more"><summary>Paper desks · practice trades by the desk's agents, not your INDmoney account (open trades, history and their audit)</summary>
+<div class="card" id="ot-card"><h2>Open trades <em id="ot-note">paper trades · live P/L after charges</em></h2>
+ <div class="kpis" id="ot-k" style="margin-bottom:8px"></div>
+ <h3 class="co-h">Today's</h3><div class="tw"><table id="ot-d" class="ot"><tbody></tbody></table></div>
+ <h3 class="co-h">Weekly</h3><div class="tw"><table id="ot-w" class="ot"><tbody></tbody></table></div>
+ <h3 class="co-h">Monthly</h3><div class="tw"><table id="ot-m" class="ot"><tbody></tbody></table></div></div>
+<div class="card" id="th-card"><h2>Trade history <em id="th-note">closed F&amp;O paper trades, newest first</em></h2>
+ <div class="kpis" id="th-k" style="margin-bottom:8px"></div>
+ <div class="tw"><table id="th-t"><thead><tr><th>Date</th><th>Book</th><th>Trade</th><th>In → out</th><th class="r">Money put in</th><th class="r">P/L after charges</th><th>Why it closed</th></tr></thead><tbody></tbody></table></div>
+ <div class="ctl" style="margin-top:8px"><button id="th-more" class="btn ghost" type="button">Show all</button></div></div>
 <div class="card" id="au-card"><h2>Audit · every trade, its risk and its outcome <em id="au-note">—</em></h2>
  <div class="kpis" id="au-k" style="margin-bottom:10px"></div>
  <div class="bt-row"><label>Desk<select id="au-d"><option value="">Equity + F&amp;O</option><option value="EQUITY">Equity</option><option value="FNO">F&amp;O</option></select></label>
@@ -474,6 +477,7 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
   <label>Period<select id="au-p"><option value="1">Today</option><option value="7" selected>7 days</option><option value="30">30 days</option><option value="9999">All</option></select></label>
   <label>Search<input id="au-q" placeholder="symbol, strategy, id"></label></div>
  <div class="tw"><table id="au-t"><thead><tr><th>Time</th><th>Desk</th><th>Trade</th><th>Strategy</th><th class="r">Risk</th><th class="r">Reward</th><th class="r">R:R</th><th class="r">Capital</th><th>Order</th><th>Status</th><th class="r">P/L</th></tr></thead><tbody></tbody></table></div></div>
+</details>
 </section>
 <section id="t-ledger" hidden>
 <div class="card"><h2>All trades <em id="lg-note">every trade the desks have taken · tap a row for details</em></h2>
@@ -951,10 +955,8 @@ function drawFV(){const V=FV;if(!V)return;const old=V.day!==today(),M=V.mode||{}
  $('fv-note').textContent=(old?`from ${V.day} · today's view starts after 09:15 on market days · `:'')+(V.status||'')+' · updated '+String(V.at||'').slice(0,5);
  const dc={UP:['▲ Up','up'],DOWN:['▼ Down','down'],SIDEWAYS:['◆ No clear direction','']}[P.direction]||['—',''],mn=M.code?'Mode '+M.code.slice(5,6)+' · '+M.name:(M.name||'—'),T=V.trade;
  $('fv-k').replaceChildren(kv2('Mode today',mn,M.vix?`India VIX ${M.vix}: ${M.plain}`:(M.plain||'')),kv2(P.source?'Live call · all factors':"Desk's call",dc[0],(P.headline||'')+(P.measured?' · '+P.measured:P.confidence?` · confidence ${P.confidence.toLowerCase()}`:''),dc[1]),
-  ...(P.desk_lean?[kv2("Desk's 10:00 trade tilt",{UP:'Toward a rise',DOWN:'Toward a fall'}[P.desk_lean]||'Neither way','its own rule: the morning move from the open')]:[]),
-  kv2('Likely range today',P.day_range?`${fnum(P.day_range[0])} – ${fnum(P.day_range[1])}`:'—',P.close_range?`by the close: ${fnum(P.close_range[0])} – ${fnum(P.close_range[1])} · now ${fnum(P.spot)}`:'about two days in three NIFTY stays inside'),
-  kv2("Today's trade",T?(T.status==='OPEN'?'Open':T.status==='VOID'?'Void':T.status==='WIN'?'Closed in profit':'Closed at a loss'):'Not yet',T?`${T.label} · ${sg(Math.round(T.pnl_rs||0))}`:'the desk buys at 10:00 on market days',T?cl(T.pnl_rs||0):''));
- $('fv-why').replaceChildren(...(V.why||[]).map((w)=>E('li','',w)));$('fv-plan').textContent=V.plan||''}
+  kv2('Likely range today',P.day_range?`${fnum(P.day_range[0])} – ${fnum(P.day_range[1])}`:'—',P.close_range?`by the close: ${fnum(P.close_range[0])} – ${fnum(P.close_range[1])} · now ${fnum(P.spot)}`:'about two days in three NIFTY stays inside'));
+ $('fv-why').replaceChildren(...(V.why||[]).filter((w)=>!/desk's 10:00 trade/i.test(w)).map((w)=>E('li','',w)));$('fv-plan').replaceChildren(window.tcLine?window.tcLine():E('span','','The one trade to take is on Desk TV.'))}
 function drawFC(){if(!window.LiveCharts||!S.lc)return;const c=(S.lc.charts||[]).find((x)=>x.id==='fno');if(!c)return;const V=FV&&FV.day===today()?FV:null,P=(V&&V.prediction)||{},X=(V&&V.chart)||{};
  const ch=Object.assign({},c,{id:'fnoP',label:'NIFTY 50'+(V?(P.source?' · live call: ':" · desk's call: ")+(P.direction==='SIDEWAYS'?'no clear direction':String(P.direction||'').toLowerCase()):''),levels:[...(c.levels||[]),...(X.levels||[])],
   trade:Object.assign({},c.trade||{},{forecast:[...((c.trade&&c.trade.forecast)||[]),...(X.forecast||[])]})}),data={updated_at:S.lc.updated_at,charts:[ch]};
@@ -996,7 +998,7 @@ function drawDepth(){const C=OC;if(!C||!C.rows||$('t-oc').hidden)return;const k=
   for(let i=0;i<5;i++){const b=D.buy[i]||[],a=(D.sell||[])[i]||[],tr=E('tr'),q1=E('td','r num bb',b[1]?fnum(b[1]):''),q2=E('td','r num sb',a[1]?fnum(a[1]):'');q1.style.setProperty('--w',Math.round((+b[1]||0)/mx*100)+'%');q2.style.setProperty('--w',Math.round((+a[1]||0)/mx*100)+'%');
    tr.append(q1,E('td','r num up',b[0]?fnum(b[0],2):''),E('td','r num down',a[0]?fnum(a[0],2):''),q2);t.appendChild(tr)}
   w.appendChild(t);if(D.tbq||D.tsq)w.appendChild(E('div','rc',`All waiting buyers: ${fnum(D.tbq)} units · sellers: ${fnum(D.tsq)} units`+(D.tbq&&D.tsq?` · ${D.tbq>D.tsq?'more buyers than sellers':'more sellers than buyers'}`:'')));return w}))}
-function drawOT(){if($('t-fno').hidden)return;const L=(S.trades||[]).filter((t)=>t.desk==='FNO'),d=today(),G={'ot-d':L.filter((t)=>hz(t)==='daily'&&(t.status==='OPEN'||t.day===d)),'ot-w':L.filter((t)=>hz(t)==='weekly'&&t.status==='OPEN'),'ot-m':L.filter((t)=>hz(t)==='monthly'&&t.status==='OPEN')};
+function drawOT(){if($('t-audit').hidden)return;const L=(S.trades||[]).filter((t)=>t.desk==='FNO'),d=today(),G={'ot-d':L.filter((t)=>hz(t)==='daily'&&(t.status==='OPEN'||t.day===d)),'ot-w':L.filter((t)=>hz(t)==='weekly'&&t.status==='OPEN'),'ot-m':L.filter((t)=>hz(t)==='monthly'&&t.status==='OPEN')};
  const opn=L.filter((t)=>t.status==='OPEN'),td_=L.filter((t)=>t.day===d&&t.status!=='VOID'),mon=L.filter((t)=>CL(t)&&String(t.day).slice(0,7)===d.slice(0,7)),s=(a)=>a.reduce((x,t)=>x+livePnl(t),0);
  $('ot-k').replaceChildren(kv2("Today's F&O P/L",sg(Math.round(s(td_))),`${td_.length} trade${td_.length===1?'':'s'} today`,cl(s(td_))),kv2('Open now',sg(Math.round(s(opn))),`${opn.length} open`,cl(s(opn))),kv2('This month, closed',sg(Math.round(s(mon))),`${mon.length} trades · ${mon.filter((t)=>t.status==='WIN').length} won`,cl(s(mon))));
  const msg={'ot-d':"No trade today yet. The desk buys at 10:00 on market days.",'ot-w':'No weekly trade open.','ot-m':'No monthly trade open.'};
@@ -1005,7 +1007,7 @@ function drawOT(){if($('t-fno').hidden)return;const L=(S.trades||[]).filter((t)=
    const pc_=E('td','r num '+cl(p));pc_.append(E('div','',sg(Math.round(p))),E('div','q',iv?(p/iv*100).toFixed(1)+'%':''));const c=E('td','r');
    if(t.status==='OPEN'){const b=E('a','btn','Close now');b.href=ask('CEO CLOSE '+t.id,'Close '+t.label+' now at the latest marked price. (Manual override from the dashboard.)');b.target='_blank';b.rel='noopener';b.style.cssText='padding:3px 12px;font-size:12px;text-decoration:none;background:#2a0f16;border-color:#6b2330;color:#ff9aa8';c.appendChild(b)}
    tr.append(a,E('td','r num',iv?inr(iv):'—'),pc_,E('td','rc',t.status==='OPEN'?`opened ${String(t.opened).slice(0,5)} · ${exitTxt(t)}`:`${t.status==='VOID'?'void':'closed '+String(t.closed||'').slice(0,5)} · ${t.why||''}`),c);return tr}):[(()=>{const r=E('tr'),x=E('td','empty',msg[id]);x.colSpan=5;r.appendChild(x);return r})()]))})}
-function drawTH(){if($('t-fno').hidden)return;const L=(S.trades||[]).filter((t)=>t.desk==='FNO'&&(CL(t)||t.status==='VOID')).sort((a,b)=>(b.day+String(b.closed||'')).localeCompare(a.day+String(a.closed||''))),by={};
+function drawTH(){if($('t-audit').hidden)return;const L=(S.trades||[]).filter((t)=>t.desk==='FNO'&&(CL(t)||t.status==='VOID')).sort((a,b)=>(b.day+String(b.closed||'')).localeCompare(a.day+String(a.closed||''))),by={};
  L.filter(CL).forEach((t)=>{const k=BOOK(t).startsWith('Daily · ')?'Other daily':BOOK(t);(by[k]=by[k]||[]).push(+t.pnl_rs||0)});
  $('th-k').replaceChildren(...Object.entries(by).map(([k,v])=>{const s=v.reduce((a,b)=>a+b,0);return kv2(k,sg(Math.round(s)),`${v.length} closed · ${v.filter((x)=>x>0).length} won`,cl(s))}));
  $('th-t').tBodies[0].replaceChildren(...(L.length?(THall?L:L.slice(0,25)).map((t)=>{const tr=E('tr',t.status==='VOID'?'mut':''),a=E('td','');a.append(E('div','',t.label),E('div','lg',legsTxt(t)));
@@ -1300,7 +1302,7 @@ const AUo={};function drawAudit(){if($('t-audit').hidden)return;const dk=$('au-d
    E('td','',o.length?(o[o.length-1].status||o[o.length-1].state||'sent'):'paper'),E('td','',t.status==='OPEN'?'open':t.status==='VOID'?'void':(t.status==='WIN'?'won':'lost')+' · '+(t.why||'')),E('td','r num '+cl(p),t.status==='VOID'?'0':sg(Math.round(p))));
   const d=E('tr','au-d'),c=E('td','');c.colSpan=11;d.appendChild(c);d.hidden=!AUo[t.id];if(AUo[t.id])c.append(E('div','lg',`${t.id} · ${t.reason||''}`),thEl(t));r.onclick=()=>{AUo[t.id]=!AUo[t.id];drawAudit()};return [r,d]}))}
 ['au-d','au-s','au-p'].forEach((id)=>$(id).onchange=drawAudit);$('au-q').oninput=drawAudit;
-function setTab(t){document.querySelectorAll('#nav button').forEach((b)=>b.classList.toggle('on',b.dataset.t===t));['over','co','lc','ipo','lab','bt','view','summary','intra','exec','today','fno','comm','crypto','chart','ledger','eq','audit'].forEach((k)=>{$('t-'+k).hidden=k!==t});if(t==='over')drawBroker();if(t==='audit')drawAudit();if(t==='bt')rsLoad();if(t==='co')drawAgents();if(t==='chart')lcLoad();if(t==='eq'&&!TVinit){TVinit=true;tvLoad()}if(t==='co'){floorStart();drawCompany();drawTV();drawCrawl();if(innerHeight<500)setTimeout(()=>$('co-card').scrollIntoView({block:'start'}),300)}if(t==='lc'){lcLoad();if(innerHeight<500)setTimeout(()=>$('lc-card').scrollIntoView({block:'start'}),300)}if(t==='ipo')drawIPO();if(t==='lab'){drawLab();drawNDB()}if(t==='bt')btInit();if(t==='exec')drawExec();if(t==='view'){drawForecast();Object.values(FCN).forEach((x)=>{x.cv._sig=''});fcLive();drawSmart();drawVia()}if(t==='summary')drawSummary();if(t==='intra'){drawIntra();drawPulse()}if(t==='chart')drawChart();if(t==='today')drawToday();if(DT[t])drawDeskTab(t);if(t==='fno'){fnoLoad(true);drawOT();drawTH()}if(t==='fno'||t==='over')drawMV();if(t==='over')drawLive();if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
+function setTab(t){document.querySelectorAll('#nav button').forEach((b)=>b.classList.toggle('on',b.dataset.t===t));['over','co','lc','ipo','lab','bt','view','summary','intra','exec','today','fno','comm','crypto','chart','ledger','eq','audit'].forEach((k)=>{$('t-'+k).hidden=k!==t});if(t==='over')drawBroker();if(t==='audit'){drawAudit();drawOT();drawTH()}if(t==='bt')rsLoad();if(t==='co')drawAgents();if(t==='chart')lcLoad();if(t==='eq'&&!TVinit){TVinit=true;tvLoad()}if(t==='co'){floorStart();drawCompany();drawTV();drawCrawl();if(innerHeight<500)setTimeout(()=>$('co-card').scrollIntoView({block:'start'}),300)}if(t==='lc'){lcLoad();if(innerHeight<500)setTimeout(()=>$('lc-card').scrollIntoView({block:'start'}),300)}if(t==='ipo')drawIPO();if(t==='lab'){drawLab();drawNDB()}if(t==='bt')btInit();if(t==='exec')drawExec();if(t==='view'){drawForecast();Object.values(FCN).forEach((x)=>{x.cv._sig=''});fcLive();drawSmart();drawVia()}if(t==='summary')drawSummary();if(t==='intra'){drawIntra();drawPulse()}if(t==='chart')drawChart();if(t==='today')drawToday();if(DT[t])drawDeskTab(t);if(t==='fno'){fnoLoad(true);drawOT();drawTH()}if(t==='fno'||t==='over')drawMV();if(t==='over')drawLive();if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
 document.querySelectorAll('#nav button').forEach((b)=>b.onclick=()=>setTab(b.dataset.t));
 document.querySelectorAll('#t-today .ctl button[data-m]').forEach((b)=>b.onclick=()=>{TM=b.dataset.m;document.querySelectorAll('#t-today .ctl button[data-m]').forEach((x)=>x.classList.toggle('on',x===b));drawToday()});
 let busy=false,tick2=0;

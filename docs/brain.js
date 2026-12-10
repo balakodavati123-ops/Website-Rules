@@ -84,6 +84,26 @@ details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px
 .pa-sw{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.pa-sw button{font:inherit;font-size:12px;border-radius:999px;padding:3px 11px;cursor:pointer;border:1px solid #24385a;background:#0b1730;color:var(--mut)}.pa-sw button.on{border-color:#1c6b52;color:var(--green);background:#0b1f1a}
 .pa-l{margin-top:8px}.pa-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 2px;font-size:12.5px}.pa-i .id{font-family:var(--mono);color:var(--dim);font-size:11.5px}.pa-i .x{margin-left:auto;font-size:11.5px;padding:2px 10px}.pa-i .d{color:var(--mut);font-size:11.5px}
 .pa-h{font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}.pa-log div{font-size:12px;padding:3px 0;border-top:1px dashed #1a2a46}.pa-log b{font-family:var(--mono);color:var(--dim);font-weight:500;margin-right:6px}
+.tt{padding:14px 16px 12px;border-bottom:1px solid #1a2a48;background:radial-gradient(900px 260px at 0% -40%,rgba(255,207,90,.10),transparent),rgba(6,14,28,.55)}
+.tt-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}.tt-top .tv-k{margin:0}.tt-at{font:11.5px var(--mono);color:var(--mut)}
+.tt-warn{margin:8px 0;padding:7px 10px;border-radius:8px;background:#3a1218;color:#ffb3bf;font-size:12.5px}
+.tt-h{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.tt-hl{font:700 18px var(--mono);letter-spacing:.3px}
+.tt-act{display:inline-block;font:800 22px var(--mono);letter-spacing:2px;padding:7px 18px;border-radius:10px;background:#1b2f57;color:#9cc2ff}.tt-act.sm{font-size:12.5px;padding:3px 10px;letter-spacing:1px;border-radius:6px;margin-right:8px}
+.tt-act.BUY{background:#0f3d2e;color:#5ff0b9;box-shadow:0 0 26px rgba(45,227,165,.35)}.tt-act.SWITCH{background:#3d2f0f;color:#ffd27a;box-shadow:0 0 26px rgba(255,207,90,.3)}.tt-act.EXIT{background:#4a1220;color:#ff8fa3;box-shadow:0 0 26px rgba(255,95,117,.3)}.tt-act.HOLD{background:#13284d;color:#9cc2ff}
+.tt-vw{flex:1 1 320px;min-width:0;font-size:12.5px;color:#cfe0ff;line-height:1.45}.tt-mt{position:relative;height:8px;border-radius:5px;margin:2px 0 6px;background:linear-gradient(90deg,#ff5f75,#4a5878 45%,#4a5878 55%,#2de3a5)}.tt-mt i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff}
+.tt-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:8px}@media(max-width:900px){.tt-g{grid-template-columns:minmax(0,1fr)}}
+.tt-st{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;margin:6px 0;border-radius:9px;background:rgba(13,26,51,.75);border-left:3px solid #4f8cff}
+.tt-st .do{font:800 13px var(--mono);letter-spacing:1px}.tt-st.sell{border-color:#ff5f75}.tt-st.sell .do{color:#ff8fa3}.tt-st.buy{border-color:#2de3a5}.tt-st.buy .do{color:#5ff0b9}.tt-st.hold .do{color:#9cc2ff}
+.tt-st .nm{font:600 13.5px var(--mono);min-width:0}.tt-st .nm small{display:block;font:12px Inter,sans-serif;color:var(--mut);margin-top:2px;line-height:1.4}.tt-st .v{font:12px var(--mono);color:#cfe0ff;text-align:right;white-space:nowrap}
+@media(max-width:600px){.tt-st{grid-template-columns:50px minmax(0,1fr)}.tt-st .v{grid-column:2;text-align:left}}
+.tt-if{margin:8px 0;padding:9px 11px;border-radius:10px;border:1px dashed #3a4d72;background:rgba(10,20,40,.5)}.tt-if .k{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:3px}.tt-if b{font:700 14px var(--mono);color:#e8eef9}.tt-if .q{font-size:12px;color:#b8c7e0;margin-top:3px;line-height:1.45}
+.tt-cap{font-size:12px;color:#b8c7e0;margin:8px 0 4px}.tt-why{margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.5;color:#cbd6ea}.tt-why li{margin:3px 0}
+.tt-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.tt-pr>div{background:rgba(13,26,51,.75);border:1px solid #1d2f52;border-radius:10px;padding:8px 10px}
+.tt-pr small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#8fb4ff}.tt-pr b{display:inline-block;font:800 24px var(--mono);margin:2px 8px 0 0}.tt-pr em{font:normal 12px var(--mono);color:#b8c7e0}.tt-pr p{margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45}
+.tt-fact,.tt-rec{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:8px}.tt-rec{color:#b8c7e0}.tt-ai{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(161,132,255,.08);border:1px solid #3a2f6b;font-size:12px;line-height:1.45}.tt-ai b{color:#cdbcff}.tt-ai .q{color:var(--mut);margin-top:3px}
+.tt-ag{margin-top:10px}.tt-ag summary{cursor:pointer;font-size:12.5px;color:#9cc2ff}.tt-vr{display:grid;grid-template-columns:minmax(0,1.6fr) 80px minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid #12223f;font-size:12.5px}
+.tt-vr .d{font:700 12px var(--mono)}.tt-vr .h,.tt-vr .w{font:12px var(--mono);color:#b8c7e0}.tt-vr small{grid-column:1/-1;color:var(--mut);font-size:11.5px}@media(max-width:600px){.tt-vr{grid-template-columns:minmax(0,1fr) 70px}.tt-vr .h,.tt-vr .w{grid-column:1/-1}}
+.tt-sub{font-size:12px;color:var(--mut);margin:6px 0}.tt-foot{font-size:11px;color:var(--dim);margin-top:8px}.gw-ctx{flex-basis:100%;font-size:12.5px;color:var(--mut);line-height:1.5}.gw-call .tt-link{font-size:14px}.tt-link{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;line-height:1.5;color:#cfe0ff}.tt-link a{color:#8fb4ff}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const RAWM = RAWB.replace('/docs/data/', '/docs/models/'), RAWQ = RAWB.replace('/docs/data/', '/quant/results/');
@@ -152,43 +172,21 @@ function drawOv() {
     : [(() => { const r = E('tr'), c = E('td', 'empty', 'No orders today'); c.colSpan = 7; r.appendChild(c); return r; })()]));
   drawMoves(); exDraw();
 }
-function lotsFor(cost) { const b = bp(); if (!b || !cost) return null; return Math.max(0, Math.min(2, Math.floor(0.9 * b / cost))); }
 function moveCard(verb, cls, ins, rows, why) {
   const d = E('div', 'mv'), h = E('div', ''); h.append(E('span', 'vb ' + cls, verb), E('span', 'ins', ins)); d.appendChild(h);
   if (rows && rows.length) { const g = E('div', 'rw'); rows.forEach(([a, b, c]) => { const x = E('div', ''); x.append(E('small', '', a), E('b', c || '', b)); g.appendChild(x); }); d.appendChild(g); }
   if (why) d.appendChild(E('div', 'why', why)); return d;
 }
 function drawMoves() {
+  /* Overview no longer suggests its own trade: one line from the one trade call, which lives on Desk TV */
   const box = $('ai-moves'); if (!box) return;
-  const out = [], lot = lotSize(), d = today();
-  const desk = (S.trades || []).filter((t) => t.desk === 'FNO' && t.status === 'OPEN' && t.day === d && (t.legs || []).length);
-  desk.forEach((t) => {
-    const legs = t.legs.filter((l) => l.side === 'B'); if (!legs.length) return;
-    const kinds = [...new Set(legs.map((l) => l.kind))], verb = kinds.length > 1 ? 'BUY CALL + PUT' : kinds[0] === 'CE' ? 'BUY CALL' : 'BUY PUT', cls = kinds.length > 1 ? 'both' : kinds[0] === 'CE' ? 'buyc' : 'buyp';
-    const cost = legs.reduce((a, l) => a + (+l.last || +l.entry) * lot, 0), n = lotsFor(cost);
-    const tg = legs.map((l) => { const r = epmRow(l.strike), e = r && ((r[l.kind.toLowerCase()] || {}).epm || {})[hz()]; return e ? `${fnum(l.strike)} ${l.kind}: target ${fnum(e.target, 1)} / stop ${fnum(e.stop, 1)}` : null; }).filter(Boolean);
-    const sts = (S.stats || []).find((x) => x.strategy === t.strategy);
-    out.push(moveCard(verb, cls, legs.map((l) => `NIFTY ${fnum(l.strike)} ${l.kind}`).join(' + ') + (t.expiry ? ` · ${t.expiry}` : ''),
-      [['Price now', legs.map((l) => fnum(+l.last || +l.entry, 1)).join(' + ')], ['Lots for you', n == null ? '1 lot = ' + inr(cost) : n ? `${n} (${inr(n * cost)})` : 'not affordable', n === 0 ? 'down' : ''], ['EPM exits', tg.join(' · ') || '—'], ['Desk P/L', sg(Math.round(+t.pnl_rs || 0)), cl(+t.pnl_rs || 0)]],
-      `${t.label}: ${t.reason || ''}` + (sts ? ` · paper record ${sts.closed} trades, ${sts.win_rate}% won, ${sg(Math.round(sts.pnl_rs || 0))}` : '')));
-  });
-  const c = callOf();
-  if (!out.length) {
-    if (c && (c.direction === 'UP' || c.direction === 'DOWN') && OC && OC.rows) {
-      const k = OC.atm, r = epmRow(k), side = c.direction === 'UP' ? 'ce' : 'pe', o = r && r[side] || {}, e = (o.epm || {})[hz()], px = (o.epm && o.epm.px) || o.ltp, n = lotsFor(px * lot);
-      out.push(moveCard(c.direction === 'UP' ? 'LEAN CALL' : 'LEAN PUT', c.direction === 'UP' ? 'buyc' : 'buyp', `NIFTY ${fnum(k)} ${side.toUpperCase()} · ${OC.expiry}`,
-        [['Price now', px ? fnum(px, 1) : '—'], ['Lots for you', n == null ? (px ? '1 lot = ' + inr(px * lot) : '—') : n ? `${n} (${inr(n * px * lot)})` : 'not affordable', n === 0 ? 'down' : ''], ['EPM target', e ? fnum(e.target, 1) : '—', 'up'], ['EPM stop', e ? fnum(e.stop, 1) : '—', 'down']],
-        `${c.headline}. ${c.basis}. ${c.measured || ''} The desk's own trade comes at 10:00; this is the lean, not a trade yet.`));
-    } else {
-      out.push(moveCard('WAIT', 'wait', 'No edge right now', null, c ? `${c.headline}. ${c.basis}. ${c.measured || ''}` : 'Outside market hours: the next read starts before 09:15.'));
-    }
-  }
+  const out = [tcLine()];
   const cz = (S.macro || {}).day === today() ? (S.macro || {}).caution : null;
   if (cz && cz.level) out.unshift(moveCard(cz.level === 'HIGH' ? '⚠ CAUTION' : '⚠ WATCH', 'buyp', (cz.moves || []).map((m) => m.text).join(' · ') || 'Shock headlines', null, cz.text + (cz.headlines && cz.headlines[0] ? ' Latest: ' + cz.headlines[0] : '')));
   const ev = ((S.macro || {}).events || []).find((e) => e.status === 'today' || e.status === 'just out');
   if (ev) out.push(moveCard('EVENT', 'both', ev.title, null, ev.status === 'today' ? `${ev.countdown}: ${ev.playbook || ''}` : 'Just out: the call returns 15 minutes after the release.'));
   box.replaceChildren(...out);
-  $('ai-note').textContent = bp() ? `sized from your ${inr(bp())} F&O buying power · at most 2 lots · place it on INDmoney` : 'connect INDmoney to size from your buying power';
+  $('ai-note').textContent = 'the one trade lives on Desk TV · sized from your INDmoney buying power';
 }
 
 /* ---------------- Desk TV heartbeat: the desk's glowing predicted path + 100 possible paths, live ---------------- */
@@ -238,6 +236,26 @@ function hbEnsure(m) {
   for (let i = 0; i < HB.N; i++) { const a = new Float32Array(m.K); for (let k = 0; k < m.K; k++) a[k] = gauss(); HB.inc.push(a); }
 }
 function glowLine(g, xy, col, w, blur) { g.save(); g.shadowColor = col; g.shadowBlur = blur; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); xy.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore(); }
+function hbTC(m) {
+  /* the path ahead from the one trade call (backend/trade_call.py): real past sessions most like today, not a straight line */
+  const T = S.tc, P = T && T.path; if (!P || !P.glow || !P.t || !P.cloud) return null;
+  const age = (Date.now() - Date.parse(T.at)) / 60000;
+  if (m.live ? !(T.session === 'live' && T.day === today() && age < 20) : !(T.session === 'closed' && age < 4 * 1440)) return null;
+  const r = m.live ? m.s0 / P.glow[0] : T.spot ? m.s0 / T.spot : 1, key = T.at + '|' + r.toFixed(5);
+  if (HB.tcKey === key) return HB.tc;
+  const sc = (a) => a.map((v) => v * r), glow = sc(P.glow), cloud = P.cloud.map(sc), n = glow.length, band = [];
+  const q = (s, p) => { const i = (s.length - 1) * p, a = Math.floor(i), b = Math.min(s.length - 1, a + 1); return s[a] + (s[b] - s[a]) * (i - a); };
+  for (let k = 0; k < n; k++) { const c = cloud.map((p) => p[k]).sort((a, b) => a - b); band.push([q(c, 0.1), q(c, 0.25), q(c, 0.75), q(c, 0.9)]); }
+  HB.tcKey = key;
+  HB.tc = { t: P.t, glow, cloud, band, n, p10: P.p10 * r, p50: P.p50 * r, p90: P.p90 * r, like: P.like, up: P.up_share, k: P.k, open: T.open, view: T.view || {}, live: m.live };
+  return HB.tc;
+}
+function hbLegend(tc) {
+  const mode = tc ? 'tc' : 'model'; if (HB.leg === mode) return; HB.leg = mode;
+  const L = tc ? [['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the most likely path, a real past session most like today, tilted to the desk\'s predicted close (the pulse runs along it)'], ['rgba(255,207,90,.4)', 'shaded: where half, and 8 in 10, of the similar sessions went'], ['rgba(140,160,190,.6)', 'faint: the 40 sessions since 2022 most like today, scaled to today'], ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']]
+    : [['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the desk\'s predicted path (simple model: the one trade call is not loaded)'], ['rgba(255,207,90,.4)', 'shaded: where half, and 8 in 10, of the paths go'], ['rgba(140,160,190,.6)', 'faint: 100 possible paths'], ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']];
+  $('hb-leg').replaceChildren(...L.map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
+}
 function hbFrame(ts) {
   HB.raf = 0;
   if ($('t-co').hidden || document.hidden) return;
@@ -246,14 +264,26 @@ function hbFrame(ts) {
   if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   if (!m) { g.fillStyle = '#8ea3c4'; g.font = '13px Inter,sans-serif'; g.fillText('Waiting for NIFTY prices…', 14, H / 2); HB.raf = requestAnimationFrame(hbFrame); return; }
-  hbEnsure(m);
-  for (let i = 0; i < HB.N; i++) { const a = HB.inc[i]; for (let j = 0; j < 2; j++) { const k = (rnd() * m.K) | 0; a[k] = a[k] * 0.94 + gauss() * 0.34; } }    // the cloud keeps breathing
+  const tc = hbTC(m); hbLegend(tc);
   const P = m.P.length ? m.P : [[hm(), m.s0, m.s0, m.s0, m.s0]], op = P[0][4], dHi = Math.max(...P.map((x) => x[2])), dLo = Math.min(...P.map((x) => x[3]));
-  const ends = [], paths = [];
-  for (let i = 0; i < HB.N; i++) { let nz = 0; const p = [m.s0]; for (let k = 0; k < m.K; k++) { nz += HB.inc[i][k] * m.sdStep; p.push(m.pred[k + 1] + nz); } paths.push(p); ends.push(p[m.K]); }
-  let lo = Math.min(dLo, ...m.pred, m.s0 - 2 * m.sdT), hi = Math.max(dHi, ...m.pred, m.s0 + 2 * m.sdT); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-  const top = W < 600 ? 92 : 48, xNow = W * (W < 600 ? 0.42 : 0.5), y = (v) => H - 24 - (v - lo) / (hi - lo) * (H - 24 - top), xf = (k) => xNow + (W - 60 - xNow) * k / m.K;
+  const top = Math.max(W < 600 ? 92 : 48, (HB.topH || 0) + 22), xNow = W * (W < 600 ? 0.42 : 0.5), xEnd = W - 64;
   const t0 = 555, t1 = m.live ? Math.max(P[P.length - 1][0], 556) : 930, xh = (t) => 8 + (xNow - 8) * (t - t0) / Math.max(1, t1 - t0);
+  /* the path ahead: xs (x of each point), pred (the glowing path), cloud (faint paths), band (10/25/75/90th percentile per point) */
+  let xs, pred, cloud, band, xa = xNow;
+  if (tc) {
+    const ta = tc.t[0], tb = tc.t[tc.n - 1] + 1;
+    xa = m.live ? xNow : xNow + Math.min(42, (xEnd - xNow) * 0.09);
+    xs = tc.t.map((t) => xa + (xEnd - xa) * (t - ta) / Math.max(1, tb - ta)); pred = tc.glow; cloud = tc.cloud; band = tc.band;
+  } else {
+    hbEnsure(m);
+    for (let i = 0; i < HB.N; i++) { const a = HB.inc[i]; for (let j = 0; j < 2; j++) { const k = (rnd() * m.K) | 0; a[k] = a[k] * 0.94 + gauss() * 0.34; } }    // the cloud keeps breathing
+    cloud = []; for (let i = 0; i < HB.N; i++) { let nz = 0; const p = [m.s0]; for (let k = 0; k < m.K; k++) { nz += HB.inc[i][k] * m.sdStep; p.push(m.pred[k + 1] + nz); } cloud.push(p); }
+    xs = m.pred.map((_, k) => xNow + (xEnd - xNow) * k / m.K); pred = m.pred;
+    band = pred.map((v, k) => { const s = m.sdStep * Math.sqrt(k); return [v - 1.2816 * s, v - 0.6745 * s, v + 0.6745 * s, v + 1.2816 * s]; });
+  }
+  const n = pred.length, ends = cloud.map((p) => p[p.length - 1]);
+  let lo = Math.min(dLo, m.s0, ...pred, ...band.map((b) => b[0])), hi = Math.max(dHi, m.s0, ...pred, ...band.map((b) => b[3])); const pad = (hi - lo) * 0.07; lo -= pad; hi += pad;
+  const y = (v) => H - 24 - (v - lo) / (hi - lo) * (H - 24 - top);
   g.strokeStyle = 'rgba(79,140,255,.07)'; g.lineWidth = 1; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, top - 10 + i * (H - top) / 6); g.lineTo(W, top - 10 + i * (H - top) / 6); g.stroke(); }
   /* the day's move: the open, the high and the low */
   g.setLineDash([3, 4]); g.strokeStyle = 'rgba(200,215,240,.35)'; g.beginPath(); g.moveTo(8, y(op)); g.lineTo(xNow, y(op)); g.stroke(); g.setLineDash([]);
@@ -261,14 +291,15 @@ function hbFrame(ts) {
   const iH = P.findIndex((x) => x[2] === dHi), iL = P.findIndex((x) => x[3] === dLo);
   if (iH >= 0) { g.fillStyle = '#2de3a5'; g.fillText('▲ high ' + fnum(dHi), Math.min(xNow - 110, Math.max(8, xh(P[iH][0]) - 40)), y(dHi) - 6); }
   if (iL >= 0) { g.fillStyle = '#ff5f75'; g.fillText('▼ low ' + fnum(dLo), Math.min(xNow - 100, Math.max(8, xh(P[iL][0]) - 36)), y(dLo) + 14); }
-  /* 1 and 2 standard-deviation bands around the predicted path */
-  [[2, 'rgba(255,207,90,.07)'], [1, 'rgba(255,207,90,.13)']].forEach(([n, c]) => { g.fillStyle = c; g.beginPath(); g.moveTo(xNow, y(m.s0)); for (let k = 1; k <= m.K; k++) g.lineTo(xf(k), y(m.pred[k] + n * m.sdStep * Math.sqrt(k))); for (let k = m.K; k >= 1; k--) g.lineTo(xf(k), y(m.pred[k] - n * m.sdStep * Math.sqrt(k))); g.closePath(); g.fill(); });
-  const fl = HB.flash > ts ? (HB.flash - ts) / 2500 : 0;
-  for (let i = 0; i < HB.N; i++) {                                          // the faint cloud: 100 possible paths
-    const p = paths[i], up = p[m.K] >= m.s0;
-    g.strokeStyle = fl ? `rgba(255,190,80,${0.05 + fl * 0.25})` : up ? 'rgba(45,227,165,.07)' : 'rgba(255,95,117,.07)'; g.lineWidth = 0.8;
-    g.beginPath(); g.moveTo(xf(0), y(p[0])); for (let k = 1; k <= m.K; k++) g.lineTo(xf(k), y(p[k])); g.stroke();
-  }
+  /* where half, and 8 in 10, of the paths go */
+  [[0, 3, 'rgba(255,207,90,.07)'], [1, 2, 'rgba(255,207,90,.13)']].forEach(([a, b, c]) => { g.fillStyle = c; g.beginPath(); for (let k = 0; k < n; k++) g.lineTo(xs[k], y(band[k][b])); for (let k = n - 1; k >= 0; k--) g.lineTo(xs[k], y(band[k][a])); g.closePath(); g.fill(); });
+  const fl = HB.flash > ts ? (HB.flash - ts) / 2500 : 0, hiI = tc ? Math.floor((ts - HB.t0) / 2600) % cloud.length : -1;
+  cloud.forEach((p, i) => {                                                 // the faint cloud
+    const up = p[p.length - 1] >= p[0];
+    g.strokeStyle = fl ? `rgba(255,190,80,${0.05 + fl * 0.25})` : up ? `rgba(45,227,165,${tc ? 0.11 : 0.07})` : `rgba(255,95,117,${tc ? 0.11 : 0.07})`; g.lineWidth = 0.8;
+    g.beginPath(); p.forEach((v, k) => (k ? g.lineTo(xs[k], y(v)) : g.moveTo(xs[k], y(v)))); g.stroke();
+  });
+  if (hiI >= 0) { const p = cloud[hiI], fade = Math.sin(((ts - HB.t0) % 2600) / 2600 * Math.PI); g.strokeStyle = `rgba(190,210,245,${0.1 + 0.28 * fade})`; g.lineWidth = 1.1; g.beginPath(); p.forEach((v, k) => (k ? g.lineTo(xs[k], y(v)) : g.moveTo(xs[k], y(v)))); g.stroke(); }
   const pmv = N50 && N50.day === today() && N50.volume && N50.volume.per_min;        // futures volume under today's line
   if (pmv) { const ks = Object.keys(pmv), vm = Math.max(...ks.map((k) => pmv[k])), base = H - 24; ks.forEach((k) => { const t = +k.slice(0, 2) * 60 + +k.slice(3), x = xh(t + 1), hgt = pmv[k] / vm * 26; g.fillStyle = 'rgba(156,194,255,.28)'; g.fillRect(x, base - hgt, Math.max(1, (xNow - 8) / Math.max(60, t1 - t0) * 0.8), hgt); }); }
   /* today's line: green above the open, red below, glowing */
@@ -276,21 +307,45 @@ function hbFrame(ts) {
   g.save(); g.beginPath(); g.rect(0, 0, W, y(op)); g.clip(); glowLine(g, day, '#2de3a5', 2.2, 10); g.restore();
   g.save(); g.beginPath(); g.rect(0, y(op), W, H); g.clip(); glowLine(g, day, '#ff5f75', 2.2, 10); g.restore();
   HB.marks.forEach((k) => { const x = xh(k.t); g.strokeStyle = 'rgba(255,190,80,.55)'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, top - 6); g.lineTo(x, H - 24); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffcf5a'; g.font = '9.5px Inter,sans-serif'; g.fillText('NEWS', x + 2, top + 2); });
-  /* the desk's predicted path: one glowing line with a pulse running along it */
-  const end = m.pred[m.K], col = end - m.s0 > 0.1 * m.sdT ? '#5ff0b9' : end - m.s0 < -0.1 * m.sdT ? '#ff8fa3' : '#ffd27a', pxy = m.pred.map((v, k) => [xf(k), y(v)]);
+  /* overnight: from today's close to the predicted open */
+  if (tc && !m.live && tc.open) {
+    g.setLineDash([2, 4]); g.strokeStyle = 'rgba(255,210,122,.75)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(xNow, y(m.s0)); g.lineTo(xa, y(pred[0])); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#ffd27a'; g.font = '700 10.5px JetBrains Mono,monospace'; const tx = 'open ≈ ' + fnum(pred[0]) + ' (' + (tc.open.pts >= 0 ? '+' : '−') + fnum(Math.abs(tc.open.pts)) + ')';
+    g.fillText(tx, Math.min(W - g.measureText(tx).width - 6, xa + 4), y(pred[0]) + (tc.open.pts < 0 ? 16 : -8));
+  }
+  /* the predicted path: a glowing real-shaped path with a pulse running along it */
+  const sd = tc ? (tc.p90 - tc.p10) / 2.56 : m.sdT, end = pred[n - 1], col = end - pred[0] > 0.1 * sd ? '#5ff0b9' : end - pred[0] < -0.1 * sd ? '#ff8fa3' : '#ffd27a', pxy = pred.map((v, k) => [xs[k], y(v)]);
   const ph = ((ts - HB.t0) % 1100) / 1100, beat = ph < 0.12 ? Math.sin(ph / 0.12 * Math.PI) : ph > 0.22 && ph < 0.34 ? 0.6 * Math.sin((ph - 0.22) / 0.12 * Math.PI) : 0;
+  g.save(); g.globalAlpha = 0.22 + 0.12 * beat; glowLine(g, pxy, col, 9, 26); g.restore();     // the halo
   glowLine(g, pxy, col, 2.6 + 1.2 * beat, 14 + 16 * beat);
-  const u = ((ts - HB.t0) % 2400) / 2400, kf = u * m.K, k0 = Math.floor(kf), fr = kf - k0, k1 = Math.min(m.K, k0 + 1), px_ = pxy[k0][0] + (pxy[k1][0] - pxy[k0][0]) * fr, py_ = pxy[k0][1] + (pxy[k1][1] - pxy[k0][1]) * fr;
+  glowLine(g, pxy, 'rgba(255,255,255,.55)', 0.9, 4);                                           // the bright core
+  const u = ((ts - HB.t0) % 3200) / 3200, kf = u * (n - 1), k0 = Math.floor(kf), fr = kf - k0, k1 = Math.min(n - 1, k0 + 1), px_ = pxy[k0][0] + (pxy[k1][0] - pxy[k0][0]) * fr, py_ = pxy[k0][1] + (pxy[k1][1] - pxy[k0][1]) * fr;
+  const tail = pxy.slice(Math.max(0, k0 - Math.max(3, Math.round(n * 0.12))), k0 + 1).concat([[px_, py_]]); if (tail.length > 1) glowLine(g, tail, '#fff6d8', 2.4, 18);   // the comet tail behind the pulse
   const rg = g.createRadialGradient(px_, py_, 0, px_, py_, 14); rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(0.3, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.beginPath(); g.arc(px_, py_, 14, 0, 2 * Math.PI); g.fill();
-  g.fillStyle = col; g.font = '700 11.5px JetBrains Mono,monospace'; g.fillText(fnum(end), Math.min(W - 58, xf(m.K) - 30), y(end) - 9);
+  if (tc) {                                                                 // 8 in 10 of the similar sessions closed inside this bar
+    const xb = xEnd + 10; g.strokeStyle = 'rgba(255,210,122,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(xb, y(tc.p90)); g.lineTo(xb, y(tc.p10)); g.moveTo(xb - 4, y(tc.p90)); g.lineTo(xb + 4, y(tc.p90)); g.moveTo(xb - 4, y(tc.p10)); g.lineTo(xb + 4, y(tc.p10)); g.stroke();
+    g.fillStyle = col; g.beginPath(); g.arc(xb, y(tc.p50), 4, 0, 2 * Math.PI); g.fill();
+    g.font = '10px JetBrains Mono,monospace'; g.fillStyle = '#b8c7e0'; g.fillText(fnum(tc.p90), xb - 22, y(tc.p90) - 5); g.fillText(fnum(tc.p10), xb - 22, y(tc.p10) + 13);
+  }
+  g.fillStyle = col; g.font = '700 11.5px JetBrains Mono,monospace'; g.fillText((tc ? 'close ≈ ' : '') + fnum(end), Math.min(W - (tc ? 128 : 58), xEnd - (tc ? 92 : 30)), y(end) - 10);
   g.fillStyle = 'rgba(45,227,165,' + (0.25 + 0.5 * beat) + ')'; g.beginPath(); g.arc(xNow, y(m.s0), 5 + 10 * beat, 0, 2 * Math.PI); g.fill(); g.fillStyle = '#e8eef9'; g.beginPath(); g.arc(xNow, y(m.s0), 3.5, 0, 2 * Math.PI); g.fill();
-  g.fillStyle = '#8ea3c4'; g.font = '11px JetBrains Mono,monospace'; [hi - pad, (hi + lo) / 2, lo + pad].forEach((v) => g.fillText(fnum(v), W - 54, y(v) + 4));
+  g.fillStyle = '#8ea3c4'; g.font = '11px JetBrains Mono,monospace'; if (!tc) [hi - pad, (hi + lo) / 2, lo + pad].forEach((v) => g.fillText(fnum(v), W - 54, y(v) + 4));
   g.fillText('09:15', 8, H - 8); g.fillText(m.live ? 'now' : '15:30', xNow - 14, H - 8); g.fillText(m.live ? '15:30' : 'next session', W - (m.live ? 44 : 86), H - 8);
   if (!HB.tx || ts - HB.tx > 400) {
     HB.tx = ts;
-    const dm = m.s0 - op, above = ends.filter((v) => v >= m.s0).length, pr = m.parts, f = (v) => (v >= 0 ? '+' : '−') + fnum(Math.abs(v));
-    $('hb-top').innerHTML = `NIFTY <b>${fnum(m.s0, 1)}</b> · today <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / op * 100)})</b> · desk's path ${m.live ? 'to 15:30' : 'for the next session'}: <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>` +
-      `<br><span style="color:#8ea3c4">why: ${m.live ? 'live' : 'latest'} call ${f(pr.call)} · trend ${f(pr.trend)} · news ${f(pr.news)}${m.live ? '' : ' · world ' + f(pr.world)} · ${above} of 100 paths end higher · range ±${fnum(m.sdT)}</span>` + (fl ? `<br><b style="color:#ffd27a">NEWS · ${HB.flashTxt}</b>` : '');
+    const dm = m.s0 - op, f = (v) => (v >= 0 ? '+' : '−') + fnum(Math.abs(v));
+    let t1_, t2_;
+    if (tc) {
+      const V = tc.view, sl = V.strength === 'edge' ? 'a tested edge' : V.strength === 'lean' ? 'a lean, not an edge' : 'no tested edge';
+      t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · today <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / op * 100)})</b> · ` + (m.live ? '' : tc.open ? `predicted open <b style="color:#ffd27a">${fnum(tc.open.px)} (${f(tc.open.pts)})</b> · ` : '') + `predicted close <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
+      t2_ = `glowing path: the most typical of the ${tc.k} sessions since 2022 most like ${m.live ? 'today so far' : 'the predicted open'} (closest: ${tc.like}) · 8 in 10 of them closed ${fnum(tc.p10)}–${fnum(tc.p90)} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}, ${sl}`;
+    } else {
+      const above = ends.filter((v) => v >= m.s0).length, pr = m.parts;
+      t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · today <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / op * 100)})</b> · desk's path ${m.live ? 'to 15:30' : 'for the next session'}: <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
+      t2_ = `why: ${m.live ? 'live' : 'latest'} call ${f(pr.call)} · trend ${f(pr.trend)} · news ${f(pr.news)}${m.live ? '' : ' · world ' + f(pr.world)} · ${above} of 100 paths end higher · range ±${fnum(m.sdT)}`;
+    }
+    $('hb-top').innerHTML = t1_ + `<br><span style="color:#8ea3c4">${t2_}</span>` + (fl ? `<br><b style="color:#ffd27a">NEWS · ${HB.flashTxt}</b>` : '');
+    HB.topH = $('hb-top').offsetHeight;
   }
   HB.raf = requestAnimationFrame(hbFrame);
 }
@@ -304,14 +359,82 @@ function hbNews() {
 }
 function hbStart() {
   if (!$('hb-cv')) return;
-  if (!$('hb-leg').childElementCount) {
-    $('hb-leg').replaceChildren(...[['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the desk\'s predicted path (the pulse runs along it)'], ['rgba(255,207,90,.4)', '1 and 2 standard deviations'], ['rgba(140,160,190,.6)', 'faint: 100 possible paths'], ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']].map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
-  }
   if (!HB.t0) HB.t0 = performance.now();
   if (!HB.raf) HB.raf = requestAnimationFrame(hbFrame);
 }
 setInterval(hbNews, 2000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('t-co').hidden) hbStart(); });
+
+/* ---------------- THE ONE TRADE (backend/trade_call.py, docs/data/trade_call.json): the only options suggestion on the dashboard ---------------- */
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const dmy = (s) => { const d = String(s || ''); return d.length >= 10 ? +d.slice(8, 10) + ' ' + MON[+d.slice(5, 7) - 1] + (d.slice(0, 4) !== today().slice(0, 4) ? ' ' + d.slice(0, 4) : '') : d; };
+const ACT = { BUY: 'BUY', SWITCH: 'SWITCH', EXIT: 'SELL', HOLD: 'HOLD', WAIT: 'WAIT' };
+function tcAge() { const T = S.tc; return T && T.at ? (Date.now() - Date.parse(T.at)) / 60000 : null; }
+function tcLine() {
+  /* one line for other pages: what the one trade says now, with a link to Desk TV */
+  const T = S.tc, d = E('div', 'tt-link'); if (!T || !T.plan) { d.textContent = 'The one trade to take is on Desk TV.'; return d; }
+  const P = T.plan, V = T.view || {}, c = P.candidate, b = E('span', 'tt-act sm ' + P.action, ACT[P.action] || P.action);
+  const what = ['BUY', 'SWITCH', 'EXIT'].includes(P.action) ? P.steps.filter((s) => s.do !== 'HOLD').map((s) => `${s.do} ${s.name}`).join(' · ') : P.headline;
+  const a = E('a', '', 'Open Desk TV →'); a.href = '#'; a.onclick = (e) => { e.preventDefault(); setTab('co'); window.scrollTo(0, 0); };
+  d.append(b, E('span', '', `${what} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}${c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
+  return d;
+}
+function ttDraw() {
+  const box = $('tv-trade'); if (!box) return;
+  const T = S.tc;
+  if (!T || !T.plan) { box.replaceChildren(E('div', 'tv-k gold', 'The one trade'), E('div', 'tt-sub', 'Waiting for the engine\'s first trade call (backend/trade_call.py). It runs every 30 seconds in market hours.')); return; }
+  const P = T.plan, V = T.view || {}, C = P.capital || {}, live = T.session === 'live', age = tcAge();
+  const h = E('div', 'tt-top'); h.append(E('span', 'tv-k gold', 'The one trade · the only options suggestion on this dashboard'), E('span', 'tt-at', (live ? 'live' : 'plan for the next session') + ' · built ' + String(T.at || '').slice(11, 16) + ' IST'));
+  const els = [h];
+  if (open_() && age != null && age > 5) els.push(E('div', 'tt-warn', `The engine's last update was ${Math.round(age)} minutes ago: treat this as stale until it refreshes.`));
+  const hd = E('div', 'tt-h'); hd.append(E('span', 'tt-act ' + P.action, ACT[P.action] || P.action), E('span', 'tt-hl', P.headline));
+  const vw = E('div', 'tt-vw'), mt = E('div', 'tt-mt'), mk = E('i', ''); mk.style.left = Math.round((V.p_up || 0.5) * 100) + '%'; mt.append(mk);
+  const sl = V.strength === 'edge' ? 'a tested edge: the desk trades it' : V.strength === 'lean' ? 'a lean, not an edge (the desk trades at 55 or better)' : 'no tested edge: a coin is 50';
+  vw.append(mt, E('span', '', `The agents together: ${V.right_in_100} in 100 that NIFTY goes ${V.p_up >= 0.5 ? 'up' : 'down'}${live ? ' from here' : ' after the open'} · ${sl} · ${V.proven} of ${(T.voters || []).length} agents have a tested record`));
+  hd.append(vw); els.push(hd);
+  const g = E('div', 'tt-g'), L = E('div', ''), R = E('div', '');
+  /* the steps for your account */
+  (P.steps || []).forEach((s) => {
+    const r = E('div', 'tt-st ' + s.do.toLowerCase()), nm = E('div', 'nm');
+    nm.append(document.createTextNode(s.name + (s.lots ? ` · ${s.lots} lot${s.lots > 1 ? 's' : ''} (${fnum(s.qty)})` : s.qty ? ` · qty ${fnum(s.qty)}` : '')));
+    nm.append(E('small', '', [s.why, s.do === 'BUY' && s.target ? `target ${fnum(s.target, 2)} · stop ${fnum(s.stop, 2)}` : s.do === 'HOLD' && s.stop ? `stop ${fnum(s.stop, 2)}${s.target ? ' · target ' + fnum(s.target, 2) : ''}` : ''].filter(Boolean).join(' · ')));
+    r.append(E('span', 'do', s.do), nm, E('span', 'v', [s.px ? '@ ' + fnum(s.px, 2) : '', s.value_rs != null ? inr(s.value_rs) : ''].filter(Boolean).join(' · ')));
+    L.append(r);
+  });
+  const c = P.if_you_trade;
+  if (c) {
+    const f = E('div', 'tt-if'), lots = c.lots;
+    f.append(E('div', 'k', P.action === 'WAIT' ? 'Not the desk\'s call · if you trade anyway, take only this one' : 'Not a buy now · the one option for this view'));
+    f.append(E('b', '', `BUY NIFTY ${fnum(c.strike)} ${c.kind} · ${dmy(c.expiry)} expiry · near ${fnum(c.px, 2)}`));
+    f.append(E('div', 'q', [lots == null ? `1 lot (${c.lot}) = ${inr(c.cost_per_lot)}` : lots ? `${lots} lot${lots > 1 ? 's' : ''} = ${inr(lots * c.cost_per_lot)}` : `1 lot = ${inr(c.cost_per_lot)}: more than you have for it`,
+      c.target ? `target ${fnum(c.target, 2)}` : '', c.stop ? `stop ${fnum(c.stop, 2)}` : '', c.max_loss_rs ? `most you lose at the stop ${inr(c.max_loss_rs)}` : '', `exits tested ${c.horizon === 'today' ? 'for today' : 'over the session'}`].filter(Boolean).join(' · ')));
+    L.append(f);
+  }
+  if (!(P.steps || []).length && !c) L.append(E('div', 'tt-sub', 'Nothing to do: no position to manage and no option worth naming.'));
+  L.append(E('div', 'tt-cap', C.buying_power == null ? 'Connect INDmoney to size this from your F&O buying power.' : `Money for it: F&O buying power ${inr(C.buying_power)}${C.freed_by_sells ? ` + ${inr(C.freed_by_sells)} from the sells` : ''} = ${inr(C.available)} · at most ${C.max_lots} lots · 1 lot = ${C.lot} · new buys only ${P.entry_window} IST`));
+  if ((P.why || []).length) { const u = E('ul', 'tt-why'); P.why.forEach((w) => u.append(E('li', '', w))); L.append(u); }
+  /* the predictions */
+  const pr = E('div', 'tt-pr'), O = T.open, Cl = T.close;
+  if (O) { const d = E('div', ''); d.append(E('small', '', 'Predicted open · next session'), E('b', O.pts >= 0 ? 'up' : 'down', fnum(O.px)), E('em', O.pts >= 0 ? 'up' : 'down', `${O.pts >= 0 ? '+' : '−'}${fnum(Math.abs(O.pts))} pts (${pc(O.pct)})`), E('p', '', `${(O.inputs || []).join(' · ')}${(O.inputs || []).length ? '. ' : ''}This model called the gap's direction right ${O.hit}% of ${O.tested_days} tested days. ${O.note}`)); pr.append(d); }
+  else if (live && T.prev_close) { const d0 = hbDay().pts, op = d0.length ? d0[0][4] : null; if (op) { const d = E('div', ''), gp = op - T.prev_close; d.append(E('small', '', 'Today\'s open'), E('b', gp >= 0 ? 'up' : 'down', fnum(op)), E('em', gp >= 0 ? 'up' : 'down', `${gp >= 0 ? '+' : '−'}${fnum(Math.abs(gp))} pts vs yesterday's close`), E('p', '', 'The open is the most predictable part of the day: see the record below.')); pr.append(d); } }
+  const an = (T.voters || []).find((v) => /^Similar past days/.test(v.name));
+  if (Cl) { const d = E('div', ''), mv = Cl.p50 - (live ? T.spot : (O ? O.px : T.spot)); d.append(E('small', '', 'Predicted close · 15:30'), E('b', mv >= 0 ? 'up' : 'down', fnum(Cl.p50)), E('em', '', `8 in 10: ${fnum(Cl.p10)} – ${fnum(Cl.p90)}`), E('p', '', `${(T.path || {}).k || 40} past sessions since 2022 most like ${live ? 'today so far' : 'the predicted open'}; the closest: ${dmy(Cl.like)}. ${Math.round(((T.path || {}).up_share || 0) * 100)} of 100 of them ${live ? 'rose from here' : 'closed above their open'}${an && an.hit ? `, but tested on ${fnum(an.days)} days this read is right only ${an.hit}% of the time: a range, not a direction` : ''}.`)); pr.append(d); }
+  R.append(pr);
+  const F = T.facts || {};
+  if (F.first30_range_share_pct != null) R.append(E('div', 'tt-fact', `What 1,216 sessions of 1-minute NIFTY (2022–2026) say: the first 30 minutes make ${Math.round(F.first30_range_share_pct)}% of the day's range and set the day's high or low by 09:45 on ${Math.round(F.high_low_by_0945_pct)}% of days. After that, the rest of the day follows the first 30 minutes only ${F.rest_follows_first30_pct}% of the time. The open is where the measured edge is (the gap's direction: ${F.gap_right_pct}% right, ${F.gap_big_right_pct}% when a big gap is expected); the rest of the day is close to a coin.`));
+  const rc = T.record || {}, cnt = (x) => x && x.of ? `${x.right} of ${x.of} (${x.pct}%)` : 'no days yet';
+  R.append(E('div', 'tt-rec', `Live record, scored at 15:31 every day: open direction ${cnt(rc.open)} · close direction ${cnt(rc.close_direction)} · close inside the 8-in-10 range ${cnt(rc.close_in_range)}${rc.ai && rc.ai.of ? ` · AI strategist ${cnt(rc.ai)}` : ''}.`));
+  if (T.ai && T.ai.direction) { const a = E('div', 'tt-ai'); a.append(E('b', '', `AI strategist (Claude, thinks it through every hour): ${T.ai.direction}${T.ai.prob_up != null ? ` · ${Math.round(T.ai.prob_up * 100)} in 100 up` : ''}`), E('div', '', String(T.ai.why || ''))); if ((T.ai.watch || []).length) a.append(E('div', 'q', 'Watching: ' + T.ai.watch.join(' · '))); R.append(a); }
+  g.append(L, R); els.push(g);
+  /* the agents and how much each counts */
+  const dt = E('details', 'tt-ag'); dt.append(E('summary', '', `How the ${(T.voters || []).length} agents voted, and how much each counts`));
+  (T.voters || []).forEach((v) => { const r = E('div', 'tt-vr'); r.append(E('span', 'n', v.name), E('span', 'd ' + (v.direction === 'UP' ? 'up' : v.direction === 'DOWN' ? 'down' : ''), v.direction), E('span', 'h', v.days ? `${v.hit != null ? v.hit + '% right' : '—'} of ${fnum(v.days)} days` : 'no record yet'), E('span', 'w', v.weight ? 'counts ' + v.weight : 'shown, not counted: ' + v.unweighted)); if (v.note) r.append(E('small', '', v.note)); dt.append(r); });
+  dt.append(E('p', 'tt-sub', 'Each agent counts by its measured record: the square root of its tested days (up to 500) when it is right more often than a coin. They share most of their inputs, so their edges are averaged, not added. The desk buys only on 55 in 100 or better, between 09:45 and 14:45, never on options that expire today, at most 2 lots.'));
+  els.push(dt, E('div', 'tt-foot', 'A suggestion only: nothing is ordered for you; you place it on INDmoney. Not investment advice.'));
+  box.replaceChildren(...els);
+}
+async function tcLoad() { if ($('t-co').hidden && $('t-over').hidden && $('t-fno').hidden) return; const t = await get('trade_call'); if (t) { S.tc = t; ttDraw(); drawMoves(); } }
+setInterval(tcLoad, 15000); setTimeout(tcLoad, 900); window.tcLine = tcLine;
 
 /* ---------------- NIFTY Today: golden words + the chart's levels ---------------- */
 function walls() {
@@ -325,14 +448,12 @@ function walls() {
 function gwDraw() {
   if (!$('gw-list') || $('t-fno').hidden) return;
   const c = callOf(), M = S.macro || {}, ep = (OC && OC.epm) || {}, W = walls(), s0 = spot(), lines = [], dir = c ? c.direction : null;
-  const big = { UP: ['CALLS ▲', 'up'], DOWN: ['PUTS ▼', 'down'] }[dir] || ['WAIT ◆', 'side'];
-  const call = $('gw-call'); call.replaceChildren(E('span', 'big ' + big[1], big[0]), E('span', '', c ? `${c.headline}. ${c.measured || ''}` : 'The live call starts before 09:15 on market days.'));
+  const call = $('gw-call'); call.replaceChildren(tcLine(), E('div', 'gw-ctx', c ? `Context, not a separate call: the live call says ${c.headline.charAt(0).toLowerCase() + c.headline.slice(1)}. ${c.measured || ''} It is one of the agents weighed in the one trade on Desk TV.` : 'The live call starts before 09:15 on market days.'));
   const cz = M.day === today() ? M.caution : null; if (cz && cz.level) lines.push(`<b style="color:#ff8fa3">${cz.level === 'HIGH' ? 'CAUTION' : 'WATCH'}</b>: ${(cz.moves || []).map((m) => m.text).join(', ') || 'shock headlines'}. A shock against Indian shares is building: do not buy calls against it; puts only if the live call is down.`);
   const h = hz(), mv = (ep.moves || {})[h], rg = (ep.ranges || {})[h];
   if (mv && rg) lines.push(`Expected range ${h === 'today' ? 'for the rest of today' : 'next session'}: <b>${fnum(rg[0])} – ${fnum(rg[1])}</b> (±${fnum(mv)} points, ATM IV ${ep.atm_iv}%). NIFTY ends inside it about two times in three.`);
   if (W && W.res && W.sup) lines.push(`Resistance <b>${fnum(W.res)}</b> (the most call open interest) · support <b>${fnum(W.sup)}</b> (the most put open interest).`);
   if (W && W.pcr) lines.push(`Put-call ratio <b>${W.pcr.toFixed(2)}</b>: ${W.pcr >= 1.2 ? 'far more puts written than calls, writers are defending the downside (supportive)' : W.pcr <= 0.8 ? 'far more calls written, writers are capping the upside (heavy)' : 'balanced: no strong push from option writers'}.`);
-  if (OC && OC.rows && (dir === 'UP' || dir === 'DOWN')) { const r = epmRow(OC.atm), sd = dir === 'UP' ? 'ce' : 'pe', o = r && r[sd] || {}, e = (o.epm || {})[h]; if (e) lines.push(`If you buy: <b>NIFTY ${fnum(OC.atm)} ${sd.toUpperCase()}</b> near <b>${fnum(o.epm.px, 1)}</b> → EPM target <b>${fnum(e.target, 1)}</b>, stop <b>${fnum(e.stop, 1)}</b> (${inr(e.gain_rs)} vs ${inr(e.loss_rs)} a lot).`); }
   const IR = OC && OC.iv_rank; if (IR && IR.pct != null) lines.push(`Option prices: ATM IV <b>${IR.iv}%</b>, higher than on <b>${Math.round(IR.pct)}%</b> of the last ${IR.sessions} sessions: <b>${IR.label}</b>. ${IR.label === 'cheap' ? 'Buyers get relatively good value today.' : IR.label === 'expensive' ? 'You pay up today: NIFTY has to move further for a buyer to win.' : ''}`);
   lines.push('Strike: buy at the money or one strike (100 points) in the money; out-of-the-money was never better in our tests. Do not buy a call and a put together: NIFTY moved only about half of what options priced, in every IV level.');
   const I = M.implied || {}; if (I.nifty_pts != null && M.day === today()) lines.push(`World markets point to <b>${I.nifty_pts > 0 ? '+' : ''}${fnum(I.nifty_pts)}</b> NIFTY points since the last close; ${Math.abs(I.nifty_pts) < 20 ? 'a small push either way' : I.nifty_pts > 0 ? 'a tailwind for calls' : 'a headwind for calls'}.`);
@@ -1155,7 +1276,7 @@ window.setTab = setTab = function (t) {
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'over') { drawOv(); alDraw(); eaDraw(); decDraw(); }
-  if (t === 'co') { hbStart(); lcLoad2(); }
+  if (t === 'co') { hbStart(); lcLoad2(); tcLoad(); }
   if (t === 'fno') { xdLoad(); wyLoad(); setTimeout(xpDraw, 1500); gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }

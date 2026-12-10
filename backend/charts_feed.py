@@ -40,6 +40,17 @@ def upstox_candles(get, token: str, key: str, now: datetime) -> list[list]:
     return out
 
 
+def keep_newer(fresh: list[list], old: list[list] | None) -> list[list]:
+    """After midnight Upstox's intraday feed is empty and its history may not have the session that just ended yet, so the fallback
+    returns the session before it. Keep the newer session the chart already shows instead of stepping back a day."""
+    def day(t):
+        return datetime.fromtimestamp(t, IST).strftime("%Y-%m-%d")
+    if old and (not fresh or day(old[-1][0]) > day(fresh[-1][0])):
+        last = day(old[-1][0])
+        return [k for k in old if day(k[0]) == last]
+    return fresh
+
+
 def from_hhmm(bars: list[list], day: str) -> list[list]:
     return [[epoch(day, b[0])] + [float(x) for x in b[1:6]] for b in bars]
 

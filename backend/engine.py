@@ -44,6 +44,7 @@ import company as CO        # noqa: E402
 import quant as QN          # noqa: E402
 import ceo_inbox as CI      # noqa: E402
 import coo_phone as CP      # noqa: E402
+import trade_call as TC     # noqa: E402
 import price_alerts as PA     # noqa: E402
 import llm as LLM           # noqa: E402
 import lab as LB            # noqa: E402
@@ -603,7 +604,7 @@ def run() -> None:
         if not br or _git("fetch", "-q", "--depth=1", "origin", br, check=False).returncode != 0:
             return
         got = {}
-        for f in ("brief", "ipo_notes", "review", "signal_checks"):
+        for f in ("brief", "ipo_notes", "review", "signal_checks", "strategist"):
             r = _git("show", f"FETCH_HEAD:docs/ai/{f}.json", check=False)
             if r.returncode == 0 and r.stdout.strip():
                 try:
@@ -879,6 +880,7 @@ def run() -> None:
                     fut_key[0] = min(futs, key=lambda x: x["expiry"])["instrument_key"] if futs else None
                 t = CF.focus(allt, "FNO", today, lambda x: x.get("horizon", "daily") == "daily") or CF.focus(allt, "FNO", today)
                 c = CF.upstox_candles(U._get, token, IDX["nifty"], now)
+                c = CF.keep_newer(c, next((x.get("candles") for x in load("candles.json", {}).get("charts") or [] if x.get("id") == "fno"), None))
                 q = U.quotes([fut_key[0]], token) if fut_key[0] else {}
                 mk, chosen, lv = CF.fno_marks(t, c, now)
                 out.append(CF.chart("fno", "F&O", "NIFTY", "NIFTY 50" + (f" · {t['label']}" if t else ""), "1m", c, CF.depth_upstox(q.get(fut_key[0])),
@@ -1081,6 +1083,43 @@ def run() -> None:
         op_ = [p_ for p_ in book_.get("positions") or [] if p_.get("open", True)]
         status["desks"]["exit"] = (f"{len(op_)} open positions: " + ", ".join(f"{(p_.get('advice') or {}).get('action', '?')} {(p_.get('flip') or {}).get('state', '?')}"
                                                                           for p_ in op_) + f"; {len(pushes_)} alerts at {now.strftime('%H:%M')}")
+
+    tc_v, tc_hist = [load("trade_call.json", {})], [None]
+
+    def trade_desk(now) -> None:
+        """The one trade call for Desk TV (backend/trade_call.py): every agent's view weighted by its measured record, one plan for your
+        INDmoney account, the predicted open and close and a realistic path. A suggestion only: never an order."""
+        if tc_hist[0] is None:
+            try:
+                tc_hist[0] = TC.load_hist(os.environ.get("NIFTY_DB_DIR", "/tmp/nifty_db")) or {}
+            except Exception:
+                tc_hist[0] = {}
+        td_ = now.strftime("%Y-%m-%d")
+        cd_ = next((c for c in load("candles.json", {}).get("charts") or [] if c.get("id") == "fno"), {})
+        px_, op_ = {}, None
+        for k_ in cd_.get("candles") or []:
+            d_ = datetime.fromtimestamp(k_[0], IST)
+            m_ = d_.hour * 60 + d_.minute
+            if d_.strftime("%Y-%m-%d") == td_ and 555 <= m_ <= 929:
+                px_[m_] = float(k_[4])
+                if m_ == 555:
+                    op_ = float(k_[1])
+        prev_ = tc_v[0]
+        st_ = prev_.get("state") or {}
+        mo_ = mac.get("last") or load("macro.json", {})
+        out_ = TC.build(now, mo_, load("fno_view.json", {}), load("decisions.json", {}), load("forecast.json", {}), ai_files[0].get("strategist"),
+                        load("fno_chain.json", {}), load("broker.json", {}), load("exit_plan.json", {}), px_, tc_hist[0] or None, st_)
+        nf_ = (mo_ or {}).get("nifty") or {}
+        if now.strftime("%H:%M") >= "15:31" and px_ and mo_.get("day") == td_:
+            row_ = TC.score(st_, td_, nf_.get("prev"), op_, nf_.get("last"))
+            if row_:
+                out_["record"] = TC.record_summary(st_)
+        save("trade_call.json", out_)
+        tc_v[0] = out_
+        a_ = TC.alert(prev_, out_)
+        if a_ and N.enabled():
+            N.push(*a_)
+        status["desks"]["trade_call"] = f"{out_['plan']['action']} · {out_['view']['right_in_100']} in 100 from {out_['view']['proven']} proven agents · {now.strftime('%H:%M')}"
 
     def pa_resolve(strike, kind, expiry=None):
         """A NIFTY option contract for a price alert: its Upstox key, expiry and last price (the nearest weekly expiry unless one is given)."""
@@ -1636,6 +1675,14 @@ def run() -> None:
             except Exception as e:
                 info["intraday"] = f"error: {str(e)[:80]}"
         hm_ = now.strftime("%H:%M")
+        if time.time() - nonlocal_state.get("tc_at", 0) >= (30 if now.weekday() < 5 and "08:30" <= hm_ <= "15:40" else 300):
+            nonlocal_state["tc_at"] = time.time()
+            try:                                                                # the one trade call on Desk TV
+                trade_desk(now)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                status["desks"]["trade_call"] = f"error: {str(e)[:100]}"
         inbox_every = 20 if now.weekday() < 5 and "08:30" <= hm_ <= "15:45" else 60      # your decisions from the dashboard: read every 20 seconds in market hours
         if (load("live_orders.json", {}).get("summary") or {}).get("awaiting"):
             inbox_every = 15                                                    # an order waits for your approval: look every 15 seconds

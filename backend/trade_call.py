@@ -1,0 +1,383 @@
+"""The desk's ONE trade call: one market view and one options plan, published as docs/data/trade_call.json and shown on Desk TV.
+
+Every desk agent that forecasts NIFTY is a voter; each vote counts by its MEASURED record (tested days and hit rate), so an agent with no
+record, or a record no better than a coin, is shown but carries no weight. The combined view feeds one plan for your INDmoney account:
+  BUY     a call or put, sized from your F&O buying power (at most 2 lots), with the EPM target and stop,
+  SWITCH  sell what you hold against the call and buy the better strike with the money it frees plus your buying power,
+  EXIT    sell what the tested exit plan says to sell,
+  HOLD    keep what you hold with its exit plan,
+  WAIT    no tested edge now; the card still shows the one trade to take if you trade anyway.
+The predicted path is not a straight line: it is the most typical of the 40 past days (since 2022) whose path so far looks most like
+today's, tilted to end at the desk's predicted close; the other 39 are drawn faintly behind it. Measured facts behind the rules are in
+quant/results/open_close.json (quant/run_open_close.py). A suggestion only: nothing here places an order.
+"""
+from __future__ import annotations
+
+import glob
+import gzip
+import json
+import math
+import os
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+
+IST = timezone(timedelta(hours=5, minutes=30))
+OPEN_MIN = 555                                   # 09:15 as minutes of the day
+GRID = [559 + 5 * k for k in range(75)]          # 5-minute marks: the closes of 09:19, 09:24, ... 15:29
+EDGE, LEAN = 0.05, 0.03                          # a measured 55% (or 45%) is an edge worth a trade; 53% is a lean
+MAX_LOTS = 2
+ENTRY_FROM, ENTRY_TO = "09:45", "14:45"         # the first 30 minutes reverse the gap 56% of the time; no fresh buys late in the day
+STUDY_PATH = Path(__file__).resolve().parents[1] / "quant" / "results" / "open_close.json"
+
+
+def _study() -> dict:
+    try:
+        return json.loads(STUDY_PATH.read_text())
+    except Exception:
+        return {}
+
+
+STUDY = _study()
+
+
+def _f(x, d=0) -> str:
+    return f"{x:,.{d}f}" if x is not None else "—"
+
+
+# ---------------------------------------------------------------- history: the shape of every NIFTY session since 2022
+def load_hist(db_dir: str) -> dict | None:
+    """Every complete session's 5-minute closes as % from the previous close (S, days x 75) and its opening gap % (O)."""
+    files = sorted(glob.glob(os.path.join(db_dir, "nifty50_1m_*.bin.gz")))
+    if not files:
+        return None
+    a = np.concatenate([np.frombuffer(gzip.open(f).read(), dtype="<i4").reshape(-1, 5) for f in files])
+    loc = a[:, 0].astype(np.int64) + 19800
+    day, minute = loc // 86400, (loc % 86400) // 60 - OPEN_MIN
+    keep = (minute >= 0) & (minute < 375)
+    day, minute, op, cl = day[keep], minute[keep], a[keep, 1] / 100.0, a[keep, 4] / 100.0
+    days, S, O, names = np.unique(day), [], [], []
+    start = np.searchsorted(day, days)
+    end = np.r_[start[1:], len(day)]
+    prev = None
+    for d, s, e in zip(days, start, end):
+        if e - s < 360:
+            continue
+        c = np.full(375, np.nan)
+        c[minute[s:e]] = cl[s:e]
+        for i in range(375):
+            if np.isnan(c[i]):
+                c[i] = c[i - 1] if i else op[s]
+        o = op[s] if minute[s] == 0 else c[0]
+        if prev is not None:
+            S.append((c[4::5] / prev - 1) * 100)
+            O.append((o / prev - 1) * 100)
+            names.append(datetime.fromtimestamp(int(d) * 86400, timezone.utc).strftime("%Y-%m-%d"))
+        prev = c[374]
+    return {"days": names[-750:], "S": np.array(S[-750:]), "O": np.array(O[-750:])}
+
+
+# ---------------------------------------------------------------- the path: analog days, not a straight line
+def analog(H: dict, now_min: float, prev_close: float, base: float, today: dict | None, p_up: float, k: int = 40) -> dict | None:
+    """Paths to 15:30 from the k past sessions most like today. today: {minute of day: NIFTY close} for this session (None before the
+    open; then base is the predicted open). Each path is scaled to today's volatility and tilted by the combined view's measured edge."""
+    if not H or len(H["days"]) < k or not prev_close or not base:
+        return None
+    S, O = H["S"], H["O"]
+    pts = sorted((m, v) for m, v in (today or {}).items() if m >= OPEN_MIN) if today else []
+    live = bool(pts)
+    gap = ((pts[0][1] if live else base) / prev_close - 1) * 100
+    marks = [i for i, g in enumerate(GRID) if live and g <= now_min and g <= pts[-1][0]]
+    c = marks[-1] if marks else -1
+    if c >= 0:
+        lookup = dict(pts)
+        x = np.array([(_at(lookup, GRID[i]) / prev_close - 1) * 100 for i in range(c + 1)])
+        dist = ((S[:, :c + 1] - x) ** 2).sum(1) + 2 * (O - gap) ** 2
+    else:
+        dist = (O - gap) ** 2
+    idx = np.argsort(dist)[:k]
+    if c >= 0:
+        cont = (1 + S[idx, c + 1:] / 100) / (1 + S[idx, c:c + 1] / 100) - 1
+        times = [float(now_min)] + GRID[c + 1:]
+        v = 1.0
+        if c >= 3:
+            mine = np.abs(np.diff(x)).mean()
+            theirs = np.abs(np.diff(S[idx, :c + 1], axis=1)).mean()
+            v = float(min(1.8, max(0.6, mine / theirs))) if theirs > 0 else 1.0
+    else:
+        cont = (1 + S[idx] / 100) / (1 + O[idx, None] / 100) - 1
+        times = [float(now_min) if live else float(OPEN_MIN)] + GRID
+        v = 1.0
+    if cont.shape[1] == 0:
+        return None
+    paths = base * (1 + v * cont)
+    paths = np.c_[np.full(len(idx), base), paths]
+    ramp = (np.array(times) - times[0]) / max(1.0, times[-1] - times[0])
+    edge = 2 * p_up - 1
+    move = float(np.median(np.abs(paths[:, -1] - base)))
+    paths = paths + edge * move * ramp
+    ends = paths[:, -1]
+    p10, p50, p90 = (float(np.percentile(ends, q)) for q in (10, 50, 90))
+    med = np.median(paths, axis=0)
+    se = float(np.std(ends)) or 1.0
+    sp = float(np.sqrt(np.mean((paths - med) ** 2))) or 1.0
+    score = np.abs(ends - p50) / se + np.sqrt(np.mean((paths - med) ** 2, axis=1)) / sp
+    b = int(np.argmin(score))
+    glow = paths[b] + (p50 - ends[b]) * ramp
+    return {"t": [round(t, 2) for t in times], "glow": [round(float(p), 1) for p in glow], "cloud": [[round(float(p), 1) for p in row] for row in paths],
+            "p10": round(p10, 1), "p50": round(p50, 1), "p90": round(p90, 1), "like": H["days"][idx[b]], "analogs": [H["days"][i] for i in idx[:5]],
+            "k": len(idx), "vol_scale": round(v, 2), "drift_pts": round(edge * move, 1), "up_share": round(float((ends > base).mean()), 2),
+            "from": "live" if live else "open"}
+
+
+def _at(lookup: dict, m: int) -> float:
+    if m in lookup:
+        return lookup[m]
+    ks = [x for x in lookup if x <= m]
+    return lookup[max(ks)] if ks else lookup[min(lookup)]
+
+
+# ---------------------------------------------------------------- the agents' votes, weighted by what they have proven
+def voter(name: str, direction: str | None, hit: float | None, days: int | None, note: str = "") -> dict:
+    d = (direction or "").upper()
+    d = "UP" if d in ("UP", "BULLISH", "RISE") else "DOWN" if d in ("DOWN", "BEARISH", "FALL") else "SIDEWAYS"
+    proven = bool(hit and days and days >= 20 and hit > 50 and d != "SIDEWAYS")
+    w = math.sqrt(min(int(days or 0), 500)) if proven else 0.0
+    p = (hit / 100 if d == "UP" else 1 - hit / 100) if proven else 0.5
+    why = ("" if proven else "no tested record yet" if not days or days < 20 else "its record is no better than a coin" if hit and hit <= 50 else "no direction")
+    return {"name": name, "direction": d, "hit": hit, "days": days, "weight": round(w, 1), "p_up": round(p, 3), "note": note, "unweighted": why}
+
+
+def consensus(voters: list[dict]) -> dict:
+    """The combined chance NIFTY rises over the horizon: an average of the proven voters (they share inputs, so their edges are not added up)."""
+    tw = sum(v["weight"] for v in voters)
+    p = 0.5 + (sum(v["weight"] * (v["p_up"] - 0.5) for v in voters) / tw if tw else 0.0)
+    e = abs(p - 0.5)
+    return {"p_up": round(p, 3), "direction": "UP" if p >= 0.5 + LEAN else "DOWN" if p <= 0.5 - LEAN else "SIDEWAYS",
+            "strength": "edge" if e >= EDGE else "lean" if e >= LEAN else "none", "voters": voters,
+            "right_in_100": round(100 * max(p, 1 - p)), "proven": sum(1 for v in voters if v["weight"] > 0)}
+
+
+# ---------------------------------------------------------------- the one plan for your account
+def _row(chain: dict, k: float) -> dict | None:
+    return next((r for r in chain.get("rows") or [] if abs(float(r["k"]) - k) < 0.01), None)
+
+
+def candidate(chain: dict, direction: str, horizon: str) -> dict | None:
+    """The one option to buy for the view: at the money (our tests: ATM or one strike in the money beat out-of-the-money), this week's expiry."""
+    if direction not in ("UP", "DOWN") or not chain.get("rows"):
+        return None
+    side = "ce" if direction == "UP" else "pe"
+    r = _row(chain, float(chain.get("atm") or 0))
+    o = (r or {}).get(side) or {}
+    px = o.get("ask") or o.get("ltp")
+    if not px:
+        return None
+    e = (o.get("epm") or {}).get(horizon) or {}
+    return {"strike": float(r["k"]), "kind": side.upper(), "expiry": chain.get("expiry"), "px": round(float(px), 2), "key": o.get("key"),
+            "target": e.get("target"), "stop": e.get("stop"), "gain_rs": e.get("gain_rs"), "loss_rs": e.get("loss_rs"), "horizon": horizon}
+
+
+def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, now: datetime, session: str) -> dict:
+    chain, broker, exitb = chain or {}, broker or {}, exitb or {}
+    hm, today = now.strftime("%H:%M"), now.strftime("%Y-%m-%d")
+    lot = int(chain.get("lot") or 65)
+    bp = float(broker.get("buying_power") or 0) if broker.get("ok") else None
+    advice = {}
+    for p in exitb.get("positions") or []:                       # matched by contract; the plan may mark a position closed after hours
+        advice[str(p.get("security_id"))] = advice[str(p.get("key"))] = p
+    held = [p for p in broker.get("open") or [] if str(p.get("symbol", "NIFTY")).upper().startswith("NIFTY") and p.get("kind") in ("CE", "PE") and float(p.get("qty") or 0) > 0]
+    steps, freed, why = [], 0.0, []
+    d, strength = cs["direction"], cs["strength"]
+    for p in held:
+        a = advice.get(str(p.get("security_id"))) or advice.get(f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}") or {}
+        qty, ltp = float(p["qty"]), float(p.get("ltp") or a.get("ltp") or 0)
+        val = qty * ltp
+        ad = (a.get("advice") or {})
+        against = (p["kind"] == "CE" and d == "DOWN") or (p["kind"] == "PE" and d == "UP")
+        name = f"NIFTY {_f(float(p.get('strike') or 0))} {p['kind']} {str(p.get('expiry') or '')[5:]}"
+        base = {"name": name, "qty": int(qty), "lots": int(qty // lot) if lot else None, "px": ltp, "value_rs": round(val), "pnl_rs": p.get("pnl"),
+                "stop": a.get("stop"), "target": a.get("target"), "security_id": p.get("security_id")}
+        if ad.get("action") == "SELL":
+            steps.append({**base, "do": "SELL", "why": "exit plan: " + str(ad.get("why") or "")})
+            freed += val
+        elif against and strength == "edge":
+            steps.append({**base, "do": "SELL", "why": f"it bets against the desk's call ({cs['right_in_100']} in 100 that NIFTY goes {d.lower()}); its money buys the better side"})
+            freed += val
+        else:
+            steps.append({**base, "do": "HOLD", "why": ("exit plan: " + str(ad.get("why") or "keep it with its stop")) + (" · note: it is against the desk's lean" if against and strength == "lean" else "")})
+    horizon = "today" if hm < "14:00" and session == "live" else "session"
+    side = d if d in ("UP", "DOWN") else "UP" if cs["p_up"] > 0.5 else "DOWN" if cs["p_up"] < 0.5 else None    # the lean side, however small
+    cand = candidate(chain, side, horizon) if side else None
+    capital = (bp or 0) + freed
+    if cand:
+        per_lot = cand["px"] * lot
+        cand["lot"], cand["cost_per_lot"] = lot, round(per_lot)
+        cand["lots"] = int(max(0, min(MAX_LOTS, math.floor(0.9 * capital / per_lot)))) if bp is not None and per_lot > 0 else None
+        cand["max_loss_rs"] = round((cand["px"] - cand["stop"]) * lot * (cand["lots"] or 1)) if cand.get("stop") else None
+    expiry_today = chain.get("expiry") == today
+    window = session == "live" and ENTRY_FROM <= hm <= ENTRY_TO
+    same_side = any(s["do"] == "HOLD" and cand and s["name"].split()[2] == cand["kind"] for s in steps) if cand else False
+    take = bool(cand and strength == "edge" and d == side and window and not expiry_today and (cand["lots"] or 0) >= 1 and not same_side)
+    if take:
+        steps.append({"do": "BUY", "name": f"NIFTY {_f(cand['strike'])} {cand['kind']} {str(cand['expiry'])[5:]}", "qty": cand["lots"] * lot, "lots": cand["lots"],
+                      "px": cand["px"], "value_rs": round(cand["lots"] * cand["px"] * lot), "stop": cand.get("stop"), "target": cand.get("target"),
+                      "why": f"the desk's call: {cs['right_in_100']} in 100 that NIFTY goes {d.lower()}"})
+    sells, buys, holds = (any(s["do"] == x for s in steps) for x in ("SELL", "BUY", "HOLD"))
+    action = "SWITCH" if sells and buys else "EXIT" if sells else "BUY" if buys else "HOLD" if holds else "WAIT"
+    # plain reasons
+    if strength == "none":
+        why.append(f"No tested edge right now: the proven agents together say {cs['right_in_100']} in 100, a coin is 50."
+                   + (f" If you trade anyway, the lean {'from the open ' if session != 'live' else ''}is {'up: a call' if side == 'UP' else 'down: a put'}." if side else ""))
+    elif strength == "lean":
+        why.append(f"A lean, not an edge: {cs['right_in_100']} in 100 that NIFTY goes {d.lower()}. The desk trades at 55 or better.")
+    if session != "live":
+        why.append("Market closed: this is the plan for the next session. No buying in the first 30 minutes: they reverse the opening gap "
+                   f"{(STUDY.get('rest_of_day') or {}).get('first30_fades_gap_pct', 56)}% of the time.")
+    elif hm < ENTRY_FROM:
+        why.append(f"Opening 30 minutes: no fresh buys before {ENTRY_FROM} (they reverse the gap {(STUDY.get('rest_of_day') or {}).get('first30_fades_gap_pct', 56)}% of the time).")
+    elif hm > ENTRY_TO:
+        why.append(f"After {ENTRY_TO}: no fresh buys; too little time for an option bought now to pay for its cost.")
+    if expiry_today:
+        why.append("This week's options expire today: the desk never buys options that expire the same day.")
+    if same_side:
+        why.append("You already hold this side: no doubling up.")
+    if cand and cand["lots"] == 0:
+        why.append(f"One lot costs Rs {_f(cand['cost_per_lot'])}, more than 90% of the money available (Rs {_f(capital)}).")
+    head = {"SWITCH": "Switch to the better side", "EXIT": "Sell what the plan says to sell", "BUY": "Buy now",
+            "HOLD": "Hold what you have", "WAIT": "Wait: no trade now"}[action]
+    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take else cand, "why": why,
+            "capital": {"buying_power": bp, "freed_by_sells": round(freed), "available": round(capital) if bp is not None else None, "lot": lot, "max_lots": MAX_LOTS},
+            "entry_window": f"{ENTRY_FROM}-{ENTRY_TO}"}
+
+
+# ---------------------------------------------------------------- the live record: every prediction is scored at the close
+def remember(st: dict, now: datetime, call: dict, ai: dict | None) -> None:
+    """Keep today's predictions to score at the close: the predicted open (latest before 09:15) and the 09:45 view of the close."""
+    day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+    rec = st.setdefault("today", {})
+    if rec.get("day") != day:
+        rec.clear()
+        rec["day"] = day
+    op = call.get("open") or {}
+    if hm < "09:15" and op.get("pts") is not None:
+        rec["open_pts"] = op["pts"]
+    cl = call.get("close") or {}
+    if call.get("session") == "live" and hm >= "09:45" and "close_p50" not in rec and cl.get("p50"):
+        rec.update(close_from=cl.get("from_px"), close_p50=cl["p50"], close_p10=cl.get("p10"), close_p90=cl.get("p90"), dir=call["view"]["direction"], at=hm)
+        if ai and ai.get("day") == day and ai.get("direction"):
+            rec["ai_dir"] = str(ai["direction"]).upper()
+
+
+def score(st: dict, day: str, prev_close: float | None, open_px: float | None, close_px: float | None) -> dict | None:
+    """After the close: how today's predictions did. Returns the new record row once per day."""
+    rec = st.get("today") or {}
+    done = st.setdefault("record", [])
+    if rec.get("day") != day or any(r["day"] == day for r in done) or not close_px:
+        return None
+    row = {"day": day}
+    if rec.get("open_pts") is not None and prev_close and open_px:
+        act = open_px - prev_close
+        row.update(open_pred=rec["open_pts"], open_act=round(act, 1), open_right=bool(abs(act) > 1 and (act > 0) == (rec["open_pts"] > 0)))
+    if rec.get("close_p50") and rec.get("close_from"):
+        mv = close_px - rec["close_from"]
+        row.update(close_pred=rec["close_p50"], close_act=round(close_px, 1), inside=bool(rec["close_p10"] <= close_px <= rec["close_p90"]))
+        if rec.get("dir") in ("UP", "DOWN"):
+            row["dir_right"] = (mv > 0) == (rec["dir"] == "UP")
+        if rec.get("ai_dir") in ("UP", "DOWN", "BULLISH", "BEARISH"):
+            row["ai_right"] = (mv > 0) == (rec["ai_dir"] in ("UP", "BULLISH"))
+    if len(row) == 1:
+        return None
+    done.append(row)
+    st["record"] = done[-250:]
+    return row
+
+
+def record_summary(st: dict) -> dict:
+    r = st.get("record") or []
+    def cnt(k):
+        xs = [x[k] for x in r if k in x]
+        return {"right": sum(xs), "of": len(xs), "pct": round(100 * sum(xs) / len(xs), 1) if xs else None}
+    return {"open": cnt("open_right"), "close_direction": cnt("dir_right"), "close_in_range": cnt("inside"), "ai": cnt("ai_right"), "days": len(r)}
+
+
+# ---------------------------------------------------------------- everything together
+def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: dict | None, forecast: dict | None, ai: dict | None, chain: dict | None,
+          broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict) -> dict:
+    macro, fv, ai = macro or {}, (fno_view or {}), ai or {}
+    day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+    nifty = macro.get("nifty") or {}
+    live = macro.get("session") == "open" or (not macro.get("session") and now.weekday() < 5 and "09:15" <= hm <= "15:30" and bool(today_px))
+    session = "live" if live else "closed"
+    spot = float(nifty.get("last") or (chain or {}).get("spot") or 0) or None
+    prev_close = float(nifty.get("prev") or 0) or None if live else spot          # after the close, today's close is the base for tomorrow
+    # the voters
+    vs = []
+    c = macro.get("call") or {}
+    if live and macro.get("day") == day and c.get("direction"):
+        vs.append(voter("Live call · all factors", c["direction"], c.get("hit"), c.get("tested_days"), c.get("measured", "")))
+    p = fv.get("prediction") or {}
+    if live and fv.get("day") == day and p.get("direction") and not (c and abs(float(p.get("hit") or 0) - float(c.get("hit") or 0)) < 1.5 and p.get("basis") == c.get("basis")):
+        vs.append(voter("F&O desk view", p["direction"], p.get("hit"), None, p.get("measured", "")))
+    po = macro.get("pre_open") or {}
+    if not live and po.get("direction"):
+        vs.append(voter("Pre-open model · the day after the open", po["direction"], po.get("open_to_close_hit"), po.get("tested_days"),
+                        f"calls the gap right {po.get('hit')}% of {po.get('tested_days')} tested days; after the open only {po.get('open_to_close_hit')}%"))
+    fc = ((forecast or {}).get("views") or {}).get("Nifty 50") or {}
+    frec = ((forecast or {}).get("record") or {}).get("Nifty 50") or {}
+    if (forecast or {}).get("day") == day and fc.get("bias"):
+        vs.append(voter("Morning forecast (08:45)", fc["bias"], frec.get("direction"), frec.get("days"), f"right on direction {frec.get('direction')}% of {frec.get('days')} days"))
+    rs = record_summary(st)
+    if ai.get("direction") and (str(ai.get("day")) == day if live else str(ai.get("day") or "") >= day):        # its call for this session (or the next one)
+        a_ = rs["ai"]
+        vs.append(voter("AI strategist (Claude, thinks it through each hour)", ai.get("direction"), a_["pct"], a_["of"], str(ai.get("why") or "")[:300]))
+    pre = consensus(vs)
+    # the analog days vote with their own measured record (about a coin)
+    path = None
+    if hist and spot:
+        today_pts = today_px if live else None
+        if live:
+            base = spot
+        else:
+            base = (spot or 0) * (1 + float(po.get("pct") or 0) / 100) if po.get("pct") is not None else spot
+        now_min = now.hour * 60 + now.minute + now.second / 60 if live else OPEN_MIN
+        path = analog(hist, now_min, prev_close or spot, base, today_pts, pre["p_up"])
+        if path:
+            cut = "09:30" if now_min < 585 else "09:45" if now_min < 615 else "10:15" if now_min < 675 else "11:15" if now_min < 795 else "13:15"
+            ar = (STUDY.get("analog_rest_of_day") or {}).get(cut) or {}
+            vs.append(voter("Similar past days (40 most alike since 2022)", "UP" if path["up_share"] > 0.5 else "DOWN" if path["up_share"] < 0.5 else "SIDEWAYS",
+                            ar.get("right_pct"), ar.get("days"), f"{round(path['up_share'] * 100)}% of them rose from here; tested right {ar.get('right_pct')}% of {ar.get('days')} days"))
+    cs = consensus(vs)
+    pl = plan(cs, chain, broker, exitb, now, session)
+    gapst = STUDY.get("gap") or {}
+    open_ = None
+    if not live and po.get("pct") is not None and spot:
+        open_ = {"pts": round(spot * float(po["pct"]) / 100, 1), "px": round(spot * (1 + float(po["pct"]) / 100), 1), "pct": po["pct"], "hit": po.get("hit"),
+                 "tested_days": po.get("tested_days"), "inputs": [i.get("name") + f" {i.get('chg_pct'):+.2f}%" for i in (po.get("inputs") or [])[:4] if i.get("chg_pct") is not None],
+                 "note": f"Tested since 2023 with the US close alone: the gap's direction was right {gapst.get('direction_right_pct', 71)}% of days, "
+                         f"{gapst.get('big_expected_right_pct', 84)}% when a gap over 0.25% was expected."}
+    close = {"p50": path["p50"], "p10": path["p10"], "p90": path["p90"], "from_px": spot, "like": path["like"]} if path else None
+    fh = STUDY.get("first_half_hour") or {}
+    out = {"at": now.isoformat(timespec="seconds"), "day": day, "session": session, "spot": spot, "prev_close": prev_close,
+           "view": {k: cs[k] for k in ("p_up", "direction", "strength", "right_in_100", "proven")}, "voters": cs["voters"], "open": open_, "close": close,
+           "path": path, "plan": pl, "record": rs,
+           "facts": {"first30_range_share_pct": fh.get("first30_share_of_day_range_pct"), "high_low_by_0945_pct": fh.get("high_or_low_set_by_0945_pct"),
+                     "move_done_by_0945_pct": fh.get("share_of_move_done_by_0945_on_big_days_pct"),
+                     "rest_follows_first30_pct": (STUDY.get("rest_of_day") or {}).get("rest_follows_first30_pct"),
+                     "gap_right_pct": gapst.get("direction_right_pct"), "gap_big_right_pct": gapst.get("big_expected_right_pct")},
+           "ai": {k: ai.get(k) for k in ("at", "direction", "prob_up", "open", "close", "path", "why", "trade", "watch")} if ai.get("direction") else None}
+    remember(st, now, out, ai)
+    out["state"] = st
+    return out
+
+
+def alert(prev: dict | None, cur: dict) -> tuple | None:
+    """A phone message when the plan turns into something to do now (BUY or SWITCH). Exit-plan sells are already sent by the exit desk."""
+    a, b = (prev or {}).get("plan", {}).get("action"), cur["plan"]["action"]
+    if b not in ("BUY", "SWITCH") or a == b:
+        return None
+    steps = "; ".join(f"{s['do']} {s['name']} x{s.get('lots') or ''} @ {s.get('px')}" for s in cur["plan"]["steps"] if s["do"] in ("BUY", "SELL"))
+    c = cur["plan"].get("candidate") or {}
+    return (f"Desk TV: {cur['plan']['headline']}", f"{steps}. Target {c.get('target')}, stop {c.get('stop')}. {cur['view']['right_in_100']} in 100 by the desk's "
+            "tested agents. A suggestion: you place it on INDmoney.", 4, "dart")
