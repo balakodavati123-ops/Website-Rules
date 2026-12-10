@@ -18,30 +18,31 @@ Your main index is **NIFTY**. The desk is your brain; you are its hands: it read
 
 | Tab | What it shows |
 |---|---|
-| **Desk TV** (front page) | The company's P&L today with its line through the day and a tile per desk. The **NIFTY heartbeat**: 100 possible paths for NIFTY from now to 15:30 (or the next session), redrawn many times a second. How it works is described under the table. **Attention**: world moves, alerts and headlines that can move Indian markets. **Big days ahead** (section 4c). **COO desk**: decisions waiting for you, with Approve / Reject. A breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor. |
-| **Overview** | **INDmoney · your account**: F&O buying power, today's P/L (booked and open), positions and charges, read from INDmoney every minute (setup in section 2). **Your next move**: the call or put the desk is in today, or the live lean. Each card shows the price, **how many lots your buying power allows** (at most 2), the EPM target and stop, and the desk's paper record for that strategy. It shows **WAIT** when there is no edge. **Open positions · INDmoney**: your real positions with Upstox prices and each one's EPM target and stop. **NIFTY right now · all factors**. **Orders today · INDmoney**. |
-| **NIFTY Today** | **Big money**: what FIIs did with NIFTY futures each day (30 sessions), today's lean, what our test found, and NIFTY in every December since 2015. **The golden words**: one big CALLS ▲ / PUTS ▼ / WAIT, then the expected range, the resistance and support from option open interest, the put-call ratio, the option to buy with its EPM target and stop, what world markets point to, India VIX, and any big day. The NIFTY chart with those levels drawn on it, the factors, the desk's 10:00 view, open trades and the trade history. |
+| **Desk TV** (front page) | **The one trade**: the only options suggestion on the dashboard (section 4f): what to buy, sell, hold or wait for on your INDmoney account, the predicted open and close, the agents' votes and their records. The company's P&L today with its line through the day and a tile per desk. The **NIFTY heartbeat**: the predicted path to 15:30 (or through the next session), drawn from the past sessions most like today, redrawn many times a second. How it works is described under the table. **Attention**: world moves, alerts and headlines that can move Indian markets. **Big days ahead** (section 4c). **COO desk**: decisions waiting for you, with Approve / Reject. A breaking-news crawl. **⛶ Full screen** turns it into a wall screen. Below it, the live office floor. |
+| **Overview** | **INDmoney · your account**: F&O buying power, today's P/L (booked and open), positions and charges, read from INDmoney every minute (setup in section 2). **Your next move**: one line from the one trade on Desk TV (it no longer makes its own suggestion), plus any caution or big-day card. **Open positions · INDmoney**: your real positions with Upstox prices and each one's EPM target and stop. **NIFTY right now · all factors**. **Orders today · INDmoney**. |
+| **NIFTY Today** | **Big money**: what FIIs did with NIFTY futures each day (30 sessions), today's lean, what our test found, and NIFTY in every December since 2015. **The golden words**: the one trade's line from Desk TV (the live call is shown as context, not as a separate call), then the expected range, the resistance and support from option open interest, the put-call ratio, what world markets point to, India VIX, and any big day. The NIFTY chart with those levels drawn on it, the factors and the F&O desk's view. The paper desks' open trades and history moved to Audit. |
 | **NIFTY 50** | **The 50 stocks inside the index.**<ul><li>**Heatmap:** boxes sized by weight and grouped by sector, green and up-arrow when a stock rises, red when it falls, with the % move and the NIFTY points it added or took away. A dot marks stocks with a headline today; tap a box for its headlines, drivers and day range.</li><li>**Summary:** how many of the 50 are up or down, and whether NIFTY's move is broad or carried by a few heavyweights (a narrow move is easier to reverse).</li><li>**Sectors:** the points each sector added or took away.</li><li>**Today's drivers:** crude, the rupee, US yields and rate fears, each mapped to the stocks it usually hits, with how those stocks are actually doing.</li><li>**Volume:** the NIFTY future's volume against what is usual for that time of day.</li></ul>Refreshed every minute. |
 | **Option chain** | The live NIFTY option chain (21 strikes, order book, open contracts) with **EPM** for the rest of today, one session or to expiry (section 4). |
 | **World** | A ring chart of how many NIFTY points each world market adds or takes away right now. Lists of what is **good** and **bad for Indian shares**. Caution chips for big moves, stale feeds and events within hours. A card per market (currency, energy, US, Asia, Europe, metals) with a 12-hour sparkline against NIFTY's last close. |
 | **Backtest** | **Autonomous lab**: the lab's best multi-day strategies replayed on the last 45 sessions of NIFTY, one every 12 seconds. The chart explains itself: the strategy's rule in plain words at the top, its own indicator lines, every trade labelled BUY / SELL at the entry and OUT ±points ✓/✗ at the exit, the stop with its level, dates along the bottom, and the score (last 45 sessions and since 2022) on the chart. Below it are the research results, the approval queue, the backtester and the 1-minute database. |
-| **Audit** | **Where the money came from**: closed paper trades by instrument (ring chart), and P/L by instrument, by day and by strategy. **Your INDmoney trades**: every filled order since INDmoney was connected, kept by the engine. Then every trade with its risk, reward, R:R, route and outcome. |
+| **Audit** | **Your INDmoney trades · audit trail** (section 4f): every recorded order grouped by day, each day opening and closing on a tap, with that day's net P&L; filters by day, side and contract; a bar per day; what is still open. Folded below: **paper desks** (practice trades by the agents, not your account): where the money came from, open trades, history and their audit. |
 | **Live trading** | The Upstox order desk (section 3), kept on its own page until the agentic setup is built. |
 
 **The NIFTY heartbeat, honestly:**
 - **Today's line:** the day's 1-minute closes, then every live tick on your device (with ⚡ live prices on). It glows green above the open and red below, with the open, high and low marked.
-- **The glowing line ahead:** the desk's predicted path to 15:30 (or the next session), with a pulse running along it. It is built from four inputs, each shown in points under the chart:
-  - the live call, weighted by its measured hit rate;
-  - the last 30 minutes' trend, fading over about 20 minutes;
-  - the news tone;
-  - before the open, what world markets point to.
-
-  It bends at the option walls, where a rally or a fall usually stalls. It moves whenever the price, the news or the call changes.
+- **The glowing path ahead is not a straight line.** The engine finds the 40 sessions since 2022 whose path so far looks most like today's
+  (before the open: whose opening gap was most like the predicted one). It scales them to today's volatility and tilts them by the agents'
+  combined view. The glowing path is the most typical of those 40 real sessions, ending at the predicted close, with a pulse running along it.
 - **Around it:**
-  - the ±1 and ±2 standard-deviation bands (from the options' implied volatility);
-  - a faint cloud of 100 possible paths;
+  - the other 39 sessions, drawn faintly (one at a time lights up);
+  - shaded bands where half, and 8 in 10, of them went;
+  - a bar at 15:30 with the 8-in-10 range for the close;
+  - after the close, a dotted line from today's close to the **predicted open**;
+  - the AI strategist's own path as a dotted violet line, when it has made one for that session;
   - a NEWS mark on the day's line whenever a headline or alert lands.
-- **It is the desk's lean, not a promise:** the live call is right about 55 times in 100, and NIFTY ends inside the ±1 band about two times in three.
+- **It is a range, not a promise.** Tested since 2022, the direction those similar days point to after the open is right only 50–52% of
+  the time. The open is the predictable part (section 4f). If the one trade call is missing, the chart falls back to the older model
+  (the live call, trend, news tone and world markets).
 
 ## 1b. The teams on the floor
 
@@ -1023,6 +1024,80 @@ A popular reel says Virtu Financial lost money on only one day in 1,238 (2009–
 **Verdict:** a footprint shows clearly who pushed the candle you are looking at. It does not tell you where the next candle goes. The one real effect is far smaller than trading costs; it is the market maker's edge, not something a market-order trader can collect. Even NIFTY futures cost far more than 0.2 bps per round trip, and options cost more. This matches published research (Cont, Kukanov and Stoikov, 2014): order-flow imbalance explains the price move in the same interval and very little ahead.
 
 **Limits:** crypto, not NIFTY; four weeks; fixed rules. Footprint traders add judgement (levels, VWAP, time of day) that a script cannot copy. **The desk does not use footprint signals.**
+
+
+## 4f. The one trade, the predicted open and close, and your audit trail (added 11 Dec 2026)
+
+**One suggestion, one place.** There were several suggestions on different pages, and they could disagree for the same expiry. Now the
+engine builds **one trade call** every 30 seconds in market hours (every 5 minutes otherwise), and only **Desk TV** shows it. Overview,
+the golden words and the F&O view show one line from it with a link. (`backend/trade_call.py`, `docs/data/trade_call.json`)
+
+- **Every agent that forecasts NIFTY votes.** The agents: the live call, the F&O desk's view, the pre-open model, the morning forecast,
+  the AI strategist and the similar-days path.
+  - A vote counts by its **measured record**: the square root of its tested days (up to 500), and only if it beats a coin over 20+ days.
+  - An agent with no record yet is shown but not counted.
+  - The agents share most of their inputs, so their edges are averaged, not added.
+- **One plan for your INDmoney account:**
+
+  | Plan | When |
+  |---|---|
+  | **BUY** | The agents together reach 55 in 100 or better, between 09:45 and 14:45, not on expiry day, and you do not already hold that side. The option is the at-the-money one for this week's expiry, at most 2 lots, sized from your F&O buying power. |
+  | **SWITCH** | You hold an option against a call with that edge: sell it and use the money it frees, plus your buying power, for the better side. |
+  | **EXIT** | The tested exit plan says sell (its stop, target or time rule has hit). |
+  | **HOLD** | Keep what you hold with its exit plan. |
+  | **WAIT** | No tested edge. The card still names the one option to take if you trade anyway, with its cost, target, stop and the most you lose. |
+
+- **Your phone gets a message when the plan turns into BUY or SWITCH.** Exit-plan sells already come from the exit desk.
+- **Every prediction is scored at 15:31.** The live record on the card counts:
+  - the predicted open's direction;
+  - the close's direction from 09:45;
+  - whether the close landed inside the 8-in-10 range;
+  - the same for the AI strategist.
+
+**What 1,216 sessions of 1-minute NIFTY say (3 Jan 2022 to 9 Dec 2026, `quant/run_open_close.py`):**
+
+| Question | Answer |
+|---|---|
+| How much of the day's range happens in the first 30 minutes? | **About half (50%).** The day's high or low is set by 09:45 on **65%** of days. |
+| Is 60% of the move done in the first 15–30 minutes? | **No: 46%** of the move is done by 09:45, on days that moved more than 0.5% (599 days). |
+| Does NIFTY at 09:45 point the right way for the close? | **73%** of days, but much of that is the gap that already happened. |
+| Does the rest of the day follow the first 30 minutes? | **53%**: close to a coin. The first 30 minutes reverse the gap 56% of the time, so the desk never buys before 09:45. |
+| Can the opening gap be predicted? | **Yes, the best edge we have.** The US close alone called the gap's direction right **71%** of 843 days, and **84%** of 279 days when a gap over 0.25% was expected. It called the whole day's direction right only 58.5%. |
+| Can the 40 most similar past days predict the rest of the day? | **No:** 50–52% right from 09:30, 09:45, 10:15, 11:15 or 13:15. That is why the path is a range, not a promise. |
+
+So the open is where the measured edge is. The plan never buys at the open, because the first 30 minutes are where the gap reverses most.
+The predicted open and its record are on Desk TV every morning.
+
+**The AI strategist (Claude, through your plan).** The scheduled analyst now runs at :50 past each hour from 08:50 to 15:50 IST on
+weekdays (it was :20 from 09:20 to 16:20). The 08:50 round calls the open before 09:15.
+- **What it reads:** the desk's one trade call, the pre-open inputs, the option writers' walls and put-call ratio, FII flows, events,
+  the news and the measured facts above.
+- **What it is asked to do:** think it through like a trader with a decade of NIFTY options experience, argue the other side, then give:
+  - the opening gap;
+  - the chance the close ends above the 09:45 price;
+  - the close with its range;
+  - a path through the day;
+  - the one option it would take;
+  - what would prove it wrong.
+- **How it counts:** it is scored like every other agent. Its vote counts in the one trade only once its record beats a coin over 20+ days.
+- **Code:** `backend/ai_brief.py` (`strategist` in the schema), saved to `docs/ai/strategist.json`.
+
+**Your audit trail (Audit page, `backend/audit_trail.py`, `docs/data/audit_trail.json`).**
+- **Every order is matched to the buy it closes,** first in first out, by contract (INDmoney names the same contract three different
+  ways, so the match uses the contract id).
+- **Options held to expiry settle at NIFTY's closing price that day:** at zero when out of the money, or at their value when in the money,
+  with 0.125% STT.
+- **A day's P&L** is what that day's sales booked, plus options that expired that day, less that day's estimated charges (₹20 an order,
+  STT, exchange and SEBI fees, stamp duty, GST).
+- **For today, the trail checks its booked P&L against INDmoney's own figure** and says whether they match.
+- **Each day folds open and shut,** and stays as you left it between refreshes. Filter by day, by side (buys, sells, sales that booked
+  P&L, expired options) or by contract.
+- **Limits:** only orders the engine saw while it was running are there, so a day it was off can be missing, and the charges are estimates.
+  Your INDmoney contract note is the final word.
+- **An order recorded after 15:30** is marked as a possible after-market order.
+
+**The live chart after midnight.** Upstox's intraday feed is empty after midnight, and its history may not have the day that just ended
+yet. The Desk TV line used to step back to the day before; it now keeps the newer session.
 
 ## 5. Strategies traders teach, where they fail, and the fix
 

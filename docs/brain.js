@@ -253,12 +253,14 @@ function hbTC(m) {
   const q = (s, p) => { const i = (s.length - 1) * p, a = Math.floor(i), b = Math.min(s.length - 1, a + 1); return s[a] + (s[b] - s[a]) * (i - a); };
   for (let k = 0; k < n; k++) { const c = cloud.map((p) => p[k]).sort((a, b) => a - b); band.push([q(c, 0.1), q(c, 0.25), q(c, 0.75), q(c, 0.9)]); }
   HB.tcKey = key;
-  HB.tc = { t: P.t, glow, cloud, band, n, p10: P.p10 * r, p50: P.p50 * r, p90: P.p90 * r, like: P.like, up: P.up_share, k: P.k, open: T.open, view: T.view || {}, live: m.live };
+  const A = T.ai, aiOk = A && (A.path || []).length >= 2 && (m.live ? A.day === today() : hm() < 555 ? A.day >= T.day : A.day > T.day);
+  const ai = aiOk ? A.path.map((w) => [+w.t.slice(0, 2) * 60 + +w.t.slice(3, 5), +w.px]).filter((w) => w[0] >= P.t[0] - 0.5 && w[1] > 0) : [];
+  HB.tc = { t: P.t, glow, cloud, band, n, p10: P.p10 * r, p50: P.p50 * r, p90: P.p90 * r, like: P.like, up: P.up_share, k: P.k, open: T.open, view: T.view || {}, live: m.live, ai: ai.length >= 2 ? ai : null, aiP: A && A.prob_up };
   return HB.tc;
 }
 function hbLegend(tc) {
-  const mode = tc ? 'tc' : 'model'; if (HB.leg === mode) return; HB.leg = mode;
-  const L = tc ? [['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the most likely path, a real past session most like today, tilted to the desk\'s predicted close (the pulse runs along it)'], ['rgba(255,207,90,.4)', 'shaded: where half, and 8 in 10, of the similar sessions went'], ['rgba(140,160,190,.6)', 'faint: the 40 sessions since 2022 most like today, scaled to today'], ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']]
+  const mode = tc ? 'tc' + (tc.ai ? 'ai' : '') : 'model'; if (HB.leg === mode) return; HB.leg = mode;
+  const L = tc ? [['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the most likely path, a real past session most like today, tilted to the desk\'s predicted close (the pulse runs along it)'], ['rgba(255,207,90,.4)', 'shaded: where half, and 8 in 10, of the similar sessions went'], ['rgba(140,160,190,.6)', 'faint: the 40 sessions since 2022 most like today, scaled to today'], ...(tc.ai ? [['#b89cff', 'dotted violet: the AI strategist\'s own path (Claude, scored every day)']] : []), ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']]
     : [['#2de3a5', 'today above the open'], ['#ff5f75', 'today below the open'], ['#ffd27a', 'glowing: the desk\'s predicted path (simple model: the one trade call is not loaded)'], ['rgba(255,207,90,.4)', 'shaded: where half, and 8 in 10, of the paths go'], ['rgba(140,160,190,.6)', 'faint: 100 possible paths'], ['rgba(156,194,255,.5)', 'bars: NIFTY futures volume'], ['#ffcf5a', 'NEWS: a headline or alert landed']];
   $('hb-leg').replaceChildren(...L.map(([c, t]) => { const s = E('span', ''); const i = E('i', ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; }));
 }
@@ -287,8 +289,8 @@ function hbFrame(ts) {
     xs = m.pred.map((_, k) => xNow + (xEnd - xNow) * k / m.K); pred = m.pred;
     band = pred.map((v, k) => { const s = m.sdStep * Math.sqrt(k); return [v - 1.2816 * s, v - 0.6745 * s, v + 0.6745 * s, v + 1.2816 * s]; });
   }
-  const n = pred.length, ends = cloud.map((p) => p[p.length - 1]);
-  let lo = Math.min(dLo, m.s0, ...pred, ...band.map((b) => b[0])), hi = Math.max(dHi, m.s0, ...pred, ...band.map((b) => b[3])); const pad = (hi - lo) * 0.07; lo -= pad; hi += pad;
+  const n = pred.length, ends = cloud.map((p) => p[p.length - 1]), aiv = tc && tc.ai ? tc.ai.map((w) => w[1]) : [];
+  let lo = Math.min(dLo, m.s0, ...pred, ...band.map((b) => b[0]), ...aiv), hi = Math.max(dHi, m.s0, ...pred, ...band.map((b) => b[3]), ...aiv); const pad = (hi - lo) * 0.07; lo -= pad; hi += pad;
   const y = (v) => H - 24 - (v - lo) / (hi - lo) * (H - 24 - top);
   g.strokeStyle = 'rgba(79,140,255,.07)'; g.lineWidth = 1; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, top - 10 + i * (H - top) / 6); g.lineTo(W, top - 10 + i * (H - top) / 6); g.stroke(); }
   /* the day's move: the open, the high and the low */
@@ -318,6 +320,13 @@ function hbFrame(ts) {
     g.setLineDash([2, 4]); g.strokeStyle = 'rgba(255,210,122,.75)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(xNow, y(m.s0)); g.lineTo(xa, y(pred[0])); g.stroke(); g.setLineDash([]);
     g.fillStyle = '#ffd27a'; g.font = '700 10.5px JetBrains Mono,monospace'; const tx = 'open ≈ ' + fnum(pred[0]) + ' (' + (tc.open.pts >= 0 ? '+' : '−') + fnum(Math.abs(tc.open.pts)) + ')';
     g.fillText(tx, Math.min(W - g.measureText(tx).width - 6, xa + 4), y(pred[0]) + (tc.open.pts < 0 ? 16 : -8));
+  }
+  /* the AI strategist's own path, dotted, for comparison */
+  if (tc && tc.ai) {
+    const ta = tc.t[0], tb = tc.t[tc.n - 1] + 1, xt = (t) => xa + (xEnd - xa) * (Math.max(ta, t) - ta) / Math.max(1, tb - ta), ap = tc.ai.map(([t, v]) => [xt(t), y(v)]);
+    g.save(); g.setLineDash([5, 4]); g.shadowColor = '#b89cff'; g.shadowBlur = 8; g.strokeStyle = 'rgba(184,156,255,.9)'; g.lineWidth = 1.8; g.beginPath(); ap.forEach(([x, yy], i) => (i ? g.lineTo(x, yy) : g.moveTo(x, yy))); g.stroke(); g.restore();
+    g.fillStyle = '#b89cff'; ap.forEach(([x, yy]) => { g.beginPath(); g.arc(x, yy, 2.6, 0, 2 * Math.PI); g.fill(); });
+    const [lx, ly] = ap[ap.length - 1]; g.font = '700 10.5px JetBrains Mono,monospace'; g.fillText('AI ' + fnum(tc.ai[tc.ai.length - 1][1]), Math.min(W - 70, lx - 70), ly + 16);
   }
   /* the predicted path: a glowing real-shaped path with a pulse running along it */
   const sd = tc ? (tc.p90 - tc.p10) / 2.56 : m.sdT, end = pred[n - 1], col = end - pred[0] > 0.1 * sd ? '#5ff0b9' : end - pred[0] < -0.1 * sd ? '#ff8fa3' : '#ffd27a', pxy = pred.map((v, k) => [xs[k], y(v)]);
@@ -429,8 +438,15 @@ function ttDraw() {
   const F = T.facts || {};
   if (F.first30_range_share_pct != null) R.append(E('div', 'tt-fact', `What 1,216 sessions of 1-minute NIFTY (2022–2026) say: the first 30 minutes make ${Math.round(F.first30_range_share_pct)}% of the day's range and set the day's high or low by 09:45 on ${Math.round(F.high_low_by_0945_pct)}% of days. After that, the rest of the day follows the first 30 minutes only ${F.rest_follows_first30_pct}% of the time. The open is where the measured edge is (the gap's direction: ${F.gap_right_pct}% right, ${F.gap_big_right_pct}% when a big gap is expected); the rest of the day is close to a coin.`));
   const rc = T.record || {}, cnt = (x) => x && x.of ? `${x.right} of ${x.of} (${x.pct}%)` : 'no days yet';
-  R.append(E('div', 'tt-rec', `Live record, scored at 15:31 every day: open direction ${cnt(rc.open)} · close direction ${cnt(rc.close_direction)} · close inside the 8-in-10 range ${cnt(rc.close_in_range)}${rc.ai && rc.ai.of ? ` · AI strategist ${cnt(rc.ai)}` : ''}.`));
-  if (T.ai && T.ai.direction) { const a = E('div', 'tt-ai'); a.append(E('b', '', `AI strategist (Claude, thinks it through every hour): ${T.ai.direction}${T.ai.prob_up != null ? ` · ${Math.round(T.ai.prob_up * 100)} in 100 up` : ''}`), E('div', '', String(T.ai.why || ''))); if ((T.ai.watch || []).length) a.append(E('div', 'q', 'Watching: ' + T.ai.watch.join(' · '))); R.append(a); }
+  R.append(E('div', 'tt-rec', `Live record, scored at 15:31 every day: open direction ${cnt(rc.open)} · close direction ${cnt(rc.close_direction)} · close inside the 8-in-10 range ${cnt(rc.close_in_range)}${rc.ai && rc.ai.of ? ` · AI strategist's close ${cnt(rc.ai)}` : ''}${rc.ai_open && rc.ai_open.of ? ` · AI strategist's open ${cnt(rc.ai_open)}` : ''}.`));
+  if (T.ai && T.ai.direction) {
+    const X = T.ai, a = E('div', 'tt-ai'), lv = [X.open && X.open.pts != null ? `open ${X.open.pts >= 0 ? '+' : '−'}${fnum(Math.abs(X.open.pts))} pts` : '', X.close && X.close.p50 ? `close ${fnum(X.close.p50)}${X.close.low && X.close.high ? ` (${fnum(X.close.low)}–${fnum(X.close.high)})` : ''}` : ''].filter(Boolean).join(' · ');
+    a.append(E('b', '', `AI strategist (Claude, thinks it through every hour)${X.time ? ' · ' + X.time : ''}: ${X.direction}${X.prob_up != null ? ` · ${Math.round(X.prob_up * 100)} in 100 up from 09:45` : ''}${lv ? ' · ' + lv : ''}`), E('div', '', String(X.why || '')));
+    if (X.open && X.open.why) a.append(E('div', 'q', 'The open: ' + X.open.why));
+    if (X.trade) a.append(E('div', 'q', 'Its trade: ' + X.trade + ' (one view among the agents; the one trade above already weighs it by its record)'));
+    if ((X.watch || []).length) a.append(E('div', 'q', 'Watching: ' + X.watch.join(' · ')));
+    R.append(a);
+  }
   g.append(L, R); els.push(g);
   /* the agents and how much each counts */
   const dt = E('details', 'tt-ag'); dt.append(E('summary', '', `How the ${(T.voters || []).length} agents voted, and how much each counts`));

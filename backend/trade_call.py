@@ -263,6 +263,8 @@ def remember(st: dict, now: datetime, call: dict, ai: dict | None) -> None:
     op = call.get("open") or {}
     if hm < "09:15" and op.get("pts") is not None:
         rec["open_pts"] = op["pts"]
+    if hm < "09:15" and ai and ai.get("day") == day and (ai.get("open") or {}).get("pts") is not None:
+        rec["ai_open_pts"] = float(ai["open"]["pts"])
     cl = call.get("close") or {}
     if call.get("session") == "live" and hm >= "09:45" and "close_p50" not in rec and cl.get("p50"):
         rec.update(close_from=cl.get("from_px"), close_p50=cl["p50"], close_p10=cl.get("p10"), close_p90=cl.get("p90"), dir=call["view"]["direction"], at=hm)
@@ -280,6 +282,9 @@ def score(st: dict, day: str, prev_close: float | None, open_px: float | None, c
     if rec.get("open_pts") is not None and prev_close and open_px:
         act = open_px - prev_close
         row.update(open_pred=rec["open_pts"], open_act=round(act, 1), open_right=bool(abs(act) > 1 and (act > 0) == (rec["open_pts"] > 0)))
+    if rec.get("ai_open_pts") is not None and prev_close and open_px:
+        act = open_px - prev_close
+        row.update(ai_open_pred=rec["ai_open_pts"], ai_open_right=bool(abs(act) > 1 and (act > 0) == (rec["ai_open_pts"] > 0)))
     if rec.get("close_p50") and rec.get("close_from"):
         mv = close_px - rec["close_from"]
         row.update(close_pred=rec["close_p50"], close_act=round(close_px, 1), inside=bool(rec["close_p10"] <= close_px <= rec["close_p90"]))
@@ -299,7 +304,7 @@ def record_summary(st: dict) -> dict:
     def cnt(k):
         xs = [x[k] for x in r if k in x]
         return {"right": sum(xs), "of": len(xs), "pct": round(100 * sum(xs) / len(xs), 1) if xs else None}
-    return {"open": cnt("open_right"), "close_direction": cnt("dir_right"), "close_in_range": cnt("inside"), "ai": cnt("ai_right"), "days": len(r)}
+    return {"open": cnt("open_right"), "close_direction": cnt("dir_right"), "close_in_range": cnt("inside"), "ai": cnt("ai_right"), "ai_open": cnt("ai_open_right"), "days": len(r)}
 
 
 # ---------------------------------------------------------------- everything together
@@ -366,7 +371,7 @@ def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: d
                      "move_done_by_0945_pct": fh.get("share_of_move_done_by_0945_on_big_days_pct"),
                      "rest_follows_first30_pct": (STUDY.get("rest_of_day") or {}).get("rest_follows_first30_pct"),
                      "gap_right_pct": gapst.get("direction_right_pct"), "gap_big_right_pct": gapst.get("big_expected_right_pct")},
-           "ai": {k: ai.get(k) for k in ("at", "direction", "prob_up", "open", "close", "path", "why", "trade", "watch")} if ai.get("direction") else None}
+           "ai": {k: ai.get(k) for k in ("day", "time", "direction", "prob_up", "open", "close", "path", "why", "trade", "watch")} if ai.get("direction") and str(ai.get("day") or "") >= day else None}
     remember(st, now, out, ai)
     out["state"] = st
     return out

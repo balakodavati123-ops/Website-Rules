@@ -119,7 +119,7 @@ def test_analog_tilts_with_the_view():
 def test_remember_and_score():
     st = {}
     pre = datetime(2026, 12, 10, 8, 50, tzinfo=IST)
-    TC.remember(st, pre, {"open": {"pts": -60.0}, "session": "closed"}, None)
+    TC.remember(st, pre, {"open": {"pts": -60.0}, "session": "closed"}, {"day": "2026-12-10", "direction": "UP", "open": {"pts": 25.0}})
     at = datetime(2026, 12, 10, 9, 46, tzinfo=IST)
     TC.remember(st, at, {"session": "live", "view": {"direction": "DOWN"}, "close": {"from_px": 25600, "p50": 25550, "p10": 25400, "p90": 25700}},
                 {"day": "2026-12-10", "direction": "UP"})
@@ -128,6 +128,7 @@ def test_remember_and_score():
     assert TC.score(st, "2026-12-10", 25700, 25640, 25500) is None              # once a day
     s = TC.record_summary(st)
     assert s["open"] == {"right": 1, "of": 1, "pct": 100.0} and s["ai"]["right"] == 0
+    assert row["ai_open_right"] is False and s["ai_open"] == {"right": 0, "of": 1, "pct": 0.0}
 
 
 def test_alert_only_when_the_plan_turns_into_an_action():
@@ -158,3 +159,23 @@ def test_chart_keeps_the_newer_session_after_midnight():
     assert CF.keep_newer(d9, d9 + d10) == d10          # the fallback stepped back a day: keep 10 Dec
     assert CF.keep_newer(d10, d9) == d10               # a newer session replaces the old one
     assert CF.keep_newer([], d10) == d10 and CF.keep_newer(d10, None) == d10
+
+
+def test_strategist_call_is_checked_before_it_is_published(tmp_path, monkeypatch):
+    import json
+    import ai_brief as AB
+    now = datetime(2026, 12, 10, 20, 0, tzinfo=IST)
+    s = AB._clean_strategist({"day": "2026-12-11", "direction": "UP", "prob_up": 0.41, "open": {"pts": "-120", "why": "US fell"},
+                              "close": {"p50": 25600, "low": "x", "high": 25800}, "path": [{"t": "15:30", "px": 25600}, {"t": "09:15", "px": 25600}, {"t": "18:00", "px": 1}],
+                              "why": "w", "watch": ["25,500"]}, now)
+    assert s["direction"] == "DOWN" and s["prob_up"] == 0.41 and s["open"]["pts"] == -120.0                 # direction follows its probability
+    assert s["close"] == {"p50": 25600.0, "high": 25800.0} and [w["t"] for w in s["path"]] == ["09:15", "15:30"]
+    assert AB._clean_strategist({"direction": "maybe"}, now) is None
+    assert AB._clean_strategist({"direction": "SIDEWAYS", "day": "2020-01-01"}, now)["day"] == "2026-12-11"   # Friday evening -> Monday works too
+    assert AB._next_session(datetime(2026, 12, 11, 16, 0, tzinfo=IST)) == "2026-12-14"
+    monkeypatch.setattr(AB, "OUT", tmp_path)
+    monkeypatch.setattr(AB, "FACTS", tmp_path / "facts.json")
+    f = tmp_path / "out.json"
+    f.write_text(json.dumps({"strategist": {"direction": "UP", "prob_up": 0.6, "day": "2026-12-11"}}))
+    assert AB.publish(str(f), now, push=False) == ["strategist.json"]
+    assert json.loads((tmp_path / "strategist.json").read_text())["day"] == "2026-12-11"
