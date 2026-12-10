@@ -2,7 +2,7 @@
 
 Only the repository owner's issues are obeyed (the repository is public, so anyone could open one); others are closed with a note.
 Recognised titles: CEO APPROVE <request id>, CEO REJECT <request id>, CEO APPROVE STRATEGY <strategy id>, CEO REJECT STRATEGY <strategy id>,
-CEO PAUSE <team>, CEO RESUME <team>, CEO CLOSE <trade id>; anything else is passed to the
+CEO PAUSE <team>, CEO RESUME <team>, CEO CLOSE <trade id>, CEO ALERT <price alert> (backend/price_alerts.py); anything else is passed to the
 COO as a note. The COO's reply is posted as a comment and the issue is closed.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ def parse(title: str, body: str = "") -> dict | None:
     if not w or w[0].upper().rstrip(":") != "CEO":
         return None
     verb = w[1].lower() if len(w) > 1 else "note"
-    if verb in ("approve", "reject", "pause", "resume", "close") and len(w) > 2:
+    if verb in ("approve", "reject", "pause", "resume", "close", "alert") and len(w) > 2:
         return {"kind": verb, "arg": " ".join(w[2:])}
     return {"kind": "note", "arg": " ".join(w[1:]), "text": (" ".join(w[1:]) + (" — " + body.strip() if body and body.strip() else ""))[:500]}
 

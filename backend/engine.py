@@ -43,6 +43,7 @@ import indstocks as IND     # noqa: E402
 import company as CO        # noqa: E402
 import quant as QN          # noqa: E402
 import ceo_inbox as CI      # noqa: E402
+import price_alerts as PA     # noqa: E402
 import llm as LLM           # noqa: E402
 import lab as LB            # noqa: E402
 import ipo as IPO           # noqa: E402
@@ -316,6 +317,7 @@ def run() -> None:
            "events": EVT.load(ROOT / "docs" / "models" / "events.json"), "study": EVT.load(ROOT / "docs" / "models" / "event_study.json"),       # big scheduled days
            "why": load("why.json", {}), "why_hist": load("why_history.json", []), "why_jolt": {}, "why_model": MW.load_model(), "why_try": 0.0, "why_nd": {}}   # the daily analyst
     inbox_at, inbox_thread = [0.0], [None]
+    pal, pal_lock, pal_q = [load("alerts.json", PA.new_state())], threading.Lock(), {"at": 0.0, "q": {}}   # your price alerts (backend/price_alerts.py)
     try:                                                              # the straddle desk's trained playbook (backend/straddle_lab.py, retrained weekly)
         playbook = json.loads((ROOT / "docs" / "models" / "straddle_playbook.json").read_text())
     except Exception:
@@ -477,6 +479,8 @@ def run() -> None:
             cst["done_cmds"] = done[-200:]
             if c.get("kind") == "close":
                 ceo_close(c.get("arg", ""), at)
+            elif c.get("kind") == "alert":
+                alert_cmd(c.get("arg", ""), at)
             else:
                 with clock:
                     CO.apply(cst, {"kind": c.get("kind", "note"), "arg": c.get("arg", ""), "text": c.get("text", "")}, at)
@@ -522,6 +526,8 @@ def run() -> None:
                 continue
             if cmd["kind"] == "close":
                 text = ceo_close(cmd["arg"], at)
+            elif cmd["kind"] == "alert":
+                text = alert_cmd(cmd["arg"], at)
             elif cmd["kind"] in ("approve", "reject") and cmd["arg"].upper().startswith("STRATEGY "):
                 text = strategy_approval(cmd["kind"], cmd["arg"][9:].strip(), at)
             elif cmd["kind"] in ("approve", "reject") and cmd["arg"].upper().startswith("ORDER "):
@@ -1067,6 +1073,72 @@ def run() -> None:
         status["desks"]["exit"] = (f"{len(op_)} open positions: " + ", ".join(f"{(p_.get('advice') or {}).get('action', '?')} {(p_.get('flip') or {}).get('state', '?')}"
                                                                           for p_ in op_) + f"; {len(pushes_)} alerts at {now.strftime('%H:%M')}")
 
+    def pa_resolve(strike, kind, expiry=None):
+        """A NIFTY option contract for a price alert: its Upstox key, expiry and last price (the nearest weekly expiry unless one is given)."""
+        if not token:
+            return None
+        td_ = datetime.now(IST).strftime("%Y-%m-%d")
+        exps_ = [e for e in U.expiries(token, NIFTY) if e >= td_]
+        ex_ = expiry or (exps_[0] if exps_ else None)
+        if not ex_ or ex_ not in exps_:
+            return None
+        rows_ = (nonlocal_state.get("chains") or {}).get(ex_) or get_chain("NIFTY", ex_, 60)
+        r_ = next((r for r in rows_ if abs(float(r.get("strike_price") or 0) - float(strike)) < 0.01), None)
+        sd_ = (r_ or {}).get("call_options" if kind == "CE" else "put_options") or {}
+        if not sd_.get("instrument_key"):
+            return None
+        return {"key": sd_["instrument_key"], "expiry": ex_, "ltp": (sd_.get("market_data") or {}).get("ltp")}
+
+    def alert_cmd(arg: str, at) -> str:
+        """CEO ALERT ...: set, cancel or list your price alerts. Alerts only; nothing is ordered."""
+        with pal_lock:
+            text = PA.apply(pal[0], PA.parse(arg), at, (mac["india"].get("nifty") or {}).get("last"), pa_resolve)
+            save("alerts.json", pal[0])
+        pal_q["at"] = 0.0                                                # price a new option alert at once
+        return text
+
+    def alerts_tick(now, q_idx: dict) -> None:
+        """Every price loop in F&O hours: your NIFTY and option level alerts, and new day highs and lows (backend/price_alerts.py)."""
+        nq_ = PA.quote(q_idx.get(NIFTY) or {})
+        if not nq_:
+            return
+        st_ = pal[0]
+        names_ = {}
+        for r_ in load("broker.json", {}).get("open") or []:          # the NIFTY options you hold in INDmoney (security_id is the NSE token)
+            try:
+                held_ = float(r_.get("qty") or 0) != 0
+            except (TypeError, ValueError):
+                held_ = False
+            if r_.get("symbol") == "NIFTY" and r_.get("kind") in ("CE", "PE") and r_.get("security_id") and held_:
+                names_["NSE_FO|" + str(r_["security_id"])] = {"name": PA.opt_name(r_.get("strike") or 0, r_["kind"], r_.get("expiry")), "src": "position", "expiry": r_.get("expiry")}
+        for w_ in st_["watch"]:
+            names_.setdefault(w_["key"], {"name": w_["name"], "src": "watch", "expiry": w_.get("expiry")})
+        if st_["settings"].get("atm") and now.strftime("%H:%M") >= "09:20":
+            if (st_.get("day") or "") != now.strftime("%Y-%m-%d"):
+                PA.new_day(st_, now.strftime("%Y-%m-%d"))
+            try:
+                a_ = PA.atm_pick(st_, nq_["last"], pa_resolve)
+            except Exception:
+                a_ = None
+            if a_:
+                for k_, kd_ in ((a_["ce"], "CE"), (a_["pe"], "PE")):
+                    names_.setdefault(k_, {"name": PA.opt_name(a_["strike"], kd_, a_["expiry"]), "src": "atm", "expiry": a_["expiry"]})
+        keys_ = list(dict.fromkeys(list(names_) + [a_["key"] for a_ in st_["levels"] if a_["status"] == "active" and a_.get("key") not in (None, "NIFTY")]))
+        if keys_ and time.time() - pal_q["at"] >= 8:                    # option quotes every 8 seconds or so: one call for all of them
+            pal_q["at"] = time.time()
+            try:
+                pal_q["q"] = {k_: PA.quote(v_) for k_, v_ in U.quotes(keys_, token).items()}
+            except Exception as e:
+                status["desks"]["alerts"] = f"option quotes failed: {str(e)[:60]}"
+        qs_ = {"NIFTY": nq_, **{k_: v_ for k_, v_ in pal_q["q"].items() if k_ in keys_ and v_}}
+        with pal_lock:
+            pushes_ = PA.step(st_, now, qs_, names_)
+            save("alerts.json", st_)
+        for ti_, bo_, pr_, tg_ in pushes_:
+            N.push(ti_, bo_, pr_, tg_)
+        act_ = sum(1 for a_ in st_["levels"] if a_["status"] == "active")
+        status["desks"]["alerts"] = f"{act_} level alerts, {len(st_['watch'])} watched options, {len(names_)} options tracked; {st_.get('sent_today', 0)} sent today"
+
     nonlocal_state: dict = {}
     last_pub = 0.0
     while True:
@@ -1179,6 +1251,11 @@ def run() -> None:
                 mac["india"][nm_] = {"last": qq_["last_price"], "prev": qq_["last_price"] - qq_["net_change"], "open": (qq_.get("ohlc") or {}).get("open"),
                                      "high": (qq_.get("ohlc") or {}).get("high"), "low": (qq_.get("ohlc") or {}).get("low")}
                 mac["india"]["day"] = today
+        if token and ses["fno"] and q_idx:
+            try:
+                alerts_tick(now, q_idx)
+            except Exception as e:                                       # a fault in your alerts must never stop the desks
+                status["desks"]["alerts"] = f"error: {str(e)[:80]}"
         if rows_now:
             mac["india"]["qs"] = dict(qs)
         T["equity"] = round(time.time() - it0, 1)

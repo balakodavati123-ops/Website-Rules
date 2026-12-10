@@ -78,6 +78,12 @@ details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px
 .al-row{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}.al-row a{color:#8fb4ff}.al-row code{font-family:var(--mono);color:#ffe7a3}
 .au2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.au2 h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.au2 svg{width:100%;display:block}
 @media(max-width:600px){.card{padding:10px}.tv-big{font-size:32px!important}.gw-call .big{font-size:22px}.nav button{padding:6px 10px;font-size:12px}}
+.pa-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}.pa-b{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:rgba(9,17,33,.5);min-width:0}.pa-b h4{margin:0 0 7px;font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.pa-r{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:5px 0}.pa-r select,.pa-r input{font:inherit;font-size:13px;color:var(--fg);background:#0b1730;border:1px solid #24385a;border-radius:8px;padding:5px 8px;min-width:0}.pa-r input[type=number]{width:110px}.pa-r input.nt{flex:1;min-width:120px}.pa-r label{font-size:12px;color:var(--mut);display:flex;gap:5px;align-items:center}
+.pa-r .btn{padding:5px 12px;font-size:12.5px}.pa-ch{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.pa-ch button{font:inherit;font-size:11.5px;color:#cfe0ff;background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:2px 9px;cursor:pointer}.pa-ch button:hover{border-color:var(--blue)}
+.pa-sw{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.pa-sw button{font:inherit;font-size:12px;border-radius:999px;padding:3px 11px;cursor:pointer;border:1px solid #24385a;background:#0b1730;color:var(--mut)}.pa-sw button.on{border-color:#1c6b52;color:var(--green);background:#0b1f1a}
+.pa-l{margin-top:8px}.pa-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 2px;font-size:12.5px}.pa-i .id{font-family:var(--mono);color:var(--dim);font-size:11.5px}.pa-i .x{margin-left:auto;font-size:11.5px;padding:2px 10px}.pa-i .d{color:var(--mut);font-size:11.5px}
+.pa-h{font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}.pa-log div{font-size:12px;padding:3px 0;border-top:1px dashed #1a2a46}.pa-log b{font-family:var(--mono);color:var(--dim);font-weight:500;margin-right:6px}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const RAWM = RAWB.replace('/docs/data/', '/docs/models/'), RAWQ = RAWB.replace('/docs/data/', '/quant/results/');
@@ -392,7 +398,8 @@ setInterval(() => { if (!$('t-fno').hidden) bmDraw(); }, 30000);
 function alDraw() {
   const box = $('al-row'); if (!box) return; const A = (S.status || {}).alerts;
   if (!A) { box.textContent = ''; return; }
-  if (A.on) { box.innerHTML = `🔔 Phone alerts on · ${A.sent_today} sent today${A.failed_today ? ` · <span class="down">${A.failed_today} failed</span>` : ''}${A.last ? ' · last: ' + A.last : ''}`; return; }
+  if (A.on) { box.innerHTML = `🔔 Phone alerts on · ${A.sent_today} sent today${A.failed_today ? ` · <span class="down">${A.failed_today} failed</span>` : ''}${A.last ? ' · last: ' + A.last : ''} · <a href="#fno" id="pa-go">set price and day high / low alerts →</a>`;
+    const g = $('pa-go'); if (g) g.onclick = (e) => { e.preventDefault(); setTab('fno'); setTimeout(() => { const c = $('pa-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 200); }; return; }
   box.innerHTML = '🔕 <b>Phone alerts are off.</b> Every option buy and sell is sent to your phone once you add a GitHub secret <code>NTFY_TOPIC</code> (any long random name, e.g. balaji-desk-7q2x9) at <a href="https://github.com/balakodavati123-ops/Website-Rules/settings/secrets/actions/new" target="_blank" rel="noopener">repository secrets</a>, install the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app and subscribe to the same name.';
 }
 setInterval(alDraw, 10000);
@@ -1164,4 +1171,117 @@ const TABS = ['co', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'audit', 'live'],
 route(); window.addEventListener('hashchange', route);
 const _mv = typeof mvLoad === 'function' ? mvLoad : null;
 setInterval(() => { if (!$('t-world').hidden) drawWorld(); if (!$('t-fno').hidden) gwDraw(); if (!$('t-over').hidden) drawMoves(); }, 10000);
+
+/* ---------------- Price alerts: NIFTY levels, option premiums, new day highs and lows (backend/price_alerts.py) ----------------
+   Every button sends a "CEO ALERT ..." instruction the same way as Approve (this device's key, or GitHub). The desk answers within about
+   20 seconds and checks prices every few seconds in market hours. Alerts only: nothing is ever ordered. */
+let PAL = null, PAU = null;
+async function paLoad() { const d = await get('alerts'); if (d) PAL = d; paDraw(); }
+setInterval(() => { if (!$('t-fno').hidden) paLoad(); }, 15000); setTimeout(paLoad, 1600);
+function paSend(cmd, body) { ceoSend('CEO ALERT ' + cmd, body || 'Price alert from the dashboard.'); [25000, 45000, 70000].forEach((t) => setTimeout(paLoad, t)); }
+function paNum(x) { const v = parseFloat(String(x).replace(/,/g, '')); return isFinite(v) && v > 0 ? v : null; }
+function paForm() {
+  const box = $('pa'); if (!box || PAU) return PAU;
+  const sel = (opts) => { const s = E('select'); opts.forEach(([v, t]) => { const o = E('option', '', t); o.value = v; s.appendChild(o); }); return s; };
+  const num = (ph) => { const i = E('input'); i.type = 'number'; i.inputMode = 'decimal'; i.placeholder = ph; return i; };
+  const btn = (t, ghost) => { const b = E('button', 'btn' + (ghost ? ' ghost' : ''), t); b.type = 'button'; return b; };
+  const U = { op: sel([['ABOVE', 'Above'], ['BELOW', 'Below'], ['CROSS', 'Crosses either way']]), lv: num('NIFTY level'), rep: E('input'), note: E('input', 'nt'), set: btn('Set NIFTY alert'),
+    chips: E('div', 'pa-ch'), k: E('select'), kind: sel([['CE', 'Call (CE)'], ['PE', 'Put (PE)']]), oop: sel([['ABOVE', 'Premium above'], ['BELOW', 'Premium below']]), olv: num('Premium ₹'),
+    oset: btn('Set premium alert'), watch: btn('Alert its new day high / low', true), oinfo: E('span', 'd'), sw: E('div', 'pa-sw'), list: E('div', 'pa-l'), hl: E('div'), log: E('div', 'pa-log'), msg: E('div', 'q') };
+  U.rep.type = 'checkbox'; U.note.placeholder = 'note (optional)'; U.note.maxLength = 30;
+  const rl = E('label'); rl.append(U.rep, document.createTextNode('every time'));
+  const b1 = E('div', 'pa-b'); b1.append(E('h4', '', 'NIFTY price level'), (() => { const r = E('div', 'pa-r'); r.append(U.op, U.lv, rl); return r; })(),
+    (() => { const r = E('div', 'pa-r'); r.append(U.note, U.set); return r; })(), U.chips);
+  const b2 = E('div', 'pa-b'); b2.append(E('h4', '', 'NIFTY option · nearest weekly expiry'), (() => { const r = E('div', 'pa-r'); r.append(U.k, U.kind, U.oinfo); return r; })(),
+    (() => { const r = E('div', 'pa-r'); r.append(U.oop, U.olv, U.oset); return r; })(), (() => { const r = E('div', 'pa-r'); r.append(U.watch); return r; })());
+  const g = E('div', 'pa-g'); g.append(b1, b2);
+  U.msg.className = 'mut'; U.msg.style.cssText = 'font-size:12px;margin-top:4px;min-height:16px';
+  box.replaceChildren(g, U.msg, U.sw, E('div', 'pa-h', 'Your alerts'), U.list, E('div', 'pa-h', 'Day high and low · what the desk is watching'), U.hl, E('div', 'pa-h', "Today's alerts"), U.log,
+    E('div', 'mut', 'Alerts reach your phone through ntfy within about 20 seconds; the desk checks prices every few seconds in market hours (09:15–15:30). New day highs and lows start at 09:30, at most 5 a side a day, 10 minutes apart. Alerts only: nothing is ever ordered.'));
+  box.lastChild.style.cssText = 'font-size:11.5px;margin-top:10px;line-height:1.5';
+  const say = (t, bad) => { U.msg.textContent = t; U.msg.style.color = bad ? 'var(--red)' : 'var(--mut)'; };
+  U.set.onclick = () => {
+    const v = paNum(U.lv.value), sp = spot();
+    if (!v) { say('Type the NIFTY level first.', true); U.lv.focus(); return; }
+    if (sp && (v < sp * 0.7 || v > sp * 1.3)) { say(`${fnum(v)} is far from NIFTY (${fnum(sp)}). Check the number.`, true); return; }
+    const nt = U.note.value.replace(/[^A-Za-z0-9 .\-]/g, '').replace(/\b(repeat|\d{4}-\d{2}-\d{2})\b/gi, '').trim().slice(0, 30);
+    paSend(`NIFTY ${U.op.value} ${Math.round(v * 100) / 100}${U.rep.checked ? ' REPEAT' : ''}${nt ? ' ' + nt : ''}`);
+    if (!ceoKey()) { say('Connect this device once (or use GitHub this time) and the alert is sent.'); return; }
+    say(`Sending: NIFTY ${U.op.value.toLowerCase()} ${fnum(v)}${U.rep.checked ? ', every time' : ', once'}. The desk confirms in about 20 seconds.`);
+    U.lv.value = ''; U.note.value = ''; U.rep.checked = false;
+  };
+  const optOf = () => { const k = +U.k.value; return k && OC && OC.expiry ? { k, kind: U.kind.value, exp: OC.expiry } : null; };
+  U.oset.onclick = () => {
+    const o = optOf(), v = paNum(U.olv.value);
+    if (!o) { say('The option chain is not loaded yet.', true); return; }
+    if (!v) { say('Type the premium first.', true); U.olv.focus(); return; }
+    paSend(`${o.k} ${o.kind} ${U.oop.value} ${v} ${o.exp}`);
+    if (!ceoKey()) { say('Connect this device once (or use GitHub this time) and the alert is sent.'); return; }
+    say(`Sending: NIFTY ${o.k} ${o.kind} premium ${U.oop.value.toLowerCase()} ₹${fnum(v, 2)}.`); U.olv.value = '';
+  };
+  U.watch.onclick = () => { const o = optOf(); if (!o) { say('The option chain is not loaded yet.', true); return; } paSend(`WATCH ${o.k} ${o.kind} ${o.exp}`); say(`Sending: watch NIFTY ${o.k} ${o.kind}'s day high and low.`); };
+  const ltp = () => { const o = optOf(), r = o && epmRow(o.k), q = r && r[o.kind.toLowerCase()]; U.oinfo.textContent = q && q.ltp != null ? `last ₹${fnum(q.ltp, 2)} · expires ${new Date(OC.expiry + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}` : ''; };
+  U.k.onchange = ltp; U.kind.onchange = ltp; U._ltp = ltp;
+  return (PAU = U);
+}
+function paDraw() {
+  const U = paForm(); if (!U) return;
+  const P = PAL || {}, td = today(), live = P.day === td, sp = spot(), T = live ? P.track || {} : {}, n = T.NIFTY || {};
+  $('pa-note').textContent = P.at ? `checked ${String(P.at).slice(11, 16)} IST${live ? '' : ' (last session)'} · alerts only, never an order` : 'set an alert; the desk starts checking at the next session';
+  // quick levels for NIFTY
+  const ch = [];
+  if (n.hi) ch.push(['Day high', n.hi]); if (n.lo) ch.push(['Day low', n.lo]); if (n.prev) ch.push(['Prev close', n.prev]);
+  if (sp) { const r = Math.round(sp / 100) * 100; [r - 200, r - 100, r, r + 100, r + 200].forEach((x) => ch.push(['', x])); }
+  const sig = ch.map((x) => x[0] + Math.round(x[1])).join('|');
+  if (U.chips._sig !== sig) {
+    U.chips._sig = sig;
+    U.chips.replaceChildren(...ch.map(([t, v]) => { const b = E('button', '', (t ? t + ' ' : '') + fnum(v, 0)); b.type = 'button'; b.onclick = () => { U.lv.value = Math.round(v * 100) / 100; if (sp) U.op.value = v >= sp ? 'ABOVE' : 'BELOW'; U.lv.focus(); }; return b; }));
+  }
+  // strikes from the live chain
+  const ks = OC && OC.rows ? OC.rows.map((r) => +r.k) : [], ksig = ks.join(',') + (OC && OC.expiry);
+  if (U.k._sig !== ksig && ks.length) {
+    const keep = +U.k.value; U.k._sig = ksig;
+    U.k.replaceChildren(...ks.map((k) => { const o = E('option', '', fnum(k) + (OC.atm && +OC.atm === k ? ' (ATM)' : '')); o.value = k; return o; }));
+    U.k.value = ks.includes(keep) ? keep : (OC.atm || ks[Math.floor(ks.length / 2)]);
+  }
+  if (U._ltp) U._ltp();
+  // day high / low switches
+  const S_ = P.settings || { nifty: true, options: true, atm: false };
+  const sw = [['nifty', 'NIFTY new day high / low'], ['options', 'Your options: positions and watch list'], ['atm', 'Opening ATM call and put']];
+  const wsig = sw.map(([k]) => k + !!S_[k]).join();
+  if (U.sw._sig !== wsig) {
+    U.sw._sig = wsig;
+    U.sw.replaceChildren(...sw.map(([k, t]) => { const on = !!S_[k], b = E('button', on ? 'on' : '', (on ? '● ' : '○ ') + t + (on ? ': on' : ': off')); b.type = 'button'; b.title = 'Tap to turn ' + (on ? 'off' : 'on');
+      b.onclick = () => paSend(`DAYHL ${k.toUpperCase()} ${on ? 'OFF' : 'ON'}`); return b; }));
+  }
+  // your alerts
+  const now = (a) => a.key === 'NIFTY' ? sp : ((P.last || {})[a.key]);
+  const lv = (P.levels || []).filter((a) => a.status === 'active'), wl = P.watch || [];
+  const way = { above: 'at or above', below: 'at or below', cross: 'crosses' };
+  const rows = lv.map((a) => { const d = E('div', 'pa-i'), px = now(a), dist = px ? a.level - px : null;
+    d.append(E('span', 'id', a.id), E('span', '', `${a.name} ${way[a.op]} ${fnum(a.level, a.key === 'NIFTY' ? 0 : 2)}`), E('span', 'd', (a.repeat ? 'every time' : 'once') + (a.fired_n ? ` · fired ${a.fired_n}×` : '') + (a.armed === false ? ' · arms when price is back on the other side' : '') + (dist != null ? ` · ${dist > 0 ? '+' : ''}${fnum(dist, a.key === 'NIFTY' ? 0 : 2)} away` : '') + (a.note ? ` · ${a.note}` : '')));
+    const x = E('button', 'btn ghost x', 'Cancel'); x.type = 'button'; x.onclick = () => paSend('CANCEL ' + a.id); d.appendChild(x); return d; })
+    .concat(wl.map((w) => { const d = E('div', 'pa-i'); d.append(E('span', 'id', w.id), E('span', '', `Watching ${w.name}`), E('span', 'd', 'new day highs and lows'));
+      const x = E('button', 'btn ghost x', 'Remove'); x.type = 'button'; x.onclick = () => paSend('CANCEL ' + w.id); d.appendChild(x); return d; }));
+  const fired = (P.levels || []).filter((a) => a.status === 'fired' && live);
+  fired.forEach((a) => { const d = E('div', 'pa-i'); d.style.opacity = '.6'; d.append(E('span', 'id', a.id), E('span', '', `${a.name} ${way[a.op]} ${fnum(a.level, a.key === 'NIFTY' ? 0 : 2)}`), E('span', 'd', `fired ${String(a.fired_at || '').slice(11)} at ${fnum(a.fired_px, a.key === 'NIFTY' ? 0 : 2)} · done`)); rows.push(d); });
+  U.list.replaceChildren(...(rows.length ? rows : [E('div', 'empty', 'No price alerts yet. Set one above: it reaches your phone when NIFTY gets there.')]));
+  if (rows.length > 1) { const x = E('button', 'btn ghost', 'Cancel all'); x.type = 'button'; x.style.cssText = 'margin-top:6px;padding:2px 10px;font-size:11.5px'; x.onclick = () => paSend('CANCEL ALL'); U.list.appendChild(x); }
+  // what is tracked today
+  const tk = Object.entries(T);
+  if (tk.length) {
+    const t = E('table', 'wyt'); t.style.cssText = 'width:100%;font-size:12px';
+    const hd = E('tr'); ['', 'Low', 'High', 'Last', 'Alerts'].forEach((h, i) => { const th = E('th', i ? 'r' : '', h); hd.appendChild(th); }); t.appendChild(hd);
+    const src = { position: 'your position', watch: 'watch list', atm: 'opening ATM', index: '' };
+    tk.sort((a, b) => (a[0] === 'NIFTY' ? -1 : b[0] === 'NIFTY' ? 1 : a[1].name.localeCompare(b[1].name))).forEach(([k, x]) => {
+      const tr = E('tr'), dp = k === 'NIFTY' ? 0 : 2, nm = E('td'); nm.append(document.createTextNode(k === 'NIFTY' ? 'NIFTY' : String(x.name).replace(/^NIFTY /, '')));
+      if (src[x.src]) { const m = E('div', 'mut', src[x.src]); m.style.fontSize = '11px'; nm.append(m); }
+      const pt = (v, t_, c) => { const td_ = E('td', 'r num ' + c); td_.style.whiteSpace = 'nowrap'; td_.append(document.createTextNode(fnum(v, dp))); const m = E('div', 'mut', t_ || '—'); m.style.fontSize = '11px'; td_.append(m); return td_; };
+      tr.append(nm, pt(x.lo, x.lo_t, 'down'), pt(x.hi, x.hi_t, 'up'), E('td', 'r num', fnum(x.last, dp)), E('td', 'r num', `${x.nh || 0}↑ ${x.nl || 0}↓`)); t.appendChild(tr);
+    });
+    const w = E('div'); w.style.overflowX = 'auto'; w.append(t); U.hl.replaceChildren(w);
+  } else U.hl.replaceChildren(E('div', 'empty', live ? 'Starts at the first price of the session.' : 'Tracking starts at 09:15 on the next trading day: NIFTY, the NIFTY options you hold in INDmoney and your watch list.'));
+  const lg = live ? P.log || [] : [];
+  U.log.replaceChildren(...(lg.length ? lg.slice(0, 20).map((x) => { const d = E('div'); d.append(E('b', '', x.at), document.createTextNode(x.title)); d.title = x.body; return d; }) : [E('div', 'empty', 'None yet today.')]));
+}
 })();

@@ -610,6 +610,42 @@ Your plan and alert state are written to docs/data/exit_plan.json, next to broke
 - A position missing from one INDmoney snapshot (before the open, or a blip) keeps its plan until expiry, so a blip cannot reset the
   stop or repeat the plan alert. (On 9 Dec this happened once before the fix: the plan restarted at 09:15 from ₹220.85, stop ₹132.51.)
 
+**Price alerts (added 10 Dec 2026): your own levels, and new day highs and lows.** NIFTY Today → *Price alerts*, or the link on the
+Overview's alerts line. Alerts only: nothing is ever ordered. (`backend/price_alerts.py`)
+- **NIFTY level:** above, below, or crossing either way, once or every time. Type a level or tap a quick one: day high, day low,
+  previous close, or a round number near NIFTY. Add a short note if you like; it comes back in the alert.
+- **Option premium level:** pick a strike and CE or PE of the nearest weekly expiry, and set "premium above" or "below" a price.
+- **New day high / low** for:
+  - NIFTY;
+  - every NIFTY option you hold in INDmoney (found automatically from your positions);
+  - any option you add with *Alert its new day high / low*;
+  - optionally the opening at-the-money call and put (off by default).
+  Each has an on/off switch.
+- **How a button reaches the desk:** each button sends a `CEO ALERT …` instruction, the same way as Approve (this device's key, or
+  GitHub). The desk confirms within about 20 seconds, then checks NIFTY every few seconds and options about every 8 seconds in market
+  hours (09:15–15:30).
+- **Commands you can also type** (to the COO, or as a GitHub issue title):
+  - `CEO ALERT NIFTY ABOVE 26200`
+  - `CEO ALERT NIFTY BELOW 25800 REPEAT`
+  - `CEO ALERT NIFTY CROSS 26000`
+  - `CEO ALERT 26000 CE ABOVE 150`
+  - `CEO ALERT WATCH 26000 PE`
+  - `CEO ALERT CANCEL L3` (or `CANCEL ALL`)
+  - `CEO ALERT DAYHL NIFTY OFF`
+  - `CEO ALERT LIST`
+- **Rules that keep it useful, not noisy:**
+  - **Day highs and lows start at 09:30.** The first 15 minutes set the opening range.
+  - **First alert on each side:** when the day's high breaks the 09:30 high (NIFTY by 5 points, an option by 1%), or the low breaks the 09:30 low.
+  - **Later alerts** need a further step (NIFTY 0.1%, about 26 points; an option 8%) and at least 10 minutes since the last one.
+  - **Limits:** at most 5 a side per instrument a day, and none after 15:25.
+  - **Day high and low come from the exchange's own figures,** so a spike between the desk's checks still counts.
+- **Price levels:**
+  - **Already through:** a level set while the price is already through it waits until the price is back on the other side (the reply says so).
+  - **Set while the market is shut:** fires at the first price of the next session if the open gaps through it.
+  - **"Every time":** fires again only after the price has moved away by a buffer (0.1% for NIFTY, 5% for an option) and 10 minutes have passed.
+  - **Option alerts** end when the option expires.
+- **State:** saved in `docs/data/alerts.json` (published like the rest of the dashboard data). It holds your levels and today's alert log, and no account details.
+
 ### Why NIFTY moves, and what can be known before it moves (8 Dec 2026)
 
 Your question after the 8 Dec expiry: can the desk see a move coming, explain every move, and tell you in time? The desk now has a **daily analyst** (`backend/market_why.py`). It is built on a study of every session since 2022 (`quant/run_why.py` → `quant/results/why_moves.json` and `docs/models/why_model.json`; NIFTY Today tab → *Why NIFTY moves*).
