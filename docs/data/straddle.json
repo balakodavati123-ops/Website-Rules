@@ -1,6 +1,314 @@
 {
- "updated_at": "2026-12-10T00:22:51+05:30",
- "today": {},
+ "updated_at": "2026-12-10T11:43:18+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,279",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1279.4,
+   "win_rate": 15.0,
+   "dates": [
+    "2024-07-05",
+    "2025-06-06",
+    "2025-02-21",
+    "2026-10-29",
+    "2026-11-18"
+   ]
+  },
+  "features": {
+   "vix": 14.45,
+   "vix_pct": 56.7,
+   "rv_iv": 0.36,
+   "gap": -0.28,
+   "vix_chg": -1.31,
+   "dte": 5,
+   "prev_close": 25963.35
+  },
+  "strike": 25850,
+  "expiry": "2026-12-15",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 476,
+   "avg_rs": -1662.9,
+   "win_rate": 15.8,
+   "pf": 0.22
+  },
+  "at": "11:43",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": -1,
+  "steps": 2,
+  "basis": "the move since yesterday's close (-0.36%)",
+  "confidence": "High",
+  "news_support": 1,
+  "news_against": 1,
+  "reasons": [
+   "the first 45 minutes covered 0.68% (high to low): the market is moving",
+   "market-wide news today: Equity mutual fund inflows plunge 79% MoM in November; large-cap funds see outflows; Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.68% (high to low): the market is moving",
+   "market-wide news today: Equity mutual fund inflows plunge 79% MoM in November; large-cap funds see outflows; Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 2,
+   "net": 2,
+   "macro": [
+    "Equity mutual fund inflows plunge 79% MoM in November; large-cap funds see outflows",
+    "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
+    "Gold, silver rate today, 10 December after 25 bps Fed rate hike; Can MCX gold, silver hit "
+   ],
+   "mood": "bearish",
+   "fc": 0.08
+  }
+ },
+ "sheet": {
+  "day": "2026-12-10",
+  "at": "11:00",
+  "expiry": "2026-12-15",
+  "spot": 25874.75,
+  "sheet": [
+   {
+    "strike": 25750.0,
+    "cost": 350.2,
+    "call": 250.4,
+    "put": 99.8,
+    "be_up": 26100,
+    "be_dn": 25400,
+    "need_up_pct": 0.87,
+    "need_dn_pct": 1.84,
+    "net_delta": 0.3,
+    "spread_pct": 0.3,
+    "oi": 674245,
+    "pop_expiry": 41.3,
+    "cost_vs_move": 0.86,
+    "score": 1.971,
+    "chosen": false
+   },
+   {
+    "strike": 25800.0,
+    "cost": 337.7,
+    "call": 219.3,
+    "put": 118.4,
+    "be_up": 26138,
+    "be_dn": 25462,
+    "need_up_pct": 1.02,
+    "need_dn_pct": 1.59,
+    "net_delta": 0.21,
+    "spread_pct": 0.3,
+    "oi": 3015610,
+    "pop_expiry": 41.6,
+    "cost_vs_move": 0.83,
+    "score": 1.901,
+    "chosen": false
+   },
+   {
+    "strike": 25850.0,
+    "cost": 330.15,
+    "call": 190.5,
+    "put": 139.65,
+    "be_up": 26180,
+    "be_dn": 25520,
+    "need_up_pct": 1.18,
+    "need_dn_pct": 1.37,
+    "net_delta": 0.11,
+    "spread_pct": 0.3,
+    "oi": 2311270,
+    "pop_expiry": 42.0,
+    "cost_vs_move": 0.81,
+    "score": 1.838,
+    "chosen": false
+   },
+   {
+    "strike": 25900.0,
+    "cost": 327.05,
+    "call": 163.8,
+    "put": 163.25,
+    "be_up": 26227,
+    "be_dn": 25573,
+    "need_up_pct": 1.36,
+    "need_dn_pct": 1.17,
+    "net_delta": 0.02,
+    "spread_pct": 0.2,
+    "oi": 8842990,
+    "pop_expiry": 42.5,
+    "cost_vs_move": 0.8,
+    "score": 1.829,
+    "chosen": false
+   },
+   {
+    "strike": 25950.0,
+    "cost": 329.35,
+    "call": 140.15,
+    "put": 189.2,
+    "be_up": 26279,
+    "be_dn": 25621,
+    "need_up_pct": 1.56,
+    "need_dn_pct": 0.98,
+    "net_delta": -0.08,
+    "spread_pct": 0.3,
+    "oi": 3382665,
+    "pop_expiry": 42.8,
+    "cost_vs_move": 0.81,
+    "score": 0.882,
+    "chosen": true
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": -1,
+   "steps": 2,
+   "basis": "the move since yesterday's close (-0.34%)",
+   "confidence": "High",
+   "news_support": 1,
+   "news_against": 1,
+   "reasons": [
+    "the first 45 minutes covered 0.68% (high to low): the market is moving",
+    "market-wide news today: Sensex drops 350 pts from day's high; IT stock sell-off weighs on Nifty - FlipItMoney; Penny Stock tanks 10% after two IISCO steel plant contracts terminated"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.68% (high to low): the market is moving",
+    "market-wide news today: Sensex drops 350 pts from day's high; IT stock sell-off weighs on Nifty - FlipItMoney; Penny Stock tanks 10% after two IISCO steel plant contracts terminated"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 2,
+    "net": 2,
+    "macro": [
+     "Sensex drops 350 pts from day's high; IT stock sell-off weighs on Nifty - FlipItMoney",
+     "Penny Stock tanks 10% after two IISCO steel plant contracts terminated",
+     "US Fed meeting 25 bps rate hike decision impact on gold, silver rates - check latest price"
+    ],
+    "mood": "bearish",
+    "fc": 0.08
+   }
+  }
+ },
+ "live": {
+  "n": 12,
+  "wins": 5,
+  "total_rs": 6590,
+  "trades": [
+   {
+    "id": "F261119-37",
+    "day": "2026-11-19",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4447.25,
+    "why": "time"
+   },
+   {
+    "id": "F261120-53",
+    "day": "2026-11-20",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4522.0,
+    "why": "time"
+   },
+   {
+    "id": "F261123-76",
+    "day": "2026-11-23",
+    "label": "NIFTY long straddle \u00b7 11-23",
+    "status": "WIN",
+    "pnl_rs": 4882.75,
+    "why": "target"
+   },
+   {
+    "id": "F261125-87",
+    "day": "2026-11-25",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -1211.0,
+    "why": "time"
+   },
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-05 19:13",
   "data": {

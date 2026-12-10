@@ -2,7 +2,7 @@
  "stages": [
   {
    "stage": "PROPOSED",
-   "n": 1
+   "n": 0
   },
   {
    "stage": "BUILT",
@@ -18,31 +18,14 @@
   },
   {
    "stage": "INVESTIGATE",
-   "n": 0
+   "n": 1
   },
   {
    "stage": "REJECTED",
-   "n": 2
+   "n": 1
   }
  ],
  "strategies": [
-  {
-   "strategy": "scalp_vwap_pullback_v3",
-   "team": "scalp",
-   "desk": null,
-   "stage": "PROPOSED",
-   "closed": 0,
-   "open": 0,
-   "net_rs": 0.0,
-   "win_rate": null,
-   "since": "07 Dec 11:16",
-   "passed": 0,
-   "checks": [],
-   "lessons": [
-    "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
-   ],
-   "request": "R261207-scalp-5"
-  },
   {
    "strategy": "crypto_breakout",
    "team": null,
@@ -1361,6 +1344,66 @@
    ]
   },
   {
+   "strategy": "ema_vwap_cross",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "TESTED",
+   "closed": 17,
+   "open": 0,
+   "net_rs": -1492.41,
+   "win_rate": 35.3,
+   "since": "2026-11-25",
+   "passed": 2,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "17 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": false,
+     "value": "\u20b9-1,492",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-2,852",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": true,
+     "value": "\u20b92,338 on the latest 6",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "3 of 10 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 3",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "15 of 17 trades ended at the EMA9 breach.",
+    "Average win \u20b91,596 against average loss \u20b91,006."
+   ]
+  },
+  {
    "strategy": "gap-and-go",
    "team": "intraday",
    "desk": "EQUITY",
@@ -1418,66 +1461,6 @@
    "lessons": [
     "6 of 17 trades ended at the breakeven stop.",
     "Average win \u20b9157 against average loss \u20b9111."
-   ]
-  },
-  {
-   "strategy": "ema_vwap_cross",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "TESTED",
-   "closed": 16,
-   "open": 0,
-   "net_rs": -1050.14,
-   "win_rate": 37.5,
-   "since": "2026-11-25",
-   "passed": 2,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "16 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": false,
-     "value": "\u20b9-1,050",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-2,330",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": true,
-     "value": "\u20b92,780 on the latest 5",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": false,
-     "value": "3 of 9 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 3",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": [
-    "14 of 16 trades ended at the EMA9 breach.",
-    "Average win \u20b91,596 against average loss \u20b91,062."
    ]
   },
   {
@@ -1601,6 +1584,66 @@
    ]
   },
   {
+   "strategy": "scalp_vwap_pullback_v2",
+   "team": "scalp",
+   "desk": "EQUITY",
+   "stage": "INVESTIGATE",
+   "closed": 34,
+   "open": 0,
+   "net_rs": -2742.56,
+   "win_rate": 11.8,
+   "since": "2026-11-27",
+   "passed": 1,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": true,
+     "value": "34 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": false,
+     "value": "\u20b9-2,743",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-3,423",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-865 on the latest 11",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": false,
+     "value": "targets 3 vs 15.5 by chance (z -4.32)",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "0 of 8 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": false,
+     "value": "worst run 19",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "25 of 34 trades ended at the time.",
+    "Average win \u20b9123 against average loss \u20b9108."
+   ]
+  },
+  {
    "strategy": "scalp_vwap_pullback",
    "team": "scalp",
    "desk": "EQUITY",
@@ -1659,66 +1702,6 @@
     "23 of 30 trades ended at the time.",
     "Average win \u20b978 against average loss \u20b992."
    ]
-  },
-  {
-   "strategy": "scalp_vwap_pullback_v2",
-   "team": "scalp",
-   "desk": "EQUITY",
-   "stage": "REJECTED",
-   "closed": 30,
-   "open": 0,
-   "net_rs": -2242.89,
-   "win_rate": 13.3,
-   "since": "2026-11-27",
-   "passed": 1,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": true,
-     "value": "30 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": false,
-     "value": "\u20b9-2,243",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-2,843",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": false,
-     "value": "\u20b9-647 on the latest 9",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": false,
-     "value": "targets 3 vs 13.7 by chance (z -3.92)",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": false,
-     "value": "0 of 7 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": false,
-     "value": "worst run 19",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": [
-    "23 of 30 trades ended at the time.",
-    "Average win \u20b9123 against average loss \u20b9105."
-   ]
   }
  ],
  "approved": [],
@@ -1745,7 +1728,7 @@
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "09 Dec 16:21",
+  "last": "10 Dec 11:20",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
