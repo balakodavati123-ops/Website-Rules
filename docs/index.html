@@ -458,9 +458,12 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
  <div class="tw"><table id="c-rel"><thead><tr><th>Trade</th><th>Status</th><th class="r">Entry</th><th class="r">P/L</th><th>Why</th></tr></thead></table></div></div>
 </section>
 <section id="t-audit" hidden>
-<div class="card" id="au2-card"><h2>Where the money came from <em id="au2-note">—</em></h2><div class="au2" id="au2"></div></div>
-<div class="card" id="rt-card"><h2>Your INDmoney trades <em id="rt-note">—</em></h2><div class="tw"><table id="rt-t"><thead><tr><th>Day</th><th>Time</th><th>Order</th><th>Side</th><th class="r">Qty</th><th class="r">Price</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card" id="rt-card"><h2>Your INDmoney trades · audit trail <em id="rt-note">—</em></h2>
+ <div class="at-ctl" id="at-ctl"></div><div class="kpis" id="at-k"></div><div class="at-bars" id="at-bars"></div><div id="at-open"></div><div id="at-days"></div>
+ <details class="more" id="at-con" style="margin-top:8px"><summary>Every contract, bought and sold</summary><div id="at-cons"></div></details>
+ <p class="rc" id="at-notes" style="margin-top:8px"></p></div>
 <details class="card more" id="paper-more"><summary>Paper desks · practice trades by the desk's agents, not your INDmoney account (open trades, history and their audit)</summary>
+<div class="card" id="au2-card"><h2>Where the money came from <em id="au2-note">—</em></h2><div class="au2" id="au2"></div></div>
 <div class="card" id="ot-card"><h2>Open trades <em id="ot-note">paper trades · live P/L after charges</em></h2>
  <div class="kpis" id="ot-k" style="margin-bottom:8px"></div>
  <h3 class="co-h">Today's</h3><div class="tw"><table id="ot-d" class="ot"><tbody></tbody></table></div>

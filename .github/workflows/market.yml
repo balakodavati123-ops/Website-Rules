@@ -36,7 +36,7 @@ jobs:
       - name: Resume the live books from the data branch
         run: |
           if git fetch -q --depth=1 origin data 2>/dev/null; then
-            for f in real_trades iv_live event_signals decisions live_orders live_book desk_book trade_archive strategy_stats forecast_history participants forecast gateway company llm_usage news_digest day_review ipo ipo_state lab news_wire news_pulse_state exit_plan why why_history alerts trade_call; do git show FETCH_HEAD:$f.json > /tmp/r.json 2>/dev/null && mv /tmp/r.json docs/data/$f.json || true; done
+            for f in real_trades iv_live event_signals decisions live_orders live_book desk_book trade_archive strategy_stats forecast_history participants forecast gateway company llm_usage news_digest day_review ipo ipo_state lab news_wire news_pulse_state exit_plan why why_history alerts trade_call audit_trail; do git show FETCH_HEAD:$f.json > /tmp/r.json 2>/dev/null && mv /tmp/r.json docs/data/$f.json || true; done
           fi
       - name: NIFTY 1-minute history for the trade call's similar-day paths (from the charts branch)
         run: mkdir -p /tmp/nifty_db && git fetch -q --depth=1 origin charts && git archive FETCH_HEAD | tar -x -C /tmp/nifty_db --wildcards 'nifty50_1m_*.bin.gz' || echo "history unavailable; the trade call runs without similar-day paths"

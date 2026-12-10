@@ -104,6 +104,12 @@ details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px
 .tt-ag{margin-top:10px}.tt-ag summary{cursor:pointer;font-size:12.5px;color:#9cc2ff}.tt-vr{display:grid;grid-template-columns:minmax(0,1.6fr) 80px minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid #12223f;font-size:12.5px}
 .tt-vr .d{font:700 12px var(--mono)}.tt-vr .h,.tt-vr .w{font:12px var(--mono);color:#b8c7e0}.tt-vr small{grid-column:1/-1;color:var(--mut);font-size:11.5px}@media(max-width:600px){.tt-vr{grid-template-columns:minmax(0,1fr) 70px}.tt-vr .h,.tt-vr .w{grid-column:1/-1}}
 .tt-sub{font-size:12px;color:var(--mut);margin:6px 0}.tt-foot{font-size:11px;color:var(--dim);margin-top:8px}.gw-ctx{flex-basis:100%;font-size:12.5px;color:var(--mut);line-height:1.5}.gw-call .tt-link{font-size:14px}.tt-link{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;line-height:1.5;color:#cfe0ff}.tt-link a{color:#8fb4ff}
+.at-ctl{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12px;color:var(--mut)}.at-ctl label{display:flex;gap:6px;align-items:center}.at-ctl select,.at-ctl input{font:inherit;font-size:12.5px;color:var(--fg);background:#0b1730;border:1px solid #24385a;border-radius:7px;padding:4px 8px}.at-ctl .btn{padding:4px 10px;font-size:12px}
+.at-bars{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:8px 2px 4px;margin:8px 0}.atb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;font:inherit;background:none;border:1px solid transparent;border-radius:8px;padding:4px;cursor:pointer;color:var(--mut)}.atb.on{border-color:#4f8cff;background:rgba(79,140,255,.08)}
+.atb i{display:block;width:26px;border-radius:4px 4px 0 0}.atb i.up{background:#2de3a5}.atb i.down{background:#ff5f75}.atb b{font:600 11px var(--mono)}.atb small{font-size:10.5px}
+.at-h{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}.at-op{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;padding:6px 2px;border-top:1px solid var(--line);font-size:12.5px}.at-op b{font-family:var(--mono)}.at-op span:last-child{margin-left:auto;font-family:var(--mono)}
+.at-day{border:1px solid #1d2f52;border-radius:10px;margin:8px 0;background:rgba(10,20,40,.45)}.at-day>summary{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;cursor:pointer;padding:9px 12px;font-size:13px}.at-day>summary .dl{font:700 13.5px var(--mono)}.at-day>summary .dn{color:var(--mut);font-size:12px}.at-day>summary b{margin-left:auto;font:800 15px var(--mono)}.at-day>summary small{flex-basis:100%;text-align:right;color:var(--mut);font-size:11px}
+.at-day[open]>summary{border-bottom:1px solid #1d2f52}.at-day .tw{padding:4px 8px 8px}.at-t{width:100%}.at-t tr.at-n td{font-size:11.5px;color:var(--mut);padding-top:0;border-top:none}.at-t tr.at-x td{background:rgba(255,95,117,.04)}.at-chk{font-size:12px;color:#b8c7e0;padding:0 12px 10px}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const RAWM = RAWB.replace('/docs/data/', '/docs/models/'), RAWQ = RAWB.replace('/docs/data/', '/quant/results/');
@@ -129,7 +135,7 @@ function hz() { return open_() && OC && OC.epm && OC.epm.moves && OC.epm.moves.t
 function callOf() { const M = S.macro || {}; return M.day === today() ? M.call : null; }
 
 /* ---------------- loaders ---------------- */
-async function imLoad() { const [b, rt, ex] = await Promise.all([get('broker'), get('real_trades'), get('exit_plan')]); if (b) S.im = b; if (rt) S.rt = rt; if (ex) S.ex = ex; drawOv(); if (!$('t-audit').hidden) drawAudit2(); }
+async function imLoad() { const [b, rt, ex, at] = await Promise.all([get('broker'), get('real_trades'), get('exit_plan'), get('audit_trail')]); if (b) S.im = b; if (rt) S.rt = rt; if (ex) S.ex = ex; if (at) S.at = at; drawOv(); if (!$('t-audit').hidden) drawAudit2(); }
 async function lcLoad2() { if ($('t-co').hidden && $('t-fno').hidden && $('t-over').hidden) return; const c = await get('candles'); if (c) S.lc = c; }
 async function ocLoad() { const c = await get('fno_chain'); if (c) { OC = c; } }
 setInterval(imLoad, 20000); imLoad(); setInterval(lcLoad2, 30000); setTimeout(lcLoad2, 1500);
@@ -1263,10 +1269,78 @@ function drawAudit2() {
   $('au2-note').textContent = `${T.length} closed paper trades · net ${sg(Math.round(tot))}`;
   $('au2').innerHTML = `<div><h4>Trades by instrument</h4>${donut(Object.entries(cnt).map(([k, v]) => ({ v, c: pal[k] || '#8ea3c4', t: `${k}: ${v} trades` })), String(T.length), 'closed|trades')}<div style="font-size:11.5px;color:var(--mut);text-align:center">${Object.entries(cnt).map(([k, v]) => `<span style="color:${pal[k]}">●</span> ${k} ${v}`).join(' · ')}</div></div>` +
     bars(ins, 'P/L by instrument', (v) => sg(Math.round(v))) + bars(days.map((d) => ({ k: d.k.slice(5), v: d.v })), 'P/L by day (last 14)', (v) => sg(Math.round(v))) + bars(str, 'P/L by strategy', (v) => sg(Math.round(v)));
-  const rt = S.rt || [];
-  $('rt-note').textContent = rt.length ? `${rt.length} filled orders kept since INDmoney was connected` : 'appears once INDmoney is connected';
-  $('rt-t').tBodies[0].replaceChildren(...(rt.length ? rt.slice(0, 60).map((o) => { const tr = E('tr'); tr.append(E('td', 'num', o.day || ''), E('td', 'num', o.time || ''), E('td', '', o.name || ''), E('td', o.side === 'BUY' ? 'up' : 'down', o.side || ''), E('td', 'r num', fnum(o.filled || o.qty)), E('td', 'r num', o.price || '—'), E('td', '', o.status || '')); return tr; })
-    : [(() => { const r = E('tr'), c = E('td', 'empty', 'No INDmoney trades recorded yet'); c.colSpan = 7; r.appendChild(c); return r; })()]));
+  drawAT();
+}
+
+/* ---------------- Your INDmoney audit trail (backend/audit_trail.py): day groups that open and close, filters, each day's P&L ---------------- */
+const AUD = { day: '', side: '', q: '', open: new Set(), init: false };
+const WK = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+const dlab = (d) => { const x = new Date(d + 'T00:00:00'); return `${WK[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}${d.slice(0, 4) !== today().slice(0, 4) ? ' ' + d.slice(0, 4) : ''}`; };
+function atRowOk(r, settled) {
+  if (AUD.q && !String(r.name || '').toLowerCase().includes(AUD.q.toLowerCase())) return false;
+  if (AUD.side === 'BUY' || AUD.side === 'SELL') return !settled && r.side === AUD.side;
+  if (AUD.side === 'closed') return r.pnl_rs != null;
+  if (AUD.side === 'expired') return settled;
+  return true;
+}
+function atCtl(A) {
+  const box = $('at-ctl'); if (!box) return;
+  const days = (A.days || []).map((d) => d.day), cur = box.dataset.days;
+  if (cur === days.join(',')) return;                                          // keep the controls (and what you typed) between refreshes
+  box.dataset.days = days.join(',');
+  const sel = (id, opts, val, on) => { const s = E('select', ''); s.id = id; opts.forEach(([v, t]) => { const o = E('option', '', t); o.value = v; s.append(o); }); s.value = val; s.onchange = () => on(s.value); return s; };
+  const lab = (t, el) => { const l = E('label', ''); l.append(document.createTextNode(t), el); return l; };
+  const q = E('input', ''); q.placeholder = 'strike, CE or PE'; q.value = AUD.q; q.oninput = () => { AUD.q = q.value; drawAT(); };
+  const b = (t, f) => { const x = E('button', 'btn ghost', t); x.type = 'button'; x.onclick = f; return x; };
+  box.replaceChildren(lab('Day', sel('at-day', [['', 'All days']].concat(days.map((d) => [d, dlab(d)])), AUD.day, (v) => { AUD.day = v; if (v) AUD.open.add(v); drawAT(); })),
+    lab('Show', sel('at-side', [['', 'Every order'], ['closed', 'Sales that booked P&L'], ['BUY', 'Buys'], ['SELL', 'Sells'], ['expired', 'Expired options']], AUD.side, (v) => { AUD.side = v; drawAT(); })),
+    lab('Contract', q), b('Open all', () => { days.forEach((d) => AUD.open.add(d)); drawAT(); }), b('Close all', () => { AUD.open.clear(); drawAT(); }));
+}
+function drawAT() {
+  const A = S.at, box = $('at-days'); if (!box || $('t-audit').hidden) return;
+  if (!A || !(A.days || []).length) { $('rt-note').textContent = A ? 'no INDmoney orders recorded yet' : 'appears once INDmoney is connected'; box.replaceChildren(E('div', 'empty', 'No INDmoney trades recorded yet')); return; }
+  atCtl(A);
+  if (!AUD.init) { AUD.init = true; AUD.open.add(A.days[0].day); }
+  $('rt-note').textContent = `${A.orders} orders since ${dlab(A.since)} · updated ${String(A.at || '').slice(11, 16)} IST`;
+  const days = A.days.filter((d) => !AUD.day || d.day === AUD.day);
+  /* totals for what the filters show */
+  let gross = 0, chg = 0, won = 0, lost = 0, n = 0;
+  const shown = days.map((d) => {
+    const o = d.orders.filter((r) => atRowOk(r, false)), s = d.settled.filter((r) => atRowOk(r, true));
+    o.forEach((r) => { gross += r.pnl_rs || 0; chg += r.charges_rs || 0; n++; if (r.pnl_rs != null) (r.pnl_rs > 0 ? won++ : lost++); });
+    s.forEach((r) => { gross += r.pnl_rs || 0; chg += r.charges_rs || 0; n++; if (r.pnl_rs != null) (r.pnl_rs > 0 ? won++ : lost++); });
+    return { d, o, s };
+  }).filter((x) => x.o.length || x.s.length);
+  const net = gross - chg, T = A.totals || {};
+  $('at-k').replaceChildren(kv2(AUD.day ? `Net P&L · ${dlab(AUD.day)}` : 'Net P&L · all recorded days', sg(Math.round(net)), `booked ${sg(Math.round(gross))} · charges ${inr(Math.round(chg))} (estimated)`, cl(net)),
+    kv2('Closed trades', `${won} won · ${lost} lost`, `${n} rows shown`), kv2('Days', `${T.green_days || 0} green · ${T.red_days || 0} red`, `of ${T.days || 0} days with orders`),
+    kv2('Open now', sg(Math.round(T.open_pnl_rs || 0)), `${(A.open || []).length} position${(A.open || []).length === 1 ? '' : 's'} · at the latest price`, cl(T.open_pnl_rs || 0)));
+  /* each day's net P&L: tap a bar to see only that day */
+  const all = A.days.slice().reverse(), mx = Math.max(1, ...all.map((d) => Math.abs(d.net_rs)));
+  $('at-bars').replaceChildren(...all.map((d) => { const c = E('button', 'atb' + (AUD.day === d.day ? ' on' : '')), i = E('i', d.net_rs >= 0 ? 'up' : 'down'); c.type = 'button'; i.style.height = Math.max(3, Math.round(Math.abs(d.net_rs) / mx * 46)) + 'px'; c.title = `${dlab(d.day)}: net ${sg(Math.round(d.net_rs))}`; c.append(E('b', d.net_rs >= 0 ? 'up' : 'down', sg(Math.round(d.net_rs))), i, E('small', '', dlab(d.day).slice(4))); c.onclick = () => { AUD.day = AUD.day === d.day ? '' : d.day; if (AUD.day) AUD.open.add(d.day); const s = $('at-day'); if (s) s.value = AUD.day; drawAT(); }; return c; }));
+  /* open positions */
+  const op = A.open || [];
+  $('at-open').replaceChildren(...(op.length ? [E('div', 'at-h', 'Still open'), ...op.map((p) => { const r = E('div', 'at-op'); r.append(E('b', '', p.name), E('span', '', `${p.qty > 0 ? 'bought' : 'sold'} ${Math.abs(p.qty)} @ ${fnum(p.avg, 2)} · now ${p.ltp == null ? '—' : fnum(p.ltp, 2)}`), E('span', cl(p.open_pnl_rs || 0), p.open_pnl_rs == null ? '—' : sg(Math.round(p.open_pnl_rs)))); return r; })] : []));
+  /* the days */
+  const bt = A.broker_today;
+  box.replaceChildren(...(shown.length ? shown.map(({ d, o, s }) => {
+    const det = E('details', 'at-day'); det.open = AUD.open.has(d.day) || !!AUD.day; det.addEventListener('toggle', () => { if (det.open) AUD.open.add(d.day); else AUD.open.delete(d.day); });
+    const sm = E('summary', ''); sm.append(E('span', 'dl', dlab(d.day)), E('span', 'dn', `${d.orders.length} order${d.orders.length === 1 ? '' : 's'}${d.settled.length ? ` · ${d.settled.length} expired` : ''} · ${d.closed} closed (${d.won} won, ${d.lost} lost)`), E('b', cl(d.net_rs), sg(Math.round(d.net_rs))), E('small', '', `booked ${sg(Math.round(d.gross_rs))} · charges ${inr(Math.round(d.charges_rs))}`));
+    det.append(sm);
+    const tb = E('table', 'at-t'), th = E('tr', '');
+    ['Time', 'Contract', 'Side', 'Qty', 'Price', 'Value', 'P&L booked', 'Charges'].forEach((h, i) => th.append(E('th', i >= 3 ? 'r' : '', h)));
+    const tbody = E('tbody', ''); const thead = E('thead', ''); thead.append(th); tb.append(thead, tbody);
+    o.forEach((r) => { const tr = E('tr', ''); tr.append(E('td', 'num', String(r.time || '').slice(0, 5)), E('td', '', r.name), E('td', r.side === 'BUY' ? 'up' : 'down', r.side), E('td', 'r num', fnum(r.qty)), E('td', 'r num', fnum(r.price, 2)), E('td', 'r num', inr(r.value_rs)), E('td', 'r num ' + (r.pnl_rs == null ? '' : cl(r.pnl_rs)), r.pnl_rs == null ? '—' : sg(Math.round(r.pnl_rs))), E('td', 'r num mut', fnum(r.charges_rs, 2))); tbody.append(tr);
+      const why = [(r.against || []).length ? 'matched with buys of ' + r.against.join(', ') : '', r.note].filter(Boolean).join(' · '); if (why) { const t2 = E('tr', 'at-n'), c = E('td', '', why); c.colSpan = 8; t2.append(c); tbody.append(t2); } });
+    s.forEach((r) => { const tr = E('tr', 'at-x'); tr.append(E('td', 'num', '15:30'), E('td', '', r.name), E('td', 'mut', 'EXPIRED'), E('td', 'r num', fnum(r.qty)), E('td', 'r num', r.settle_px == null ? '—' : fnum(r.settle_px, 2)), E('td', 'r num', r.settle_px == null ? '—' : inr(Math.round(r.settle_px * r.qty))), E('td', 'r num ' + (r.pnl_rs == null ? '' : cl(r.pnl_rs)), r.pnl_rs == null ? '—' : sg(Math.round(r.pnl_rs))), E('td', 'r num mut', fnum(r.charges_rs || 0, 2))); tbody.append(tr);
+      const t2 = E('tr', 'at-n'), c = E('td', '', `bought at ${fnum(r.avg, 2)} on average · ${r.note}`); c.colSpan = 8; t2.append(c); tbody.append(t2); });
+    const w = E('div', 'tw'); w.append(tb); det.append(w);
+    if (bt && bt.day === d.day && bt.realized_rs != null) det.append(E('div', 'at-chk', `INDmoney's own figure for today: booked ${sg(Math.round(bt.realized_rs))}${bt.charges_rs ? ` · charges ${inr(Math.round(bt.charges_rs))}` : ''}. The trail shows booked ${sg(Math.round(d.gross_rs))}${Math.abs(bt.realized_rs - d.gross_rs) > 1 ? ': they differ, so an order may be missing from the record' : ': they match'}.`));
+    return det;
+  }) : [E('div', 'empty', 'Nothing matches these filters')]));
+  /* every contract */
+  $('at-cons').replaceChildren(...(A.contracts || []).filter((c) => !AUD.q || c.name.toLowerCase().includes(AUD.q.toLowerCase())).map((c) => { const r = E('div', 'at-op'); r.append(E('b', '', c.name), E('span', 'mut', `${c.status.toLowerCase()} · bought ${c.bought}${c.avg_buy ? ' @ ' + fnum(c.avg_buy, 2) : ''} · sold ${c.sold}${c.avg_sell ? ' @ ' + fnum(c.avg_sell, 2) : ''}${c.open_qty ? ` · ${c.open_qty} still open` : ''}`), E('span', cl(c.net_rs), sg(Math.round(c.net_rs)) + ' net')); return r; }));
+  $('at-notes').textContent = (A.notes || []).join(' ');
 }
 
 /* ---------------- tabs ---------------- */

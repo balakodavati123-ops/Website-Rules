@@ -45,6 +45,7 @@ import quant as QN          # noqa: E402
 import ceo_inbox as CI      # noqa: E402
 import coo_phone as CP      # noqa: E402
 import trade_call as TC     # noqa: E402
+import audit_trail as AT    # noqa: E402
 import price_alerts as PA     # noqa: E402
 import llm as LLM           # noqa: E402
 import lab as LB            # noqa: E402
@@ -1121,6 +1122,25 @@ def run() -> None:
             N.push(*a_)
         status["desks"]["trade_call"] = f"{out_['plan']['action']} · {out_['view']['right_in_100']} in 100 from {out_['view']['proven']} proven agents · {now.strftime('%H:%M')}"
 
+    at_closes = [None]
+
+    def audit_desk(now, bs) -> None:
+        """Your INDmoney audit trail (backend/audit_trail.py): every recorded order matched buy-to-sell, expiries settled at NIFTY's close,
+        each day's P&L after estimated charges. Reads only."""
+        if at_closes[0] is None:
+            try:
+                at_closes[0] = AT.closes_from_db(os.environ.get("NIFTY_DB_DIR", "/tmp/nifty_db"))
+            except Exception:
+                at_closes[0] = {}
+        cl_, mo_, td_ = dict(at_closes[0]), mac.get("last") or {}, now.strftime("%Y-%m-%d")
+        nf_ = mo_.get("nifty") or {}
+        if now.strftime("%H:%M") >= "15:31" and mo_.get("day") == td_ and mo_.get("session") != "open" and nf_.get("last"):
+            cl_.setdefault(td_, float(nf_["last"]))                     # today's expiries settle at today's close
+        out_ = AT.build(load("real_trades.json", []), bs, load("exit_plan.json", {}), cl_, now)
+        save("audit_trail.json", out_)
+        t_ = out_["totals"]
+        status["desks"]["audit"] = f"{out_['orders']} INDmoney orders over {t_['days']} days; {t_['green_days']} green, {t_['red_days']} red"
+
     def pa_resolve(strike, kind, expiry=None):
         """A NIFTY option contract for a price alert: its Upstox key, expiry and last price (the nearest weekly expiry unless one is given)."""
         if not token:
@@ -1220,6 +1240,10 @@ def run() -> None:
                 else:
                     bs_ = {"ok": False, "broker": "INDmoney", "at": now.isoformat(timespec="seconds"), "reason": ind_auth.status}
                 save("broker.json", bs_)
+                try:
+                    audit_desk(now, bs_)
+                except Exception as e:
+                    status["desks"]["audit"] = f"error: {str(e)[:100]}"
                 status["desks"]["broker"] = ("INDmoney connected, F&O buying power " + str(bs_.get("buying_power"))) if bs_.get("ok") else f"INDmoney not connected: {bs_.get('reason')}"
                 if bs_.get("ok"):
                     try:                                                # exit plans for the options you hold: alerts only
