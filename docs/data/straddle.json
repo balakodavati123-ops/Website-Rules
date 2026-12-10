@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-10T11:43:18+05:30",
+ "updated_at": "2026-12-10T15:30:52+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,279",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,280",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1279.4,
-   "win_rate": 15.0,
+   "avg_rs": -1280.4,
+   "win_rate": 17.5,
    "dates": [
     "2024-07-05",
-    "2025-06-06",
     "2025-02-21",
-    "2026-10-29",
-    "2026-11-18"
+    "2026-11-18",
+    "2025-06-06",
+    "2026-06-11"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 56.7,
    "rv_iv": 0.36,
    "gap": -0.28,
-   "vix_chg": -1.31,
+   "vix_chg": 0.28,
    "dte": 5,
    "prev_close": 25963.35
   },
-  "strike": 25850,
+  "strike": 25700,
   "expiry": "2026-12-15",
   "entry": "10:00",
   "target": 0.4,
@@ -52,33 +52,35 @@
    "win_rate": 15.8,
    "pf": 0.22
   },
-  "at": "11:43",
+  "at": "15:30",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the move since yesterday's close (-0.36%)",
+  "basis": "the morning's move from the open (-0.65%)",
   "confidence": "High",
   "news_support": 1,
-  "news_against": 1,
+  "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.68% (high to low): the market is moving",
-   "market-wide news today: Equity mutual fund inflows plunge 79% MoM in November; large-cap funds see outflows; Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
+   "the first 45 minutes covered 1.17% (high to low): the market is moving",
+   "NIFTY is -0.65% from its open by 10:00",
+   "market-wide news today: Love & War Trailer Launch: Ranbir Kapoor, Alia Bhatt And Vicky Kaushal Steal The Show At M; Pre-Market 10 December 2026: GIFT Nifty Signals Negative Opening as Markets Assess Fed Rat"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.68% (high to low): the market is moving",
-   "market-wide news today: Equity mutual fund inflows plunge 79% MoM in November; large-cap funds see outflows; Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
+   "the first 45 minutes covered 1.17% (high to low): the market is moving",
+   "NIFTY is -0.65% from its open by 10:00",
+   "market-wide news today: Love & War Trailer Launch: Ranbir Kapoor, Alia Bhatt And Vicky Kaushal Steal The Show At M; Pre-Market 10 December 2026: GIFT Nifty Signals Negative Opening as Markets Assess Fed Rat"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 2,
-   "net": 2,
+   "strong": 0,
+   "net": 0,
    "macro": [
-    "Equity mutual fund inflows plunge 79% MoM in November; large-cap funds see outflows",
-    "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
-    "Gold, silver rate today, 10 December after 25 bps Fed rate hike; Can MCX gold, silver hit "
+    "Love & War Trailer Launch: Ranbir Kapoor, Alia Bhatt And Vicky Kaushal Steal The Show At M",
+    "Pre-Market 10 December 2026: GIFT Nifty Signals Negative Opening as Markets Assess Fed Rat",
+    "Sensex Gives Up 750 Pts From High, IT Sell-Off Weighs, MF Inflows Slow | Closing Bell - Mo"
    ],
    "mood": "bearish",
    "fc": 0.08

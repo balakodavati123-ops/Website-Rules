@@ -1,19 +1,19 @@
 {
- "day": "2026-12-09",
- "trades": 0,
- "closed": 0,
+ "day": "2026-12-10",
+ "trades": 5,
+ "closed": 5,
  "open": 0,
  "wins": 0,
- "win_rate": null,
- "pnl": 0,
+ "win_rate": 0,
+ "pnl": -941.94,
  "by_desk": {
   "EQUITY": {
-   "trades": 0,
-   "pnl": 0
+   "trades": 4,
+   "pnl": -499.67
   },
   "FNO": {
-   "trades": 0,
-   "pnl": 0
+   "trades": 1,
+   "pnl": -442.27
   },
   "COMMODITY": {
    "trades": 0,
@@ -24,10 +24,27 @@
    "pnl": 0
   }
  },
- "by_strategy": [],
- "equity": 115156.15,
- "best": null,
- "worst": null,
+ "by_strategy": [
+  {
+   "strategy": "ema_vwap_cross",
+   "n": 1,
+   "pnl": -442.27
+  },
+  {
+   "strategy": "scalp_vwap_pullback_v2",
+   "n": 4,
+   "pnl": -499.67
+  }
+ ],
+ "equity": 114214.21,
+ "best": {
+  "label": "TATAELXSI short",
+  "pnl": -15.8
+ },
+ "worst": {
+  "label": "NIFTY 25,900 PE \u00b7 EMA9/VWAP \u00b7 12-15",
+  "pnl": -442.27
+ },
  "news": {
   "n": 0,
   "pnl": 0
@@ -37,6 +54,7 @@
   "pnl": 0
  },
  "notes": [
-  "No intraday trade was taken today: nothing met the rules."
+  "5 trades: 0 won and 5 lost of 5 closed; net -942 rupees.",
+  "Win rate under 40% today: the strategies below the line on the scoreboard are the ones to watch for a pause."
  ]
 }

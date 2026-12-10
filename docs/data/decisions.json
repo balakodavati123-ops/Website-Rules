@@ -1,14 +1,16 @@
 {
  "calib": {
-  "mc_days": 3,
-  "mc_inside_10_90": 3,
+  "mc_days": 4,
+  "mc_inside_10_90": 4,
   "pm_days": 4,
   "pm_dir_right": 1,
   "pm_in_range": 3,
-  "setups": 0,
-  "r_total": 0.0,
-  "wins": 0,
-  "streak": 0
+  "setups": 1,
+  "r_total": 0.27,
+  "wins": 1,
+  "streak": 0,
+  "pnl_rs": 0.0,
+  "streak_loss_rs": 0.0
  },
  "day": "2026-12-10",
  "payloads": [
@@ -298,71 +300,76 @@
    "adj": -18.636140709791476,
    "entry": 25884.6,
    "best": 25884.6,
-   "status": "open",
+   "status": "closed",
    "opened": "09:53",
    "target": 25680.6,
    "stop": 25986.6,
    "sigma": 204.03958686764057,
-   "value_now": 244.19
+   "value_now": 265.43,
+   "exit_value": 265.43,
+   "exit_time": "15:15",
+   "r": 0.27,
+   "pnl_rs": 0,
+   "why": "15:15 square-off"
   }
  ],
  "mc": {
   "paths": 1000,
-  "p5": 25452.3,
-  "p10": 25544.2,
-  "p25": 25680.6,
-  "p50": 25819.0,
-  "p75": 25965.1,
-  "p90": 26107.1,
-  "p95": 26197.1,
-  "p_break_up": 0.197,
-  "p_break_down": 0.53,
-  "p_inside": 0.273,
-  "exp_range": 258.8,
+  "p5": 25461.7,
+  "p10": 25486.1,
+  "p25": 25542.6,
+  "p50": 25695.7,
+  "p75": 25891.9,
+  "p90": 25939.6,
+  "p95": 25966.7,
+  "p_break_up": 0.011,
+  "p_break_down": 0.501,
+  "p_inside": 0.488,
+  "exp_range": 174.0,
   "hist": {
-   "from": 25285.1,
-   "step": 43.84,
+   "from": 25416.2,
+   "step": 24.87,
    "counts": [
-    7,
-    6,
-    14,
-    18,
-    15,
-    33,
-    45,
-    48,
+    17,
+    30,
     54,
-    57,
-    86,
+    66,
+    65,
     94,
-    81,
-    79,
-    74,
-    54,
-    52,
-    42,
-    39,
-    26,
-    21,
-    16,
-    6,
-    13
+    72,
+    32,
+    35,
+    18,
+    7,
+    1,
+    2,
+    5,
+    12,
+    25,
+    40,
+    68,
+    84,
+    80,
+    80,
+    50,
+    29,
+    14
    ]
   },
-  "at": "11:42",
-  "spot": 25876.6,
+  "at": "15:29",
+  "spot": 25723.3,
   "day_high": 26008.2,
-  "day_low": 25832.3,
-  "drift_pts": -48.0,
+  "day_low": 25704.4,
+  "drift_pts": -8.8,
   "drift_parts": {
-   "call": -15.6,
-   "flow": -13.0,
-   "news": -19.4
+   "call": -2.9,
+   "flow": -2.7,
+   "news": -3.2
   },
-  "minutes_left": 228,
-  "iv": 12.9,
-  "flow": -0.397,
-  "atr15": 52.5
+  "minutes_left": 5,
+  "iv": 14.3,
+  "flow": -0.604,
+  "atr15": 39.2
  },
  "mc10": {
   "p10": 25528.6,
@@ -395,25 +402,25 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin (about Rs 33,640 a lot now); calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,435 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
  },
  "zones": {
   "prev_close": 25963.3,
-  "day_sigma": 211.0,
+  "day_sigma": 233.9,
   "resistance": [
-   26132.1,
-   26216.5
+   26150.5,
+   26244.0
   ],
   "support": [
-   25710.2,
-   25794.6
+   25682.7,
+   25776.2
   ],
-  "session_sigma": 164.0,
+  "session_sigma": 26.8,
   "call_wall": 26000.0,
-  "put_wall": 25500.0
+  "put_wall": 25200.0
  },
  "streak_mc": {
   "p_win": 0.35,
@@ -430,12 +437,16 @@
   "streak_loss_rs": 0,
   "streak_used_pct": 0.0,
   "halted": false,
-  "equity_rs": 38,
+  "equity_rs": 14221,
   "capital_source": "INDmoney buying power",
-  "streak_risk_remaining_rs": 4
+  "streak_risk_remaining_rs": 1422
  },
  "pm_scored": {
   "actual_pts": -106,
   "in_range": false
+ },
+ "mc_scored": {
+  "close": 25723.3,
+  "inside_10_90": true
  }
 }
