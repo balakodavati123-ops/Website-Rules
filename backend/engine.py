@@ -43,6 +43,7 @@ import indstocks as IND     # noqa: E402
 import company as CO        # noqa: E402
 import quant as QN          # noqa: E402
 import ceo_inbox as CI      # noqa: E402
+import coo_phone as CP      # noqa: E402
 import price_alerts as PA     # noqa: E402
 import llm as LLM           # noqa: E402
 import lab as LB            # noqa: E402
@@ -471,7 +472,7 @@ def run() -> None:
             cmds = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else []
         except ValueError:
             cmds = []
-        done = cst.setdefault("done_cmds", [])
+        done, set_ = cst.setdefault("done_cmds", []), []
         for c in cmds:
             if not isinstance(c, dict) or not c.get("id") or c["id"] in done:
                 continue
@@ -480,10 +481,12 @@ def run() -> None:
             if c.get("kind") == "close":
                 ceo_close(c.get("arg", ""), at)
             elif c.get("kind") == "alert":
-                alert_cmd(c.get("arg", ""), at)
+                set_.append(alert_cmd(c.get("arg", ""), at))
             else:
                 with clock:
                     CO.apply(cst, {"kind": c.get("kind", "note"), "arg": c.get("arg", ""), "text": c.get("text", "")}, at)
+        if set_:                                         # price alerts saved on the branch: one phone message with every answer
+            N.push(f"Price alerts: {len(set_)} instruction{'s' if len(set_) > 1 else ''} done", "\n".join(set_)[:3800], 3, "bell")
 
     def strategy_approval(kind: str, sid: str, at) -> str:
         """Record the CEO's decision on a researched strategy. Approval means paper trading on the desk; real money needs a separate
@@ -540,6 +543,8 @@ def run() -> None:
                 with clock:
                     text = CO.apply(cst, cmd, at)
             CI.reply(gt, repo, cmd["issue"], text)
+            if cmd["kind"] == "alert" or (cmd["kind"] in ("approve", "reject") and cmd["arg"].upper().startswith(("STRATEGY ", "ORDER ", "LIVE "))):
+                N.push((f"Price alert: {cmd['arg']}" if cmd["kind"] == "alert" else f"Done: {cmd['kind'].upper()} {cmd['arg']}")[:90], text, 2, "speech_balloon")   # the rest reach the phone through the COO's feed
 
     def ai_ask(kind, system, prompt, tier="read", max_tokens=None):
         with ai_lock:
@@ -952,12 +957,16 @@ def run() -> None:
                                                    "sessions": status.get("sessions"), "quant_notes": qn, "headlines": headlines, "intraday_diag": eq.get("diag"), "mcx": snap.get("mcx"),
                                                    "crypto": snap.get("crypto"), "fno_snap": snap.get("fno"), "news_n": len(load("news_feed.json", [])), "sources": sources_status(now),
                                                    "lab": lab, "news_digest": digest[0], "pulse": pulse.get("signals") or [], "macro": mac["last"], "research": research_summary()})
+            phone_ = []
             for r in view["coo"]["requests"]:
                 if r["status"] == "pending" and r["id"] not in cst["said"].get("pushed", []):
                     cst["said"]["pushed"] = (cst["said"].get("pushed", []) + [r["id"]])[-50:]
-                    N.push("COO needs your decision", r["text"] + " Approve or reject on the Company floor (Desk TV).", 4, "briefcase",
-                           [("Open Desk TV", "https://balakodavati123-ops.github.io/Website-Rules/#co")])
+                    phone_.append(CP.request(r, os.environ.get("GITHUB_REPOSITORY")))      # with Approve / Reject buttons
+            if N.enabled():                                  # everything else the COO posts, and his warnings once a day: no need to watch Desk TV
+                phone_ += CP.messages(cst, now) + CP.warnings(cst, now, view["coo"].get("notes"))
             save("company.json", {**view, "quant": qn, "state": cst})
+        for p_ in phone_[:8]:                                # sent outside the lock; a burst is capped (the rest stay on Desk TV)
+            N.push(*p_)
 
     def load_master() -> None:
         if ind and not len(master):

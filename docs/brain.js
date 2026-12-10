@@ -400,7 +400,7 @@ function alDraw() {
   if (!A) { box.textContent = ''; return; }
   if (A.on) { box.innerHTML = `🔔 Phone alerts on · ${A.sent_today} sent today${A.failed_today ? ` · <span class="down">${A.failed_today} failed</span>` : ''}${A.last ? ' · last: ' + A.last : ''} · <a href="#fno" id="pa-go">set price and day high / low alerts →</a>`;
     const g = $('pa-go'); if (g) g.onclick = (e) => { e.preventDefault(); setTab('fno'); setTimeout(() => { const c = $('pa-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 200); }; return; }
-  box.innerHTML = '🔕 <b>Phone alerts are off.</b> Every option buy and sell is sent to your phone once you add a GitHub secret <code>NTFY_TOPIC</code> (any long random name, e.g. balaji-desk-7q2x9) at <a href="https://github.com/balakodavati123-ops/Website-Rules/settings/secrets/actions/new" target="_blank" rel="noopener">repository secrets</a>, install the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app and subscribe to the same name.';
+  box.innerHTML = '🔕 <b>Phone alerts are off.</b> Every option buy and sell, your price alerts and the COO\'s messages (with Approve / Reject buttons) are sent to your phone once you add a GitHub secret <code>NTFY_TOPIC</code> (any long random name, e.g. balaji-desk-7q2x9) at <a href="https://github.com/balakodavati123-ops/Website-Rules/settings/secrets/actions/new" target="_blank" rel="noopener">repository secrets</a>, install the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app and subscribe to the same name.';
 }
 setInterval(alDraw, 10000);
 

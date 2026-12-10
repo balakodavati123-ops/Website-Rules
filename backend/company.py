@@ -11,6 +11,7 @@ scoreboard: 500 to the best team of the day, 1,000 to the COO when the company b
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import datetime
 
@@ -41,6 +42,7 @@ SOURCES = [("nse", "NSE"), ("upstox", "Upstox"), ("indmoney", "INDmoney"), ("yah
 TEAM_AWARD, COO_AWARD = 500, 1000
 BASE_EFFORT, MAX_EFFORT = 2, 3            # the intraday hunters and scalpers always hunt actively; an extra Associate hired by the COO widens the scan
 SENIOR = {"trades": 10, "win_rate": 45.0}
+REASK_AFTER = 20                          # after the CEO says no to pausing a team, the COO asks again only once it has closed 20 more trades
 
 
 def kind_of(title: str) -> str:
@@ -62,6 +64,20 @@ def team_of(t: dict) -> str | None:
 
 def new_state() -> dict:
     return {"tokens": {}, "ledger": [], "requests": [], "messages": [], "retired": [], "resumed": [], "paused_teams": [], "variants": {}, "awarded": [], "said": {}, "effort": {}, "hires": [], "designations": {}, "flows": [], "flow_seen": {}, "flow_at": {}}
+
+
+def _n_of(r: dict) -> int:
+    """How many closed trades the team had when the COO asked (older requests only say it in their text)."""
+    if r.get("n") is not None:
+        return int(r["n"])
+    m = re.search(r"(\d+) closed trades", str(r.get("text", "")))
+    return int(m.group(1)) if m else 0
+
+
+def _rejected_n(st: dict, tid: str) -> int | None:
+    """The team's closed-trade count at the latest request to pause it that the CEO rejected, or None if he never said no."""
+    ns = [_n_of(r) for r in st["requests"] if r.get("kind") == "team" and r["team"] == tid and r["status"] == "rejected"]
+    return max(ns) if ns else None
 
 
 def say(st: dict, now: datetime, who: str, text: str, kind: str = "info") -> None:
@@ -197,9 +213,16 @@ def build(st: dict, now: datetime, trades: list[dict], stats: list[dict], ctx: d
             notes.append({"team": tid, "level": "warn", "text": f"{spec['name']}: targets hit {rec['target_hits']} times against {rec['expected_hits']} expected by pure chance (z {rec['edge_z']}): no edge so far."})
         rj = Q.team_numbers([t for t in T if t.get("setup")]) if tid == "intraday" else rec          # the hunters are judged on their own trades, not the desk's older rules
         losing = rj.get("n", 0) >= 20 and (rj.get("net_rs") or 0) < 0 and ((rj.get("edge_z") is not None and rj["edge_z"] <= -1.5) or (rj.get("win_rate") or 0) < 30)
-        if tid not in WATCH and losing and not any(r.get("kind") == "team" and r["team"] == tid and r["status"] == "pending" for r in st["requests"]) and tid not in st["paused_teams"]:
+        said_no = _rejected_n(st, tid)
+        for r in st["requests"]:                       # a request the CEO already answered no to (asked again too soon): withdraw it
+            if r.get("kind") == "team" and r["team"] == tid and r["status"] == "pending" and said_no is not None and _n_of(r) < said_no + REASK_AFTER:
+                r.update(status="withdrawn", decided=now.strftime("%d %b %H:%M"))
+                say(st, now, f"{COO['name']} (COO)", f"Withdrawn {r['id']}: you already told me to keep {spec['name']} working at {said_no} closed trades. "
+                    f"I will ask again only if it is still losing after {said_no + REASK_AFTER}.", "info")
+        if tid not in WATCH and losing and not any(r.get("kind") == "team" and r["team"] == tid and r["status"] == "pending" for r in st["requests"]) and tid not in st["paused_teams"] \
+                and (said_no is None or rj["n"] >= said_no + REASK_AFTER):
             rid = f"R{now:%y%m%d}-{tid}-{len(st['requests']) + 1}"
-            st["requests"].append({"id": rid, "team": tid, "strategy": None, "kind": "team", "status": "pending", "created": now.strftime("%d %b %H:%M"),
+            st["requests"].append({"id": rid, "team": tid, "strategy": None, "kind": "team", "status": "pending", "created": now.strftime("%d %b %H:%M"), "n": rj["n"],
                                    "text": f"{spec['name']} keeps losing: {rj['n']} closed trades, net {_fmt(rj.get('net_rs') or 0)}, {rj.get('win_rate')}% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close."})
             say(st, now, f"{COO['name']} (COO)", st["requests"][-1]["text"] + f" (request {rid})", "request")
         if pnl_today <= -500:

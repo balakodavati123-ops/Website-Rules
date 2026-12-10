@@ -68,7 +68,7 @@ They are stored as GitHub secrets: repository **Settings → Secrets and variabl
 |---|---|---|
 | `UPSTOX_TOKEN` | Upstox **Analytics** token (read-only, long-lived) | All market data: prices, candles, option chains, the 1-minute database. *Already set.* |
 | `UPSTOX_EXEC_TOKEN` | Upstox **trading** access token for your own account (from the Upstox developer app; it expires daily at 03:30 IST) | Your wallet, holdings and positions on the Overview. Orders too, but only once live trading is switched on, from your static IP, with your approval on each order (section 3). |
-| `NTFY_TOPIC` | Any long random name you make up, e.g. `balaji-desk-7q2x9` (keep it private) | **A phone alert for every option buy and every sell** (strike, price, lots, stop, result), plus exits and big-day alerts. Install the free **ntfy** app and subscribe to the same name. The Overview shows whether alerts are on and how many went out today. |
+| `NTFY_TOPIC` | Any long random name you make up, e.g. `balaji-desk-7q2x9` (keep it private) | **A phone alert for every option buy and every sell** (strike, price, lots, stop, result), plus exits, big-day alerts, your price alerts and everything the COO posts (his requests come with Approve / Reject buttons). Install the free **ntfy** app and subscribe to the same name. The Overview shows whether alerts are on and how many went out today. |
 | `CLAUDE_CODE_OAUTH_TOKEN` | From `claude setup-token` on your Claude plan (no API bill) | The AI market brief, the plain-words thesis and the analyst rounds. |
 | `INDMONEY_CLIENT_ID`, `INDMONEY_MPIN`, `INDMONEY_TOTP_SECRET` | From INDstocks: **API trading → Access tokens → set up TOTP**. Scan the QR code with your authenticator app, and keep the Client ID and the secret it shows once. | Your F&O buying power, positions and orders on the Overview and Audit, and the desk's sizing. The engine makes a fresh INDmoney token itself every morning after 07:00 IST, **until you change or delete these secrets**. |
 
@@ -645,6 +645,23 @@ Overview's alerts line. Alerts only: nothing is ever ordered. (`backend/price_al
   - **"Every time":** fires again only after the price has moved away by a buffer (0.1% for NIFTY, 5% for an option) and 10 minutes have passed.
   - **Option alerts** end when the option expires.
 - **State:** saved in `docs/data/alerts.json` (published like the rest of the dashboard data). It holds your levels and today's alert log, and no account details.
+- **Each alert you set is confirmed on your phone too** (a quiet ntfy message with the desk's answer), so you know it is armed without the dashboard.
+
+**The COO on your phone (added 10 Dec 2026).** Everything the COO posts on the Company floor also goes to ntfy (`NTFY_TOPIC`), so
+nobody has to watch Desk TV. (`backend/coo_phone.py`)
+
+| What | Phone priority |
+|---|---|
+| **A request for your decision**, with **Approve / Reject / Desk TV** buttons. A tap opens GitHub with your answer written; tap Submit and the COO acts within about 20 seconds in market hours. | high |
+| His **decisions** (a team paused, a strategy retired, a trade you closed) | high |
+| **Warnings** about a team (no edge, down ₹500+ today, weak forecast, a data problem): each once a day, several at once in one message | normal |
+| **Hires**, the **end-of-day bonus result** and the **review of the day** | normal |
+| His **replies** to notes you send him, with what you wrote; replies to strategy, order and live approvals | quiet (no sound) |
+
+- **Only today's messages, each once.** Switching this on sends nothing old. At most 8 at once; anything beyond stays on Desk TV.
+- **No repeat asking:** if you reject pausing a team, the COO asks again only if it is still losing after 20 more closed trades.
+  (Before this, he asked again within a minute; a repeat already waiting is withdrawn.)
+- The engine runs on weekdays from about 08:30 to 23:40 IST, so that is when messages can arrive.
 
 ### Why NIFTY moves, and what can be known before it moves (8 Dec 2026)
 
