@@ -46,6 +46,7 @@ import ceo_inbox as CI      # noqa: E402
 import coo_phone as CP      # noqa: E402
 import trade_call as TC     # noqa: E402
 import audit_trail as AT    # noqa: E402
+import flow_agent as FA    # noqa: E402
 import price_alerts as PA     # noqa: E402
 import llm as LLM           # noqa: E402
 import lab as LB            # noqa: E402
@@ -1108,8 +1109,17 @@ def run() -> None:
         prev_ = tc_v[0]
         st_ = prev_.get("state") or {}
         mo_ = mac.get("last") or load("macro.json", {})
+        ch_ = load("fno_chain.json", {})
+        n5_ = load("nifty50.json", {})
+        try:                                                # your rule: the 50 stocks and the option flow (backend/flow_agent.py)
+            fl_ = FA.read(n5_, ch_) if ch_.get("day") == td_ and n5_.get("day") == td_ else None
+        except Exception:
+            fl_ = None
+        if fl_ is None:                                     # no live read: the rule stays in charge and does not buy
+            fl_ = {"fire": False, "direction": "NONE", "strength": "none", "missing": ["today's live data"],
+                   "why": "Your rule reads the 50 stocks and the option flow live in market hours; it is waiting for today's data."}
         out_ = TC.build(now, mo_, load("fno_view.json", {}), load("decisions.json", {}), load("forecast.json", {}), ai_files[0].get("strategist"),
-                        load("fno_chain.json", {}), load("broker.json", {}), load("exit_plan.json", {}), px_, tc_hist[0] or None, st_)
+                        ch_, load("broker.json", {}), load("exit_plan.json", {}), px_, tc_hist[0] or None, st_, flow=fl_)
         nf_ = (mo_ or {}).get("nifty") or {}
         if now.strftime("%H:%M") >= "15:31" and px_ and mo_.get("day") == td_:
             row_ = TC.score(st_, td_, nf_.get("prev"), op_, nf_.get("last"))
@@ -1120,7 +1130,8 @@ def run() -> None:
         a_ = TC.alert(prev_, out_)
         if a_ and N.enabled():
             N.push(*a_)
-        status["desks"]["trade_call"] = f"{out_['plan']['action']} · {out_['view']['right_in_100']} in 100 from {out_['view']['proven']} proven agents · {now.strftime('%H:%M')}"
+        status["desks"]["trade_call"] = (f"{out_['plan']['action']} · your rule: {(fl_ or {}).get('direction', 'NONE')} · {out_['view']['right_in_100']} in 100 from "
+                                         f"{out_['view']['proven']} proven agents · {now.strftime('%H:%M')}")
 
     at_closes = [None]
 

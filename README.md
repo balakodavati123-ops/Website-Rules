@@ -1191,6 +1191,50 @@ Each pick shows:
 - **The cushion spreads' positive model expectation is not a tested result.** They show one because they sell the at-the-money option, and NIFTY has delivered less movement than options price in. But that is a model number, not a backtest on real option prices. The big-move days that break such spreads are exactly what an average hides.
 - **INDmoney may block extra margin.** A spread needs the bought leg placed first, and INDmoney may block a little more margin for the sold leg than the net cost shown.
 
+## 4h. Your rule: the 50 stocks and the option flow decide calls or puts (added 11 Dec 2026)
+
+**Your rule, as you set it:** when most of the big index stocks are rising and the option money is bullish, buy NIFTY calls. When most are falling and the option money is bearish, buy puts. Nothing else triggers a buy. From the engine's next run, the one trade on Desk TV follows this rule only: the agents' votes are still shown, but they no longer trigger a buy.
+
+**What it reads, every minute** (`backend/flow_agent.py`; the same arithmetic in the browser, `docs/flow.js`, checked to agree by `tests/test_flow_js.py`):
+- **The 50 stocks** (`nifty50.json`): the share of NIFTY's weight in rising stocks, and how many of the 10 heaviest are rising.
+- **The option money** (`fno_chain.json`, strikes within 300 points of spot), two measures averaged into a score from −1 to +1:
+  - *writers:* (put OI added today − call OI added) ÷ the two together. Sellers add puts under a market they expect to hold and calls over one they expect to stall, so more fresh puts than calls reads bullish;
+  - *volume:* (call volume − put volume) ÷ the two together.
+- **Right now:** the NIFTY future's last 15 minutes.
+
+**BUY CALLS when all four hold:** 60%+ of the weight rising; 6+ of the 10 heaviest rising; flow score +0.20 or more; the future not down more than 0.10% in the last 15 minutes. **BUY PUTS** is the mirror. "Strong" means 70%+ of the weight and a score of ±0.50 or more. These thresholds were set by hand, not fitted to the past.
+
+**Why not the textbook build-up labels:** long build-up, short covering and the rest classify by the option's own price change. On a day NIFTY rises every call price is up and every put price is down, so they only repeat NIFTY's move. They are shown for context, not used.
+
+**What history says** (`quant/run_trend_proxy.py`, `quant/results/trend_proxy.json`): the 50 stocks' minute prices and the chain's OI aren't stored for 2022–2026, so the rule can't be replayed. The closest stand-in is NIFTY itself: a moment when most of the weight is rising and the future isn't falling is a moment when NIFTY is up on the day and still rising. When NIFTY was 0.5%+ from yesterday's close and moved 0.15%+ the same way over the last hour:
+
+| At | 2022–24: kept going to the close | average further, pts | 2025–26: kept going | average further, pts |
+|---|---|---|---|---|
+| 10:30 | 53% (143 days) | +12 | 63% (96) | +11 |
+| 12:30 | 57% (103) | +4 | 49% (67) | +9 |
+| 13:15 | 61% (107) | +21 | 59% (70) | +19 |
+| 14:00 | 61% (105) | +11 | 51% (72) | +1 |
+
+Points at NIFTY 25,650, up and down days together. With a 0.3% day threshold, 52–61%.
+
+**The honest reading:**
+- **The edge is small.** About 20 points is worth about 11 on an at-the-money option; time decay, the spread and charges over two hours take roughly 7 of it.
+- **The rule reads the move that is already happening.** That is its strength (it never fights the index) and its limit (it is late at turns).
+- **The option money has not been shown to predict on its own.** The OI study in 4b found PCR, walls, max pain and fresh writing did not predict the close better than NIFTY's own position. The flow score is a confirmation, not a forecast.
+
+**How it is scored, live, from 11 Dec 2026** (`trade_call.flow_track`): every time the rule fires between 09:45 and 14:45 (never on expiry day), 1 lot of the at-the-money option is paper-bought at the ask. It is sold at the bid when the rule fires the other way, at 15:25, or when the session ends. Charges are as the audit trail computes them. The running record (signals, how many made money, how often NIFTY went the rule's way, net rupees) is in `trade_call.json` → `flow.record` and on the panel.
+
+**On Desk TV:** the **Your rule** panel sits above the one trade. It shows:
+- the weight bar and the 10 heaviest stocks;
+- the writers' and volume split;
+- the four checks, ticked or crossed;
+- the verdict, BUY CALLS, BUY PUTS or NO TRADE, with exactly what is missing;
+- the one at-the-money option and what 1 lot costs.
+
+It reads live in the browser, and shows the engine's own read when that is fresh.
+
+The one trade still applies your account's checks: 09:45–14:45 only, no buy on expiry day, only what your money covers, no doubling up on a side you hold. A held option on the other side shows SELL. When the rule turns, a phone alert says "Your rule: BUY CALLS/PUTS" with the reason, at most once per direction every 30 minutes. Nothing is ever ordered for you.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
