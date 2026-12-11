@@ -1588,41 +1588,41 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "INVESTIGATE",
-   "closed": 35,
+   "closed": 40,
    "open": 0,
-   "net_rs": -2831.8,
-   "win_rate": 11.4,
+   "net_rs": -3210.94,
+   "win_rate": 12.5,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": true,
-     "value": "35 closed",
+     "value": "40 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-2,832",
+     "value": "\u20b9-3,211",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-3,532",
+     "value": "\u20b9-4,011",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-867 on the latest 11",
+     "value": "\u20b9-1,045 on the latest 12",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 3 vs 16.0 by chance (z -4.41)",
+     "value": "targets 3 vs 18.3 by chance (z -4.85)",
      "need": "z of 1.0 or more"
     },
     {
@@ -1639,8 +1639,8 @@
     }
    ],
    "lessons": [
-    "26 of 35 trades ended at the time.",
-    "Average win \u20b9123 against average loss \u20b9107."
+    "30 of 40 trades ended at the time.",
+    "Average win \u20b9104 against average loss \u20b9107."
    ]
   },
   {
@@ -1720,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-10",
-  "time": "10 Dec 16:20",
-  "text": "What worked\nNothing on the P&L side. The company lost Rs 941.94, which matches Scalping -499.67 plus Intraday -442.27. Swing & signals held 13 open positions with no closed trades. The gateway refusing 4 scalping orders with a target under 1.2 times the risk was the one rule that did its job.\n\nWhat did not\nAll 4 scalping trades lost (CUPID, MOTHERSON, TATAELXSI, ADANIPORTS), with 2 stopped out and 2 timed out. The COO notes say scalping hit targets 5 times against 27.6 expected by chance (z -5.71), so there is no edge so far. The Nifty 25,900 PE lost 442.27 on an EMA9 breach. The Nifty forecast was right on direction only 38% of 16 days. Two desks hit HTTP 429 data errors, and 2 trades were skipped for margin.\n\nWhat I am changing tomorrow\nTreat paper results as no proof of an edge. Dev should review the scalping stop and size rules, and Aryan the forecast weights. I would not trust the lab's long_breakout figure of +12,003.75, because it rests on only 5 closed trades.\n\nWatch tomorrow\nThe Fed's signal of more hikes in 2027, IT stocks and Reliance after Sensex fell 672 points to 83,839.77 and Nifty closed at 25,719.45, and the data-error fixes.",
+  "day": "2026-12-11",
+  "time": "11 Dec 15:51",
+  "text": "What worked\nLittle. The company lost Rs 468.38, which matches the Scalping desk's six trades (one win of +27.06, five losses); no other desk closed a trade. The gateway refused 6 scalping orders whose target was under 1.2 times the risk, and 5 trades were skipped for margin, so some bad trades were avoided. My gap call for today was right, per the desk's record (1 of 1).\n\nWhat did not\nScalping hit its target 5 times against 30.4 expected by chance (z -6.13): no edge so far. The Nifty forecast was right on direction only 35% of 17 days. The desk's close-direction record is 0 of 1, and my own UP call for the close is not yet scored. Two desks hit HTTP 429 data errors.\n\nWhat I am changing tomorrow\nPaper results are not proof of an edge. Dev should review the scalping stop and size rules, and Aryan the forecast weights. I will not read the lab's long_breakout +12,003.75 as an edge, since it rests on only 5 closed trades.\n\nWatch tomorrow\nMonday's gap after Friday's AI financing sell-off, weak US futures and Barclays' downside warning, the 25,500 put wall and 26,000 call wall, and the 13 open swing positions.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "11 Dec 09:50",
+  "last": "11 Dec 15:51",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
