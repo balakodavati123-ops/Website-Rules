@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:06:14+05:30",
+ "at": "2026-12-11T21:46:51+05:30",
  "day": "2026-12-11",
  "session": "closed",
  "spot": 25921.8,
@@ -3351,11 +3351,73 @@
   "action": "WAIT",
   "headline": "Wait: no trade now",
   "steps": [],
-  "candidate": null,
-  "if_you_trade": null,
+  "candidate": {
+   "strike": 25950.0,
+   "kind": "CE",
+   "expiry": "2026-12-15",
+   "px": 143.4,
+   "key": "NSE_FO|52816",
+   "target": 274.37,
+   "stop": 21.7,
+   "gain_rs": 8516,
+   "loss_rs": 7907,
+   "horizon": "session",
+   "lot": 65,
+   "cost_per_lot": 9321,
+   "lots": 2,
+   "max_loss_rs": 15821
+  },
+  "if_you_trade": {
+   "strike": 25950.0,
+   "kind": "CE",
+   "expiry": "2026-12-15",
+   "px": 143.4,
+   "key": "NSE_FO|52816",
+   "target": 274.37,
+   "stop": 21.7,
+   "gain_rs": 8516,
+   "loss_rs": 7907,
+   "horizon": "session",
+   "lot": 65,
+   "cost_per_lot": 9321,
+   "lots": 2,
+   "max_loss_rs": 15821
+  },
   "why": [
-   "No tested edge right now: the proven agents together say 50 in 100, a coin is 50.",
    "Market closed: this is the plan for the next session. No buying in the first 30 minutes: they reverse the opening gap 55.6% of the time."
+  ],
+  "gates": [
+   {
+    "id": "edge",
+    "label": "Your rule: the 50 stocks and the option flow agree",
+    "ok": true,
+    "now": "calls: 78% of weight up, 9/10 heavy up, flow +0.64"
+   },
+   {
+    "id": "time",
+    "label": "Between 09:45 and 14:45 IST",
+    "ok": false,
+    "now": "market closed"
+   },
+   {
+    "id": "expiry",
+    "label": "Not on expiry day",
+    "ok": true,
+    "now": "ok"
+   },
+   {
+    "id": "money",
+    "label": "Money for 1 lot",
+    "ok": true,
+    "now": "Rs 26,386 of Rs 10,357 needed",
+    "needed_rs": 10357
+   },
+   {
+    "id": "side",
+    "label": "Not already holding that side",
+    "ok": true,
+    "now": "ok"
+   }
   ],
   "capital": {
    "buying_power": 26386.343875,
@@ -3451,6 +3513,112 @@
    "Nifty versus 25,920"
   ]
  },
+ "flow": {
+  "fire": true,
+  "direction": "UP",
+  "strength": "strong",
+  "breadth": {
+   "w_up": 78.2,
+   "w_down": 21.8,
+   "up": 33,
+   "down": 17,
+   "seen": 50,
+   "top10_up": 9,
+   "top10_down": 1,
+   "top10": [
+    {
+     "sym": "HDFCBANK",
+     "w": 11.18,
+     "chg": 1.6,
+     "pts": 45.6
+    },
+    {
+     "sym": "ICICIBANK",
+     "w": 10.0,
+     "chg": 0.84,
+     "pts": 21.6
+    },
+    {
+     "sym": "RELIANCE",
+     "w": 7.63,
+     "chg": 0.46,
+     "pts": 9.1
+    },
+    {
+     "sym": "BHARTIARTL",
+     "w": 5.42,
+     "chg": 1.2,
+     "pts": 16.7
+    },
+    {
+     "sym": "LT",
+     "w": 4.09,
+     "chg": 1.23,
+     "pts": 12.9
+    },
+    {
+     "sym": "SBIN",
+     "w": 3.99,
+     "chg": 0.93,
+     "pts": 9.5
+    },
+    {
+     "sym": "AXISBANK",
+     "w": 3.38,
+     "chg": 3.05,
+     "pts": 26.0
+    },
+    {
+     "sym": "INFY",
+     "w": 3.37,
+     "chg": -1.95,
+     "pts": -17.4
+    },
+    {
+     "sym": "KOTAKBANK",
+     "w": 3.16,
+     "chg": 2.06,
+     "pts": 16.5
+    },
+    {
+     "sym": "M&M",
+     "w": 2.63,
+     "chg": 2.17,
+     "pts": 14.5
+    }
+   ],
+   "pts": 199.3
+  },
+  "flow": {
+   "score": 0.644,
+   "writers": 1.0,
+   "volume": 0.289,
+   "put_oi_added": 29544125,
+   "call_oi_added": -14159535,
+   "put_call_volume": 0.55,
+   "buildup": {
+    "PE short build-up": 29736785,
+    "CE short covering": 15500940,
+    "CE long build-up": 1341405,
+    "PE long unwinding": 192660
+   },
+   "band": 300
+  },
+  "m15": 0.07,
+  "missing": [],
+  "rule": "60% of the weight and 6 of the 10 heaviest one way, option flow +0.20 or stronger that way, the future not running against it in the last 15 minutes",
+  "lean": "UP",
+  "why": "BUY CALLS: 78% of NIFTY's weight rising (33 up, 17 down), 9 of the 10 heaviest; option flow +0.64: writers added +29.5M put and -14.2M call open interest (units) today (+1.00), put/call volume 0.55 (+0.29).",
+  "record": {
+   "trades": 0,
+   "won": 0,
+   "won_pct": null,
+   "net_rs": 0,
+   "right_pct": null,
+   "last": [],
+   "open": null
+  }
+ },
  "state": {
   "today": {
    "day": "2026-12-11",
@@ -3477,6 +3645,10 @@
     "inside": false,
     "dir_right": false
    }
-  ]
+  ],
+  "flow_alert": {
+   "dir": "UP",
+   "at": "2026-12-11T16:07:17+05:30"
+  }
  }
 }
