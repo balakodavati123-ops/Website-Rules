@@ -233,6 +233,7 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
 <div class="card tv" id="tv">
  <div class="tv-top"><span class="tv-live"><i></i>LIVE</span><b class="tv-brand">BALAJI DESK TV</b><span class="tv-ses" id="tv-ses">—</span><span class="tv-clock" id="tv-clock">—</span><button class="btn ghost" id="tv-fs" type="button" style="padding:2px 10px;font-size:11px">⛶ Full screen</button></div>
  <div class="tt" id="tv-trade"></div>
+ <div class="pf" id="tv-pf"></div>
  <div class="tv-grid">
   <div class="tv-main">
    <div class="tv-k">Company P&amp;L today · paper desks</div>
@@ -1317,4 +1318,4 @@ const fd=$('f-desk');['ALL',...Object.keys(DESK)].forEach((k)=>{const b=E('butto
 loadSyms();startStream();fast();core();mid();slow();setInterval(fast,4000);setInterval(brLoad,30000);brLoad();setInterval(mvLoad,30000);mvLoad();setInterval(lvLoad,10000);lvLoad();rsLoad();setInterval(core,8000);setInterval(mid,15000);setInterval(slow,120000);setInterval(drawStatus,1000);
 const h0=(location.hash||'').slice(1),H0={lc:'chart',today:'audit',ledger:'audit',intra:'eq',summary:'over',exec:'audit',lab:'bt',view:'over'}[h0]||h0;setTab(['co','over','eq','fno','n50','chart','bt','audit','oc','world','masters','live'].includes(H0)?H0:'co');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastAct=Date.now();fast();core();mid()}if(FLOOR)FLOOR.setLive(ceoLive())});
-</script><script src="brain.js"></script></body></html>
+</script><script src="brain.js"></script><script src="payoff.js"></script></body></html>

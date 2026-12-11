@@ -98,7 +98,7 @@ details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px
 @media(max-width:600px){.tt-st{grid-template-columns:50px minmax(0,1fr)}.tt-st .v{grid-column:2;text-align:left}}
 .tt-if{margin:8px 0;padding:9px 11px;border-radius:10px;border:1px dashed #3a4d72;background:rgba(10,20,40,.5)}.tt-if .k{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:3px}.tt-if b{font:700 14px var(--mono);color:#e8eef9}.tt-if .q{font-size:12px;color:#b8c7e0;margin-top:3px;line-height:1.45}
 .tt-gt{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}.tt-gt .k{width:100%;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}.tt-gt span{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #2c3b58;background:rgba(10,20,40,.55);color:#cbd6ea}.tt-gt span.ok{border-color:#1f6b4a;color:#8ff0bf}.tt-gt span.no{border-color:#7a2d3a;color:#ffb3bf;background:rgba(80,20,30,.35)}.tt-gt span b{font-weight:700;margin-right:4px}
-.tt-cap{font-size:12px;color:#b8c7e0;margin:8px 0 4px}.tt-why{margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.5;color:#cbd6ea}.tt-why li{margin:3px 0}
+.tt-jl{display:block;margin-top:5px;font-size:12px;color:#a9c4ff}.tt-cap{font-size:12px;color:#b8c7e0;margin:8px 0 4px}.tt-why{margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.5;color:#cbd6ea}.tt-why li{margin:3px 0}
 .tt-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.tt-pr>div{background:rgba(13,26,51,.75);border:1px solid #1d2f52;border-radius:10px;padding:8px 10px}
 .tt-pr small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#8fb4ff}.tt-pr b{display:inline-block;font:800 24px var(--mono);margin:2px 8px 0 0}.tt-pr em{font:normal 12px var(--mono);color:#b8c7e0}.tt-pr p{margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45}
 .tt-fact,.tt-rec{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:8px}.tt-rec{color:#b8c7e0}.tt-ai{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(161,132,255,.08);border:1px solid #3a2f6b;font-size:12px;line-height:1.45}.tt-ai b{color:#cdbcff}.tt-ai .q{color:var(--mut);margin-top:3px}
@@ -433,6 +433,9 @@ function ttDraw() {
     f.append(E('b', '', `BUY NIFTY ${fnum(c.strike)} ${c.kind} · ${dmy(c.expiry)} expiry · near ${fnum(c.px, 2)}`));
     f.append(E('div', 'q', [lots == null ? `1 lot (${c.lot}) = ${inr(c.cost_per_lot)}` : lots ? `${lots} lot${lots > 1 ? 's' : ''} = ${inr(lots * c.cost_per_lot)}` : `1 lot = ${inr(c.cost_per_lot)}: more than you have for it`,
       c.target ? `target ${fnum(c.target, 2)}` : '', c.stop ? `stop ${fnum(c.stop, 2)}` : '', c.max_loss_rs ? `most you lose at the stop ${inr(c.max_loss_rs)}` : '', `exits tested ${c.horizon === 'today' ? 'for today' : 'over the session'}`].filter(Boolean).join(' · ')));
+    const jl = E('a', 'tt-jl', 'The same side with a breakeven within 50 points, and what it does to your positions: see the payoff below ↓'); jl.href = '#tv-pf';
+    jl.onclick = (e) => { e.preventDefault(); const t = $('tv-pf'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    f.append(jl);
     L.append(f);
   }
   if (!(P.steps || []).length && !c) L.append(E('div', 'tt-sub', 'Nothing to do: no position to manage and no option worth naming.'));

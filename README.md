@@ -1128,6 +1128,69 @@ Rules were picked on 2022-24 and checked once on 2025-26:
 
 The rule was not added to the desk.
 
+## 4g. Your positions' payoff, and structures with a breakeven within 50 points (added 11 Dec 2026)
+
+**The payoff card (Desk TV, under the one trade; `docs/payoff.js`).** It shows your open NIFTY options from INDmoney, priced on the
+live option chain. It is computed in your browser from `broker.json` and `fno_chain.json`, so it updates whenever they do. It shows:
+- **The chart:**
+  - P&L at expiry, filled green above zero and red below, as on INDmoney's position screen;
+  - P&L now (dashed);
+  - P&L at today's close (dotted);
+  - where NIFTY is now, and the breakevens;
+  - the agents' 8-in-10 range for today's close.
+
+  Touch or hover the chart to read any NIFTY level.
+- **The key numbers:**
+  - unrealised P&L;
+  - max profit and max loss;
+  - the breakevens at expiry, with how far they are from spot;
+  - the NIFTY levels that bring the position back to ₹0 by today's close;
+  - the chance of profit at expiry, beside the chance the market prices;
+  - the expected P&L at expiry;
+  - time decay a session;
+  - delta and vega in rupees;
+  - your P&L if NIFTY closes where the agents predict.
+- **A what-if table:** NIFTY ±50 to ±300 points, at three moments: now, at today's close and at expiry.
+- **If NIFTY doesn't move:** your P&L at each session's close until expiry.
+- **Each leg:** its IV, delta and time decay, plus the NIFTY level at which the exit plan's stop or target would be hit right now.
+
+**How it is priced:**
+- **Prices:** Black-Scholes on each option's own implied volatility, off the NIFTY future, in trading time, as in `backend/epm.py`. Each leg is calibrated to its live price.
+- **Odds:** a log-normal centred on the future at 0.71 of implied volatility (NIFTY has delivered about 0.71 of the priced move: `quant/results/ivrank.json`).
+- **Charges:** the full formula from the audit trail.
+- **Checks:** `tests/test_payoff_js.py` checks the payoff against a hand-worked strangle, put-call parity and the charges formula.
+
+**How often NIFTY moves 50 points your way (`quant/run_move_odds.py`, `docs/models/move_odds.json`).** This counts one chosen direction, with up and down averaged, across 479 sessions from 2025 to 9 Dec 2026, from 10:30:
+
+| Distance your way | Ends there by the same day's close | Touches it that day | Ends there 2 sessions later | Touches it within 2 sessions |
+|---|---|---|---|---|
+| 50 points | 32.6% | 61.6% | 42.9% | 80.3% |
+| 100 points | 19.2% | 35.5% | 37.0% | 67.2% |
+| 200 points | 5.4% | 11.2% | 23.9% | 45.3% |
+
+**The 50-point finder (in the same card).** It shows every structure on the live chain whose breakeven is within 50 points of spot. Each is priced at the real bid and ask with full charges, and sized from your buying power. For each direction it shows one pick per kind:
+- **Needs a small move:** a debit spread whose breakeven at expiry is 10–50 points your way.
+- **Profits if NIFTY just holds:** a spread whose breakeven is within 10 points of spot.
+- **Cushion:** a spread that still profits if NIFTY moves 10–150 points against you. It wins smaller amounts, more often.
+- **Intraday:** one bought option, sold by today's close, whose breakeven at 15:30 today is within 50 points.
+
+Each pick shows:
+- its cost;
+- its breakeven;
+- its max profit and max loss;
+- its chance of profit (model);
+- how often NIFTY made that move (measured);
+- the model's expected rupees;
+- whether one lot fits your money.
+
+"Show with your positions" draws its payoff together with what you already hold.
+
+**The honest reading:**
+- **A breakeven close to spot doesn't change the odds.** It trades the big win for a higher chance of a small one. One chosen way, NIFTY ends 50+ points in your favour by the next expiry on about 43% of days. Without an edge from the agents, a 50-point structure is close to a coin flip after charges.
+- **Spreads do fit a small account.** One lot of a 50-point-wide at-the-money spread costs about ₹1,500–1,800.
+- **The cushion spreads' positive model expectation is not a tested result.** They show one because they sell the at-the-money option, and NIFTY has delivered less movement than options price in. But that is a model number, not a backtest on real option prices. The big-move days that break such spreads are exactly what an average hides.
+- **INDmoney may block extra margin.** A spread needs the bought leg placed first, and INDmoney may block a little more margin for the sold leg than the net cost shown.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
