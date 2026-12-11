@@ -179,6 +179,25 @@ def candidate(chain: dict, direction: str, horizon: str) -> dict | None:
             "target": e.get("target"), "stop": e.get("stop"), "gain_rs": e.get("gain_rs"), "loss_rs": e.get("loss_rs"), "horizon": horizon}
 
 
+def buy_gates(cs: dict, cand: dict | None, capital: float | None, hm: str, session: str, expiry_today: bool, same_side: bool) -> list[dict]:
+    """The five checks a BUY must pass, each with where it stands now, so the card can say exactly why there is no BUY.
+    ok is True (passes), False (blocks) or None (unknown, e.g. INDmoney not connected)."""
+    need = round(50 + 100 * EDGE)
+    side = "up" if cs["p_up"] >= 0.5 else "down"
+    g = [{"id": "edge", "label": f"Agents at {need} in 100 or better", "ok": cs["strength"] == "edge",
+          "now": f"{cs['right_in_100']} in 100 {side}" + (" (a lean)" if cs["strength"] == "lean" else " (a coin is 50)" if cs["strength"] == "none" else "")},
+         {"id": "time", "label": f"Between {ENTRY_FROM} and {ENTRY_TO} IST", "ok": session == "live" and ENTRY_FROM <= hm <= ENTRY_TO,
+          "now": hm if session == "live" else "market closed"},
+         {"id": "expiry", "label": "Not on expiry day", "ok": not expiry_today, "now": "options expire today" if expiry_today else "ok"}]
+    if cand:
+        per_lot = cand["px"] * cand.get("lot", 65)
+        needed = math.ceil(per_lot / 0.9)
+        g.append({"id": "money", "label": "Money for 1 lot", "ok": None if capital is None else capital >= needed,
+                  "now": "INDmoney not connected" if capital is None else f"Rs {_f(capital)} of Rs {_f(needed)} needed", "needed_rs": needed})
+        g.append({"id": "side", "label": "Not already holding that side", "ok": not same_side, "now": f"you hold a {cand['kind']}" if same_side else "ok"})
+    return g
+
+
 def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, now: datetime, session: str) -> dict:
     chain, broker, exitb = chain or {}, broker or {}, exitb or {}
     hm, today = now.strftime("%H:%M"), now.strftime("%Y-%m-%d")
@@ -247,7 +266,8 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         why.append(f"One lot costs Rs {_f(cand['cost_per_lot'])}, more than 90% of the money available (Rs {_f(capital)}).")
     head = {"SWITCH": "Switch to the better side", "EXIT": "Sell what the plan says to sell", "BUY": "Buy now",
             "HOLD": "Hold what you have", "WAIT": "Wait: no trade now"}[action]
-    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take else cand, "why": why,
+    gates = buy_gates(cs, cand, capital if bp is not None else None, hm, session, expiry_today, same_side)
+    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take else cand, "why": why, "gates": gates,
             "capital": {"buying_power": bp, "freed_by_sells": round(freed), "available": round(capital) if bp is not None else None, "lot": lot, "max_lots": MAX_LOTS},
             "entry_window": f"{ENTRY_FROM}-{ENTRY_TO}"}
 

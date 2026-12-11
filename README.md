@@ -1099,6 +1099,35 @@ weekdays (it was :20 from 09:20 to 16:20). The 08:50 round calls the open before
 **The live chart after midnight.** Upstox's intraday feed is empty after midnight, and its history may not have the day that just ended
 yet. The Desk TV line used to step back to the day before; it now keeps the newer session.
 
+**Why there is no BUY (the card's checklist).** The one trade now lists the five checks a BUY must pass and where each stands now:
+1. The agents at 55 in 100 or better.
+2. Between 09:45 and 14:45 IST.
+3. Not on expiry day.
+4. Money for one lot.
+5. Not already holding that side.
+
+A failing check is red. On the morning of 11 Dec, three failed:
+- the agents were at 50 in 100: the live call said down (53.1% of 196 days) and similar past days said up (52.3% of 912 days), so they cancel;
+- one lot of the at-the-money option needed about ₹12,200, against ₹6,977 of buying power;
+- a call was already held.
+
+The combined view is an average of the agents' tested records, so it can never beat the best one. Today the best is 53.1%, so a BUY needs a stronger agent, not a lower bar. Lowering the bar would make more BUYs, but they would be coin-flip trades that lose on an option's spread, charges and time decay (section 4: the intraday option buys tested on real prices lost).
+
+**Can the opening gap reversal be traded? No (`quant/run_gap_fade.py`, `quant/results/gap_fade.json`).** The first 30 minutes reverse the gap
+about 55% of the time, so we tested betting against the gap from a time you could really be filled. The test covered:
+- entry at 09:17 or 09:20;
+- exit at 09:30, 09:45 or 10:15;
+- gaps of 0.2%, 0.4% and 0.6%;
+- with and without a 40-point stop, and with and without waiting for the price to turn first.
+
+Rules were picked on 2022-24 and checked once on 2025-26:
+- **Most of the reversal happens in the first minute.** After gaps of 0.2% or more, NIFTY moved 5.5 points against the gap from the open to 09:16, and only 2.6 more by 09:45.
+- **From a fillable entry it is a coin flip.** Across all 72 rule versions, bets against the gap won 34–57% of the time and averaged −8 to +7 points. An at-the-money option moves about half of that, before about ₹150–250 a lot of spread and charges.
+- **The best rule on 2022-24 failed its check.** It made +4 points a trade on 2022-24, then −3.1 on 2025-26.
+- **No rule cleared 6 points a trade.**
+
+The rule was not added to the desk.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

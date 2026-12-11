@@ -87,6 +87,18 @@ def test_no_edge_still_names_the_one_trade_if_you_trade_anyway():
     assert p["action"] == "WAIT" and p["if_you_trade"]["kind"] == "CE" and "lean is up" in p["why"][0]
 
 
+
+def test_gates_say_exactly_which_checks_block_a_buy():
+    g = {x["id"]: x for x in TC.plan(cs("UP", 0.58), chain(), broker(), {}, LIVE, "live")["gates"]}
+    assert all(x["ok"] for x in g.values()) and set(g) == {"edge", "time", "expiry", "money", "side"}
+    p = TC.plan(cs("UP", 0.535), chain(), broker(bp=3000, held=[("CE", 25700, 150.0, "9")]), {}, LIVE, "live")
+    blocked = {x["id"] for x in p["gates"] if x["ok"] is False}
+    assert blocked == {"edge", "money", "side"} and p["action"] == "HOLD"
+    money = next(x for x in p["gates"] if x["id"] == "money")
+    assert money["needed_rs"] > 3000 and "Rs 3,000" in money["now"]
+    g = {x["id"]: x for x in TC.plan(cs("UP", 0.58), chain(), {"ok": False}, {}, LIVE, "live")["gates"]}
+    assert g["money"]["ok"] is None and "not connected" in g["money"]["now"]
+
 # ------------------------------------------------------------------ the path is drawn from real-looking days, not a line
 def hist(n=120, drift=0.002, seed=1):
     rng = np.random.default_rng(seed)

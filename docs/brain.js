@@ -97,6 +97,7 @@ details.more>summary{cursor:pointer;font-size:13px;color:#9cc2ff;padding:4px 2px
 .tt-st .nm{font:600 13.5px var(--mono);min-width:0}.tt-st .nm small{display:block;font:12px Inter,sans-serif;color:var(--mut);margin-top:2px;line-height:1.4}.tt-st .v{font:12px var(--mono);color:#cfe0ff;text-align:right;white-space:nowrap}
 @media(max-width:600px){.tt-st{grid-template-columns:50px minmax(0,1fr)}.tt-st .v{grid-column:2;text-align:left}}
 .tt-if{margin:8px 0;padding:9px 11px;border-radius:10px;border:1px dashed #3a4d72;background:rgba(10,20,40,.5)}.tt-if .k{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:3px}.tt-if b{font:700 14px var(--mono);color:#e8eef9}.tt-if .q{font-size:12px;color:#b8c7e0;margin-top:3px;line-height:1.45}
+.tt-gt{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}.tt-gt .k{width:100%;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}.tt-gt span{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #2c3b58;background:rgba(10,20,40,.55);color:#cbd6ea}.tt-gt span.ok{border-color:#1f6b4a;color:#8ff0bf}.tt-gt span.no{border-color:#7a2d3a;color:#ffb3bf;background:rgba(80,20,30,.35)}.tt-gt span b{font-weight:700;margin-right:4px}
 .tt-cap{font-size:12px;color:#b8c7e0;margin:8px 0 4px}.tt-why{margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.5;color:#cbd6ea}.tt-why li{margin:3px 0}
 .tt-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.tt-pr>div{background:rgba(13,26,51,.75);border:1px solid #1d2f52;border-radius:10px;padding:8px 10px}
 .tt-pr small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#8fb4ff}.tt-pr b{display:inline-block;font:800 24px var(--mono);margin:2px 8px 0 0}.tt-pr em{font:normal 12px var(--mono);color:#b8c7e0}.tt-pr p{margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45}
@@ -348,15 +349,16 @@ function hbFrame(ts) {
   g.fillText('09:15', 8, H - 8); g.fillText(m.live ? 'now' : '15:30', xNow - 14, H - 8); g.fillText(m.live ? '15:30' : 'next session', W - (m.live ? 44 : 86), H - 8);
   if (!HB.tx || ts - HB.tx > 400) {
     HB.tx = ts;
-    const dm = m.s0 - op, f = (v) => (v >= 0 ? '+' : '−') + fnum(Math.abs(v));
+    /* the day's change: against yesterday's close while the session is live (what "today" means to a trader), else since the open */
+    const pcl = m.live && S.tc && S.tc.session === 'live' && S.tc.prev_close ? +S.tc.prev_close : null, base = pcl || op, dm = m.s0 - base, dl = pcl ? 'today' : 'since the open', f = (v) => (v >= 0 ? '+' : '−') + fnum(Math.abs(v));
     let t1_, t2_;
     if (tc) {
       const V = tc.view, sl = V.strength === 'edge' ? 'a tested edge' : V.strength === 'lean' ? 'a lean, not an edge' : 'no tested edge';
-      t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · today <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / op * 100)})</b> · ` + (m.live ? '' : tc.open ? `predicted open <b style="color:#ffd27a">${fnum(tc.open.px)} (${f(tc.open.pts)})</b> · ` : '') + `predicted close <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
+      t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · ${dl} <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / base * 100)})</b> · ` + (m.live ? '' : tc.open ? `predicted open <b style="color:#ffd27a">${fnum(tc.open.px)} (${f(tc.open.pts)})</b> · ` : '') + `predicted close <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
       t2_ = `glowing path: the most typical of the ${tc.k} sessions since 2022 most like ${m.live ? 'today so far' : 'the predicted open'} (closest: ${tc.like}) · 8 in 10 of them closed ${fnum(tc.p10)}–${fnum(tc.p90)} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}, ${sl}`;
     } else {
       const above = ends.filter((v) => v >= m.s0).length, pr = m.parts;
-      t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · today <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / op * 100)})</b> · desk's path ${m.live ? 'to 15:30' : 'for the next session'}: <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
+      t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · ${dl} <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / base * 100)})</b> · desk's path ${m.live ? 'to 15:30' : 'for the next session'}: <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
       t2_ = `why: ${m.live ? 'live' : 'latest'} call ${f(pr.call)} · trend ${f(pr.trend)} · news ${f(pr.news)}${m.live ? '' : ' · world ' + f(pr.world)} · ${above} of 100 paths end higher · range ±${fnum(m.sdT)}`;
     }
     $('hb-top').innerHTML = t1_ + `<br><span style="color:#8ea3c4">${t2_}</span>` + (fl ? `<br><b style="color:#ffd27a">NEWS · ${HB.flashTxt}</b>` : '');
@@ -391,7 +393,8 @@ function tcLine() {
   const P = T.plan, V = T.view || {}, c = P.candidate, b = E('span', 'tt-act sm ' + P.action, ACT[P.action] || P.action);
   const what = ['BUY', 'SWITCH', 'EXIT'].includes(P.action) ? P.steps.filter((s) => s.do !== 'HOLD').map((s) => `${s.do} ${s.name}`).join(' · ') : P.headline;
   const a = E('a', '', 'Open Desk TV →'); a.href = '#'; a.onclick = (e) => { e.preventDefault(); setTab('co'); window.scrollTo(0, 0); };
-  d.append(b, E('span', '', `${what} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}${c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
+  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? 'no edge' : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'time' ? 'outside 09:45–14:45' : 'expiry day');
+  d.append(b, E('span', '', `${what} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}${bl.length ? ' · no BUY because: ' + bl.join(', ') : ''}${c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
   return d;
 }
 function ttDraw() {
@@ -407,6 +410,13 @@ function ttDraw() {
   const sl = V.strength === 'edge' ? 'a tested edge: the desk trades it' : V.strength === 'lean' ? 'a lean, not an edge (the desk trades at 55 or better)' : 'no tested edge: a coin is 50';
   vw.append(mt, E('span', '', `The agents together: ${V.right_in_100} in 100 that NIFTY goes ${V.p_up >= 0.5 ? 'up' : 'down'}${live ? ' from here' : ' after the open'} · ${sl} · ${V.proven} of ${(T.voters || []).length} agents have a tested record`));
   hd.append(vw); els.push(hd);
+  if ((P.gates || []).length && P.action !== 'BUY' && P.action !== 'SWITCH') {
+    /* why there is no BUY: the five checks a BUY must pass, and where each stands now */
+    const gt = E('div', 'tt-gt'), bl = P.gates.filter((x) => x.ok === false);
+    gt.append(E('div', 'k', bl.length ? `Why no BUY: ${bl.length} of ${P.gates.length} checks block it` : 'Every check passes'));
+    P.gates.forEach((x) => { const c = E('span', x.ok === true ? 'ok' : x.ok === false ? 'no' : ''); c.append(E('b', '', x.ok === true ? '✓' : x.ok === false ? '✗' : '?'), document.createTextNode(`${x.label} · now ${x.now}`)); gt.append(c); });
+    els.push(gt);
+  }
   const g = E('div', 'tt-g'), L = E('div', ''), R = E('div', '');
   /* the steps for your account */
   (P.steps || []).forEach((s) => {
