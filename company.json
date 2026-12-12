@@ -1,0 +1,3587 @@
+{
+ "updated_at": "2026-12-12T23:36:46+05:30",
+ "ceo": {
+  "name": "Balaji",
+  "title": "CEO"
+ },
+ "coo": {
+  "name": "Raghav",
+  "role": "COO",
+  "tokens": 2000,
+  "notes": [
+   {
+    "team": "scalp",
+    "level": "warn",
+    "text": "Scalping desk: targets hit 5 times against 30.4 expected by pure chance (z -6.13): no edge so far."
+   },
+   {
+    "team": "intel",
+    "level": "warn",
+    "text": "The Nifty forecast was right on direction only 35% of 17 days: Aryan (Quant) should review the weights."
+   }
+  ],
+  "requests": [
+   {
+    "id": "R261126-scalp-3",
+    "team": "scalp",
+    "strategy": null,
+    "kind": "team",
+    "status": "rejected",
+    "created": "26 Nov 10:29",
+    "text": "Scalping desk keeps losing: 20 closed trades, net \u2212\u20b91,138, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "10 Dec 10:48"
+   },
+   {
+    "id": "R261126-scalp-4",
+    "team": "scalp",
+    "strategy": "scalp_vwap_pullback",
+    "status": "approved",
+    "created": "26 Nov 11:15",
+    "text": "scalp vwap pullback has lost over 30 closed trades (net \u2212\u20b91,407, 26.7% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target.",
+    "variant": {
+     "name": "scalp_vwap_pullback_v2",
+     "params": {
+      "vol_x": 1.5,
+      "rr": 1.2
+     },
+     "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
+    },
+    "decided": "26 Nov 23:17"
+   },
+   {
+    "id": "R261207-scalp-5",
+    "team": "scalp",
+    "strategy": "scalp_vwap_pullback_v2",
+    "status": "rejected",
+    "created": "07 Dec 11:16",
+    "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target.",
+    "variant": {
+     "name": "scalp_vwap_pullback_v3",
+     "params": {
+      "vol_x": 1.8,
+      "rr": 1.2
+     },
+     "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
+    },
+    "decided": "10 Dec 10:48"
+   },
+   {
+    "id": "R261210-scalp-6",
+    "team": "scalp",
+    "strategy": null,
+    "kind": "team",
+    "status": "rejected",
+    "created": "10 Dec 10:48",
+    "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "10 Dec 10:54"
+   },
+   {
+    "id": "R261210-scalp-7",
+    "team": "scalp",
+    "strategy": null,
+    "kind": "team",
+    "status": "withdrawn",
+    "created": "10 Dec 10:54",
+    "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "10 Dec 11:44"
+   }
+  ],
+  "doing": "Supervising 8 teams: 0 traded today, company \u20b90.",
+  "hires": [],
+  "designation": "COO"
+ },
+ "pnl": {
+  "today_rs": 0,
+  "open_rs": -155.99,
+  "closed_rs": 0,
+  "trades": 0,
+  "open": 13,
+  "equity_rs": 113745.83
+ },
+ "flows": [
+  {
+   "t": "23:14:26",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:14:26",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:15:16",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:15:16",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:16:01",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:16:01",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "51 market-moving headlines today: 34 bad, 9 good for Indian shares"
+  },
+  {
+   "t": "23:16:53",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:16:53",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  },
+  {
+   "t": "23:17:49",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:17:49",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:18:01",
+   "from": "coo",
+   "to": "ceo",
+   "kind": "report",
+   "text": "Company today \u20b90"
+  },
+  {
+   "t": "23:18:35",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:18:35",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:19:25",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:19:25",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  },
+  {
+   "t": "23:20:16",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:20:16",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+  },
+  {
+   "t": "23:21:01",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:21:01",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:21:57",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:21:57",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:22:48",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:22:48",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+  },
+  {
+   "t": "23:23:03",
+   "from": "coo",
+   "to": "ceo",
+   "kind": "report",
+   "text": "Company today \u20b90"
+  },
+  {
+   "t": "23:23:37",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:23:37",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  },
+  {
+   "t": "23:24:26",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:24:26",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:25:16",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:25:16",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:26:04",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:26:04",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  },
+  {
+   "t": "23:26:50",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:26:50",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+  },
+  {
+   "t": "23:27:41",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:27:41",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:28:03",
+   "from": "coo",
+   "to": "ceo",
+   "kind": "report",
+   "text": "Company today \u20b90"
+  },
+  {
+   "t": "23:28:32",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:28:32",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:29:20",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "23:29:20",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+  },
+  {
+   "t": "23:30:07",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:30:07",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  },
+  {
+   "t": "23:30:53",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "23:30:53",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+  },
+  {
+   "t": "23:31:42",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:31:42",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:32:27",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "23:32:27",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:33:12",
+   "from": "coo",
+   "to": "ceo",
+   "kind": "report",
+   "text": "Company today \u20b90"
+  },
+  {
+   "t": "23:33:19",
+   "from": "src:github",
+   "to": "lab-4",
+   "kind": "data",
+   "text": "Data gaps: indmoney"
+  },
+  {
+   "t": "23:33:19",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:34:14",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "23:34:14",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  },
+  {
+   "t": "23:35:05",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:35:05",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+  },
+  {
+   "t": "23:35:51",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "23:35:51",
+   "from": "src:news",
+   "to": "news-3",
+   "kind": "data",
+   "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+  },
+  {
+   "t": "23:36:40",
+   "from": "src:github",
+   "to": "lab-0",
+   "kind": "data",
+   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+  },
+  {
+   "t": "23:36:40",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+  }
+ ],
+ "teams": [
+  {
+   "id": "scalp",
+   "name": "Scalping desk",
+   "color": "#22d3ee",
+   "source": "upstox",
+   "sources": [
+    "upstox",
+    "indmoney"
+   ],
+   "status": "New team",
+   "agents": [
+    {
+     "name": "Riya",
+     "role": "Lead analyst",
+     "doing": "Market closed: the scan restarts at 09:30.",
+     "tokens": 0
+    },
+    {
+     "name": "Dev",
+     "role": "Quant analyst",
+     "doing": "Record: 70 closed, 18.6% won, average \u2212\u20b966, target hits 5 vs 30.4 by chance (z -6.13).",
+     "tokens": 0
+    },
+    {
+     "name": "Kabir",
+     "role": "Trading manager",
+     "doing": "Waiting: no setup has met the rules yet today.",
+     "tokens": 0
+    }
+   ],
+   "tokens": 0,
+   "effort": 2,
+   "staff": [
+    {
+     "id": "scalp-0",
+     "name": "Asha",
+     "designation": "Associate",
+     "role": "Universe scanner",
+     "kind": "data",
+     "status": "idle",
+     "doing": "Market closed: waiting for the session",
+     "record": {
+      "trades": 70,
+      "wins": 13,
+      "pnl_rs": -4617.85,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "scalp-1",
+     "name": "Riya",
+     "designation": "Associate",
+     "role": "VWAP pullback hunter",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: no pullback has met the rule yet today",
+     "record": {
+      "trades": 70,
+      "wins": 13,
+      "pnl_rs": -4617.85,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "scalp-2",
+     "name": "Dev",
+     "designation": "Associate",
+     "role": "Volatility quant",
+     "kind": "quant",
+     "status": "idle",
+     "doing": "Market closed: keeps every stop at least one standard deviation of 10-minute noise away",
+     "record": {
+      "trades": 70,
+      "wins": 13,
+      "pnl_rs": -4617.85,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "scalp-3",
+     "name": "Mihir",
+     "designation": "Associate",
+     "role": "Charges quant",
+     "kind": "quant",
+     "status": "idle",
+     "doing": "Market closed: skips any setup whose charges would eat more than a third of the target",
+     "record": {
+      "trades": 70,
+      "wins": 13,
+      "pnl_rs": -4617.85,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "scalp-m",
+     "name": "Kabir",
+     "designation": "Manager",
+     "role": "Trading manager",
+     "kind": "trader",
+     "status": "idle",
+     "doing": "Market closed: waiting: no setup has met the rules yet today.",
+     "record": {
+      "trades": 70,
+      "wins": 13,
+      "pnl_rs": -4617.85,
+      "basis": "team record"
+     }
+    }
+   ],
+   "manager": "scalp-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 70,
+    "win_rate": 18.6,
+    "avg_rs": -65.97,
+    "net_rs": -4617.85,
+    "worst_run": 19,
+    "profit_factor": 0.2,
+    "target_hits": 5,
+    "expected_hits": 30.4,
+    "edge_z": -6.13,
+    "hit_rate": 0.071
+   },
+   "verdicts": [
+    {
+     "strategy": "scalp_vwap_pullback",
+     "closed": 30,
+     "win_rate": 26.7,
+     "pnl_rs": -1406.91,
+     "verdict": "PAUSED"
+    },
+    {
+     "strategy": "scalp_vwap_pullback_v2",
+     "closed": 40,
+     "win_rate": 12.5,
+     "pnl_rs": -3210.94,
+     "verdict": "PAUSED"
+    }
+   ],
+   "activity": 0,
+   "variant": {
+    "name": "scalp_vwap_pullback_v2",
+    "params": {
+     "vol_x": 1.5,
+     "rr": 1.2
+    },
+    "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target",
+    "since": "2026-11-26",
+    "replaces": "scalp_vwap_pullback"
+   }
+  },
+  {
+   "id": "intraday",
+   "name": "Intraday desk \u00b7 Equity + F&O",
+   "color": "#f97316",
+   "source": "news",
+   "sources": [
+    "upstox",
+    "nse",
+    "news"
+   ],
+   "status": "Paused by you",
+   "agents": [
+    {
+     "name": "Ananya",
+     "role": "Lead analyst",
+     "doing": "Preparing the morning plan at 08:45: equity names in the news and the day's NIFTY option setup.",
+     "tokens": 0
+    },
+    {
+     "name": "Ishaan",
+     "role": "Quant analyst",
+     "doing": "Record: 82 closed, 40.2% won, average +\u20b9258, target hits 3 vs 4.3 by chance (z -0.78).",
+     "tokens": 0
+    },
+    {
+     "name": "Vikram",
+     "role": "Trading manager",
+     "doing": "Waiting: no setup has met the rules yet today.",
+     "tokens": 0
+    }
+   ],
+   "tokens": 1000,
+   "effort": 2,
+   "staff": [
+    {
+     "id": "intraday-0",
+     "name": "Ananya",
+     "designation": "Associate",
+     "role": "Filings & headlines hunter",
+     "kind": "research",
+     "status": "vacant",
+     "doing": "18 filings and 0 headline signal(s) lean one way: . Latest 22:21: PFOCUS: Bonus",
+     "record": {
+      "trades": 5,
+      "wins": 2,
+      "pnl_rs": -21.84,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "intraday-1",
+     "name": "Farah",
+     "designation": "Associate",
+     "role": "Gap & momentum scanner",
+     "kind": "data",
+     "status": "vacant",
+     "doing": "Scanning 0 liquid stocks for gaps, momentum and VWAP pressure",
+     "record": {
+      "trades": 17,
+      "wins": 4,
+      "pnl_rs": -811.45,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "intraday-2",
+     "name": "Kunal",
+     "designation": "Senior Associate",
+     "role": "F&O intraday trader",
+     "kind": "research",
+     "status": "vacant",
+     "doing": "Today's NIFTY option trades: the 10:00 trade and the EMA9 / VWAP book, all closed by 15:15",
+     "record": {
+      "trades": 46,
+      "wins": 22,
+      "pnl_rs": 22175.59,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "intraday-3",
+     "name": "Divya",
+     "designation": "Associate",
+     "role": "Scalping link",
+     "kind": "research",
+     "status": "vacant",
+     "doing": "Takes the scalping desk's 1-minute VWAP and volume reads for timing entries",
+     "record": {
+      "trades": 82,
+      "wins": 33,
+      "pnl_rs": 21157.99,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "intraday-4",
+     "name": "Ishaan",
+     "designation": "Associate",
+     "role": "Risk quant",
+     "kind": "quant",
+     "status": "vacant",
+     "doing": "Sizes each trade from the stop distance; stop beyond VWAP, target 2R, stop to entry after 1R; every trade closed by 15:15",
+     "record": {
+      "trades": 82,
+      "wins": 33,
+      "pnl_rs": 21157.99,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "intraday-m",
+     "name": "Vikram",
+     "designation": "Manager",
+     "role": "Trading manager",
+     "kind": "trader",
+     "status": "vacant",
+     "doing": "Waiting: no setup has met the rules yet today.",
+     "record": {
+      "trades": 82,
+      "wins": 33,
+      "pnl_rs": 21157.99,
+      "basis": "team record"
+     }
+    }
+   ],
+   "manager": "intraday-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 82,
+    "win_rate": 40.2,
+    "avg_rs": 258.02,
+    "net_rs": 21157.99,
+    "worst_run": 7,
+    "profit_factor": 1.63,
+    "target_hits": 3,
+    "expected_hits": 4.3,
+    "edge_z": -0.78,
+    "hit_rate": 0.136
+   },
+   "verdicts": [
+    {
+     "strategy": "credit_spread",
+     "closed": 2,
+     "win_rate": 50.0,
+     "pnl_rs": -221.75,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "debit_spread",
+     "closed": 3,
+     "win_rate": 33.3,
+     "pnl_rs": 1014.5,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "ema_vwap_cross",
+     "closed": 17,
+     "win_rate": 35.3,
+     "pnl_rs": -1492.41,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "gap-and-go",
+     "closed": 17,
+     "win_rate": 23.5,
+     "pnl_rs": -811.45,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "headline-led",
+     "closed": 2,
+     "win_rate": 50.0,
+     "pnl_rs": 111.69,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "iron_condor",
+     "closed": 2,
+     "win_rate": 50.0,
+     "pnl_rs": -63.25,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "long_breakout",
+     "closed": 5,
+     "win_rate": 80.0,
+     "pnl_rs": 12003.75,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "long_straddle",
+     "closed": 12,
+     "win_rate": 41.7,
+     "pnl_rs": 6589.75,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "news-led",
+     "closed": 3,
+     "win_rate": 33.3,
+     "pnl_rs": -133.53,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "price_only",
+     "closed": 14,
+     "win_rate": 35.7,
+     "pnl_rs": -184.31,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "short_strangle",
+     "closed": 2,
+     "win_rate": 100.0,
+     "pnl_rs": 1091.25,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "weekly_bull_put_spread",
+     "closed": 1,
+     "win_rate": 100.0,
+     "pnl_rs": 2249.75,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "weekly_iron_butterfly",
+     "closed": 1,
+     "win_rate": 0.0,
+     "pnl_rs": -1919.25,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "weekly_iron_condor",
+     "closed": 1,
+     "win_rate": 100.0,
+     "pnl_rs": 2923.25,
+     "verdict": "COLLECTING"
+    }
+   ],
+   "activity": 0,
+   "variant": null
+  },
+  {
+   "id": "swing",
+   "name": "Swing & signals",
+   "color": "#84cc16",
+   "source": "upstox",
+   "sources": [
+    "upstox",
+    "nse"
+   ],
+   "status": "Active",
+   "agents": [
+    {
+     "name": "Meera",
+     "role": "Lead analyst",
+     "doing": "Daily chart scan after the close; holding 13 swing positions with stops.",
+     "tokens": 0
+    },
+    {
+     "name": "Rohan",
+     "role": "Quant analyst",
+     "doing": "GAIL long: reward 4.0\u00d7 the risk; a random walk reaches the target first 20% of the time; break-even needs 26% wins after charges.",
+     "tokens": 0
+    },
+    {
+     "name": "Arjun",
+     "role": "Trading manager",
+     "doing": "Holding 13: GAIL long at 188.99, stop 179.54, now \u2212\u20b913.",
+     "tokens": 0
+    }
+   ],
+   "tokens": 0,
+   "effort": 1,
+   "staff": [
+    {
+     "id": "swing-0",
+     "name": "Meera",
+     "designation": "Associate",
+     "role": "Breakout analyst",
+     "kind": "research",
+     "status": "holding",
+     "doing": "5 open position(s): GAIL, PETRONET, PNB",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "swing-1",
+     "name": "Gautam",
+     "designation": "Associate",
+     "role": "Trend analyst",
+     "kind": "research",
+     "status": "holding",
+     "doing": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS",
+     "record": {
+      "trades": 1,
+      "wins": 0,
+      "pnl_rs": -335.67,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "swing-2",
+     "name": "Leela",
+     "designation": "Associate",
+     "role": "Dip analyst",
+     "kind": "research",
+     "status": "holding",
+     "doing": "3 open position(s): HAL, HCLTECH, PAYTM",
+     "record": {
+      "trades": 1,
+      "wins": 0,
+      "pnl_rs": -335.67,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "swing-3",
+     "name": "Sana",
+     "designation": "Associate",
+     "role": "Signal desk",
+     "kind": "research",
+     "status": "holding",
+     "doing": "1 open position(s): PNB",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "swing-4",
+     "name": "Rohan",
+     "designation": "Associate",
+     "role": "Backtest quant",
+     "kind": "backtest",
+     "status": "idle",
+     "doing": "Market closed: five-year tests decide which daily rules may trade",
+     "record": {
+      "trades": 1,
+      "wins": 0,
+      "pnl_rs": -335.67,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "swing-m",
+     "name": "Arjun",
+     "designation": "Manager",
+     "role": "Trading manager",
+     "kind": "trader",
+     "status": "holding",
+     "doing": "Holding 13: GAIL long at 188.99, stop 179.54, now \u2212\u20b913.",
+     "record": {
+      "trades": 1,
+      "wins": 0,
+      "pnl_rs": -335.67,
+      "basis": "team record"
+     }
+    }
+   ],
+   "manager": "swing-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 13,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_rs": -335.67,
+    "net_rs": -335.67,
+    "worst_run": 1,
+    "profit_factor": 0.0
+   },
+   "verdicts": [
+    {
+     "strategy": "pullback_in_uptrend",
+     "closed": 1,
+     "win_rate": 0.0,
+     "pnl_rs": -335.67,
+     "verdict": "COLLECTING"
+    }
+   ],
+   "activity": 0,
+   "variant": null
+  },
+  {
+   "id": "fno",
+   "name": "F&O desk \u00b7 positional",
+   "color": "#a78bfa",
+   "source": "upstox",
+   "sources": [
+    "upstox",
+    "nse"
+   ],
+   "status": "Active",
+   "agents": [
+    {
+     "name": "Neha",
+     "role": "Lead analyst",
+     "doing": "NIFTY 2026-12-15: put-to-call 1.23, call wall 27,000, put wall 25,000.",
+     "tokens": 0
+    },
+    {
+     "name": "Siddharth",
+     "role": "Quant analyst",
+     "doing": "Record: 2 closed, 0.0% won, average \u2212\u20b9517.",
+     "tokens": 0
+    },
+    {
+     "name": "Karan",
+     "role": "Trading manager",
+     "doing": "Waiting: no setup has met the rules yet today.",
+     "tokens": 0
+    }
+   ],
+   "tokens": 1000,
+   "effort": 1,
+   "staff": [
+    {
+     "id": "fno-0",
+     "name": "Neha",
+     "designation": "Associate",
+     "role": "NIFTY chain reader",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: 2026-12-15: put-to-call 1.23, call wall 27,000, put wall 25,000",
+     "record": {
+      "trades": 1,
+      "wins": 0,
+      "pnl_rs": -333.5,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "fno-1",
+     "name": "Varun",
+     "designation": "Associate",
+     "role": "Bank Nifty chain reader",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: 2026-12-29: put-to-call 0.94, call wall 66,000, put wall 60,000",
+     "record": {
+      "trades": 1,
+      "wins": 0,
+      "pnl_rs": -701.0,
+      "basis": "own trades"
+     }
+    },
+    {
+     "id": "fno-2",
+     "name": "Anjali",
+     "designation": "Associate",
+     "role": "OI & participants",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: fIIs net -82,750 index futures, +259,490 puts",
+     "record": {
+      "trades": 2,
+      "wins": 0,
+      "pnl_rs": -1034.5,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "fno-3",
+     "name": "Siddharth",
+     "designation": "Associate",
+     "role": "IV vs realised quant",
+     "kind": "quant",
+     "status": "idle",
+     "doing": "Market closed: compares implied with realised volatility to pick buying or selling",
+     "record": {
+      "trades": 2,
+      "wins": 0,
+      "pnl_rs": -1034.5,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "fno-4",
+     "name": "Tanvi",
+     "designation": "Associate",
+     "role": "Margin checker",
+     "kind": "quant",
+     "status": "idle",
+     "doing": "Market closed: every structure is checked with the broker's margin calculator",
+     "record": {
+      "trades": 2,
+      "wins": 0,
+      "pnl_rs": -1034.5,
+      "basis": "team record"
+     }
+    },
+    {
+     "id": "fno-m",
+     "name": "Karan",
+     "designation": "Manager",
+     "role": "Trading manager",
+     "kind": "trader",
+     "status": "idle",
+     "doing": "Market closed: waiting: no setup has met the rules yet today.",
+     "record": {
+      "trades": 2,
+      "wins": 0,
+      "pnl_rs": -1034.5,
+      "basis": "team record"
+     }
+    }
+   ],
+   "manager": "fno-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 2,
+    "win_rate": 0.0,
+    "avg_rs": -517.25,
+    "net_rs": -1034.5,
+    "worst_run": 2,
+    "profit_factor": 0.0
+   },
+   "verdicts": [
+    {
+     "strategy": "monthly_credit_spread",
+     "closed": 1,
+     "win_rate": 0.0,
+     "pnl_rs": -701.0,
+     "verdict": "COLLECTING"
+    },
+    {
+     "strategy": "weekly_credit_spread",
+     "closed": 1,
+     "win_rate": 0.0,
+     "pnl_rs": -333.5,
+     "verdict": "COLLECTING"
+    }
+   ],
+   "activity": 0,
+   "variant": null
+  },
+  {
+   "id": "mcx",
+   "name": "Commodities watch",
+   "color": "#f59e0b",
+   "source": "yahoo",
+   "sources": [
+    "upstox",
+    "yahoo"
+   ],
+   "status": "Active",
+   "agents": [
+    {
+     "name": "Pooja",
+     "role": "Lead analyst",
+     "doing": "Watching crude, gold, silver, copper and natural gas live for anything that can move Indian shares.",
+     "tokens": 0
+    },
+    {
+     "name": "Aditya",
+     "role": "Impact quant",
+     "doing": "Weighs each move by how much it has moved NIFTY on past days.",
+     "tokens": 0
+    },
+    {
+     "name": "Zoya",
+     "role": "Desk manager",
+     "doing": "Sends an alert to your phone on a big move (crude \u00b12% and more).",
+     "tokens": 0
+    }
+   ],
+   "tokens": 500,
+   "effort": 1,
+   "staff": [
+    {
+     "id": "mcx-0",
+     "name": "Pooja",
+     "designation": "Associate",
+     "role": "Crude oil analyst",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: brent crude $83.04 (-1.4%); WTI crude $77.20 (-1.1%). About +5 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "mcx-1",
+     "name": "Irfan",
+     "designation": "Associate",
+     "role": "Precious metals analyst",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: gold $3,743.70 (-0.1%); Silver $43.68 (-0.8%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "mcx-2",
+     "name": "Rekha",
+     "designation": "Associate",
+     "role": "Base metals analyst",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: copper $5.46 (-1.2%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "mcx-3",
+     "name": "Vivek",
+     "designation": "Associate",
+     "role": "Energy analyst",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: natural gas $3.97 (-1.5%). Natural gas moves city gas and fertiliser companies",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "mcx-4",
+     "name": "Aditya",
+     "designation": "Associate",
+     "role": "Impact quant",
+     "kind": "quant",
+     "status": "idle",
+     "doing": "Market closed: measures how much each commodity has moved NIFTY on past days (crude alone has been a weak guide; the rupee carries most of it)",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "mcx-m",
+     "name": "Zoya",
+     "designation": "Manager",
+     "role": "Desk manager",
+     "kind": "trader",
+     "status": "idle",
+     "doing": "Market closed: sends an alert to your phone on a big move (crude \u00b12% and more).",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    }
+   ],
+   "manager": "mcx-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 0
+   },
+   "verdicts": [],
+   "activity": 0,
+   "variant": null
+  },
+  {
+   "id": "intel",
+   "name": "Market intelligence",
+   "color": "#38bdf8",
+   "source": "news",
+   "sources": [
+    "nse",
+    "yahoo",
+    "news",
+    "upstox",
+    "claude"
+   ],
+   "status": "Active",
+   "agents": [
+    {
+     "name": "Priya",
+     "role": "Lead analyst",
+     "doing": "Nifty forecast bearish (score -0.52), range 25,435 to 25,928. FIIs net -82,750 index futures.",
+     "tokens": 0
+    },
+    {
+     "name": "Aryan",
+     "role": "Quant analyst",
+     "doing": "Scoring the forecast against the close every evening: 35% right on direction over 17 days.",
+     "tokens": 0
+    },
+    {
+     "name": "Ira",
+     "role": "Chief forecaster",
+     "doing": "Sends the day's bias and levels to the F&O and equity desks.",
+     "tokens": 0
+    }
+   ],
+   "tokens": 120,
+   "effort": 1,
+   "staff": [
+    {
+     "id": "intel-0",
+     "name": "Priya",
+     "designation": "Associate",
+     "role": "World markets",
+     "kind": "data",
+     "status": "idle",
+     "doing": "Market closed: overnight US, Asia, dollar, crude and gold, refreshed every half hour before the open",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "forecast record"
+     }
+    },
+    {
+     "id": "intel-1",
+     "name": "Rahul",
+     "designation": "Associate",
+     "role": "Smart money",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: nSE participant positions for 2026-12-11",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "forecast record"
+     }
+    },
+    {
+     "id": "intel-2",
+     "name": "Shreya",
+     "designation": "Associate",
+     "role": "Option walls",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: largest call and put open interest on NIFTY and Bank Nifty",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "forecast record"
+     }
+    },
+    {
+     "id": "intel-3",
+     "name": "Aman",
+     "designation": "Associate",
+     "role": "Headlines desk",
+     "kind": "research",
+     "status": "idle",
+     "doing": "Market closed: claude read the headlines: mixed. Nifty closed at 25,921.8 after a sharp recovery from the day's low, with Sensex up about 700 to 800 points and Tata Motors PV,",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "forecast record"
+     }
+    },
+    {
+     "id": "intel-4",
+     "name": "Aryan",
+     "designation": "Associate",
+     "role": "Forecast quant",
+     "kind": "quant",
+     "status": "idle",
+     "doing": "Market closed: nifty bearish, range 25,435 to 25,928",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "forecast record"
+     }
+    },
+    {
+     "id": "intel-m",
+     "name": "Ira",
+     "designation": "Manager",
+     "role": "Chief forecaster",
+     "kind": "trader",
+     "status": "idle",
+     "doing": "Market closed: sends the day's bias and levels to the F&O and equity desks.",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "forecast record"
+     }
+    }
+   ],
+   "manager": "intel-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 0
+   },
+   "verdicts": [],
+   "activity": 0,
+   "variant": null
+  },
+  {
+   "id": "lab",
+   "name": "Strategy lab",
+   "color": "#10b981",
+   "source": "github",
+   "sources": [
+    "github",
+    "claude"
+   ],
+   "status": "Active",
+   "agents": [
+    {
+     "name": "Priyanka",
+     "role": "Research agent",
+     "doing": "Backtests new strategies after every close; last run 2026-12-12: 31 multi-day strategies passed every period.",
+     "tokens": 0
+    },
+    {
+     "name": "Lakshmi",
+     "role": "Backtest agent",
+     "doing": "Each strategy must win on 2022-23, hold on 2024 and still work on 2025-26, after full costs, and beat random entries.",
+     "tokens": 0
+    },
+    {
+     "name": "Vikas",
+     "role": "Lab manager",
+     "doing": "Puts strategies that pass every check in your approval queue (Backtest tab).",
+     "tokens": 0
+    }
+   ],
+   "tokens": 0,
+   "effort": null,
+   "staff": [
+    {
+     "id": "lab-0",
+     "name": "Priyanka",
+     "designation": "Associate",
+     "role": "Research agent",
+     "kind": "research",
+     "status": "active",
+     "doing": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day in the last run (2026-12-12 04:31 UTC)",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "strategies approved"
+     }
+    },
+    {
+     "id": "lab-1",
+     "name": "Omar",
+     "designation": "Associate",
+     "role": "Backtest agent",
+     "kind": "backtest",
+     "status": "active",
+     "doing": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-day strategies passed all three periods; 0 intraday ones survive option costs",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "strategies approved"
+     }
+    },
+    {
+     "id": "lab-2",
+     "name": "Lakshmi",
+     "designation": "Associate",
+     "role": "Evaluation agent",
+     "kind": "backtest",
+     "status": "active",
+     "doing": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "strategies approved"
+     }
+    },
+    {
+     "id": "lab-3",
+     "name": "Joseph",
+     "designation": "Associate",
+     "role": "Review agent",
+     "kind": "audit",
+     "status": "alert",
+     "doing": "Challenging scalp vwap pullback v2: failed a check",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "strategies approved"
+     }
+    },
+    {
+     "id": "lab-4",
+     "name": "Rhea",
+     "designation": "Associate",
+     "role": "Data engineer",
+     "kind": "data",
+     "status": "alert",
+     "doing": "Data gaps: indmoney",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "strategies approved"
+     }
+    },
+    {
+     "id": "lab-m",
+     "name": "Vikas",
+     "designation": "Manager",
+     "role": "Lab manager",
+     "kind": "trader",
+     "status": "idle",
+     "doing": "Puts strategies that pass every check in your approval queue (Backtest tab).",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "strategies approved"
+     }
+    }
+   ],
+   "manager": "lab-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 0
+   },
+   "verdicts": [],
+   "activity": 0,
+   "variant": null
+  },
+  {
+   "id": "news",
+   "name": "Global news desk",
+   "color": "#ef4444",
+   "source": "news",
+   "sources": [
+    "news",
+    "yahoo",
+    "claude"
+   ],
+   "status": "Active",
+   "agents": [
+    {
+     "name": "Kavya",
+     "role": "Lead editor",
+     "doing": "52 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
+     "tokens": 0
+    },
+    {
+     "name": "Harsh",
+     "role": "Impact quant",
+     "doing": "Scores each headline and world move for its likely effect on NIFTY.",
+     "tokens": 0
+    },
+    {
+     "name": "Hari",
+     "role": "News manager",
+     "doing": "Publishes the Attention panel on Desk TV.",
+     "tokens": 0
+    }
+   ],
+   "tokens": 0,
+   "effort": null,
+   "staff": [
+    {
+     "id": "news-0",
+     "name": "Kavya",
+     "designation": "Associate",
+     "role": "Global headlines reader",
+     "kind": "research",
+     "status": "active",
+     "doing": "52 market-moving headlines today: 34 bad, 10 good for Indian shares",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "news-1",
+     "name": "Yash",
+     "designation": "Associate",
+     "role": "Geopolitics watcher",
+     "kind": "research",
+     "status": "alert",
+     "doing": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Australians after high profile cyber attacks - BBC",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "news-2",
+     "name": "Nisha",
+     "designation": "Associate",
+     "role": "Central banks watcher",
+     "kind": "research",
+     "status": "active",
+     "doing": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly gain in three as oil, US yields slide",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "news-3",
+     "name": "Harsh",
+     "designation": "Associate",
+     "role": "Impact scorer",
+     "kind": "research",
+     "status": "alert",
+     "doing": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    },
+    {
+     "id": "news-m",
+     "name": "Hari",
+     "designation": "Manager",
+     "role": "News manager",
+     "kind": "trader",
+     "status": "idle",
+     "doing": "Publishes the Attention panel on Desk TV.",
+     "record": {
+      "trades": 0,
+      "wins": 0,
+      "pnl_rs": 0,
+      "basis": "reports, no trades"
+     }
+    }
+   ],
+   "manager": "news-m",
+   "today": {
+    "pnl": 0,
+    "pnl_rs": 0,
+    "trades": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0
+   },
+   "record": {
+    "n": 0
+   },
+   "verdicts": [],
+   "activity": 0,
+   "variant": null
+  }
+ ],
+ "sources": [
+  {
+   "id": "nse",
+   "name": "NSE",
+   "status": "ok",
+   "detail": "12 filings lean one way today; participant positions for 2026-12-11"
+  },
+  {
+   "id": "upstox",
+   "name": "Upstox",
+   "status": "idle",
+   "detail": "market closed: quotes resume at 09:00"
+  },
+  {
+   "id": "indmoney",
+   "name": "INDmoney",
+   "status": "off",
+   "detail": "not connected here: the gateway reads it only where INDSTOCKS_TOKEN is set"
+  },
+  {
+   "id": "yahoo",
+   "name": "Yahoo Finance",
+   "status": "idle",
+   "detail": "world markets refreshed 1585 min ago"
+  },
+  {
+   "id": "news",
+   "name": "News feeds",
+   "status": "ok",
+   "detail": "news pulse: 9 feeds read every minute in market hours, 29 signals today; 0 with the hunters now"
+  },
+  {
+   "id": "claude",
+   "name": "Claude AI",
+   "status": "ok",
+   "detail": "scheduled Claude analyst (your plan): last round 11 Dec 15:51, next on the hour's :20 from 09:20 to 16:20 IST on weekdays"
+  },
+  {
+   "id": "github",
+   "name": "CEO approvals",
+   "status": "ok",
+   "detail": "listening for your instructions every 5 minutes"
+  }
+ ],
+ "board": [
+  {
+   "who": "Raghav",
+   "tokens": 2000
+  },
+  {
+   "who": "team:fno",
+   "tokens": 1000
+  },
+  {
+   "who": "team:intraday",
+   "tokens": 1000
+  },
+  {
+   "who": "team:mcx",
+   "tokens": 500
+  },
+  {
+   "who": "team:intel",
+   "tokens": 120
+  }
+ ],
+ "ledger": [
+  {
+   "day": "2026-12-08",
+   "to": "Raghav",
+   "tokens": 1000,
+   "why": "company +4.74% beat the Nifty +0.05%"
+  },
+  {
+   "day": "2026-12-08",
+   "to": "team:intel",
+   "tokens": 45,
+   "why": "forecast direction right: Nifty 50, Bank Nifty, Sensex"
+  },
+  {
+   "day": "2026-12-08",
+   "to": "team:intraday",
+   "tokens": 500,
+   "why": "best team today (+\u20b95,455)"
+  },
+  {
+   "day": "2026-12-07",
+   "to": "team:intel",
+   "tokens": 15,
+   "why": "forecast direction right: Bank Nifty"
+  },
+  {
+   "day": "2026-12-04",
+   "to": "team:intel",
+   "tokens": 15,
+   "why": "forecast direction right: Nifty 50"
+  },
+  {
+   "day": "2026-11-30",
+   "to": "team:intel",
+   "tokens": 45,
+   "why": "forecast direction right: Nifty 50, Bank Nifty, Sensex"
+  },
+  {
+   "day": "2026-11-30",
+   "to": "team:intraday",
+   "tokens": 500,
+   "why": "best team today (+\u20b92,438)"
+  },
+  {
+   "day": "2026-11-27",
+   "to": "Raghav",
+   "tokens": 1000,
+   "why": "company +0.75% beat the Nifty -1.07%"
+  },
+  {
+   "day": "2026-11-27",
+   "to": "team:fno",
+   "tokens": 500,
+   "why": "best team today (+\u20b91,451)"
+  },
+  {
+   "day": "2026-11-26",
+   "to": "team:mcx",
+   "tokens": 500,
+   "why": "best team today (+\u20b9697)"
+  },
+  {
+   "day": "2026-11-25",
+   "to": "team:fno",
+   "tokens": 500,
+   "why": "best team today (+\u20b9514)"
+  }
+ ],
+ "messages": [
+  {
+   "t": "11 Dec 15:45",
+   "from": "Raghav (COO)",
+   "text": "Company today \u2212\u20b9468 (-0.41%) against the Nifty's +0.79%: no COO bonus.",
+   "kind": "award"
+  },
+  {
+   "t": "11 Dec 15:45",
+   "from": "Raghav (COO)",
+   "text": "No team bonus today: no team finished the day in profit.",
+   "kind": "award"
+  },
+  {
+   "t": "10 Dec 15:45",
+   "from": "Raghav (COO)",
+   "text": "Company today \u2212\u20b9942 (-0.82%) against the Nifty's -0.94%: no COO bonus.",
+   "kind": "award"
+  },
+  {
+   "t": "10 Dec 15:45",
+   "from": "Raghav (COO)",
+   "text": "No team bonus today: no team finished the day in profit.",
+   "kind": "award"
+  },
+  {
+   "t": "10 Dec 11:44",
+   "from": "Raghav (COO)",
+   "text": "Withdrawn R261210-scalp-7: you already told me to keep Scalping desk working at 60 closed trades. I will ask again only if it is still losing after 80.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 11:06",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 11:06",
+   "from": "Balaji (CEO)",
+   "text": "ALERT NIFTY ABOVE 26400 Sell 2610025950 CE \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 11:05",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 11:05",
+   "from": "Balaji (CEO)",
+   "text": "ALERT NIFTY BELOW 25680 Sell 25900 Put \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:54",
+   "from": "Raghav (COO)",
+   "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close. (request R261210-scalp-7)",
+   "kind": "request"
+  },
+  {
+   "t": "10 Dec 10:54",
+   "from": "Raghav (COO)",
+   "text": "Understood. scalp keeps working; I will keep watching its record and report again.",
+   "kind": "decision"
+  },
+  {
+   "t": "10 Dec 10:52",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:52",
+   "from": "Balaji (CEO)",
+   "text": "ALERT DAYHL ATM ON \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:52",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:52",
+   "from": "Balaji (CEO)",
+   "text": "ALERT DAYHL ATM ON \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:52",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:52",
+   "from": "Balaji (CEO)",
+   "text": "ALERT DAYHL ATM ON \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:48",
+   "from": "Raghav (COO)",
+   "text": "Understood. scalp vwap pullback v2 keeps trading on paper; I will report again if it keeps losing.",
+   "kind": "decision"
+  },
+  {
+   "t": "10 Dec 10:48",
+   "from": "Raghav (COO)",
+   "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close. (request R261210-scalp-6)",
+   "kind": "request"
+  },
+  {
+   "t": "10 Dec 10:48",
+   "from": "Raghav (COO)",
+   "text": "Understood. scalp keeps working; I will keep watching its record and report again.",
+   "kind": "decision"
+  },
+  {
+   "t": "10 Dec 10:47",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:47",
+   "from": "Balaji (CEO)",
+   "text": "ALERT 25950 CE BELOW 133 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:47",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:47",
+   "from": "Balaji (CEO)",
+   "text": "ALERT 25950 CE ABOVE 339 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:46",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:46",
+   "from": "Balaji (CEO)",
+   "text": "ALERT NIFTY BELOW 25796 Put Profits \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:46",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:46",
+   "from": "Balaji (CEO)",
+   "text": "ALERT 25900 PE ABOVE 220 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  },
+  {
+   "t": "10 Dec 10:46",
+   "from": "Raghav (COO)",
+   "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+   "kind": "info"
+  },
+  {
+   "t": "10 Dec 10:46",
+   "from": "Balaji (CEO)",
+   "text": "ALERT WATCH 25900 PE 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+   "kind": "ceo"
+  }
+ ],
+ "company": {
+  "pnl_today": 0,
+  "nifty_chg": null,
+  "equity": 113745.83,
+  "sessions": {
+   "equity": false,
+   "fno": false,
+   "mcx": false,
+   "crypto": false
+  }
+ },
+ "awards": {
+  "team": 500,
+  "coo": 1000
+ },
+ "execution": {
+  "mode": "dry",
+  "intents": 0,
+  "refused": 0
+ },
+ "quant": {
+  "S3": {
+   "risk_rs": 242.15
+  },
+  "S4": {
+   "risk_rs": 138.08
+  },
+  "S6": {
+   "risk_rs": 153.6,
+   "reward_rs": 768.0,
+   "rr": 5.0,
+   "base_p": 0.167,
+   "breakeven_p": 0.194,
+   "used_p": 0.167,
+   "p_source": "random-walk baseline",
+   "ev_rs": -25.17,
+   "kelly": -0.0
+  },
+  "S7": {
+   "risk_rs": 96.0,
+   "reward_rs": 480.0,
+   "rr": 5.0,
+   "base_p": 0.167,
+   "breakeven_p": 0.209,
+   "used_p": 0.167,
+   "p_source": "random-walk baseline",
+   "ev_rs": -24.58,
+   "kelly": -0.0
+  },
+  "S8": {
+   "risk_rs": 148.0,
+   "reward_rs": 740.0,
+   "rr": 5.0,
+   "base_p": 0.167,
+   "breakeven_p": 0.195,
+   "used_p": 0.167,
+   "p_source": "random-walk baseline",
+   "ev_rs": -25.12,
+   "kelly": -0.0
+  },
+  "S9": {
+   "risk_rs": 182.6,
+   "reward_rs": 730.4,
+   "rr": 4.0,
+   "base_p": 0.2,
+   "breakeven_p": 0.227,
+   "used_p": 0.2,
+   "p_source": "random-walk baseline",
+   "ev_rs": -25.1,
+   "kelly": 0.0
+  },
+  "S10": {
+   "risk_rs": 184.21
+  },
+  "S11": {
+   "risk_rs": 182.6
+  },
+  "S12": {
+   "risk_rs": 138.75
+  },
+  "S13": {
+   "risk_rs": 187.16
+  },
+  "G1": {
+   "risk_rs": 314.72
+  },
+  "S1": {
+   "risk_rs": 90.16,
+   "reward_rs": 360.62,
+   "rr": 4.0,
+   "base_p": 0.2,
+   "breakeven_p": 0.254,
+   "used_p": 0.2,
+   "p_source": "random-walk baseline",
+   "ev_rs": -24.34,
+   "kelly": 0.0
+  },
+  "S2": {
+   "risk_rs": 85.05,
+   "reward_rs": 340.2,
+   "rr": 4.0,
+   "base_p": 0.2,
+   "breakeven_p": 0.257,
+   "used_p": 0.2,
+   "p_source": "random-walk baseline",
+   "ev_rs": -24.3,
+   "kelly": -0.0
+  }
+ },
+ "state": {
+  "tokens": {
+   "team:fno": 1000,
+   "team:mcx": 500,
+   "Raghav": 2000,
+   "team:intraday": 1000,
+   "team:intel": 120
+  },
+  "ledger": [
+   {
+    "day": "2026-12-08",
+    "to": "Raghav",
+    "tokens": 1000,
+    "why": "company +4.74% beat the Nifty +0.05%"
+   },
+   {
+    "day": "2026-12-08",
+    "to": "team:intel",
+    "tokens": 45,
+    "why": "forecast direction right: Nifty 50, Bank Nifty, Sensex"
+   },
+   {
+    "day": "2026-12-08",
+    "to": "team:intraday",
+    "tokens": 500,
+    "why": "best team today (+\u20b95,455)"
+   },
+   {
+    "day": "2026-12-07",
+    "to": "team:intel",
+    "tokens": 15,
+    "why": "forecast direction right: Bank Nifty"
+   },
+   {
+    "day": "2026-12-04",
+    "to": "team:intel",
+    "tokens": 15,
+    "why": "forecast direction right: Nifty 50"
+   },
+   {
+    "day": "2026-11-30",
+    "to": "team:intel",
+    "tokens": 45,
+    "why": "forecast direction right: Nifty 50, Bank Nifty, Sensex"
+   },
+   {
+    "day": "2026-11-30",
+    "to": "team:intraday",
+    "tokens": 500,
+    "why": "best team today (+\u20b92,438)"
+   },
+   {
+    "day": "2026-11-27",
+    "to": "Raghav",
+    "tokens": 1000,
+    "why": "company +0.75% beat the Nifty -1.07%"
+   },
+   {
+    "day": "2026-11-27",
+    "to": "team:fno",
+    "tokens": 500,
+    "why": "best team today (+\u20b91,451)"
+   },
+   {
+    "day": "2026-11-26",
+    "to": "team:mcx",
+    "tokens": 500,
+    "why": "best team today (+\u20b9697)"
+   },
+   {
+    "day": "2026-11-25",
+    "to": "team:fno",
+    "tokens": 500,
+    "why": "best team today (+\u20b9514)"
+   }
+  ],
+  "requests": [
+   {
+    "id": "R261121-crypto-1",
+    "team": "crypto",
+    "strategy": null,
+    "kind": "team",
+    "status": "approved",
+    "created": "21 Nov 03:42",
+    "text": "Crypto desk keeps losing: 26 closed trades, net \u2212\u20b9713, 30.8% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "21 Nov 08:15"
+   },
+   {
+    "id": "R261124-intraday-2",
+    "team": "intraday",
+    "strategy": null,
+    "kind": "team",
+    "status": "approved",
+    "created": "24 Nov 00:00",
+    "text": "Intraday hunters keeps losing: 22 closed trades, net \u2212\u20b9833, 27.3% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "24 Nov 08:36"
+   },
+   {
+    "id": "R261126-scalp-3",
+    "team": "scalp",
+    "strategy": null,
+    "kind": "team",
+    "status": "rejected",
+    "created": "26 Nov 10:29",
+    "text": "Scalping desk keeps losing: 20 closed trades, net \u2212\u20b91,138, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "10 Dec 10:48"
+   },
+   {
+    "id": "R261126-scalp-4",
+    "team": "scalp",
+    "strategy": "scalp_vwap_pullback",
+    "status": "approved",
+    "created": "26 Nov 11:15",
+    "text": "scalp vwap pullback has lost over 30 closed trades (net \u2212\u20b91,407, 26.7% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target.",
+    "variant": {
+     "name": "scalp_vwap_pullback_v2",
+     "params": {
+      "vol_x": 1.5,
+      "rr": 1.2
+     },
+     "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
+    },
+    "decided": "26 Nov 23:17"
+   },
+   {
+    "id": "R261207-scalp-5",
+    "team": "scalp",
+    "strategy": "scalp_vwap_pullback_v2",
+    "status": "rejected",
+    "created": "07 Dec 11:16",
+    "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target.",
+    "variant": {
+     "name": "scalp_vwap_pullback_v3",
+     "params": {
+      "vol_x": 1.8,
+      "rr": 1.2
+     },
+     "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target"
+    },
+    "decided": "10 Dec 10:48"
+   },
+   {
+    "id": "R261210-scalp-6",
+    "team": "scalp",
+    "strategy": null,
+    "kind": "team",
+    "status": "rejected",
+    "created": "10 Dec 10:48",
+    "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "10 Dec 10:54"
+   },
+   {
+    "id": "R261210-scalp-7",
+    "team": "scalp",
+    "strategy": null,
+    "kind": "team",
+    "status": "withdrawn",
+    "created": "10 Dec 10:54",
+    "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close.",
+    "decided": "10 Dec 11:44"
+   }
+  ],
+  "messages": [
+   {
+    "t": "11 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b9468 (-0.41%) against the Nifty's +0.79%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "11 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "10 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b9942 (-0.82%) against the Nifty's -0.94%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "10 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "10 Dec 11:44",
+    "from": "Raghav (COO)",
+    "text": "Withdrawn R261210-scalp-7: you already told me to keep Scalping desk working at 60 closed trades. I will ask again only if it is still losing after 80.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 11:06",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 11:06",
+    "from": "Balaji (CEO)",
+    "text": "ALERT NIFTY ABOVE 26400 Sell 2610025950 CE \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 11:05",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 11:05",
+    "from": "Balaji (CEO)",
+    "text": "ALERT NIFTY BELOW 25680 Sell 25900 Put \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:54",
+    "from": "Raghav (COO)",
+    "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close. (request R261210-scalp-7)",
+    "kind": "request"
+   },
+   {
+    "t": "10 Dec 10:54",
+    "from": "Raghav (COO)",
+    "text": "Understood. scalp keeps working; I will keep watching its record and report again.",
+    "kind": "decision"
+   },
+   {
+    "t": "10 Dec 10:52",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:52",
+    "from": "Balaji (CEO)",
+    "text": "ALERT DAYHL ATM ON \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:52",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:52",
+    "from": "Balaji (CEO)",
+    "text": "ALERT DAYHL ATM ON \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:52",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:52",
+    "from": "Balaji (CEO)",
+    "text": "ALERT DAYHL ATM ON \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:48",
+    "from": "Raghav (COO)",
+    "text": "Understood. scalp vwap pullback v2 keeps trading on paper; I will report again if it keeps losing.",
+    "kind": "decision"
+   },
+   {
+    "t": "10 Dec 10:48",
+    "from": "Raghav (COO)",
+    "text": "Scalping desk keeps losing: 60 closed trades, net \u2212\u20b93,650, 20.0% won. May I pause the team so the strategy lab can rebuild it? It keeps its open trades until they close. (request R261210-scalp-6)",
+    "kind": "request"
+   },
+   {
+    "t": "10 Dec 10:48",
+    "from": "Raghav (COO)",
+    "text": "Understood. scalp keeps working; I will keep watching its record and report again.",
+    "kind": "decision"
+   },
+   {
+    "t": "10 Dec 10:47",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:47",
+    "from": "Balaji (CEO)",
+    "text": "ALERT 25950 CE BELOW 133 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:47",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:47",
+    "from": "Balaji (CEO)",
+    "text": "ALERT 25950 CE ABOVE 339 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:46",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:46",
+    "from": "Balaji (CEO)",
+    "text": "ALERT NIFTY BELOW 25796 Put Profits \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:46",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:46",
+    "from": "Balaji (CEO)",
+    "text": "ALERT 25900 PE ABOVE 220 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:46",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:46",
+    "from": "Balaji (CEO)",
+    "text": "ALERT WATCH 25900 PE 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:45",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:45",
+    "from": "Balaji (CEO)",
+    "text": "ALERT NIFTY BELOW 25839 REPEAT \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:44",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:44",
+    "from": "Balaji (CEO)",
+    "text": "ALERT NIFTY BELOW 25800 REPEAT 26100 High \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:44",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:44",
+    "from": "Balaji (CEO)",
+    "text": "ALERT 25900 PE BELOW 99.12 2026-12-15 \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "10 Dec 10:44",
+    "from": "Raghav (COO)",
+    "text": "Noted, I have shared it with the teams. I act on: APPROVE or REJECT a request id, PAUSE or RESUME a team.",
+    "kind": "info"
+   },
+   {
+    "t": "10 Dec 10:44",
+    "from": "Balaji (CEO)",
+    "text": "ALERT NIFTY BELOW 25800 REPEAT 26100 High \u2014 Price alert from the dashboard.\n\n(sent from the dashboard)",
+    "kind": "ceo"
+   },
+   {
+    "t": "09 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u20b90 (+0.00%) against the Nifty's +0.11%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "09 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "08 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "The company made +4.74% today against the Nifty's +0.05%. 1,000 tokens to the COO.",
+    "kind": "award"
+   },
+   {
+    "t": "08 Dec 15:45",
+    "from": "Ira (Market intelligence)",
+    "text": "Our forecast called the direction right for Nifty 50, Bank Nifty, Sensex today: 45 tokens earned.",
+    "kind": "award"
+   },
+   {
+    "t": "08 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Bonus: Intraday desk \u00b7 Equity + F&O was the best team today with +\u20b95,455 after charges. 500 tokens to the team.",
+    "kind": "award"
+   },
+   {
+    "t": "07 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b9615 (-0.56%) against the Nifty's +0.87%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "07 Dec 15:45",
+    "from": "Ira (Market intelligence)",
+    "text": "Our forecast called the direction right for Bank Nifty today: 15 tokens earned.",
+    "kind": "award"
+   },
+   {
+    "t": "07 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "07 Dec 11:16",
+    "from": "Raghav (COO)",
+    "text": "scalp vwap pullback v2 has lost over 30 closed trades (net \u2212\u20b92,243, 13.3% won). The record paused it automatically. May I retire it? I propose a new scalping team: 23 of 30 trades ran out of time: demand a stronger bar and set a closer target. (request R261207-scalp-5)",
+    "kind": "request"
+   },
+   {
+    "t": "04 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b95,007 (-4.54%) against the Nifty's +0.20%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "04 Dec 15:45",
+    "from": "Ira (Market intelligence)",
+    "text": "Our forecast called the direction right for Nifty 50 today: 15 tokens earned.",
+    "kind": "award"
+   },
+   {
+    "t": "04 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "03 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b92,153 (-1.87%) against the Nifty's -0.08%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "03 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "02 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b92,684 (-2.28%) against the Nifty's -0.86%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "02 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "01 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today \u2212\u20b93,673 (-3.06%) against the Nifty's -0.98%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "01 Dec 15:45",
+    "from": "Raghav (COO)",
+    "text": "No team bonus today: no team finished the day in profit.",
+    "kind": "award"
+   },
+   {
+    "t": "30 Nov 15:45",
+    "from": "Raghav (COO)",
+    "text": "Company today +\u20b92,313 (+1.87%) against the Nifty's +2.12%: no COO bonus.",
+    "kind": "award"
+   },
+   {
+    "t": "30 Nov 15:45",
+    "from": "Ira (Market intelligence)",
+    "text": "Our forecast called the direction right for Nifty 50, Bank Nifty, Sensex today: 45 tokens earned.",
+    "kind": "award"
+   },
+   {
+    "t": "30 Nov 15:45",
+    "from": "Raghav (COO)",
+    "text": "Bonus: Intraday desk \u00b7 Equity + F&O was the best team today with +\u20b92,438 after charges. 500 tokens to the team.",
+    "kind": "award"
+   },
+   {
+    "t": "28 Nov 09:36",
+    "from": "Raghav (COO)",
+    "text": "Tanvi (Margin checker) is back to Associate until the record recovers (\u2212\u20b91,034 over 2 trades).",
+    "kind": "promotion"
+   }
+  ],
+  "retired": [
+   "scalp_vwap_pullback"
+  ],
+  "resumed": [
+   "scalp_vwap_pullback_v2"
+  ],
+  "paused_teams": [
+   "crypto",
+   "intraday"
+  ],
+  "variants": {
+   "scalp": {
+    "name": "scalp_vwap_pullback_v2",
+    "params": {
+     "vol_x": 1.5,
+     "rr": 1.2
+    },
+    "why": "23 of 30 trades ran out of time: demand a stronger bar and set a closer target",
+    "since": "2026-11-26",
+    "replaces": "scalp_vwap_pullback"
+   }
+  },
+  "awarded": [
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11"
+  ],
+  "said": {
+   "scalp|2026-11-19|Hungry": 1,
+   "intraday|2026-11-19|Hungry": 1,
+   "swing|2026-11-19|Hungry": 1,
+   "fno|2026-11-19|Hungry": 1,
+   "mcx|2026-11-19|Injured": 1,
+   "crypto|2026-11-19|Injured": 1,
+   "intel|2026-11-19|Forecasting": 1,
+   "fno|2026-11-19|Thriving": 1,
+   "fno|2026-11-20|Hungry": 1,
+   "pushed": [
+    "R261121-crypto-1",
+    "R261124-intraday-2",
+    "R261126-scalp-3",
+    "R261126-scalp-4",
+    "R261207-scalp-5",
+    "R261210-scalp-6",
+    "R261210-scalp-7"
+   ],
+   "phone_msgs": [
+    "ee9ddfe21c40",
+    "801cbd7dd1f1",
+    "d550297131ce",
+    "1ab460779861",
+    "5dc551ab3b6a",
+    "e904b310475e",
+    "72e2774311c8",
+    "b1f8f36c428c",
+    "abe9b0f42799",
+    "9b15627aac2a",
+    "573f9cf4d75d",
+    "bb5db146a2dd",
+    "61508da7d2a5",
+    "bb5db146a2dd",
+    "61508da7d2a5",
+    "bb5db146a2dd",
+    "61508da7d2a5",
+    "139d81c5642e",
+    "3a4b3ee5c6f4",
+    "849be72c95ad",
+    "a539e3551ef0",
+    "5d1a903a133e",
+    "a539e3551ef0",
+    "aa3deea7860d",
+    "6fe3a05a6e6f",
+    "a2d4b69cd641",
+    "6fe3a05a6e6f",
+    "9d73dec69ae4",
+    "6fe3a05a6e6f",
+    "0a6a39566e87",
+    "2c2a77469062",
+    "0515b17f78ef",
+    "feaffb2fb377",
+    "9d8246271551",
+    "feaffb2fb377",
+    "0fbdf1f1751b",
+    "feaffb2fb377",
+    "9d8246271551",
+    "1e414ee055db",
+    "d69ecee9640a",
+    "410c961d94c8",
+    "76466bd86568",
+    "86ffa6012445",
+    "52210020e305",
+    "d99bda4357ad",
+    "0ad06fce1e6e",
+    "c5ca2d50364c",
+    "74dffc3b880b",
+    "d24aa09a1adb",
+    "8673e3b0c0e8",
+    "6621ae3a1506",
+    "ba48c0b877fc",
+    "eed6a2d566f7",
+    "81da5eda8c60",
+    "5ac75c04ecc3",
+    "58d23d63f57c",
+    "653ae6cad1ba",
+    "9af14090a715",
+    "6747e44164a9",
+    "75a08eecdf97",
+    "738624ecf16f",
+    "1f70cee391a7",
+    "259e0f3bc41a",
+    "8d52e8fc6920"
+   ],
+   "phone_notes": {
+    "day": "2026-12-12",
+    "keys": [
+     "Scalping desk: targets hit # times against # expected by pure chance (",
+     "The Nifty forecast was right on direction only # of # days: Aryan (Qua"
+    ]
+   }
+  },
+  "effort": {
+   "scalp": 2,
+   "intraday": 2,
+   "swing": 1,
+   "fno": 1,
+   "mcx": 1,
+   "crypto": 1,
+   "intel": 1
+  },
+  "hires": [],
+  "designations": {
+   "scalp-0": "Associate",
+   "scalp-1": "Associate",
+   "scalp-2": "Associate",
+   "scalp-3": "Associate",
+   "scalp-m": "Manager",
+   "intraday-0": "Associate",
+   "intraday-1": "Associate",
+   "intraday-2": "Senior Associate",
+   "intraday-3": "Associate",
+   "intraday-4": "Associate",
+   "intraday-5": "Associate",
+   "intraday-m": "Manager",
+   "swing-0": "Associate",
+   "swing-1": "Associate",
+   "swing-2": "Associate",
+   "swing-3": "Associate",
+   "swing-4": "Associate",
+   "swing-m": "Manager",
+   "fno-0": "Associate",
+   "fno-1": "Associate",
+   "fno-2": "Associate",
+   "fno-3": "Associate",
+   "fno-4": "Associate",
+   "fno-m": "Manager",
+   "mcx-0": "Associate",
+   "mcx-1": "Associate",
+   "mcx-2": "Associate",
+   "mcx-3": "Associate",
+   "mcx-4": "Associate",
+   "mcx-m": "Manager",
+   "crypto-0": "Associate",
+   "crypto-1": "Associate",
+   "crypto-2": "Associate",
+   "crypto-3": "Associate",
+   "crypto-4": "Associate",
+   "crypto-5": "Associate",
+   "crypto-6": "Associate",
+   "crypto-m": "Manager",
+   "intel-0": "Associate",
+   "intel-1": "Associate",
+   "intel-2": "Associate",
+   "intel-3": "Associate",
+   "intel-4": "Associate",
+   "intel-m": "Manager",
+   "lab-0": "Associate",
+   "lab-1": "Associate",
+   "lab-2": "Associate",
+   "lab-3": "Associate",
+   "lab-4": "Associate",
+   "lab-m": "Manager",
+   "ipo-0": "Associate",
+   "ipo-1": "Associate",
+   "ipo-2": "Associate",
+   "ipo-3": "Associate",
+   "ipo-m": "Manager",
+   "news-0": "Associate",
+   "news-1": "Associate",
+   "news-2": "Associate",
+   "news-3": "Associate",
+   "news-m": "Manager"
+  },
+  "flows": [
+   {
+    "t": "23:07:02",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   },
+   {
+    "t": "23:07:02",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:07:52",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:07:52",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:07:52",
+    "from": "coo",
+    "to": "ceo",
+    "kind": "report",
+    "text": "Company today \u20b90"
+   },
+   {
+    "t": "23:08:42",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   },
+   {
+    "t": "23:08:42",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:09:33",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:09:33",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "50 market-moving headlines today: 34 bad, 8 good for Indian shares"
+   },
+   {
+    "t": "23:10:24",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   },
+   {
+    "t": "23:10:24",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:11:16",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:11:16",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:12:07",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   },
+   {
+    "t": "23:12:07",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "50 market-moving headlines today: 34 bad, 8 good for Indian shares"
+   },
+   {
+    "t": "23:12:55",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:12:55",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:12:55",
+    "from": "coo",
+    "to": "ceo",
+    "kind": "report",
+    "text": "Company today \u20b90"
+   },
+   {
+    "t": "23:13:41",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   },
+   {
+    "t": "23:13:41",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:14:26",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:14:26",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:15:16",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:15:16",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:16:01",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:16:01",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "51 market-moving headlines today: 34 bad, 9 good for Indian shares"
+   },
+   {
+    "t": "23:16:53",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:16:53",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:17:49",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:17:49",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:18:01",
+    "from": "coo",
+    "to": "ceo",
+    "kind": "report",
+    "text": "Company today \u20b90"
+   },
+   {
+    "t": "23:18:35",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:18:35",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:19:25",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:19:25",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:20:16",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:20:16",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+   },
+   {
+    "t": "23:21:01",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:21:01",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:21:57",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:21:57",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:22:48",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:22:48",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+   },
+   {
+    "t": "23:23:03",
+    "from": "coo",
+    "to": "ceo",
+    "kind": "report",
+    "text": "Company today \u20b90"
+   },
+   {
+    "t": "23:23:37",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:23:37",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:24:26",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:24:26",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:25:16",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:25:16",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:26:04",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:26:04",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:26:50",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:26:50",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+   },
+   {
+    "t": "23:27:41",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:27:41",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:28:03",
+    "from": "coo",
+    "to": "ceo",
+    "kind": "report",
+    "text": "Company today \u20b90"
+   },
+   {
+    "t": "23:28:32",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:28:32",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:29:20",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "23:29:20",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+   },
+   {
+    "t": "23:30:07",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:30:07",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:30:53",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "23:30:53",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "52 market-moving headlines today: 34 bad, 10 good for Indian shares"
+   },
+   {
+    "t": "23:31:42",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:31:42",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:32:27",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "23:32:27",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:33:12",
+    "from": "coo",
+    "to": "ceo",
+    "kind": "report",
+    "text": "Company today \u20b90"
+   },
+   {
+    "t": "23:33:19",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "23:33:19",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:34:14",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "23:34:14",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   },
+   {
+    "t": "23:35:05",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:35:05",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Anthony Albanese reassures Au"
+   },
+   {
+    "t": "23:35:51",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "23:35:51",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "3 alert(s) today; latest 01:36: WATCH: shock against Indian shares"
+   },
+   {
+    "t": "23:36:40",
+    "from": "src:github",
+    "to": "lab-0",
+    "kind": "data",
+    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
+   },
+   {
+    "t": "23:36:40",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "37 on RBI, the Fed, rates and inflation. Latest: India bonds notch first weekly "
+   }
+  ],
+  "flow_seen": {
+   "sig:N192829-87": "2026-12-12",
+   "sig:N194836-88": "2026-12-12",
+   "sig:N195837-89": "2026-12-12",
+   "sig:N200838-90": "2026-12-12",
+   "sig:N202846-91": "2026-12-12",
+   "sig:N204857-92": "2026-12-12",
+   "sig:N205857-93": "2026-12-12",
+   "sig:N214810-94": "2026-12-12",
+   "sig:N220816-95": "2026-12-12",
+   "sig:N221826-96": "2026-12-12",
+   "sig:N222833-97": "2026-12-12",
+   "sig:N223835-98": "2026-12-12",
+   "sig:N225839-99": "2026-12-12",
+   "sig:N225839-100": "2026-12-12",
+   "sig:N225839-101": "2026-12-12",
+   "sig:N225839-102": "2026-12-12",
+   "sig:N225839-103": "2026-12-12",
+   "sig:N225839-104": "2026-12-12",
+   "sig:N233859-105": "2026-12-12",
+   "sig:N234904-106": "2026-12-12",
+   "sig:N000908-1": "2026-12-12",
+   "sig:N000908-2": "2026-12-12",
+   "sig:N000908-3": "2026-12-12",
+   "sig:N000908-4": "2026-12-12",
+   "sig:N000908-5": "2026-12-12",
+   "sig:N000908-6": "2026-12-12",
+   "sig:N000908-7": "2026-12-12",
+   "sig:N000908-8": "2026-12-12",
+   "sig:N000908-9": "2026-12-12",
+   "sig:N000908-10": "2026-12-12",
+   "sig:N062006-11": "2026-12-12",
+   "sig:N115009-12": "2026-12-12",
+   "sig:N123017-13": "2026-12-12",
+   "sig:N124021-14": "2026-12-12",
+   "sig:N140045-15": "2026-12-12",
+   "sig:N190143-16": "2026-12-12",
+   "sig:N203055-17": "2026-12-12",
+   "sig:N203055-18": "2026-12-12",
+   "sig:N203055-19": "2026-12-12",
+   "sig:N203055-20": "2026-12-12",
+   "sig:N203055-21": "2026-12-12",
+   "sig:N203055-22": "2026-12-12",
+   "sig:N204102-23": "2026-12-12",
+   "sig:N205107-24": "2026-12-12",
+   "sig:N211115-25": "2026-12-12",
+   "sig:N212120-26": "2026-12-12",
+   "sig:N213125-27": "2026-12-12",
+   "sig:N214129-28": "2026-12-12",
+   "sig:N222149-29": "2026-12-12"
+  },
+  "flow_at": {
+   "crypto": 1795229124.147547,
+   "lab": 1797098800.947075,
+   "ceo": 1797098592.871115,
+   "mcx": 1797026283.694231,
+   "scalp": 1796983818.317271,
+   "intraday": 1795405911.526052,
+   "swing": 1796983818.317271,
+   "intel": 1796983818.317271,
+   "ipo": 1795774263.123947,
+   "fno": 1796983219.280901,
+   "news": 1797098800.947075
+  },
+  "done_cmds": [
+   "C261123-1",
+   "C261210-A1",
+   "C261210-A2",
+   "C261210-A3",
+   "C261210-A4",
+   "C261210-A5",
+   "C261210-A6",
+   "C261210-A7",
+   "C261210-A8",
+   "C261210-A9",
+   "C261210-A10",
+   "C261210-A11"
+  ]
+ }
+}
