@@ -103,6 +103,26 @@ def holiday(token: str, day: str) -> dict:
     return out
 
 
+def ohlc_1m(keys: list[str], token: str) -> dict[str, dict]:
+    """The last finished minute (`prev_ohlc`) and the forming one (`live_ohlc`) for many instruments, 500 a call: {key: quote}."""
+    out: dict[str, dict] = {}
+    for i in range(0, len(keys), 500):
+        q = urllib.parse.quote(",".join(keys[i:i + 500]), safe=",")
+        data = json.loads(_get("https://api.upstox.com/v3/market-quote/ohlc?interval=I1&instrument_key=" + q, token)).get("data", {})
+        for v in data.values():
+            out[v.get("instrument_token", "")] = v
+    return out
+
+
+def minutes_between(token: str, key: str, frm: str, to: str) -> dict[str, list[list]]:
+    """1-minute candles of past sessions (YYYY-MM-DD to YYYY-MM-DD, at most a month): {day: [[HH:MM, o, h, l, c, v], ...] oldest first}."""
+    url = f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/minutes/1/{to}/{frm}"
+    out: dict[str, list[list]] = {}
+    for k in reversed(json.loads(_get(url, token)).get("data", {}).get("candles", [])):
+        out.setdefault(k[0][:10], []).append([k[0][11:16], k[1], k[2], k[3], k[4], int(k[5])])
+    return out
+
+
 def intraday(token: str, key: str, minutes: int = 5) -> list[list]:
     """Today's candles for one instrument, oldest first: [HH:MM, open, high, low, close, volume]."""
     url = f"https://api.upstox.com/v3/historical-candle/intraday/{urllib.parse.quote(key, safe='')}/minutes/{minutes}"

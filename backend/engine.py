@@ -63,6 +63,8 @@ import events as EVT        # noqa: E402
 import market_why as MW      # noqa: E402
 import exit_plan as EXT      # noqa: E402
 import order_books as OB     # noqa: E402
+import option_charts as OCH  # noqa: E402
+import agent_floor as AF     # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -308,9 +310,11 @@ def run() -> None:
     bars_at, bars_thread = [0.0], [None]
     ob_bars: dict = {}                                               # the ten heaviest NIFTY stocks and NIFTY: 1-minute bars, refreshed once a minute
     ob_at, ob_thread, ob_min = [0.0], [None], [""]
+    ob_lvl = ["NORMAL", 0.0]                                         # the floor's watch level, and when the books were last read
     ob_state = load("order_books.json", {})
     ob_watch: dict = ob_state.get("watch") or {}                     # the expiry gamma watch: paper only
     ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
+    chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
     gw = GW.Gateway(DOCS / "gateway.json", ind, master, {**os.environ, "EXEC_MODE": os.environ.get("GATEWAY_MODE", "dry")})   # INDmoney route: its own switch; EXEC_MODE is the Upstox order desk
     fc_try = [0.0]
     fc, fc_hist = load("forecast.json", {}), load("forecast_history.json", [])
@@ -715,9 +719,12 @@ def run() -> None:
                             pass
             ob_thread[0] = threading.Thread(target=_ob_bars, daemon=True)
             ob_thread[0].start()
-        if ob_min[0] == hhmm or not ("09:15" <= hhmm <= "15:30"):
+        if not ("09:15" <= hhmm <= "15:30"):
             return
-        ob_min[0] = hhmm
+        new_min = ob_min[0] != hhmm                                     # once a minute; every 15 seconds on close-watch days
+        if not new_min and not (ob_lvl[0] == "CLOSE WATCH" and time.time() - ob_lvl[1] >= 15):
+            return
+        ob_min[0], ob_lvl[1] = hhmm, time.time()
         if ob_log and ob_log[0].get("day", today) != today:
             ob_log.clear()
         books = {r["symbol"]: [r.get("vwap"), r.get("buy_qty"), r.get("sell_qty"), r.get("bid5"), r.get("ask5")] for r in rows_now if r["symbol"] in OB.SYMS}
@@ -726,7 +733,7 @@ def run() -> None:
         nb = ob_bars.get("NIFTY") or []
         n15 = (nifty / nb[-15][4] - 1) * 100 if nifty and len(nb) >= 15 and nb[-15][4] else None
         R = OB.read(qs, books, ob_bars, n15)
-        if not ob_log or ob_log[-1]["t"] != hhmm:
+        if new_min and (not ob_log or ob_log[-1]["t"] != hhmm):
             ob_log.append({"day": today, **OB.log_row(hhmm, R, nifty)})
         chain = load("fno_chain.json", {})
         if chain.get("day") != today:
@@ -742,13 +749,59 @@ def run() -> None:
                 return (float(b_) if b_ else None), (float(a_) if a_ else None)
             except Exception:
                 return None, None
-        OB.watch_step(ob_watch, now, R, chain, price, int(chain.get("lot") or 65), nifty)
-        out = {"at": now.strftime("%H:%M:%S"), "day": today, "now": R, "log": ob_log, "watch": ob_watch, "summary": OB.summary(ob_watch),
+        if new_min:
+            OB.watch_step(ob_watch, now, R, chain, price, int(chain.get("lot") or 65), nifty)
+        floor = None
+        try:                                                             # the floor: one agent per job, each read handed to the desk
+            vq_ = q_idx.get(IDX["vix"]) or {}
+            vix_chg = (vq_["net_change"] / (vq_["last_price"] - vq_["net_change"]) * 100) if vq_.get("last_price") and vq_.get("net_change") is not None and vq_["last_price"] != vq_["net_change"] else None
+            evs_ = EVT.build(now, mac["events"], {}, [], {}, None)
+            floor = AF.build(now, R, OB.HEAVY, ob_bars, chain, evs_, load("news_pulse.json", {}), load("macro.json", {}), rule_now(now),
+                             load("broker.json", {}), load("audit_trail.json", {}), vix_chg)
+            ob_lvl[0] = floor["level"]["level"]
+        except Exception as e:
+            status["desks"]["floor"] = f"error: {str(e)[:100]}"
+        out = {"at": now.strftime("%H:%M:%S"), "day": today, "now": R, "floor": floor, "log": ob_log, "watch": ob_watch, "summary": OB.summary(ob_watch),
                "heavyweights": [[s_, w_] for s_, w_ in OB.HEAVY], "status": "LIVE: Upstox full quotes and 1-minute candles",
                "note": "Paper only. The order-book numbers are recorded, not used: whether they add anything is unknown until enough expiry days are logged."}
         (DOCS / "order_books.json").write_text(json.dumps(out, separators=(",", ":")))
-        (DOCS / f"order_books_{today}.json").write_text(json.dumps({"day": today, "log": ob_log, "tickets": ob_watch.get("tickets")}, separators=(",", ":")))
-        status["desks"]["order_books"] = f"{R.get('verdict')} · {R.get('n')} of 10 heavyweights read" + (" · expiry watch on" if ob_watch.get("expiry_today") else "")
+        if new_min:
+            (DOCS / f"order_books_{today}.json").write_text(json.dumps({"day": today, "log": ob_log, "tickets": ob_watch.get("tickets")}, separators=(",", ":")))
+        status["desks"]["order_books"] = f"{R.get('verdict')} · {R.get('n')} of 10 heavyweights read · {ob_lvl[0].lower()}" + (" · expiry watch on" if ob_watch.get("expiry_today") else "")
+
+    def charts_tick(now) -> None:
+        """Every 15 seconds, off the price loop: the last finished minute of NIFTY, the near-the-money strikes and your options (one call),
+        and the earlier minutes of a few instruments not seen yet (backend/option_charts.py)."""
+        if not token or now.weekday() >= 5 or (chf_thread[0] and chf_thread[0].is_alive()) or time.time() - chf_at[0] < OCH.POLL_S:
+            return
+        chf_at[0] = time.time()
+
+        def _work():
+            try:
+                today, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+                keys = chf.want(today, load("fno_chain.json", {}), OCH.yours_from(load("audit_trail.json", {}), load("broker.json", {})))
+                if "09:15" <= hm <= "15:31":
+                    chf.add_quotes(U.ohlc_1m(keys, token))
+                frm, to = (now - timedelta(days=8)).strftime("%Y-%m-%d"), (now - timedelta(days=1)).strftime("%Y-%m-%d")
+                for k in chf.to_fill()[:4]:
+                    try:
+                        past = U.minutes_between(token, k, frm, to)
+                        tod = U.intraday(token, k, 1)[:-1] if hm >= "09:16" else []
+                        chf.fill(k, past, tod)
+                    except Exception:
+                        chf.filled.add(k)                             # not retried today: the live minutes still arrive from the quotes
+                    time.sleep(1.0)
+                full = time.time() - chf_at[1] >= 60                      # the near-the-money strikes are rewritten once a minute
+                if full:
+                    chf_at[1] = time.time()
+                only = None if full else {k for k, m in chf.meta.items() if m["src"] != "chain"}
+                for name, obj in chf.files(now, only).items():
+                    (DOCS / name).write_text(json.dumps(obj, separators=(",", ":")))
+                status["desks"]["charts"] = f"{len(chf.c)} instruments charted, {sum(len(v) for v in chf.c.values())} candles"
+            except Exception as e:                                        # never stops the desks
+                status["desks"]["charts"] = f"error: {str(e)[:100]}"
+        chf_thread[0] = threading.Thread(target=_work, daemon=True)
+        chf_thread[0].start()
 
     def pulse_scan(now) -> None:
         """Every headline and NSE filing, scored for emotion and matched to one company; handed to the intraday hunters."""
@@ -1832,6 +1885,10 @@ def run() -> None:
         if i == 1:
             status["first_iteration"] = T
             save("live_status.json", status)
+        try:
+            charts_tick(now)
+        except Exception as e:
+            status["desks"]["charts"] = f"error: {str(e)[:100]}"
         if time.time() - last_pub >= PUBLISH_EVERY:
             publish()
             last_pub = time.time()
