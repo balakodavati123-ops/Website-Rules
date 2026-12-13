@@ -374,9 +374,9 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
 <div class="card" id="mc-card"><h2>Session map · 1,000 simulated paths to the close <em id="mc-note">—</em></h2><div id="mc"></div></div>
 <div class="card gw" id="gw-card"><h2>NIFTY today · the golden words <em id="gw-note">—</em></h2><div class="gw-call" id="gw-call"></div><ol class="gw-list" id="gw-list"></ol></div>
 <div class="card" id="bm-card"><h2>Big money · what foreign institutions did <em id="bm-note">—</em></h2><div id="bm"></div></div>
-<div class="card" id="fc-card"><h2>NIFTY chart with the desk's call <em id="fcc-note">—</em></h2>
+<div class="card" id="fc-card"><h2>NIFTY chart with your rule's call <em id="fcc-note">—</em></h2>
  <div id="fc-box" class="fc-box"></div>
- <p class="rc" style="margin-top:6px">Dashed lines from the latest price: <b>Likely high / low by close</b> show where NIFTY is expected to be by 15:30 (about two days in three it ends between them); <b>Desk's call</b> is the direction the desk expects. Flat lines: yesterday's close, today's open and where the desk decided.</p></div>
+ <p class="rc" style="margin-top:6px">Dashed lines from the latest price: <b>Likely high / low by close</b> show where NIFTY is expected to be by 15:30 (about two days in three it ends between them); <b>Momentum read</b> is the direction of the move since the open (context); the call that buys is your rule's, shown in the chart's title. Flat lines: yesterday's close, today's open and where the desk decided.</p></div>
 
 <div class="card mx" id="mx-card"><h2>What's moving NIFTY and Sensex now <em id="mx-note">—</em></h2>
  <div class="kpis fv-k" id="mx-k"></div>
@@ -959,11 +959,14 @@ function exitTxt(t){const u=(+t.lot||0)*(+t.qty||1);if(t.strategy==='ema_vwap_cr
 function drawFV(){const V=FV;if(!V)return;const old=V.day!==today(),M=V.mode||{},P=V.prediction||{};
  $('fv-note').textContent=(old?`from ${V.day} · today's view starts after 09:15 on market days · `:'')+(V.status||'')+' · updated '+String(V.at||'').slice(0,5);
  const dc={UP:['▲ Up','up'],DOWN:['▼ Down','down'],SIDEWAYS:['◆ No clear direction','']}[P.direction]||['—',''],mn=M.code?'Mode '+M.code.slice(5,6)+' · '+M.name:(M.name||'—'),T=V.trade;
- $('fv-k').replaceChildren(kv2('Mode today',mn,M.vix?`India VIX ${M.vix}: ${M.plain}`:(M.plain||'')),kv2(P.source?'Live call · all factors':"Desk's call",dc[0],(P.headline||'')+(P.measured?' · '+P.measured:P.confidence?` · confidence ${P.confidence.toLowerCase()}`:''),dc[1]),
-  kv2('Likely range today',P.day_range?`${fnum(P.day_range[0])} – ${fnum(P.day_range[1])}`:'—',P.close_range?`by the close: ${fnum(P.close_range[0])} – ${fnum(P.close_range[1])} · now ${fnum(P.spot)}`:'about two days in three NIFTY stays inside'));
+ const rv=window.FLW&&window.FLW.verdict?window.FLW.verdict():null,rg=P.day_range,out=rg&&P.spot?(P.spot>rg[1]?' · NIFTY has gone above it':P.spot<rg[0]?' · NIFTY has gone below it':''):'';
+ $('fv-k').replaceChildren(kv2('Mode today',mn,M.vix?`India VIX ${M.vix}: ${M.plain}`:(M.plain||'')),
+  kv2("Desk's call · your rule",rv?rv.word.charAt(0)+rv.word.slice(1).toLowerCase():'—',rv?(rv.live?rv.short:rv.short.replace(/^market closed · /,''))+' · the 50 stocks and the option money decide; see Desk TV':'Your rule reads the 50 stocks and the option money in market hours.',rv?(rv.cls==='up'?'up':rv.cls==='down'?'down':''):''),
+  kv2('Momentum since the open · context',dc[0],(P.headline||'')+(P.measured?' · '+P.measured:P.confidence?` · confidence ${P.confidence.toLowerCase()}`:'')+' · an opinion: it does not buy',''),
+  kv2('Likely range today',rg?`${fnum(rg[0])} – ${fnum(rg[1])}`:'—',(P.close_range?`by the close: ${fnum(P.close_range[0])} – ${fnum(P.close_range[1])} · now ${fnum(P.spot)}`:'about two days in three NIFTY stays inside')+out));
  $('fv-why').replaceChildren(...(V.why||[]).filter((w)=>!/desk's 10:00 trade/i.test(w)).map((w)=>E('li','',w)));$('fv-plan').replaceChildren(window.tcLine?window.tcLine():E('span','','The one trade to take is on Desk TV.'))}
 function drawFC(){if(!window.LiveCharts||!S.lc)return;const c=(S.lc.charts||[]).find((x)=>x.id==='fno');if(!c)return;const V=FV&&FV.day===today()?FV:null,P=(V&&V.prediction)||{},X=(V&&V.chart)||{};
- const ch=Object.assign({},c,{id:'fnoP',label:'NIFTY 50'+(V?(P.source?' · live call: ':" · desk's call: ")+(P.direction==='SIDEWAYS'?'no clear direction':String(P.direction||'').toLowerCase()):''),levels:[...(c.levels||[]),...(X.levels||[])],
+ const rv=window.FLW&&window.FLW.verdict?window.FLW.verdict():null,ch=Object.assign({},c,{id:'fnoP',label:'NIFTY 50'+(rv?' · your rule: '+rv.short:V?(P.source?' · live call: ':" · desk's call: ")+(P.direction==='SIDEWAYS'?'no clear direction':String(P.direction||'').toLowerCase()):''),levels:[...(c.levels||[]),...(X.levels||[])],
   trade:Object.assign({},c.trade||{},{forecast:[...((c.trade&&c.trade.forecast)||[]),...(X.forecast||[])]})}),data={updated_at:S.lc.updated_at,charts:[ch]};
  if(!FCH)FCH=window.LiveCharts.mount($('fc-box'),{initial:'fnoP',data});else FCH.update(data);$('fcc-note').textContent='1-minute candles · updated '+String(S.lc.updated_at||'').slice(11,16)+' IST'}
 function ocSide(o){const f=o&&o.key&&FULL[o.key],x=Object.assign({},o||{});if(f){if(f.ltp)x.ltp=f.ltp;if(f.b&&f.b[0]){x.bq=f.b[0][0];x.bid=f.b[0][1]}if(f.a&&f.a[0]){x.aq=f.a[0][0];x.ask=f.a[0][1]}if(f.vtt)x.vol=f.vtt;if(f.oi){if(x.oi!=null&&x.doi!=null)x.doi=x.doi+(f.oi-x.oi);x.oi=f.oi}}return x}
@@ -1238,7 +1241,7 @@ function drawLive(){if(!$('lv-k')||$('t-live').hidden)return;const O=S.lo||{mode
 let MACRO=null;
 async function mvLoad(){const m=await get('macro');if(m){MACRO=m;S.macro=m;drawMV();drawTicker();drawTV();drawCrawl()}}
 function mvKpis(M){const c=M.call,d={UP:['▲ Up','up'],DOWN:['▼ Down','down'],SIDEWAYS:['◆ No clear direction','']}[c&&c.direction]||['—',''],I=M.implied||{},N=M.nifty||{},X=M.sensex||{},pts=(v)=>v==null?'—':(v>0?'+':'')+fnum(v)+' pts';
- return [kv2(M.session==='pre-open'?'Before the open':'Live call · all factors',c?d[0]:'Market closed',c?c.headline+' · '+(c.measured||''):'The next call starts before 09:15 on market days',c?d[1]:''),
+ return [kv2(M.session==='pre-open'?'Before the open · world factors':'World factors · context',c?d[0]:'Market closed',c?c.headline+' · '+(c.measured||'')+' · an opinion: only your rule buys':'The world-factors read starts before 09:15 on market days',c?d[1]:''),
   kv2('World markets point to',pts(I.nifty_pts),I.nifty_pct==null?'':`NIFTY ${pc(I.nifty_pct)} · Sensex ${pts(I.sensex_pts)}`,cl(I.nifty_pts||0)),
   kv2('NIFTY 50',N.last?fnum(N.last):'—',N.chg_pct==null?'':`${pts(N.chg_pts)} (${pc(N.chg_pct)}) · ${M.session==='open'?'so far today':'last session'}`,cl(N.chg_pct||0)),
   kv2('Sensex',X.last?fnum(X.last):'—',X.chg_pct==null?'':`${pts(X.chg_pts)} (${pc(X.chg_pct)})`,cl(X.chg_pct||0))]}

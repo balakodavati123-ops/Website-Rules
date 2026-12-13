@@ -355,7 +355,8 @@ function hbFrame(ts) {
     if (tc) {
       const V = tc.view, sl = V.strength === 'edge' ? 'a tested edge' : V.strength === 'lean' ? 'a lean, not an edge' : 'no tested edge';
       t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · ${dl} <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / base * 100)})</b> · ` + (m.live ? '' : tc.open ? `predicted open <b style="color:#ffd27a">${fnum(tc.open.px)} (${f(tc.open.pts)})</b> · ` : '') + `predicted close <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
-      t2_ = `glowing path: the most typical of the ${tc.k} sessions since 2022 most like ${m.live ? 'today so far' : 'the predicted open'} (closest: ${tc.like}) · 8 in 10 of them closed ${fnum(tc.p10)}–${fnum(tc.p90)} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}, ${sl}`;
+      const rv_ = RV();
+      t2_ = `glowing path: the most typical of the ${tc.k} sessions since 2022 most like ${m.live ? 'today so far' : 'the predicted open'} (closest: ${tc.like}) · 8 in 10 of them closed ${fnum(tc.p10)}–${fnum(tc.p90)} · ` + (S.tc && S.tc.flow && rv_ ? `a range, not a call: the call is your rule's (${rv_.short})` : `the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}, ${sl}`);
     } else {
       const above = ends.filter((v) => v >= m.s0).length, pr = m.parts;
       t1_ = `NIFTY <b>${fnum(m.s0, 1)}</b> · ${dl} <b class="${dm >= 0 ? 'up' : 'down'}">${f(dm)} (${pc(dm / base * 100)})</b> · desk's path ${m.live ? 'to 15:30' : 'for the next session'}: <b style="color:${col}">${fnum(end)} (${f(end - m.s0)})</b>`;
@@ -386,6 +387,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !$
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const dmy = (s) => { const d = String(s || ''); return d.length >= 10 ? +d.slice(8, 10) + ' ' + MON[+d.slice(5, 7) - 1] + (d.slice(0, 4) !== today().slice(0, 4) ? ' ' + d.slice(0, 4) : '') : d; };
 const ACT = { BUY: 'BUY', SWITCH: 'SWITCH', EXIT: 'SELL', HOLD: 'HOLD', WAIT: 'WAIT' };
+const RV = () => (window.FLW && window.FLW.verdict ? window.FLW.verdict() : null);   /* window.: brain.js has its own FLW (the flows study) */   /* the desk's only call: your rule (docs/flow.js) */
 function tcAge() { const T = S.tc; return T && T.at ? (Date.now() - Date.parse(T.at)) / 60000 : null; }
 function tcLine() {
   /* one line for other pages: what the one trade says now, with a link to Desk TV */
@@ -393,8 +395,10 @@ function tcLine() {
   const P = T.plan, V = T.view || {}, c = P.candidate, b = E('span', 'tt-act sm ' + P.action, ACT[P.action] || P.action);
   const what = ['BUY', 'SWITCH', 'EXIT'].includes(P.action) ? P.steps.filter((s) => s.do !== 'HOLD').map((s) => `${s.do} ${s.name}`).join(' · ') : P.headline;
   const a = E('a', '', 'Open Desk TV →'); a.href = '#'; a.onclick = (e) => { e.preventDefault(); setTab('co'); window.scrollTo(0, 0); };
-  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? 'no edge' : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'time' ? 'outside 09:45–14:45' : 'expiry day');
-  d.append(b, E('span', '', `${what} · the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}${bl.length ? ' · no BUY because: ' + bl.join(', ') : ''}${c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
+  const rv = RV(), ruled = !!T.flow;
+  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? (ruled ? 'your rule is not firing' : 'no edge') : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'time' ? 'outside 09:45–14:45' : 'expiry day');
+  const who = ruled ? `your rule: ${rv ? rv.short : 'waiting'}` : `the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}`;
+  d.append(b, E('span', '', `${what} · ${who}${bl.length ? ' · no BUY because: ' + bl.join(', ') : ''}${!ruled && c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
   return d;
 }
 function ttDraw() {
@@ -406,9 +410,17 @@ function ttDraw() {
   const els = [h];
   if (open_() && age != null && age > 5) els.push(E('div', 'tt-warn', `The engine's last update was ${Math.round(age)} minutes ago: treat this as stale until it refreshes.`));
   const hd = E('div', 'tt-h'); hd.append(E('span', 'tt-act ' + P.action, ACT[P.action] || P.action), E('span', 'tt-hl', P.headline));
-  const vw = E('div', 'tt-vw'), mt = E('div', 'tt-mt'), mk = E('i', ''); mk.style.left = Math.round((V.p_up || 0.5) * 100) + '%'; mt.append(mk);
-  const sl = V.strength === 'edge' ? 'a tested edge: the desk trades it' : V.strength === 'lean' ? 'a lean, not an edge (the desk trades at 55 or better)' : 'no tested edge: a coin is 50';
-  vw.append(mt, E('span', '', `The agents together: ${V.right_in_100} in 100 that NIFTY goes ${V.p_up >= 0.5 ? 'up' : 'down'}${live ? ' from here' : ' after the open'} · ${sl} · ${V.proven} of ${(T.voters || []).length} agents have a tested record`));
+  const vw = E('div', 'tt-vw'), mt = E('div', 'tt-mt'), mk = E('i', ''), rv = RV(), A = T.agents;
+  if (T.flow && rv) {
+    /* your rule decides: the marker is the share of NIFTY's weight rising (last read when the market is shut) */
+    const b = rv.live ? rv.R.breadth : (rv.R.last || {}).breadth;
+    mk.style.left = Math.round(b ? b.w_up : 50) + '%'; mt.append(mk);
+    vw.append(mt, E('span', '', `Your rule: ${rv.short}${b ? ` · ${Math.round(b.w_up)}% of NIFTY's weight rising${rv.live ? '' : ' at the last read'}` : ''}${A && A.side !== 'NONE' ? ` · the other agents: ${A.agree} with it, ${A.against} against (opinions only)` : ''}`));
+  } else {
+    mk.style.left = Math.round((V.p_up || 0.5) * 100) + '%'; mt.append(mk);
+    const sl = V.strength === 'edge' ? 'a tested edge: the desk trades it' : V.strength === 'lean' ? 'a lean, not an edge (the desk trades at 55 or better)' : 'no tested edge: a coin is 50';
+    vw.append(mt, E('span', '', `The agents together: ${V.right_in_100} in 100 that NIFTY goes ${V.p_up >= 0.5 ? 'up' : 'down'}${live ? ' from here' : ' after the open'} · ${sl} · ${V.proven} of ${(T.voters || []).length} agents have a tested record`));
+  }
   hd.append(vw); els.push(hd);
   if ((P.gates || []).length && P.action !== 'BUY' && P.action !== 'SWITCH') {
     /* why there is no BUY: the five checks a BUY must pass, and where each stands now */
@@ -429,7 +441,7 @@ function ttDraw() {
   const c = P.if_you_trade;
   if (c) {
     const f = E('div', 'tt-if'), lots = c.lots;
-    f.append(E('div', 'k', P.action === 'WAIT' ? 'Not the desk\'s call · if you trade anyway, take only this one' : 'Not a buy now · the one option for this view'));
+    f.append(E('div', 'k', T.flow ? 'Your rule\'s option · not a buy for your account now (see the checks)' : P.action === 'WAIT' ? 'Not the desk\'s call · if you trade anyway, take only this one' : 'Not a buy now · the one option for this view'));
     f.append(E('b', '', `BUY NIFTY ${fnum(c.strike)} ${c.kind} · ${dmy(c.expiry)} expiry · near ${fnum(c.px, 2)}`));
     f.append(E('div', 'q', [lots == null ? `1 lot (${c.lot}) = ${inr(c.cost_per_lot)}` : lots ? `${lots} lot${lots > 1 ? 's' : ''} = ${inr(lots * c.cost_per_lot)}` : `1 lot = ${inr(c.cost_per_lot)}: more than you have for it`,
       c.target ? `target ${fnum(c.target, 2)}` : '', c.stop ? `stop ${fnum(c.stop, 2)}` : '', c.max_loss_rs ? `most you lose at the stop ${inr(c.max_loss_rs)}` : '', `exits tested ${c.horizon === 'today' ? 'for today' : 'over the session'}`].filter(Boolean).join(' · ')));
@@ -454,17 +466,17 @@ function ttDraw() {
   R.append(E('div', 'tt-rec', `Live record, scored at 15:31 every day: open direction ${cnt(rc.open)} · close direction ${cnt(rc.close_direction)} · close inside the 8-in-10 range ${cnt(rc.close_in_range)}${rc.ai && rc.ai.of ? ` · AI strategist's close ${cnt(rc.ai)}` : ''}${rc.ai_open && rc.ai_open.of ? ` · AI strategist's open ${cnt(rc.ai_open)}` : ''}.`));
   if (T.ai && T.ai.direction) {
     const X = T.ai, a = E('div', 'tt-ai'), lv = [X.open && X.open.pts != null ? `open ${X.open.pts >= 0 ? '+' : '−'}${fnum(Math.abs(X.open.pts))} pts` : '', X.close && X.close.p50 ? `close ${fnum(X.close.p50)}${X.close.low && X.close.high ? ` (${fnum(X.close.low)}–${fnum(X.close.high)})` : ''}` : ''].filter(Boolean).join(' · ');
-    a.append(E('b', '', `AI strategist (Claude, thinks it through every hour)${X.time ? ' · ' + X.time : ''}: ${X.direction}${X.prob_up != null ? ` · ${Math.round(X.prob_up * 100)} in 100 up from 09:45` : ''}${lv ? ' · ' + lv : ''}`), E('div', '', String(X.why || '')));
+    a.append(E('b', '', `AI strategist's opinion (Claude, every hour; your rule decides)${X.time ? ' · ' + X.time : ''}: ${X.direction}${X.prob_up != null ? ` · ${Math.round(X.prob_up * 100)} in 100 up from 09:45` : ''}${lv ? ' · ' + lv : ''}`), E('div', '', String(X.why || '')));
     if (X.open && X.open.why) a.append(E('div', 'q', 'The open: ' + X.open.why));
-    if (X.trade) a.append(E('div', 'q', 'Its trade: ' + X.trade + ' (one view among the agents; the one trade above already weighs it by its record)'));
+    if (X.trade) a.append(E('div', 'q', 'On your rule\'s trade: ' + X.trade + (T.flow ? ' (an opinion: only your rule buys)' : ' (one view among the agents; the one trade above already weighs it by its record)')));
     if ((X.watch || []).length) a.append(E('div', 'q', 'Watching: ' + X.watch.join(' · ')));
     R.append(a);
   }
   g.append(L, R); els.push(g);
   /* the agents and how much each counts */
-  const dt = E('details', 'tt-ag'); dt.append(E('summary', '', `How the ${(T.voters || []).length} agents voted, and how much each counts`));
+  const dt = E('details', 'tt-ag'); dt.append(E('summary', '', T.flow ? `The ${(T.voters || []).length} forecasting agents and their records (opinions: your rule alone decides)` : `How the ${(T.voters || []).length} agents voted, and how much each counts`));
   (T.voters || []).forEach((v) => { const r = E('div', 'tt-vr'); r.append(E('span', 'n', v.name), E('span', 'd ' + (v.direction === 'UP' ? 'up' : v.direction === 'DOWN' ? 'down' : ''), v.direction), E('span', 'h', v.days ? `${v.hit != null ? v.hit + '% right' : '—'} of ${fnum(v.days)} days` : 'no record yet'), E('span', 'w', v.weight ? 'counts ' + v.weight : 'shown, not counted: ' + v.unweighted)); if (v.note) r.append(E('small', '', v.note)); dt.append(r); });
-  dt.append(E('p', 'tt-sub', 'Each agent counts by its measured record: the square root of its tested days (up to 500) when it is right more often than a coin. They share most of their inputs, so their edges are averaged, not added. The desk buys only on 55 in 100 or better, between 09:45 and 14:45, never on options that expire today, at most 2 lots.'));
+  dt.append(E('p', 'tt-sub', T.flow ? 'Since 13 Dec your rule alone decides: the one trade, the EMA9/VWAP desk and the setup engine buy only the side it says, between 09:45 and 14:45, never on options that expire today, at most 2 lots; the straddle desk is off. These agents are kept as opinions, each with its measured record, and the panel above shows which of them agree with your rule right now.' : 'Each agent counts by its measured record: the square root of its tested days (up to 500) when it is right more often than a coin. They share most of their inputs, so their edges are averaged, not added. The desk buys only on 55 in 100 or better, between 09:45 and 14:45, never on options that expire today, at most 2 lots.'));
   els.push(dt, E('div', 'tt-foot', 'A suggestion only: nothing is ordered for you; you place it on INDmoney. Not investment advice.'));
   box.replaceChildren(...els);
 }
@@ -483,8 +495,8 @@ function walls() {
 function gwDraw() {
   if (!$('gw-list') || $('t-fno').hidden) return;
   const c = callOf(), M = S.macro || {}, ep = (OC && OC.epm) || {}, W = walls(), s0 = spot(), lines = [], dir = c ? c.direction : null;
-  const call = $('gw-call'); call.replaceChildren(tcLine(), E('div', 'gw-ctx', c ? `Context, not a separate call: the live call says ${c.headline.charAt(0).toLowerCase() + c.headline.slice(1)}. ${c.measured || ''} It is one of the agents weighed in the one trade on Desk TV.` : 'The live call starts before 09:15 on market days.'));
-  const cz = M.day === today() ? M.caution : null; if (cz && cz.level) lines.push(`<b style="color:#ff8fa3">${cz.level === 'HIGH' ? 'CAUTION' : 'WATCH'}</b>: ${(cz.moves || []).map((m) => m.text).join(', ') || 'shock headlines'}. A shock against Indian shares is building: do not buy calls against it; puts only if the live call is down.`);
+  const call = $('gw-call'); call.replaceChildren(tcLine(), E('div', 'gw-ctx', c ? `Context, not a call: the world factors say ${c.headline.charAt(0).toLowerCase() + c.headline.slice(1)}. ${c.measured || ''} Only your rule (the 50 stocks and the option money) decides calls or puts.` : 'The live call starts before 09:15 on market days.'));
+  const cz = M.day === today() ? M.caution : null; if (cz && cz.level) lines.push(`<b style="color:#ff8fa3">${cz.level === 'HIGH' ? 'CAUTION' : 'WATCH'}</b>: ${(cz.moves || []).map((m) => m.text).join(', ') || 'shock headlines'}. A shock against Indian shares may be building. Context for your rule: the desk buys only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens.`);
   const h = hz(), mv = (ep.moves || {})[h], rg = (ep.ranges || {})[h];
   if (mv && rg) lines.push(`Expected range ${h === 'today' ? 'for the rest of today' : 'next session'}: <b>${fnum(rg[0])} – ${fnum(rg[1])}</b> (±${fnum(mv)} points, ATM IV ${ep.atm_iv}%). NIFTY ends inside it about two times in three.`);
   if (W && W.res && W.sup) lines.push(`Resistance <b>${fnum(W.res)}</b> (the most call open interest) · support <b>${fnum(W.sup)}</b> (the most put open interest).`);
@@ -508,7 +520,7 @@ window.drawFC = drawFC = function () {
   if (rg) { extra.push({ px: rg[1], label: 'Expected high (EPM)', kind: 'ref' }); extra.push({ px: rg[0], label: 'Expected low (EPM)', kind: 'ref' }); }
   const pm = N50 && N50.day === today() && N50.volume && N50.volume.per_min;            // the index has no volume: show the near-month future's
   if (pm) c = Object.assign({}, c, { candles: c.candles.map((k) => { const v = pm[new Date((k[0] + 19800) * 1000).toISOString().slice(11, 16)]; return v ? [k[0], k[1], k[2], k[3], k[4], v] : k; }) });
-  const ch = Object.assign({}, c, { id: 'fnoP', label: 'NIFTY 50' + (V ? (P.source ? ' · live call: ' : " · desk's call: ") + (P.direction === 'SIDEWAYS' ? 'no clear direction' : String(P.direction || '').toLowerCase()) : ''), levels: [...(c.levels || []), ...(X.levels || []), ...extra],
+  const rv = RV(), ch = Object.assign({}, c, { id: 'fnoP', label: 'NIFTY 50' + (rv ? ' · your rule: ' + rv.short : V ? (P.source ? ' · live call: ' : " · desk's call: ") + (P.direction === 'SIDEWAYS' ? 'no clear direction' : String(P.direction || '').toLowerCase()) : ''), levels: [...(c.levels || []), ...(X.levels || []), ...extra],
     trade: Object.assign({}, c.trade || {}, { forecast: [...((c.trade && c.trade.forecast) || []), ...(X.forecast || [])] }) }), data = { updated_at: S.lc.updated_at, charts: [ch] };
   if (!FCH) FCH = window.LiveCharts.mount($('fc-box'), { initial: 'fnoP', data }); else FCH.update(data);
   $('fcc-note').textContent = '1-minute candles · volume: NIFTY future · walls, expected range and the call drawn in · updated ' + String(S.lc.updated_at || '').slice(11, 16) + ' IST';
@@ -936,7 +948,7 @@ function decDraw() {
   const skip = D.day === today() && D.last_skip ? `<details class="dcp"><summary><b class="mut">NO SIGNAL</b> ${D.last_skip.time} · ${D.last_skip.why}</summary><ul class="d-n">${(D.last_skip.rejected || []).map((r) => `<li><b>${r.structure.replace(/_/g, ' ')}</b>: ${r.reason}</li>`).join('')}</ul></details>` : '';
   $('dc').innerHTML = (sig ? ticket(sig) : '') + skip + (open.length ? open.map((p) => `<div class="mv"><span class="vb ${p.side > 0 ? 'buyc' : 'buyp'}">OPEN</span><span class="ins">${(p.name || '').replace(/_/g, ' ')} x${p.lots} · since ${p.opened}</span><div class="why">cost ${fnum(p.debit, 2)} · now ${p.value_now != null ? fnum(p.value_now, 2) : '—'} · target ${fnum(p.target_exit, 2)} · stop ${fnum(p.stop_exit, 2)}${p.pz ? ' (moved to cost at ' + p.pz + ')' : ''}</div></div>`).join('') : '') +
     (P.length ? P.slice(0, 6).map((p) => `<details class="dcp"${p === P[0] ? ' open' : ''}><summary><b class="${p.directional_bias === 'BULLISH' ? 'up' : p.directional_bias === 'BEARISH' ? 'down' : ''}">${p.type.replace('_', ' ').toUpperCase()}</b> ${p.time} · ${((p.strategy_structure || {}).name || p.strategy_structure || p.directional_bias || '').toString().replace(/_/g, ' ')} ${p.total_net_debit_rs != null ? '· debit ' + inr(p.total_net_debit_rs) + ' · ' + p.recommended_lots + ' lot(s)' : ''}</summary><pre>${JSON.stringify(p, null, 1).replace(/</g, '&lt;')}</pre><button class="btn" data-copy="${encodeURIComponent(JSON.stringify(p))}">Copy JSON</button></details>`).join('')
-      : '<div class="empty">No setup yet. A setup needs the live call plus 3 of 4 agreeing layers (1,000 paths, 15-minute trend, order flow, news), or a price-confirmed event.</div>');
+      : '<div class="empty">No setup yet. A setup needs your rule saying the same side (09:45–14:45, not on expiry day), plus the live call and 3 of 4 agreeing layers (1,000 paths, 15-minute trend, order flow, news), a breakout, or a price-confirmed event.</div>');
   $('dc').querySelectorAll('[data-copy]').forEach((b) => (b.onclick = () => { try { navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy)); b.textContent = 'Copied'; } catch (e) {} }));
 }
 function mcDraw() {

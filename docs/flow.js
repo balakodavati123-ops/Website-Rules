@@ -50,9 +50,38 @@ const FLW = (() => {
     out.why = (lean === 'UP' ? 'BUY CALLS' : 'BUY PUTS') + `: ${Math.round(w)}% of NIFTY's weight ${lean === 'UP' ? 'rising' : 'falling'}, ${t10} of the 10 heaviest, option flow ${(f.score >= 0 ? '+' : '') + f.score.toFixed(2)}.`;
     return out;
   }
-  return { breadth, flow, read, W_MIN, TOP_MIN, FLOW_MIN };
+  const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), dmy = (d) => (String(d || '').length >= 10 ? +String(d).slice(8, 10) + ' ' + MON[+String(d).slice(5, 7) - 1] : String(d || ''));
+  /* the rule at a moment (now = {day: 'YYYY-MM-DD', hm: 'HH:MM', wd: 0-6} in IST), as flow_agent.session_read: never fires on a closed market */
+  function session(n50, chain, now) {
+    const fresh = (n50 || {}).day === now.day && (chain || {}).day === now.day, hours = now.wd >= 1 && now.wd <= 5 && now.hm >= '09:15' && now.hm <= '15:30';
+    if (hours && fresh) return Object.assign(read(n50, chain), { state: 'live' });
+    const lr = (n50 || {}).stocks && (chain || {}).rows ? read(n50, chain) : null;
+    let last = null;
+    if (lr && lr.breadth && lr.flow) {
+      const side = lr.fire ? lr.direction : lr.lean;
+      last = { day: n50.day, at: String(n50.at || '').slice(0, 5), fire: lr.fire, direction: lr.direction, lean: lr.lean, said: lr.fire ? (side === 'UP' ? 'calls' : 'puts') : 'no trade', why: lr.why, breadth: lr.breadth, flow: lr.flow, m15: lr.m15 };
+    }
+    const state = hours ? 'waiting' : 'closed';
+    let why = state === 'waiting' ? 'No live data for today yet (a market holiday, or the feeds are late): your rule does not fire without it.'
+      : 'Market closed: your rule reads the 50 stocks and the option money again from 09:15 on the next market day.';
+    if (last) why += ` Its last read (${dmy(last.day)} ${last.at}) said ${last.said}: nothing is bought on it.`;
+    return { fire: false, direction: 'NONE', strength: 'none', state, missing: [state === 'closed' ? 'market closed' : "today's live data"], breadth: null, flow: null, m15: null, last, why };
+  }
+  /* may a desk buy this side now (flow_agent.allows): the rule fired that way, 09:45-14:45, not on expiry day */
+  function allows(rule, side, now, expiry) {
+    const want = side > 0 ? 'calls' : side < 0 ? 'puts' : 'both sides';
+    if (!side) return [false, 'your rule buys one side only'];
+    if (expiry && expiry === now.day) return [false, "expiry day: your rule's desks buy nothing that expires today"];
+    if (!(now.hm >= '09:45' && now.hm <= '14:45')) return [false, "outside your rule's buying hours (09:45-14:45)"];
+    if (!rule || !rule.fire) return [false, `your rule is not saying ${want}` + ((rule || {}).missing && rule.missing.length ? ': ' + rule.missing.join('; ') : '')];
+    if ((rule.direction === 'UP' ? 1 : -1) !== side) return [false, `your rule says ${rule.direction === 'UP' ? 'calls' : 'puts'}, not ${want}`];
+    return [true, `your rule says ${want}`];
+  }
+  const istNow = () => { const d = new Date(Date.now() + 5.5 * 3600e3); return { day: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16), wd: d.getUTCDay() }; };
+  return { breadth, flow, read, session, allows, istNow, dmy, W_MIN, TOP_MIN, FLOW_MIN };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FLW;
+if (typeof window !== 'undefined') window.FLW = FLW;      /* every card reads the desk's one call from here (const is not a window property) */
 
 if (typeof document !== 'undefined') (() => {
   const css = `
@@ -69,72 +98,113 @@ if (typeof document !== 'undefined') (() => {
 .fl-t{font-size:12px;color:#b8c7e0;line-height:1.45}.fl-t b{color:#e8eef9}.fl-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .fl-chips span{font:11px var(--mono,monospace);padding:2px 6px;border-radius:6px;border:1px solid #2c3b58}.fl-chips .u{color:#8ff0bf;border-color:#1f6b4a}.fl-chips .d{color:#ffb3bf;border-color:#7a2d3a}
 .fl-ok{color:#8ff0bf}.fl-no{color:#ffb3bf}.fl-chk{font-size:12px;line-height:1.6;color:#cbd6ea;margin:0;padding-left:0;list-style:none}
-.fl-rec{font-size:12px;color:#b8c7e0;margin-top:8px;line-height:1.5}.fl-foot{font-size:11px;color:var(--dim);margin-top:6px}`;
+.fl-rec{font-size:12px;color:#b8c7e0;margin-top:8px;line-height:1.5}.fl-foot{font-size:11px;color:var(--dim);margin-top:6px}
+.fl-b.lean-up{color:#8ff0bf;border-color:#1f6b4a}.fl-b.lean-down{color:#ffb3bf;border-color:#7a2d3a}
+.fl-acct{font-size:12.5px;color:#d6e0f2;margin:2px 0 4px;padding:6px 10px;border-left:3px solid #ffd27a;background:rgba(255,210,122,.06);border-radius:6px}
+.fl-ag{margin-top:9px;background:rgba(13,26,51,.75);border:1px solid #1d2f52;border-radius:10px;padding:8px 10px}.fl-ag small{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.fl-ar{display:grid;grid-template-columns:minmax(0,1.3fr) 70px 92px minmax(0,1.6fr);gap:6px;font-size:12px;color:#cbd6ea;padding:3px 0;border-top:1px solid rgba(29,47,82,.6);align-items:baseline}
+.fl-ar>span{text-align:left;min-width:0}.fl-ar .ln.up{color:#8ff0bf}.fl-ar .ln.down{color:#ffb3bf}.fl-ar .y{color:#8ff0bf}.fl-ar .n{color:#ffb3bf}.fl-ar .r{color:var(--mut);font-size:11px}
+@media(max-width:640px){.fl-ar{grid-template-columns:1fr auto auto}.fl-ar .r{grid-column:1/-1}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const F = { n50: null, key: '', last: null };
+  const F = { n50: null, chain: null, chainAt: 0, key: '' };
   const jget = async (f) => { try { return typeof get === 'function' ? await get(f) : null; } catch (e) { return null; } };
   const f0 = (v) => Math.round(v).toLocaleString('en-IN'), sg = (v, d = 2) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d), M = (x) => (x >= 0 ? '+' : '−') + (Math.abs(x) / 1e6).toFixed(1) + 'M';
+  const chainNow = () => (typeof OC !== 'undefined' && OC ? OC : F.chain);
+  /* THE desk's call, for every card on the dashboard: your rule, from the engine when its read is fresh, else read here from the same two files */
+  function verdict() {
+    const tc = (typeof S !== 'undefined' && S.tc) || {}, eng = tc.flow, now = FLW.istNow(), ch = chainNow();
+    const fresh = !!(eng && eng.state && tc.at && Date.now() - Date.parse(tc.at) < 5 * 60000);
+    const R = fresh ? eng : (F.n50 || ch ? FLW.session(F.n50, ch, now) : null);
+    if (!R) return null;
+    const sd = R.direction === 'UP' ? 1 : R.direction === 'DOWN' ? -1 : 0, side = R.fire ? (sd > 0 ? 'calls' : 'puts') : null;
+    let ok, why;
+    if (fresh && eng.buy_ok != null) { ok = !!eng.buy_ok; why = eng.buy_why || ''; } else { [ok, why] = FLW.allows(R, sd, now, (ch || {}).expiry); ok = ok && R.state === 'live'; }
+    let word, cls, short;
+    const L = R.last;
+    if (R.state === 'closed') { word = 'MARKET CLOSED'; cls = ''; short = 'market closed' + (L ? ` · last read ${FLW.dmy(L.day)} ${L.at} said ${L.said}` : '') + ' · reads again from 09:15'; }
+    else if (R.state === 'waiting') { word = 'NO DATA YET'; cls = ''; short = 'no live data for today yet: no trade'; }
+    else if (R.fire && ok) { word = 'BUY ' + side.toUpperCase(); cls = sd > 0 ? 'up' : 'down'; short = `BUY ${side.toUpperCase()}`; }
+    else if (R.fire) {
+      const tag = /hours/.test(why) ? (now.hm < '09:45' ? 'FROM 09:45' : 'NO NEW BUYS') : /expiry/.test(why) ? 'EXPIRY DAY' : 'NOT NOW';
+      word = `${side.toUpperCase()} · ${tag}`; cls = 'lean-' + (sd > 0 ? 'up' : 'down'); short = `says ${side}, but ${why}`;
+    } else { word = 'NO TRADE'; cls = ''; short = 'no trade: ' + ((R.missing || [])[0] || 'waiting'); }
+    return { R, fresh, ok, why, word, cls, short, side, live: R.state === 'live' };
+  }
+  FLW.verdict = verdict;
+  function agentsBox() {
+    const A = ((typeof S !== 'undefined' && S.tc) || {}).agents, box = E('div', 'fl-ag');
+    if (!A) { box.append(E('small', '', 'Are the agents with your rule?'), E('div', 'fl-t', "The engine lists each agent's view against your rule from its next update.")); return box; }
+    const op = A.opinions || [], fired = A.side !== 'NONE';
+    box.append(E('small', '', fired ? `Are the agents with your rule? ${A.agree} agree · ${A.against} against · opinions only: none of them buys` : `What the other agents think · your rule ${A.lean !== 'NONE' ? 'leans ' + (A.lean === 'UP' ? 'calls' : 'puts') + ' but ' : ''}is not firing, so nothing is bought`));
+    op.forEach((o) => {
+      const r = E('div', 'fl-ar');
+      r.append(E('span', '', o.name), E('span', 'ln ' + (o.lean === 'UP' ? 'up' : o.lean === 'DOWN' ? 'down' : ''), o.lean === 'UP' ? '▲ up' : o.lean === 'DOWN' ? '▼ down' : '◆ no view'),
+        E('span', o.agrees === true ? 'y' : o.agrees === false ? 'n' : 'r', o.agrees === true ? '✓ with you' : o.agrees === false ? '✗ against' : '—'), E('span', 'r', [o.record, o.says].filter(Boolean).join(' · ')));
+      box.append(r);
+    });
+    if (!op.length) box.append(E('div', 'fl-t', 'No other agent has a view for this session yet.'));
+    const dk = E('div', 'fl-t'); dk.style.marginTop = '6px';
+    dk.innerHTML = '<b>Desks that buy options:</b> ' + (A.desks || []).map((d) => `${d.name}: ${d.status}`).join(' · ');
+    box.append(dk);
+    return box;
+  }
   function draw() {
     const box = $('tv-flow'); if (!box) return;
-    const ch = typeof OC !== 'undefined' ? OC : null, eng = (S.tc || {}).flow;
-    const engFresh = eng && eng.breadth && S.tc.at && Date.now() - Date.parse(S.tc.at) < 5 * 60000;
-    const R = engFresh ? eng : FLW.read(F.n50, ch);
-    const d = new Date(Date.now() + 5.5 * 3600e3), hmN = d.getUTCHours() * 60 + d.getUTCMinutes(), day = d.toISOString().slice(0, 10);
-    const old = !(engFresh || ((F.n50 || {}).day === day && (ch || {}).day === day && hmN >= 555 && hmN <= 930));
-    const dir = R.fire ? R.direction : 'NONE';
-    box.className = 'fl' + (dir === 'DOWN' ? ' down' : '') + (old ? ' old' : '');
+    const V = verdict(); if (!V) { box.replaceChildren(E('div', 'tv-k gold', 'Your rule · the 50 stocks and the option flow decide calls or puts'), E('div', 'fl-t', 'Waiting for the 50 stocks and the option chain.')); return; }
+    const R = V.R, ch = chainNow(), Ld = R.last;
+    box.className = 'fl' + (V.cls === 'down' ? ' down' : '') + (V.live ? '' : ' old');
     const els = [];
     const top = E('div', 'fl-top');
-    top.append(E('span', 'tv-k gold', 'Your rule · the 50 stocks and the option flow decide calls or puts'),
-      E('span', 'fl-at', old ? `market closed · the last read, ${(F.n50 || {}).day || '—'} at ${(F.n50 || {}).at || '—'} IST` : `${engFresh ? 'the engine\'s read' : 'read live in this browser'} · stocks ${(F.n50 || {}).at || '—'} · chain ${(ch || {}).at || '—'} IST`));
+    top.append(E('span', 'tv-k gold', 'Your rule · the desk\'s only call: the 50 stocks and the option flow decide calls or puts'),
+      E('span', 'fl-at', !V.live ? (Ld ? `${R.state === 'closed' ? 'market closed' : 'no data yet'} · the last read, ${FLW.dmy(Ld.day)} at ${Ld.at} IST` : 'market closed') : `${V.fresh ? 'the engine\'s read' : 'read live in this browser'} · stocks ${(F.n50 || {}).at || '—'} · chain ${(ch || {}).at || '—'} IST`));
     els.push(top);
     const h = E('div', 'fl-h');
-    h.append(E('span', 'fl-b ' + (dir === 'UP' ? 'up' : dir === 'DOWN' ? 'down' : ''), dir === 'UP' ? 'BUY CALLS' : dir === 'DOWN' ? 'BUY PUTS' : 'NO TRADE'));
-    const atm = ch && ch.rows ? ch.rows.find((r) => +r.k === +ch.atm) : null, side = dir === 'UP' ? 'ce' : dir === 'DOWN' ? 'pe' : null;
-    const o = atm && side ? atm[side] : null;
-    h.append(E('div', 'fl-why', R.fire && !old ? `${R.why.replace(/^BUY (CALLS|PUTS): /, '')}${o ? ` The one option: NIFTY ${f0(ch.atm)} ${side.toUpperCase()} near ${(+(o.ask || o.ltp)).toFixed(2)} (1 lot ≈ ${inr(Math.round((o.ask || o.ltp) * (ch.lot || 65)))}), expiry ${+String(ch.expiry || '').slice(8, 10)} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[+String(ch.expiry || '').slice(5, 7) - 1] || ''}.` : ''} Your account's checks are on the one trade below.` : (old && R.fire ? 'At the last read: ' + R.why + ' It reads again when the market opens.' : R.why)));
+    h.append(E('span', 'fl-b ' + V.cls, V.word));
+    const atm = ch && ch.rows ? ch.rows.find((r) => +r.k === +ch.atm) : null, sk = V.side === 'calls' ? 'ce' : V.side === 'puts' ? 'pe' : null, o = atm && sk ? atm[sk] : null;
+    const one = o ? ` The one option: NIFTY ${f0(ch.atm)} ${sk.toUpperCase()} near ${(+(o.ask || o.ltp)).toFixed(2)} (1 lot ≈ ${inr(Math.round((o.ask || o.ltp) * (ch.lot || 65)))}), expiry ${FLW.dmy(ch.expiry)}.` : '';
+    h.append(E('div', 'fl-why', V.live && R.fire && V.ok ? `${R.why.replace(/^BUY (CALLS|PUTS): /, '')}${one}` : V.live && R.fire ? `Your rule says ${V.side}, but ${V.why}: nothing is bought until it is inside its buying hours (09:45–14:45, never on expiry day). ${R.why.replace(/^BUY (CALLS|PUTS): /, '')}` : R.why));
     els.push(h);
-    const b = R.breadth, f = R.flow;
+    const P = ((typeof S !== 'undefined' && S.tc) || {}).plan;
+    if (P && P.headline) {
+      const steps = (P.steps || []).map((x) => `${x.do} ${x.name}`).join(' · ');
+      els.push(E('div', 'fl-acct', `For your account now: ${P.headline}${steps ? ' · ' + steps : ''}. The one trade below has the details and the checks.`));
+    }
+    const b = V.live ? R.breadth : (Ld || {}).breadth, f = V.live ? R.flow : (Ld || {}).flow, m15 = V.live ? R.m15 : (Ld || {}).m15, lbl = V.live ? '' : ' · last read';
     if (b && f) {
       const g = E('div', 'fl-g');
-      /* breadth */
       const d1 = E('div', ''), bar = E('div', 'fl-bar'), u = E('i', 'u'), dd = E('i', 'd'); u.style.width = b.w_up + '%'; dd.style.width = b.w_down + '%'; bar.append(u, dd);
       const t1 = E('div', 'fl-t'); t1.innerHTML = `<b>${Math.round(b.w_up)}%</b> of NIFTY's weight rising, <b>${Math.round(b.w_down)}%</b> falling · ${b.up} up, ${b.down} down · the 50 add up to <b>${sg(b.pts, 0)}</b> pts`;
-      const chips = E('div', 'fl-chips'); (b.top10 || []).forEach((s) => chips.append(E('span', +s.chg > 0 ? 'u' : 'd', `${s.sym} ${sg(+s.chg)}%`)));
-      d1.append(E('small', '', `The 50 stocks · ${b.top10_up} of the 10 heaviest rising`), bar, t1, chips); g.append(d1);
-      /* flow */
+      const chips = E('div', 'fl-chips'); (b.top10 || []).forEach((x) => chips.append(E('span', +x.chg > 0 ? 'u' : 'd', `${x.sym} ${sg(+x.chg)}%`)));
+      d1.append(E('small', '', `The 50 stocks · ${b.top10_up} of the 10 heaviest rising${lbl}`), bar, t1, chips); g.append(d1);
       const d2 = E('div', ''), t2 = E('div', 'fl-t');
       const wb = E('div', 'fl-bar'), wu = E('i', 'u'), wd = E('i', 'd'); wu.style.width = Math.round(50 + 50 * f.writers) + '%'; wd.style.width = Math.round(50 - 50 * f.writers) + '%'; wb.append(wu, wd);
       const vb = E('div', 'fl-bar'), vu = E('i', 'u'), vd = E('i', 'd'); vu.style.width = Math.round(50 + 50 * f.volume) + '%'; vd.style.width = Math.round(50 - 50 * f.volume) + '%'; vb.append(vu, vd);
       t2.innerHTML = `Score <b>${sg(f.score)}</b> (−1 all bearish, +1 all bullish), within ${f.band} points of spot.<br>Writers: <b>${M(f.put_oi_added)}</b> put OI vs <b>${M(f.call_oi_added)}</b> call OI added today (${sg(f.writers)})`;
-      const t3 = E('div', 'fl-t'); t3.innerHTML = `Volume: put/call <b>${f.put_call_volume}</b> (${sg(f.volume)}) · the NIFTY future ${R.m15 != null ? `<b>${sg(R.m15)}%</b> in the last 15 minutes` : '—'}`;
-      d2.append(E('small', '', 'The option money'), t2, wb, t3, vb); g.append(d2);
-      /* the checks */
-      const d3 = E('div', ''), ul = E('ul', 'fl-chk'), lean = R.lean || (b.w_up >= b.w_down ? 'UP' : 'DOWN'), s = lean === 'UP' ? 1 : -1;
+      const t3 = E('div', 'fl-t'); t3.innerHTML = `Volume: put/call <b>${f.put_call_volume}</b> (${sg(f.volume)}) · the NIFTY future ${m15 != null ? `<b>${sg(m15)}%</b> in the last 15 minutes` : '—'}`;
+      d2.append(E('small', '', 'The option money' + lbl), t2, wb, t3, vb); g.append(d2);
+      const d3 = E('div', ''), ul = E('ul', 'fl-chk'), lean = (V.live ? R.lean : (Ld || {}).lean) || (b.w_up >= b.w_down ? 'UP' : 'DOWN'), sd = lean === 'UP' ? 1 : -1;
       const w = lean === 'UP' ? b.w_up : b.w_down, t10 = lean === 'UP' ? b.top10_up : b.top10_down;
       [[w >= FLW.W_MIN, `${FLW.W_MIN}%+ of the weight ${lean === 'UP' ? 'rising' : 'falling'}: ${Math.round(w)}%`], [t10 >= FLW.TOP_MIN, `${FLW.TOP_MIN}+ of the 10 heaviest: ${t10}`],
-        [s * f.score >= FLW.FLOW_MIN, `option flow ${s > 0 ? '+' : '−'}${FLW.FLOW_MIN.toFixed(2)} or stronger: ${sg(f.score)}`], [R.m15 == null || s * R.m15 >= -0.1, `future not running against it: ${R.m15 != null ? sg(R.m15) + '%' : '—'}`]]
-        .forEach(([ok, t]) => { const li = E('li', ok ? 'fl-ok' : 'fl-no', (ok ? '✓ ' : '✗ ') + t); ul.append(li); });
-      d3.append(E('small', '', `Your rule's four checks · leaning ${lean === 'UP' ? 'calls' : 'puts'}`), ul); g.append(d3);
+        [sd * f.score >= FLW.FLOW_MIN, `option flow ${sd > 0 ? '+' : '−'}${FLW.FLOW_MIN.toFixed(2)} or stronger: ${sg(f.score)}`], [m15 == null || sd * m15 >= -0.1, `future not running against it: ${m15 != null ? sg(m15) + '%' : '—'}`],
+        [V.live, V.live ? 'market open: the rule is live' : 'market open: no, so it does not fire']]
+        .forEach(([ok, t]) => ul.append(E('li', ok ? 'fl-ok' : 'fl-no', (ok ? '✓ ' : '✗ ') + t)));
+      d3.append(E('small', '', `Your rule's checks · leaning ${lean === 'UP' ? 'calls' : 'puts'}${lbl}`), ul); g.append(d3);
       els.push(g);
     }
-    const rec = (eng || {}).record;
-    const rc = E('div', 'fl-rec');
-    if (rec && rec.trades) {
-      rc.textContent = `Live record of your rule on real option prices (1 lot of the at-the-money option, bought at the ask when it fires, sold at the bid when it turns or at 15:25, charges in): ${rec.trades} signals, ${rec.won} made money (${rec.won_pct}%), NIFTY went the rule's way ${rec.right_pct}% of the time, net ${inr(rec.net_rs)}.` + (rec.open ? ` Open now: NIFTY ${f0(rec.open.strike)} ${rec.open.kind} from ${rec.open.entry} at ${rec.open.at}.` : '');
-    } else if (rec && rec.open) {
-      rc.textContent = `Live record starts today: following NIFTY ${f0(rec.open.strike)} ${rec.open.kind} bought at ${rec.open.entry} at ${rec.open.at} (paper, 1 lot, real prices).`;
-    } else {
-      rc.textContent = 'Live record: every signal is paper-followed on real option prices (1 lot at the money, in at the ask, out at the bid when the rule turns or at 15:25, charges in). It starts with the engine\'s next run, which picks up this rule. Measured on 2022–2026 NIFTY minutes (a close stand-in, since a day where most of the weight rises is a day NIFTY is up): when NIFTY was up or down 0.5%+ on the day and still moving that way over the last hour, it kept going to the close on 49–62% of days depending on the hour (13:15 was the steadiest: 61% in 2022–24, 59% in 2025–26, about 19–21 points further on average). A small edge: 20 points is worth about 11 on an at-the-money option, and time decay, the spread and charges over those two hours take roughly 7 of it (quant/run_trend_proxy.py).';
-    }
-    els.push(rc, E('div', 'fl-foot', 'Your rule as you set it (11 Dec 2026). The one trade buys on it only between 09:45 and 14:45, never on expiry day, and only what your money covers. Thresholds set by hand, not fitted to the past. It reads the move that is already happening; the open-interest and PCR readings on their own did not predict the close in our tests (README 4b). A suggestion only: nothing is ordered for you. Not investment advice.'));
+    els.push(agentsBox());
+    const rec = (((typeof S !== 'undefined' && S.tc) || {}).flow || {}).record, rc = E('div', 'fl-rec');
+    if (rec && rec.trades) rc.textContent = `Live record of your rule on real option prices (1 lot of the at-the-money option, bought at the ask when it fires in its buying hours, sold at the bid when it turns or at 15:25, charges in): ${rec.trades} signals, ${rec.won} made money (${rec.won_pct}%), NIFTY went the rule's way ${rec.right_pct}% of the time, net ${inr(rec.net_rs)}.` + (rec.open ? ` Open now: NIFTY ${f0(rec.open.strike)} ${rec.open.kind} from ${rec.open.entry} at ${rec.open.at}.` : '');
+    else if (rec && rec.open) rc.textContent = `Live record starts today: following NIFTY ${f0(rec.open.strike)} ${rec.open.kind} bought at ${rec.open.entry} at ${rec.open.at} (paper, 1 lot, real prices).`;
+    else rc.textContent = 'Live record: every signal in its buying hours is paper-followed on real option prices (1 lot at the money, in at the ask, out at the bid when the rule turns or at 15:25, charges in); the first one is scored the first market day it fires. Measured on 2022–2026 NIFTY minutes (a close stand-in, since a day where most of the weight rises is a day NIFTY is up): when NIFTY was up or down 0.5%+ on the day and still moving that way over the last hour, it kept going to the close on 49–62% of days depending on the hour (13:15 was the steadiest: 61% in 2022–24, 59% in 2025–26, about 19–21 points further on average). A small edge: 20 points is worth about 11 on an at-the-money option, and time decay, the spread and charges over those two hours take roughly 7 of it (quant/run_trend_proxy.py).';
+    els.push(rc, E('div', 'fl-foot', 'Your rule as you set it (11 Dec 2026), and since 13 Dec the only call on this dashboard: every desk that buys NIFTY options follows it (the one trade, the EMA9/VWAP desk, the setup engine; the straddle desk is off), between 09:45 and 14:45, never on expiry day. Every other agent is shown as an opinion, for or against it. Thresholds set by hand, not fitted to the past. It reads the move that is already happening; the open-interest and PCR readings on their own did not predict the close in our tests (README 4b). A suggestion only: nothing is ordered for you. Not investment advice.'));
     box.replaceChildren(...els);
   }
   async function tick() {
-    if ($('t-co').hidden) return;
+    const on = ['t-co', 't-fno', 't-over'].some((t) => $(t) && !$(t).hidden); if (!on) return;
     const n = await jget('nifty50'); if (n) F.n50 = n;
-    const k = [(F.n50 || {}).at, typeof OC !== 'undefined' && OC && OC.at, S.tc && S.tc.at].join('|');
-    if (k !== F.key) { F.key = k; draw(); }
+    if ((typeof OC === 'undefined' || !OC) && Date.now() - F.chainAt > 60000) { const c = await jget('fno_chain'); if (c) { F.chain = c; F.chainAt = Date.now(); } }
+    const ch = chainNow(), k = [(F.n50 || {}).at, ch && ch.at, S.tc && S.tc.at, FLW.istNow().hm].join('|');
+    if (k !== F.key) { F.key = k; if (!$('t-co').hidden) draw(); }
   }
   setInterval(tick, 15000); setTimeout(tick, 1400);
 })();

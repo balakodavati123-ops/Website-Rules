@@ -67,3 +67,42 @@ def test_browser_and_engine_agree_on_todays_real_files():
     assert (js["fire"], js["direction"], js["strength"], len(js["missing"])) == (py["fire"], py["direction"], py["strength"], len(py["missing"]))
     if py["flow"]:
         assert js["flow"]["score"] == pytest.approx(py["flow"]["score"])
+
+
+SESSION = r"""
+const F = require(process.argv[1]);
+const cases = JSON.parse(require('fs').readFileSync(0, 'utf8')), out = {};
+for (const [k, c] of Object.entries(cases)) {
+  const r = F.session(c.n50, c.chain, c.now);
+  out[k] = { state: r.state, fire: r.fire, direction: r.direction, why: r.why, said: r.last ? r.last.said : null,
+             allows: c.side == null ? null : F.allows(c.rule, c.side, c.now, c.expiry) };
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def test_browser_and_engine_agree_on_closed_markets_and_buying_hours():
+    """The panel and the other cards read the rule the same way the desks do: never firing on a shut market, buying only 09:45-14:45."""
+    from datetime import datetime, timedelta, timezone
+    IST = timezone(timedelta(hours=5, minutes=30))
+    moments = {"fri_1315": datetime(2026, 12, 11, 13, 15, tzinfo=IST), "fri_1605": datetime(2026, 12, 11, 16, 5, tzinfo=IST),
+               "sun": datetime(2026, 12, 13, 21, 40, tzinfo=IST), "fri_0930": datetime(2026, 12, 11, 9, 30, tzinfo=IST),
+               "stale_1000": datetime(2026, 12, 11, 10, 0, tzinfo=IST)}
+    rules = {"calls": {"fire": True, "direction": "UP", "missing": []}, "none": {"fire": False, "direction": "NONE", "missing": ["x"]}}
+    cases = {}
+    for name, t in moments.items():
+        nn = {**n50(), "day": "2026-12-10"} if name == "stale_1000" else n50()
+        for rn, rule in rules.items():
+            for side in (1, -1):
+                cases[f"{name}|{rn}|{side}"] = {"n50": nn, "chain": chain(), "now": {"day": t.strftime("%Y-%m-%d"), "hm": t.strftime("%H:%M"), "wd": (t.weekday() + 1) % 7},
+                                                "rule": rule, "side": side, "expiry": "2026-12-11" if name == "fri_1315" and side < 0 else "2026-12-15"}
+    js = json.loads(subprocess.run([NODE, "-e", SESSION, str(ROOT / "docs" / "flow.js")], input=json.dumps(cases), capture_output=True, text=True, check=True).stdout)
+    for k, c in cases.items():
+        t = moments[k.split("|")[0]]
+        py = FA.session_read(c["n50"], c["chain"], t)
+        j = js[k]
+        assert (j["state"], j["fire"], j["direction"]) == (py["state"], py["fire"], py["direction"]), k
+        if py["state"] != "live":
+            assert j["why"] == py["why"], k                                  # the closed and waiting messages are word for word the same
+        assert j["said"] == (py.get("last") or {}).get("said"), k
+        assert tuple(j["allows"]) == FA.allows(c["rule"], c["side"], t, c["expiry"]), k

@@ -135,7 +135,7 @@ def test_fno_view_headline_is_the_live_call():
     text = " ".join(v["why"])
     assert "Live call, all factors" in text and "tilts toward a rise" in text
     assert not any(w.lower() in text.lower() for w in ("straddle", "delta", "theta", "sigma", "ATM"))
-    assert any(f["label"] == "Live call: down" for f in v["chart"]["forecast"])
+    assert any(f["label"] == "Momentum read: down (context)" for f in v["chart"]["forecast"])      # your rule is the only call (13 Dec 2026)
 
 
 def test_caution_trips_on_crude_and_rupee_with_shock_headlines():

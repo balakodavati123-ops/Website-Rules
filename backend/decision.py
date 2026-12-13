@@ -33,6 +33,7 @@ import math
 import random
 from datetime import datetime
 
+import flow_agent as FA
 import structures as STR
 
 N_PATHS, STEP = 1000, 5
@@ -355,6 +356,11 @@ def step(now: datetime, ctx: dict, st: dict) -> list[dict]:
                    f"Agreeing layers: {', '.join(k for k, v in layers.items() if v)}."]
     if not side:
         return new
+    if ctx.get("rule") is not None:                                   # your rule leads: a setup only on the side it says, in its buying hours
+        ok_, why_ = FA.allows(ctx["rule"], side, now, (ctx.get("chain") or {}).get("expiry"))
+        if not ok_:
+            st["last_skip"] = {"time": hm, "agent": agent, "why": f"a {'call' if side > 0 else 'put'} setup from the {agent} was dropped: {why_}"}
+            return new
     sel = STR.select(ctx.get("chain") or {}, S, side, sig, mins, now, equity, risk_pct, q_)
     if not sel.get("chosen"):
         return new

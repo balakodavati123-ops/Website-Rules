@@ -257,7 +257,8 @@ def caution(rows: list, news: list, now: datetime) -> dict:
     why = ", ".join(h["text"] for h in hits) or f"{n_h} shock headlines"
     return {"level": level, "side": "DOWN", "moves": hits, "headlines": [str(n.get("headline"))[:160] for n in heads[-4:]][::-1], "n_headlines": n_h,
             "text": f"{'CAUTION' if level == 'HIGH' else 'WATCH'}: {why}" + (f"; {n_h} shock headline{'s' if n_h != 1 else ''} today" if hits and n_h else "") +
-                    ". Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call."}
+                    ". Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff "
+                    "in the 50 stocks and the option money as it happens."}
 
 
 def india_view(qs: dict, nifty_prev: float | None) -> dict:

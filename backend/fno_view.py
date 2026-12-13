@@ -98,13 +98,12 @@ def view(now: datetime, spot: float, prev: float | None, ohlc: dict, vix: float 
     if basis:
         src = c.get("basis", "")
         what = "the move since this morning's open" if "open" in src else "the move since yesterday's close" if "close" in src else "the opening gap"
-        why.append(f"The desk follows {what}, which is {basis}, so it expects more of the same today." + (" Some of the news points the other way." if c.get("news_against") else ""))
+        why.append(f"This momentum read follows {what}, which is {basis}, so it expects more of the same today. It is context: only your rule "
+                   "(the 50 stocks and the option money) decides calls or puts." + (" Some of the news points the other way." if c.get("news_against") else ""))
     else:
         why.append("NIFTY has not moved enough this morning (less than about 0.15%) to pick a side.")
-    plan = ("At 10:00 the desk buys two contracts on NIFTY for this week: a call, which makes money if NIFTY rises, and a put, which makes money if it "
-            "falls. A big enough move either way pays more than the two cost together. " +
-            {"UP": "It tilts the pair toward a rise, so a rise pays more than a fall.", "DOWN": "It tilts the pair toward a fall, so a fall pays more than a rise."}.get(
-                direction, "It does not tilt the pair either way.") + " It takes profit at +50%, cuts the loss at -35%, and closes everything by 15:15. All trades are on paper.")
+    plan = ("Your rule leads every desk: an option is bought only on the side it says (calls when most of NIFTY's weight and the option money are "
+            "bullish, puts when bearish), between 09:45 and 14:45. The desk that bought a call and a put together is off while your rule leads.")
     status = (f"Decided at {decided.get('at')} with NIFTY at {float(decided.get('spot') or 0):,.0f}" if final else
               "Early read: the desk watches the first 45 minutes and decides at 10:00" if now.strftime("%H:%M") < "10:00" else "Live read")
     pred = {"direction": direction, "headline": head, "confidence": c.get("confidence"), "spot": round(spot, 2),
@@ -127,13 +126,13 @@ def view(now: datetime, spot: float, prev: float | None, ohlc: dict, vix: float 
     if op:
         lv.append({"px": round(op, 2), "label": "Today's open", "kind": "ref"})
     if final and decided.get("spot"):
-        lv.append({"px": round(float(decided["spot"]), 2), "label": f"Desk decided here ({decided.get('at')})", "kind": "ref"})
+        lv.append({"px": round(float(decided["spot"]), 2), "label": f"Momentum read decided here ({decided.get('at')})", "kind": "ref"})
     fc = []
     if rem_sd and left >= 5:
         fc = [{"t": _epoch(now, "15:30"), "px": round(spot + rem_sd, 2), "label": "Likely high by close"},
               {"t": _epoch(now, "15:30"), "px": round(spot - rem_sd, 2), "label": "Likely low by close"}]
         if lean:
-            fc.append({"t": _epoch(now, "15:15"), "px": round(spot + lean * 0.5 * rem_sd, 2), "label": f"{'Live' if mc else 'Desk' + chr(39) + 's'} call: {direction.lower()}"})
+            fc.append({"t": _epoch(now, "15:15"), "px": round(spot + lean * 0.5 * rem_sd, 2), "label": f"Momentum read: {direction.lower()} (context)"})
     out["chart"] = {"levels": lv, "forecast": fc}
     return out
 

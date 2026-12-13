@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 import audit_trail as AT
+import flow_agent as FA
 
 IST = timezone(timedelta(hours=5, minutes=30))
 OPEN_MIN = 555                                   # 09:15 as minutes of the day
@@ -285,10 +286,17 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
     gates = buy_gates(cs, cand, capital if bp is not None else None, hm, session, expiry_today, same_side)
     if R:
         b, f = R.get("breadth") or {}, R.get("flow") or {}
-        gates[0] = {"id": "edge", "label": "Your rule: the 50 stocks and the option flow agree", "ok": bool(R.get("fire")),
-                    "now": (f"{'calls' if R.get('direction') == 'UP' else 'puts'}: " if R.get("fire") else (R.get("missing") or ["waiting"])[0] + " · ")
-                           + (f"{b.get('w_up', 0):.0f}% of weight up, {b.get('top10_up', 0)}/10 heavy up, flow {f.get('score', 0):+.2f}" if b and f else "")}
-    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take else cand, "why": why, "gates": gates,
+        stats = f"{b.get('w_up', 0):.0f}% of weight up, {b.get('top10_up', 0)}/10 heavy up, flow {f.get('score', 0):+.2f}" if b and f else ""
+        if R.get("fire"):
+            now_ = f"{'calls' if R.get('direction') == 'UP' else 'puts'}: {stats}"
+        elif R.get("state") == "closed":
+            now_ = "market closed: it reads again from 09:15"
+        elif R.get("state") == "waiting" or not stats:
+            now_ = "no live data for today yet"
+        else:
+            now_ = f"no trade: {(R.get('missing') or ['waiting'])[0]} · {stats}"
+        gates[0] = {"id": "edge", "label": "Your rule: the 50 stocks and the option flow agree", "ok": bool(R.get("fire")), "now": now_}
+    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take or (R and not R.get("fire")) else cand, "why": why, "gates": gates,
             "capital": {"buying_power": bp, "freed_by_sells": round(freed), "available": round(capital) if bp is not None else None, "lot": lot, "max_lots": MAX_LOTS},
             "entry_window": f"{ENTRY_FROM}-{ENTRY_TO}"}
 
@@ -406,8 +414,44 @@ def flow_summary(st: dict) -> dict:
             "last": tr[-10:][::-1], "open": st.get("flow_open")}
 
 
+def agents_vs_rule(rule: dict, voters: list[dict], macro: dict | None, ema: dict | None, close: dict | None, spot: float | None) -> dict:
+    """Are the agents with your rule? Each agent's lean now, and whether it agrees with what your rule says. Opinions stay opinions:
+    only your rule (through the one trade) and the desks it leads buy anything."""
+    side = FA.side_of(rule.get("direction")) if rule.get("fire") else 0
+    lean_ = FA.side_of((rule.get("last") or {}).get("direction") if rule.get("state") != "live" else rule.get("lean"))
+    rows = []
+
+    def add(name: str, lean, says: str, record: str | None = None) -> None:
+        s_ = FA.side_of(lean)
+        cut = says if len(says) <= 200 else (says[:200].rsplit(". ", 1)[0] + "." if ". " in says[:200] else says[:197] + "...")
+        rows.append({"name": name, "lean": "UP" if s_ > 0 else "DOWN" if s_ < 0 else "NONE", "says": cut, "record": record,
+                     "agrees": None if not side or not s_ else s_ == side})
+    for v in voters:
+        rec = (f"right {v['hit']}% of {v['days']} tested days" if v.get("hit") and v.get("days") else v.get("unweighted") or None)
+        note = v.get("note") or ""
+        if rec and v.get("hit") and f"{v['hit']}%" in note:      # the note already gives the record: say it once
+            rec = None
+        add(v["name"], v["direction"], note, rec)
+    cz = (macro or {}).get("caution") or {}
+    if cz.get("level"):
+        add("News shock watch", cz.get("side") or "DOWN", str(cz.get("text") or "").split(". ")[0] + ".", "a warning, not a forecast: it does not say how far NIFTY falls")
+    if close and close.get("p50") and spot:
+        d_ = float(close["p50"]) - float(spot)
+        add("Predicted close (similar past days)", "UP" if d_ > 5 else "DOWN" if d_ < -5 else None, f"close near {close['p50']:,.0f} ({d_:+.0f} pts)",
+            "right about half the time: a range, not a call")
+    en = ((ema or {}).get("today") or {}).get("now") or {}
+    desks = [{"name": "The one trade (Desk TV)", "status": "follows your rule only"},
+             {"name": "EMA9/VWAP desk", "status": ("buys only when your rule says the same side" if FA.RULE_LEADS else "trades its own crossovers"),
+              "lean": "UP" if "above" in str(en.get("side")) else "DOWN" if "below" in str(en.get("side")) else "NONE", "says": en.get("side") or ""},
+             {"name": "Setup engine (spreads)", "status": "sets up only when your rule says the same side" if FA.RULE_LEADS else "uses the live call"},
+             {"name": "Straddle desk", "status": "off: it buys calls and puts together, your rule buys one side" if FA.RULE_LEADS else "trades its trained days"}]
+    agree, against = sum(1 for r in rows if r["agrees"] is True), sum(1 for r in rows if r["agrees"] is False)
+    return {"side": "UP" if side > 0 else "DOWN" if side < 0 else "NONE", "lean": "UP" if lean_ > 0 else "DOWN" if lean_ < 0 else "NONE",
+            "opinions": rows, "agree": agree, "against": against, "desks": desks, "rule_leads": FA.RULE_LEADS}
+
+
 def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: dict | None, forecast: dict | None, ai: dict | None, chain: dict | None,
-          broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict, flow: dict | None = None) -> dict:
+          broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict, flow: dict | None = None, ema: dict | None = None) -> dict:
     macro, fv, ai = macro or {}, (fno_view or {}), ai or {}
     day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     nifty = macro.get("nifty") or {}
@@ -422,7 +466,7 @@ def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: d
         vs.append(voter("Live call · all factors", c["direction"], c.get("hit"), c.get("tested_days"), c.get("measured", "")))
     p = fv.get("prediction") or {}
     if live and fv.get("day") == day and p.get("direction") and not (c and abs(float(p.get("hit") or 0) - float(c.get("hit") or 0)) < 1.5 and p.get("basis") == c.get("basis")):
-        vs.append(voter("F&O desk view", p["direction"], p.get("hit"), None, p.get("measured", "")))
+        vs.append(voter("Momentum since the open (NIFTY Today)", p["direction"], p.get("hit"), None, p.get("measured", "")))
     po = macro.get("pre_open") or {}
     if not live and po.get("direction"):
         vs.append(voter("Pre-open model · the day after the open", po["direction"], po.get("open_to_close_hit"), po.get("tested_days"),
@@ -473,7 +517,9 @@ def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: d
                      "gap_right_pct": gapst.get("direction_right_pct"), "gap_big_right_pct": gapst.get("big_expected_right_pct")},
            "ai": {k: ai.get(k) for k in ("day", "time", "direction", "prob_up", "open", "close", "path", "why", "trade", "watch")} if ai.get("direction") and str(ai.get("day") or "") >= day else None}
     if flow is not None:
-        out["flow"] = {**flow, "record": flow_summary(st)}
+        ok_, why_ = FA.allows(flow, FA.side_of(flow.get("direction")), now, (chain or {}).get("expiry"))
+        out["flow"] = {**flow, "record": flow_summary(st), "buy_ok": ok_ and session == "live", "buy_why": why_}
+        out["agents"] = agents_vs_rule(flow, cs["voters"], macro, ema, close, spot)
     remember(st, now, out, ai)
     out["state"] = st
     return out
@@ -490,7 +536,7 @@ def alert(prev: dict | None, cur: dict) -> tuple | None:
         c = cur["plan"].get("candidate") or {}
         basis = R.get("why") if R.get("fire") else f"{cur['view']['right_in_100']} in 100 by the desk's tested agents."
         return (f"Desk TV: {cur['plan']['headline']}", f"{steps}. Target {c.get('target')}, stop {c.get('stop')}. {basis} A suggestion: you place it on INDmoney.", 4, "dart")
-    if R.get("fire"):
+    if R.get("fire") and R.get("buy_ok", True):
         st = cur.get("state")
         if st is None:
             st = cur["state"] = {}

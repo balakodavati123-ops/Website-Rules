@@ -23,6 +23,7 @@ import urllib.parse
 from datetime import datetime, timedelta
 
 import desks as D
+import flow_agent as FA
 import thesis as T
 
 STRATEGY = "ema_vwap_cross"
@@ -142,7 +143,9 @@ def _leg_px(rows: list[dict], strike: float, kind: str) -> tuple[float, float]:
 
 def step(book: dict, now: datetime, ctx: dict, paused: set) -> dict:
     """ctx: {bars1: [[HH:MM, o, h, l, c, v]] today's 1-minute futures candles, ema0, chains: {expiry: rows}, expiry, lot, spot, room, vix, fut,
-    caution: "HIGH"/"WATCH"/None (macro.caution), call: the live call's direction}. During a HIGH caution, call buys are skipped unless the live call is up.
+    caution: "HIGH"/"WATCH"/None (macro.caution), call: the live call's direction, rule: your breadth-and-flow rule now (flow_agent.session_read),
+    near_expiry: this week's NIFTY expiry}. With your rule passed, a crossover is bought only when the rule says the same side, in its buying hours and not
+    on expiry day (flow_agent.allows); skipped crossovers are logged in rule_skips. Without it, the old gate: no call buys into a HIGH caution unless the live call is up.
     Manages the open EMA trade, then takes a new signal. Returns the view saved to ema_vwap.json."""
     R, st = RULES, _state(book, now)
     hhmm = now.strftime("%H:%M")
@@ -211,7 +214,14 @@ def step(book: dict, now: datetime, ctx: dict, paused: set) -> dict:
             continue
         if _mins(hhmm) - _mins(s["end"]) > 3:
             continue                                                  # a signal older than one candle is stale (the engine was restarting)
-        if ctx.get("caution") == "HIGH" and s["up"] and ctx.get("call") != "UP":
+        if ctx.get("rule") is not None:                               # your rule leads: the same side, or no trade (the skip is logged, to measure what it cost or saved)
+            ok_, why_ = FA.allows(ctx["rule"], 1 if s["up"] else -1, now, ctx.get("near_expiry"))
+            if not ok_:
+                view["skipped"] = f"{s['end']}: {'call' if s['up'] else 'put'} signal skipped: {why_}"
+                st.setdefault("rule_skips", []).append({"end": s["end"], "dir": "up" if s["up"] else "down", "spot": ctx.get("spot"), "why": why_})
+                st["rule_skips"] = st["rule_skips"][-50:]
+                continue
+        elif ctx.get("caution") == "HIGH" and s["up"] and ctx.get("call") != "UP":
             view["skipped"] = f"{s['end']}: call signal skipped: a market shock is building against Indian shares (CAUTION) and the live call is not up"
             st.setdefault("caution_skips", []).append({"end": s["end"], "dir": "up", "spot": ctx.get("spot")})
             continue                                                  # no calls into a shock (the skip is logged so its effect can be measured)

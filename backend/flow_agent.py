@@ -23,6 +23,11 @@ How it has done is measured live from 11 Dec 2026 on real option prices (backend
 """
 from __future__ import annotations
 
+from datetime import datetime
+
+RULE_LEADS = True               # CEO, 13 Dec 2026: every desk that buys NIFTY options follows this rule. False gives the desks back their own signals.
+OPEN_FROM, OPEN_TO = "09:15", "15:30"
+ENTRY_FROM, ENTRY_TO = "09:45", "14:45"     # the same buying hours as the one trade (backend/trade_call.py)
 W_MIN, TOP_MIN, FLOW_MIN, M15_MAX_AGAINST = 60.0, 6, 0.20, 0.10
 BAND = 300                      # points either side of spot for the option flow
 STRONG_W, STRONG_FLOW = 70.0, 0.50
@@ -125,3 +130,60 @@ def read(n50: dict | None, chain: dict | None) -> dict:
     out.update(fire=True, direction=lean, strength="strong" if strong else "fired",
                why=f"{'BUY CALLS' if lean == 'UP' else 'BUY PUTS'}: {head}.")
     return out
+
+
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def _dmy(day: str | None) -> str:
+    d = str(day or "")
+    return f"{int(d[8:10])} {MON[int(d[5:7]) - 1]}" if len(d) >= 10 else d
+
+
+def session_read(n50: dict | None, chain: dict | None, now: datetime) -> dict:
+    """The rule as every desk and every card sees it at `now`. In market hours, on today's data: the live read (state "live").
+    Otherwise state "closed" (or "waiting" in market hours with no data for today yet): it never fires, and `last` keeps the
+    latest read for reference, so nothing on the dashboard shows a BUY from a market that has shut."""
+    day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+    fresh = (n50 or {}).get("day") == day and (chain or {}).get("day") == day
+    hours = now.weekday() < 5 and OPEN_FROM <= hm <= OPEN_TO
+    if hours and fresh:
+        return {**read(n50, chain), "state": "live"}
+    lr = read(n50, chain) if (n50 or {}).get("stocks") and (chain or {}).get("rows") else None
+    last = None
+    if lr and lr.get("breadth") and lr.get("flow"):
+        side = lr["direction"] if lr["fire"] else lr.get("lean")
+        last = {"day": (n50 or {}).get("day"), "at": str((n50 or {}).get("at") or "")[:5], "fire": lr["fire"], "direction": lr["direction"], "lean": lr.get("lean"),
+                "said": ("calls" if side == "UP" else "puts") if lr["fire"] else "no trade", "why": lr["why"], "breadth": lr["breadth"], "flow": lr["flow"], "m15": lr["m15"]}
+    state = "waiting" if hours else "closed"
+    why = ("No live data for today yet (a market holiday, or the feeds are late): your rule does not fire without it." if state == "waiting"
+           else "Market closed: your rule reads the 50 stocks and the option money again from 09:15 on the next market day.")
+    if last:
+        why += f" Its last read ({_dmy(last['day'])} {last['at']}) said {last['said']}: nothing is bought on it."
+    return {"fire": False, "direction": "NONE", "strength": "none", "state": state, "missing": ["market closed" if state == "closed" else "today's live data"],
+            "breadth": None, "flow": None, "m15": None, "last": last, "why": why,
+            "rule": f"{W_MIN:.0f}% of the weight and {TOP_MIN} of the 10 heaviest one way, option flow {FLOW_MIN:+.2f} or stronger that way, the future not running against it in the last 15 minutes"}
+
+
+def side_of(direction: str | None) -> int:
+    d = str(direction or "").upper()
+    return 1 if d in ("UP", "CE", "CALL", "CALLS") else -1 if d in ("DOWN", "PE", "PUT", "PUTS") else 0
+
+
+def allows(rule: dict | None, side: int, now: datetime, expiry: str | None = None) -> tuple[bool, str]:
+    """May a desk BUY a NIFTY option on `side` (+1 calls, -1 puts) now? Only when your rule has fired that way, in its buying hours
+    (09:45-14:45, as the one trade), and not on expiry day. With RULE_LEADS off every desk is free again. Returns (ok, the reason in plain words)."""
+    if not RULE_LEADS:
+        return True, "your rule is not leading the desks (RULE_LEADS off)"
+    hm, want = now.strftime("%H:%M"), "calls" if side > 0 else "puts" if side < 0 else "both sides"
+    if not side:
+        return False, "your rule buys one side only, calls or puts, when the 50 stocks and the option money agree"
+    if expiry and expiry == now.strftime("%Y-%m-%d"):
+        return False, "expiry day: your rule's desks buy nothing that expires today"
+    if not (ENTRY_FROM <= hm <= ENTRY_TO):
+        return False, f"outside your rule's buying hours ({ENTRY_FROM}-{ENTRY_TO})"
+    if not rule or not rule.get("fire"):
+        return False, f"your rule is not saying {want}" + (f": {'; '.join((rule or {}).get('missing') or [])}" if (rule or {}).get("missing") else "")
+    if side_of(rule.get("direction")) != side:
+        return False, f"your rule says {'calls' if rule['direction'] == 'UP' else 'puts'}, not {want}"
+    return True, f"your rule says {want}"

@@ -84,6 +84,22 @@ def load(name: str, default):
         return default
 
 
+_RULE = [0.0, None]
+
+
+def rule_now(now: datetime) -> dict:
+    """Your breadth-and-flow rule as every desk sees it this minute (backend/flow_agent.py: session_read), re-read at most every 20 seconds.
+    The one trade, the EMA9/VWAP desk, the setup engine and the straddle desk all take their side from this one read."""
+    if _RULE[1] is None or time.time() - _RULE[0] >= 20:
+        try:
+            _RULE[1] = FA.session_read(load("nifty50.json", {}), load("fno_chain.json", {}), now)
+        except Exception:
+            _RULE[1] = {"fire": False, "direction": "NONE", "strength": "none", "state": "waiting", "missing": ["today's live data"],
+                        "why": "Your rule could not be read just now: it does not fire, and no desk buys."}
+        _RULE[0] = time.time()
+    return _RULE[1]
+
+
 def save(name: str, obj) -> None:
     (DOCS / name).write_text(json.dumps(obj, indent=1))
 
@@ -834,7 +850,7 @@ def run() -> None:
                         "bars": ev_.get("bars") if ev_.get("day") == td_ else [], "quote": ev_.get("q") if ev_.get("day") == td_ else None,
                         "call": out.get("call"), "caution": out.get("caution"), "tone": out.get("news_tone"), "implied": (out.get("implied") or {}).get("nifty_pts"),
                         "event_today": any(e_.get("status") == "today" for e_ in (out.get("events") or [])), "ev_signals": (mac.get("ev_state") or {}).get("signals"),
-                        "chain": live_ch_, "lot": ch_.get("lot") or 65}
+                        "chain": live_ch_, "lot": ch_.get("lot") or 65, "rule": rule_now(now) if FA.RULE_LEADS else None}
                 bp_ = nonlocal_state.get("ind_bp")                               # capital: your live INDmoney F&O buying power, else DESK_CAPITAL, else 25,000
                 ctx_["capital"], ctx_["capital_source"] = ((float(bp_), "INDmoney buying power") if bp_ else
                                                            (float(os.environ.get("DESK_CAPITAL") or 25000.0), "DESK_CAPITAL" if os.environ.get("DESK_CAPITAL") else "default"))
@@ -861,6 +877,8 @@ def run() -> None:
             new_ = MAC.pop_new(mac["state"])
             if wk and "07:00" <= hm <= "15:45":                          # big moves reach the phone in and around market hours only
                 for a_ in new_[:4]:
+                    if FA.RULE_LEADS and str(a_["title"]).startswith("Live call"):
+                        continue                                         # one voice on the phone: only your rule calls a direction (the live call stays on the page as context)
                     urgent_ = str(a_["title"]).startswith(("CAUTION", "WATCH", "Live call"))
                     N.push(a_["title"], a_["body"], 5 if urgent_ else 3, "warning" if urgent_ else "globe_with_meridians")
             save("macro_state.json", mac["state"])
@@ -1111,15 +1129,10 @@ def run() -> None:
         mo_ = mac.get("last") or load("macro.json", {})
         ch_ = load("fno_chain.json", {})
         n5_ = load("nifty50.json", {})
-        try:                                                # your rule: the 50 stocks and the option flow (backend/flow_agent.py)
-            fl_ = FA.read(n5_, ch_) if ch_.get("day") == td_ and n5_.get("day") == td_ else None
-        except Exception:
-            fl_ = None
-        if fl_ is None:                                     # no live read: the rule stays in charge and does not buy
-            fl_ = {"fire": False, "direction": "NONE", "strength": "none", "missing": ["today's live data"],
-                   "why": "Your rule reads the 50 stocks and the option flow live in market hours; it is waiting for today's data."}
+        _RULE[0] = 0.0                                      # your rule: the 50 stocks and the option flow (backend/flow_agent.py), read fresh for the one trade
+        fl_ = rule_now(now)
         out_ = TC.build(now, mo_, load("fno_view.json", {}), load("decisions.json", {}), load("forecast.json", {}), ai_files[0].get("strategist"),
-                        ch_, load("broker.json", {}), load("exit_plan.json", {}), px_, tc_hist[0] or None, st_, flow=fl_)
+                        ch_, load("broker.json", {}), load("exit_plan.json", {}), px_, tc_hist[0] or None, st_, flow=fl_, ema=load("ema_vwap.json", {}))
         nf_ = (mo_ or {}).get("nifty") or {}
         if now.strftime("%H:%M") >= "15:31" and px_ and mo_.get("day") == td_:
             row_ = TC.score(st_, td_, nf_.get("prev"), op_, nf_.get("last"))
@@ -1409,7 +1422,7 @@ def run() -> None:
                 env = make_env()
                 vixq = (q_idx.get(IDX["vix"]) or {}).get("last_price")
                 ctx = {"spot": spot, "prev": prev_n, "chains": chains, "expiry": exps[0], "lot": U.lot_size(NIFTY, exps[0]), "room": rm["FNO"], "margin": M, "env": env, "vix": vixq,
-                       "iv": D.atm_iv(chains.get(exps[0]) or [], spot), "acct": acct[0]}
+                       "iv": D.atm_iv(chains.get(exps[0]) or [], spot), "acct": acct[0], "rule_leads": FA.RULE_LEADS}
                 ctx["straddle"] = {"ok": False, "why": "no trained playbook yet"}
                 vin_ = {"feats": {}, "cond": None, "news": None}               # what the desk sees, for the F&O tab's plain-words view
                 if playbook and spot and vixq:
@@ -1495,6 +1508,7 @@ def run() -> None:
                         mlast_ = mac["last"] if (mac["last"] or {}).get("day") == today else {}
                         view_ = EV.step(xb, now, {"bars1": ev_["bars"], "ema0": ev_["ema0"], "chains": chains, "expiry": bx_, "lot": ctx["lot"], "spot": spot, "room": rm["FNO"],
                                                   "caution": (mlast_.get("caution") or {}).get("level"), "call": (mlast_.get("call") or {}).get("direction"),
+                                                  "rule": rule_now(now) if FA.RULE_LEADS else None, "near_expiry": exps[0],
                                                   "vix": vixq, "fut": ev_["name"]}, paused)
                         all_ = xb["trades"] + [t for t in archive.values() if t["id"] not in {x["id"] for x in xb["trades"]}]
                         save("ema_vwap.json", {"updated_at": now.isoformat(timespec="seconds"), "today": view_, "paused": EV.STRATEGY in paused,

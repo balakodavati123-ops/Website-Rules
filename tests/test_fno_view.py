@@ -28,8 +28,8 @@ def test_plain_words_view_up_day():
     lo, hi = v["prediction"]["day_range"]
     assert hi - 25400 == 25400 - lo and 235 < hi - 25400 < 245                           # centred on today's open: 25400 x 15% / sqrt(252) = 240 points
     fc = {f["label"]: f["px"] for f in v["chart"]["forecast"]}
-    assert fc["Likely high by close"] > fc["Desk's call: up"] > 25480 > fc["Likely low by close"]
-    assert [l["label"] for l in v["chart"]["levels"]] == ["Yesterday's close", "Today's open", "Desk decided here (10:00)"]
+    assert fc["Likely high by close"] > fc["Momentum read: up (context)"] > 25480 > fc["Likely low by close"]
+    assert [l["label"] for l in v["chart"]["levels"]] == ["Yesterday's close", "Today's open", "Momentum read decided here (10:00)"]
 
 
 def test_early_read_and_no_direction():

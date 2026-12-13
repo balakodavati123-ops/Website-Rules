@@ -431,6 +431,8 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
     for name in FNO_STRATEGIES:
         if name in paused or book["seen"].get(f"{day}|{name}"):
             continue
+        if name == "long_straddle" and ctx.get("rule_leads"):
+            continue                          # your rule leads the desks: it buys one side when the 50 stocks and the option money agree; a straddle buys both
         if name == "long_straddle" and "straddle" in ctx:
             rows = ctx["chains"].get(sd.get("expiry") or ctx["expiry"])
             if not sd.get("ok") or not rows or not (mins(sd.get("entry", "09:45")) <= t <= mins(sd.get("entry", "09:45")) + 60):

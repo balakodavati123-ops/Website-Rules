@@ -1235,6 +1235,75 @@ It reads live in the browser, and shows the engine's own read when that is fresh
 
 The one trade still applies your account's checks: 09:45–14:45 only, no buy on expiry day, only what your money covers, no doubling up on a side you hold. A held option on the other side shows SELL. When the rule turns, a phone alert says "Your rule: BUY CALLS/PUTS" with the reason, at most once per direction every 30 minutes. Nothing is ever ordered for you.
 
+## 4i. One voice: your rule leads every desk (added 13 Dec 2026)
+
+**Why the dashboard gave mixed signals.** On Sunday 13 Dec, three cards said three different things:
+- the rule panel said BUY CALLS: a stale read from Friday 16:05, shown as if live;
+- the one trade said WAIT: right, because the market was closed;
+- NIFTY Today said "Desk's call: Up" while its WATCH text said "the desk does not buy calls".
+
+These were not agents disagreeing about the market. About eight separate voices had been built at different times, and each was still labelled as the desk's call:
+- your rule;
+- the agents' weighted vote;
+- the AI strategist;
+- the world-factors "Live call";
+- the morning gap and day lean;
+- the momentum read on NIFTY Today;
+- the EMA9/VWAP trend;
+- the news-shock watch.
+
+Three desks could also buy options on their own signals:
+- the EMA9/VWAP desk;
+- the setup engine;
+- the straddle desk.
+
+**What changed.** Your rule is now the only call. Everything else is either led by it or shown as an opinion.
+
+| Part of the desk | Before | Now |
+|---|---|---|
+| The one trade (Desk TV) | your rule (since 11 Dec) | your rule only |
+| EMA9/VWAP desk | bought on its own crossovers | buys a call or put only when your rule says the same side, 09:45–14:45, not on expiry day; skipped signals are logged with the reason |
+| Setup engine (spreads) | set up on the live call | a call or put setup is dropped unless your rule says the same side; the reason is shown |
+| Straddle desk | bought a call and a put together on its trained days | off: your rule buys one side |
+| "Live call" phone pushes | sent on every turn | not sent; only "Your rule" alerts, and only 09:45–14:45 |
+| NIFTY Today "Desk's call" | the momentum read | your rule; momentum is shown beside it as context |
+| News-shock WATCH text | "the desk does not buy calls against it" | context only: the desks buy what your rule says, and the rule sees a real selloff in the 50 stocks and the option money as it happens |
+| AI strategist | its own call | sees your rule's read and says whether it agrees; labelled an opinion |
+| World factors, morning signs, predicted close, likely range | labelled like calls | labelled context; the range card says when NIFTY has already left it |
+
+**When the market is closed** the rule reads nothing new, so it never fires. Every card says MARKET CLOSED and shows the last read with its date and time, for example "last read 11 Dec 16:05 said calls · reads again from 09:15". Nothing is bought on a last read.
+
+**The agents keep their own views.** They are not forced to agree. Under the rule panel, a table lists each agent's lean, whether it is with your rule or against it, and its tested record. The table covers:
+- the Live call;
+- the momentum read;
+- the morning forecast;
+- the AI strategist;
+- the news-shock watch;
+- the predicted close.
+
+The heading counts them, for example "2 agree · 2 against · opinions only: none of them buys". If most agents disagree with your rule, you see that, but it does not change what the desks do.
+
+**How it works** (`backend/flow_agent.py`):
+- `session_read()` says whether the market is live, closed or waiting for today's data.
+- `allows()` is the single check every buying desk calls: your rule fired this side, between 09:45 and 14:45, and not on expiry day.
+- The engine reads the rule once every 20 seconds and hands the same read to every desk.
+- In the browser, `window.FLW.verdict()` (`docs/flow.js`) gives every card the same verdict.
+
+**One switch to undo it:** set `RULE_LEADS = False` in `backend/flow_agent.py`. The desks then trade their own signals again and the Live call pushes return.
+
+**The honest caveats:**
+- **The EMA9/VWAP desk and the setup engine will trade less.** They now need your rule to agree.
+- **Fewer trades means a longer wait for a meaningful record.** Your rule's live record starts from 11 Dec.
+- **Agreement among agents was never a measured edge.** The vote's record is shown, but nothing in the tests says "more agents agreeing" predicts better.
+- **One voice is a choice about who decides, not proof the rule is right.** The rule's own evidence is the small edge in 4h.
+
+Tests: `tests/test_one_voice.py`:
+- a closed market never fires;
+- each desk is gated (the EMA desk, the setup engine, the straddle desk);
+- the WAIT card and alerts outside the buying hours;
+- the agents' for/against count;
+- the browser and engine agree on the session and the buying hours (`tests/test_flow_js.py`).
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
