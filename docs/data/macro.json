@@ -1,7 +1,7 @@
 {
- "at": "19:12:51",
- "day": "2026-12-13",
- "session": "closed",
+ "at": "00:53:08",
+ "day": "2026-12-14",
+ "session": "pre-open",
  "ref": {
   "day": "2026-12-11",
   "label": "since NIFTY's close on 11 Dec (15:30)"
@@ -23,28 +23,96 @@
  "banknifty": null,
  "vix": null,
  "implied": {
-  "nifty_pct": 0.015,
-  "nifty_pts": 3.9,
-  "sensex_pct": 0.017,
-  "sensex_pts": 14.0,
+  "nifty_pct": 0.053,
+  "nifty_pts": 13.6,
+  "sensex_pct": 0.055,
+  "sensex_pts": 46.3,
   "missing": [],
   "session_pct": null,
   "session_pts": null
  },
- "call": null,
- "pre_open": null,
+ "call": {
+  "direction": "UP",
+  "horizon": "today, close to close",
+  "headline": "More likely up than down today (before the open)",
+  "basis": "Last night's US close and yesterday's crude, rupee, dollar and yields (the pre-open model)",
+  "hit": 54.7,
+  "tested_days": 338,
+  "cut": "pre-open",
+  "confidence": "low",
+  "measured": "Tested on 338 days in 2025-26: right on the day's direction 55 times in 100. It says little about the move after the open (47 in 100)."
+ },
+ "pre_open": {
+  "pct": 0.24,
+  "direction": "UP",
+  "strong": false,
+  "hit": 54.7,
+  "tested_days": 338,
+  "open_to_close_hit": 47.0,
+  "inputs": [
+   {
+    "key": "vix_lastnight",
+    "name": "US VIX last night",
+    "chg_pct": -11.36,
+    "day": "2026-12-11",
+    "effect_pct": 0.078
+   },
+   {
+    "key": "spx_lastnight",
+    "name": "S&P 500 last night",
+    "chg_pct": 0.28,
+    "day": "2026-12-11",
+    "effect_pct": 0.053
+   },
+   {
+    "key": "ndx_lastnight",
+    "name": "Nasdaq last night",
+    "chg_pct": 1.09,
+    "day": "2026-12-11",
+    "effect_pct": 0.036
+   },
+   {
+    "key": "brent_yday",
+    "name": "Brent crude yesterday",
+    "chg_pct": -7.92,
+    "day": "2026-12-11",
+    "effect_pct": 0.036
+   },
+   {
+    "key": "dxy_yday",
+    "name": "US dollar index yesterday",
+    "chg_pct": -0.17,
+    "day": "2026-12-11",
+    "effect_pct": 0.022
+   },
+   {
+    "key": "us10y_yday",
+    "name": "US 10-year yield yesterday",
+    "chg_pct": -0.93,
+    "day": "2026-12-11",
+    "effect_pct": -0.016
+   },
+   {
+    "key": "usdinr_yday",
+    "name": "Dollar in rupees yesterday",
+    "chg_pct": -0.35,
+    "day": "2026-12-13",
+    "effect_pct": 0.005
+   }
+  ]
+ },
  "factors": [
   {
    "key": "usdinr",
    "name": "Dollar in rupees",
    "symbol": "INR=X",
-   "last": 92.42,
-   "chg_pct": 0.0,
-   "as_of": "13 Dec 09:00",
+   "last": 92.318,
+   "chg_pct": -0.11,
+   "as_of": "13 Dec 23:09",
    "weighted": true,
    "beta": -0.3471,
-   "effect_pct": -0.0,
-   "effect_pts": -0.0,
+   "effect_pct": 0.038,
+   "effect_pts": 9.9,
    "why": "A weaker rupee drives foreign investors out and makes oil imports dearer",
    "note": null,
    "stale": false,
@@ -97,7 +165,7 @@
     92.318,
     92.318,
     92.318,
-    92.42
+    92.318
    ],
    "ref": 92.42
   },
@@ -1108,22 +1176,22 @@
   }
  ],
  "news_tone": {
-  "headlines": 20,
-  "bad": 11,
-  "good": 2
+  "headlines": 3,
+  "bad": 3,
+  "good": 0
  },
  "caution": {
   "level": "WATCH",
   "side": "DOWN",
   "moves": [],
   "headlines": [
-   "AI stock selloff drives investors to China, India, and overlooked Asian sectors",
-   "A $6 Indian whisky outsells every Scotch. It's now caught in India-UK tariff dispute - Reuters",
-   "Israel's Far-Right Politician Ben Gvir Sprayed With Water Cannon During Tel Aviv Protest: Watch",
-   "Brent crude steadies around $90 as gulf oil exports continue despite Hormuz hostilities"
+   "One Killed, 60 Feared Trapped After Methane Blast At Asansol's Underground Coal Mine",
+   "Sensex, Nifty slip as Fed signals more hikes - TradingView",
+   "Sensex jumps 765 points, Nifty reclaims 25,900 on lower crude oil prices; auto, bank stocks rally - ET BFSI",
+   "Live: GIFT Nifty plunges 300 pts; Kospi, Nikkei tumble 3% tracking Wall Street selloff - MSN"
   ],
-  "n_headlines": 21,
-  "text": "WATCH: 21 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call."
+  "n_headlines": 4,
+  "text": "WATCH: 4 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call."
  },
  "big_moves": [
   {
@@ -1137,63 +1205,27 @@
  "india": null,
  "themes": [
   {
-   "key": "rates",
-   "label": "RBI, rates and inflation",
-   "count": 12,
-   "neg": 2,
-   "pos": 2,
-   "latest": {
-    "headline": "Asian markets surge after US Fed rate hike; KOSPI leads with 2.50% jump",
-    "source": "CNBC-TV18",
-    "time": "13 Dec 16:34"
-   }
-  },
-  {
    "key": "us",
    "label": "the US markets and the Fed",
-   "count": 9,
-   "neg": 4,
+   "count": 2,
+   "neg": 2,
    "pos": 0,
    "latest": {
-    "headline": "Asian markets surge after US Fed rate hike; KOSPI leads with 2.50% jump",
-    "source": "CNBC-TV18",
-    "time": "13 Dec 16:34"
-   }
-  },
-  {
-   "key": "geo",
-   "label": "war, attacks, shipping, sanctions and tariffs",
-   "count": 6,
-   "neg": 6,
-   "pos": 0,
-   "latest": {
-    "headline": "Israel's Far-Right Politician Ben Gvir Sprayed With Water Cannon During Tel Aviv Protest: Watch",
-    "source": "NDTVProfit",
-    "time": "13 Dec 16:34"
+    "headline": "Sensex, Nifty slip as Fed signals more hikes - TradingView",
+    "source": "GoogleNews",
+    "time": "14 Dec 00:32"
    }
   },
   {
    "key": "crude",
    "label": "crude oil",
-   "count": 4,
-   "neg": 3,
-   "pos": 1,
-   "latest": {
-    "headline": "Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed - The Economic Times",
-    "source": "GoogleNews-Business",
-    "time": "13 Dec 19:11"
-   }
-  },
-  {
-   "key": "rupee",
-   "label": "the rupee and the dollar",
-   "count": 4,
+   "count": 1,
    "neg": 1,
-   "pos": 2,
+   "pos": 0,
    "latest": {
-    "headline": "RBI's Rupee Measures Under Malhotra: Mixed Results & Pressure - Rediff MoneyWiz",
+    "headline": "Sensex jumps 765 points, Nifty reclaims 25,900 on lower crude oil prices; auto, bank stocks rally - ET BFSI",
     "source": "GoogleNews",
-    "time": "13 Dec 16:19"
+    "time": "14 Dec 00:27"
    }
   }
  ],
@@ -1201,10 +1233,11 @@
   "NIFTY is up 199 points (+0.78%) at 25,922 at its last close (11 Dec); Sensex +0.76%.",
   "US dollar index is up 0.4% since NIFTY's last close: on past days that has meant about -19 NIFTY points.",
   "S&P 500 futures is up 0.4% since NIFTY's last close: on past days that has meant about +18 NIFTY points.",
+  "The rupee is 0.11% stronger (92.32 per dollar) since NIFTY's last close: on past days that has meant about +10 NIFTY points.",
   "Brent crude is down 1.4% ($83.04 a barrel) since NIFTY's last close: on past days that has meant about +5 NIFTY points.",
   "US fear index (VIX) is down 12.2% since NIFTY's last close. On the 39 days since 2022 when it fell 10% or more, NIFTY fell on 26% of them (average move +0.41%).",
-  "India's own news today is mostly bad for the market: 11 bad and 2 good among 20 headlines on these themes (shown for context: headlines are not part of the tested call).",
-  "Today's headlines: 12 on RBI, rates and inflation, 9 on the US markets and the Fed, 6 on war, attacks, shipping, sanctions and tariffs, 4 on crude oil. Latest on RBI, rates and inflation: \"Asian markets surge after US Fed rate hike; KOSPI leads with 2.50% jump\"."
+  "India's own news today is mostly bad for the market: 3 bad and 0 good among 3 headlines on these themes (shown for context: headlines are not part of the tested call).",
+  "Today's headlines: 2 on the US markets and the Fed, 1 on crude oil. Latest on the US markets and the Fed: \"Sensex, Nifty slip as Fed signals more hikes - TradingView\"."
  ],
  "model": {
   "r2": 0.201,
@@ -1212,16 +1245,16 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "18:58:36",
+ "world_at": "00:38:50",
  "alerts": [
   {
-   "key": "2026-12-13:caution:WATCH",
-   "at": "06:00",
+   "key": "2026-12-14:caution:WATCH",
+   "at": "00:33",
    "title": "WATCH: shock against Indian shares",
-   "body": "WATCH: 3 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call. Latest: AI Boom\u2019s Biggest Leveraged ETF Bet Ends in Crash and Reckoning"
+   "body": "WATCH: 3 shock headlines. Shocks like this usually hit Indian shares: the desk does not buy calls against it, and leans to puts only with the live call. Latest: Sensex, Nifty slip as Fed signals more hikes - TradingView"
   },
   {
-   "key": "2026-12-13:vix_us:-1",
+   "key": "2026-12-14:vix_us:-1",
    "at": "00:00",
    "title": "US fear index (VIX) -12.2%",
    "body": "US fear index (VIX) is down 12.2% since NIFTY's last close. Rising means investors worldwide are nervous."
