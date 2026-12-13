@@ -1386,6 +1386,107 @@ The first half runs from 3 Oct 2024 to 4 Nov 2025; the second from 11 Nov 2025 t
 
 If you want to keep watching it, the version to watch is "your rule's trend day, 100 points out, sell at +50% or 15:15". It would need paper-only tracking on about 40 more expiries (around 10 months) before anyone could say it works.
 
+## 4k. Expiry day: are buyers or sellers in control of the heaviest stocks from 12:00 to 14:00? (added 14 Dec 2026)
+
+**The idea tested (yours):**
+- on expiry day, between 12:00 and 14:00, watch the heaviest NIFTY stocks' order books;
+- when buyers are in control of them, NIFTY should rise 100–150 points (sellers: the mirror);
+- at that moment, a cheap far out-of-the-money option (under ₹10) on that side can "gamma blast" to 2×, or even 10–15×.
+
+**What could be tested, and what could not:**
+- **Past order books are not kept anywhere we can reach.** Upstox and the exchange feeds give only the live book. NSE sells tick-by-tick history separately.
+- **So the history test reads the trades instead**, from each heavyweight's 1-minute candles (Upstox, adjusted for splits and bonuses). Trades are the closest real record of who was in control.
+- **The live order books are recorded from Monday 14 Dec 2026**, every minute, so the book itself can be tested once enough expiry days are in (see "Live" below).
+
+**The data, all real:**
+- the ten heaviest NIFTY stocks, minute by minute: HDFC Bank, ICICI Bank, Reliance, Bharti Airtel, L&T, SBI, Infosys, Axis Bank, Kotak Bank, M&M. Together they are about 55% of the index (NSE weights of 30 Nov 2026, used for every day: a small look-back bias);
+- Upstox's expired NIFTY option prices, every minute, for 114 expiry days, 3 Oct 2024 to 8 Dec 2026;
+- NIFTY's own minute candles.
+
+**"Buyers in control", as tested** (`quant/run_expiry_heavyweights.py` → `quant/results/expiry_heavyweights.json`; tests in `tests/test_expiry_heavyweights.py`):
+- 60%+ of the ten's weight is above yesterday's close;
+- 60%+ is above its own VWAP for the day;
+- the last hour's trades lean to buyers: each minute's close sits in the top part of its range, weighted by volume;
+- NIFTY is not falling over the last 15 minutes.
+- Sellers in control is the mirror. **Strong** means 70%+ on both shares and a clear lean in the last hour.
+- Checked every 5 minutes; only minutes up to the check are used.
+- Fills and charges as in 4j: minute close ± slippage, full charges, 1 lot of 65.
+
+**1. The signal does pick the direction, best at 12:30–13:00.** How often NIFTY then ran 100+ points that way before 15:15:
+
+| Check | Every expiry, either way | When buyers/sellers were in control | When strongly in control |
+|---|---|---|---|
+| 12:00 | 24.6% | 25.0% (36 cases) | 20.0% (10) |
+| 12:30 | 23.2% | **41.7%** (36) | **46.2%** (13) |
+| 13:00 | 18.0% | 25.7% (35) | **50.0%** (12) |
+| 13:30 | 13.6% | 15.2% (46) | 23.5% (17) |
+| 14:00 | 10.5% | 10.5% (38) | 5.9% (17) |
+
+- The first strong signal between 12:30 and 13:00 came on 22 of the 114 expiry days. On those days NIFTY ran 100+ points that way 40.9% of the time, 150+ points 27.3%, and closed that way 77.3%.
+- After 13:30 the signal adds little: there is not enough time left for a big run.
+- These are small samples: 13 cases is 13 days.
+
+**2. The gamma blast is real, but only on fast 150+ point days.** Here is what an under-₹10 option (about ₹7 paid) did at its best, sorted by how far NIFTY actually ran after 13:00:
+
+| NIFTY ran after 13:00 | Cases | Doubled | 5× | 10× | 15× | Median best |
+|---|---|---|---|---|---|---|
+| under 50 points | 129 | 4.7% | 0% | 0% | 0% | 1.1× |
+| 50–100 points | 58 | 48.3% | 5.2% | 0% | 0% | 2.0× |
+| 100–150 points | 24 | 70.8% | 29.2% | 0% | 0% | 3.7× |
+| 150+ points | 17 | 88.2% | 64.7% | 52.9% | 23.5% | 10.9× |
+
+- **So your 10–15× is real**, but only when NIFTY runs 150+ points, quickly. That happened after 13:00 on 7.5% of expiry sides.
+- A 100–150 point run usually gives 2–5×, not 10×.
+- **Late moves pay little.** NSE settles the expiry on the average of 15:00–15:30, so from 15:00 the option tracks where that average will land, not the last price. Example: on 2 Jan 2025 at 15:15, NIFTY was at 24,189, but the 24,200 call was ₹0.60 and the 24,000 call was ₹190.70.
+
+**3. The cheap option on the signal: break-even at best.**
+
+| Trade | Days | Won | Avg per trade | Total | Without the best 3 days | First half / second half |
+|---|---|---|---|---|---|---|
+| First signal 12:00–14:00, under ₹10, sell at 2× or 15:15 | 83 | 34% | −₹142 | −₹11,797 | −₹14,612 | −₹7,548 / −₹4,249 |
+| Same, hold for 10× or 15× (else 15:15) | 83 | 5% | −₹370 to −₹374 | −₹30,700 to −₹31,063 | −₹39,174 | −₹21,715 / −₹8,986 to −₹9,348 |
+| Strong signal 12:30–13:00, under ₹10, sell at 2× | 22 | 50% | +₹24 | +₹521 | −₹1,820 | −₹2,332 / +₹2,854 |
+| Same, hold for 10× (else 15:15) | 22 | 14% | −₹263 | −₹5,795 | −₹9,032 | −₹2,268 / −₹3,527 |
+| Strong signal 12:30–13:00, under ₹5, sell at 2× | 22 | 45% | −₹3 | −₹55 | −₹1,544 | −₹1,618 / +₹1,562 |
+
+- **Waiting for 10× or 15× loses the most.** Even on the right days the option usually peaks at 2–5× and then decays, and the wrong days lose almost all of it.
+- **Sold at 2×, the strong 12:30–13:00 signal roughly breaks even.** That is far better than with no signal (−₹202 a trade at 12:30, both sides, every expiry), but not a profit you can count on.
+
+**4. A lead, not a result: the at-the-money option on the same signal.** This was looked at **after** the first results, so it is in-sample and must be confirmed live.
+- Strong signal 12:30–13:00, buy the at-the-money option (₹51 average, about ₹3,300 a lot), sell at 2× or 15:15:
+  - 22 days, 64% won, **+₹1,592 a trade**, +₹35,025 in all;
+  - +₹14,563 without its best 3 days;
+  - first half +₹13,003, second half +₹22,023;
+  - bootstrap 90% range of the average: +₹477 to +₹2,710.
+- **Without the signal, the same option loses.** Bought at 12:30 on every expiry, both sides, it lost −₹176 a trade. On the side NIFTY had moved so far that day it made +₹296 a trade, with a range of −₹131 to +₹712.
+- **The neighbouring windows are weaker.** The first strong signal at 12:00–12:30 made +₹478, at 13:00–13:30 +₹498, and at 13:30–14:00 +₹304 a trade. Each of those turned negative without its best 3 days, and two of the three lost money in one half.
+- **So the best window was found by looking.** With 22 days, two or three big days decide it.
+
+**Verdict:**
+- **Not validated for the cheap ₹10 option.** The signal finds better days, but the cheap option's 10–15× days are too rare to pay for the rest.
+- **The at-the-money version is a lead to watch, not a rule.**
+- **No desk buys on expiry day.** That rule stays.
+
+**Live from 14 Dec 2026** (`backend/order_books.py`; tests in `tests/test_order_books.py`):
+- **Every minute** the engine reads the ten heaviest stocks' full quotes. For each it records:
+  - the order book: total quantity waiting to buy vs to sell, and the best five bids vs offers;
+  - price vs yesterday's close and vs VWAP;
+  - the last hour's buying pressure.
+- **It shows the verdict on Desk TV:** buyers in control, sellers in control, or mixed. The order-book numbers sit beside the verdict but do not decide it yet.
+- **Each day's log is saved** as `docs/data/order_books_YYYY-MM-DD.json`. Once enough expiry days are logged, the order book itself can be tested.
+- **The expiry gamma watch (paper only)** runs on expiry day and notes 1 lot each of the cheap option (₹10 or less) and the at-the-money option on the signal's side, at the ask. It does this:
+  - at the first signal between 12:00 and 14:00;
+  - again at the first strong signal between 12:30 and 13:00.
+- **The watch follows each option's bid to 15:15.** It records the best multiple, when it reached 1.5×, 2×, 3×, 5×, 10× or 15×, and the rupees after charges, both held to 15:15 and sold at 2×.
+- **Nothing is ordered, and no desk buys on it.** The first expiry day scored is Tuesday 15 Dec 2026.
+- **It needs about 40 expiry days (around 10 months)** before anyone can say whether either version works.
+
+**Caveats:**
+- 114 days in all; the signal windows have only 12–36 cases.
+- Weights are today's for every day.
+- Fills use minute closes.
+- Expiries moved from Thursday to Tuesday in Sep 2025, close to where the halves split (11 Nov 2025).
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

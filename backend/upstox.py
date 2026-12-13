@@ -54,8 +54,13 @@ def quotes(keys: list[str], token: str) -> dict[str, dict]:
     return out
 
 
+def _depth_qty(v: dict, side: str) -> float:
+    """Quantity waiting at the best five prices on one side of a full quote's order book ('buy' or 'sell')."""
+    return float(sum(float(x.get("quantity") or 0) for x in ((v.get("depth") or {}).get(side) or [])[:5]))
+
+
 def equity_rows(token: str) -> list[dict]:
-    """Real-time snapshot of every NSE equity: price, change on the previous close, day high and low, volume, open, VWAP and the order book's total buy and sell quantity."""
+    """Real-time snapshot of every NSE equity: price, change on the previous close, day high and low, volume, open, VWAP the order book's total buy and sell quantity, and the quantity at the best five bids and offers."""
     keys = [x["instrument_key"] for x in instruments("NSE") if x.get("segment") == "NSE_EQ" and x.get("instrument_type") == "EQ"]
     rows = []
     for v in quotes(keys, token).values():
@@ -64,7 +69,8 @@ def equity_rows(token: str) -> list[dict]:
             continue
         rows.append({"symbol": v["symbol"], "price": float(last), "chg_pct": net / (last - net) * 100, "day_high": float(oh.get("high") or last),
                      "day_low": float(oh.get("low") or last), "volume": float(v["volume"]), "open": float(oh.get("open") or 0), "prev_close": float(last - net),
-                     "vwap": float(v.get("average_price") or 0), "buy_qty": float(v.get("total_buy_quantity") or 0), "sell_qty": float(v.get("total_sell_quantity") or 0)})
+                     "vwap": float(v.get("average_price") or 0), "buy_qty": float(v.get("total_buy_quantity") or 0), "sell_qty": float(v.get("total_sell_quantity") or 0),
+                     "bid5": _depth_qty(v, "buy"), "ask5": _depth_qty(v, "sell")})
     return rows
 
 

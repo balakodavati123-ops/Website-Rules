@@ -62,6 +62,7 @@ import macro as MAC         # noqa: E402
 import events as EVT        # noqa: E402
 import market_why as MW      # noqa: E402
 import exit_plan as EXT      # noqa: E402
+import order_books as OB     # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -305,6 +306,11 @@ def run() -> None:
     names_idx: dict = {}
     hl_at = [0.0]
     bars_at, bars_thread = [0.0], [None]
+    ob_bars: dict = {}                                               # the ten heaviest NIFTY stocks and NIFTY: 1-minute bars, refreshed once a minute
+    ob_at, ob_thread, ob_min = [0.0], [None], [""]
+    ob_state = load("order_books.json", {})
+    ob_watch: dict = ob_state.get("watch") or {}                     # the expiry gamma watch: paper only
+    ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
     gw = GW.Gateway(DOCS / "gateway.json", ind, master, {**os.environ, "EXEC_MODE": os.environ.get("GATEWAY_MODE", "dry")})   # INDmoney route: its own switch; EXEC_MODE is the Upstox order desk
     fc_try = [0.0]
     fc, fc_hist = load("forecast.json", {}), load("forecast_history.json", [])
@@ -688,6 +694,61 @@ def run() -> None:
     def ai_checks(today: str) -> dict:
         c = ai_files[0].get("signal_checks") or {}
         return c.get("checks") or {} if c.get("day") == today else {}
+
+    def order_books_tick(now, hhmm: str, today: str, rows_now: list, q_idx: dict) -> None:
+        """The ten heaviest NIFTY stocks: their order books and trades, read once a minute; on expiry day the paper gamma watch (backend/order_books.py)."""
+        if not (ob_thread[0] and ob_thread[0].is_alive()) and time.time() - ob_at[0] >= 60:
+            ob_at[0] = time.time()
+
+            def _ob_bars():
+                fresh_ = (datetime.now(IST) - timedelta(minutes=3)).strftime("%H:%M")
+                for sy in sorted(OB.SYMS) + ["NIFTY"]:
+                    sb_ = scalp_bars.get(sy)
+                    if sb_ and sb_[-1][0] >= fresh_:                          # the scalping desk fetched it this minute: no second call
+                        ob_bars[sy] = sb_
+                        continue
+                    k_ = IDX["nifty"] if sy == "NIFTY" else key_of.get(sy)
+                    if k_:
+                        try:
+                            ob_bars[sy] = U.intraday(token, k_, 1)[:-1]          # finished minutes only
+                        except Exception:
+                            pass
+            ob_thread[0] = threading.Thread(target=_ob_bars, daemon=True)
+            ob_thread[0].start()
+        if ob_min[0] == hhmm or not ("09:15" <= hhmm <= "15:30"):
+            return
+        ob_min[0] = hhmm
+        if ob_log and ob_log[0].get("day", today) != today:
+            ob_log.clear()
+        books = {r["symbol"]: [r.get("vwap"), r.get("buy_qty"), r.get("sell_qty"), r.get("bid5"), r.get("ask5")] for r in rows_now if r["symbol"] in OB.SYMS}
+        nq = q_idx.get(IDX["nifty"]) or {}
+        nifty = nq.get("last_price")
+        nb = ob_bars.get("NIFTY") or []
+        n15 = (nifty / nb[-15][4] - 1) * 100 if nifty and len(nb) >= 15 and nb[-15][4] else None
+        R = OB.read(qs, books, ob_bars, n15)
+        if not ob_log or ob_log[-1]["t"] != hhmm:
+            ob_log.append({"day": today, **OB.log_row(hhmm, R, nifty)})
+        chain = load("fno_chain.json", {})
+        if chain.get("day") != today:
+            chain = {"expiry": chain.get("expiry")}
+        cpx = {o["key"]: (o.get("bid"), o.get("ask")) for r in chain.get("rows") or [] for o in (r.get("ce") or {}, r.get("pe") or {}) if o.get("key")}
+
+        def price(key):
+            if key in cpx and cpx[key][0]:
+                return cpx[key]
+            try:
+                d_ = (U.quotes([key], token).get(key) or {}).get("depth") or {}
+                b_, a_ = (d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price")
+                return (float(b_) if b_ else None), (float(a_) if a_ else None)
+            except Exception:
+                return None, None
+        OB.watch_step(ob_watch, now, R, chain, price, int(chain.get("lot") or 65), nifty)
+        out = {"at": now.strftime("%H:%M:%S"), "day": today, "now": R, "log": ob_log, "watch": ob_watch, "summary": OB.summary(ob_watch),
+               "heavyweights": [[s_, w_] for s_, w_ in OB.HEAVY], "status": "LIVE: Upstox full quotes and 1-minute candles",
+               "note": "Paper only. The order-book numbers are recorded, not used: whether they add anything is unknown until enough expiry days are logged."}
+        (DOCS / "order_books.json").write_text(json.dumps(out, separators=(",", ":")))
+        (DOCS / f"order_books_{today}.json").write_text(json.dumps({"day": today, "log": ob_log, "tickets": ob_watch.get("tickets")}, separators=(",", ":")))
+        status["desks"]["order_books"] = f"{R.get('verdict')} · {R.get('n')} of 10 heavyweights read" + (" · expiry watch on" if ob_watch.get("expiry_today") else "")
 
     def pulse_scan(now) -> None:
         """Every headline and NSE filing, scored for emotion and matched to one company; handed to the intraday hunters."""
@@ -1354,6 +1415,11 @@ def run() -> None:
                 status["desks"]["alerts"] = f"error: {str(e)[:80]}"
         if rows_now:
             mac["india"]["qs"] = dict(qs)
+        if token and ses["equity"] and rows_now:                         # the heavyweights' order books: buyers or sellers in control? (and the expiry watch, paper only)
+            try:
+                order_books_tick(now, hhmm, today, rows_now, q_idx)
+            except Exception as e:                                       # never stops the desks
+                info["order_books"] = f"error: {str(e)[:100]}"
         T["equity"] = round(time.time() - it0, 1)
         if token and ses["equity"] and rows_now:                         # the scalping desk: 1-minute bars for the most liquid names, fetched once a minute off the price loop
             try:
