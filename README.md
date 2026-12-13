@@ -1304,6 +1304,88 @@ Tests: `tests/test_one_voice.py`:
 - the agents' for/against count;
 - the browser and engine agree on the session and the buying hours (`tests/test_flow_js.py`).
 
+## 4j. Expiry-day cheap options at 14:00 (the "gamma blast"): tested on real option prices (added 13 Dec 2026)
+
+**The rule tested:**
+- on NIFTY's expiry day, at 14:00, buy 1 lot of a cheap out-of-the-money option;
+- sell it the first minute it is in profit after all charges, or else at 15:15.
+- Only on expiry days that look predictable at 14:00, if a test can find which ones those are.
+
+**The data, all real:**
+- Upstox's archive of expired NIFTY options: every minute's price for 114 expiry days, 3 Oct 2024 to 8 Dec 2026. That covers Thursday expiries until Aug 2025 and Tuesday expiries since. 26 Dec 2024 has no option data.
+- NIFTY's own minute candles for the same days.
+
+**How fills and costs are counted** (`quant/run_expiry_gamma.py` → `quant/results/expiry_gamma.json`; tests in `tests/test_expiry_gamma.py`):
+- Bought at the minute's close plus slippage; sold at a minute's close minus slippage. Slippage is 0.3% of the price, at least ₹0.10, each way.
+- Full charges: ₹20 brokerage per order, exchange fees, GST, stamp and STT.
+- Lot 65 every day.
+- Which option: 50 to 300 points out of the money, or the strike priced nearest ₹5, ₹10 or ₹20 at 14:00.
+- Exits tested: the first profit; +25%, +50%, 2×, 3× or 5×; or just hold to 15:15. Entries at 13:30 and 14:30 were also tested.
+- 2,212 variants in all.
+
+**1. The rule as stated loses money, on every version tested.** Here are 14:00 entries on every expiry, selling at the first profit or at 15:15, buying the side NIFTY has moved toward since the open:
+
+| Option bought | Days | Paid (avg) | Won | Avg win | Avg loss | Avg per trade | Total | 90% range of the avg | Oct 24–Nov 25 | Nov 25–Dec 26 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ₹5 option | 111 | ₹4.64 | 62% | +₹62 | −₹301 | −₹75 | −₹8,361 | −₹106 to −₹43 | −₹3,969 | −₹4,391 |
+| ₹10 option | 95 | ₹8.73 | 72% | +₹119 | −₹547 | −₹71 | −₹6,710 | −₹134 to −₹8 | −₹1,421 | −₹5,289 |
+| 100 points out | 114 | ₹6.21 | 53% | +₹145 | −₹305 | −₹68 | −₹7,780 | −₹124 to −₹5 | −₹244 | −₹7,536 |
+
+Calls only, puts only and both together all lose too: from −₹67 to −₹183 a trade. The other exits lose more:
+- with a 2× target the ₹10 option still loses −₹122 a trade;
+- 3× and 5× targets lose more again;
+- just holding to 15:15 loses −₹333 a trade.
+
+**Why "sell at the first profit" cannot win on its own:**
+- **It wins often but small, and loses rarely but almost everything.** On the ₹10 option, a win averaged +₹119 and a loss −₹547. To break even it would need to win about 82% of the time; it won 72%.
+- **One lot of a cheap option carries a heavy fixed cost.** Brokerage is ₹20 per order whatever the size. A ₹5 option must rise about 15% before 1 lot is in profit at all, and a ₹10 option about 8%.
+- **The option is priced for a bigger move than NIFTY usually makes.** From 13:30 or 14:30 to settlement, NIFTY's move averaged 0.79–0.82 of what the at-the-money options had priced in (the 0DTE study above, `zero_dte.json`). Time decay does the rest.
+
+**2. Gamma blasts happen, but rarely.** Here is how far the 14:00 options ran at some minute before 15:15, both sides, every expiry:
+
+| Option | Doubled | 3× | 5× | 10× | Ended under 20% of what was paid |
+|---|---|---|---|---|---|
+| ₹5 option (₹4.54 avg) | 24% | 12% | 6% | 3.6% | 83% |
+| ₹10 option (₹8.55 avg) | 32% | 16% | 7% | 3.0% | 76% |
+| 100 points out (₹6.56 avg) | 22% | 11% | 4% | 2.6% | 84% |
+
+The side NIFTY was already moving toward was no more likely to blast than the other side: 3× on 13% of trend-side ₹10 options against 19% of the other side. The best single day for a trend-side ₹10 option held to 15:15 made ₹4,031 (13 Oct 2026). Days like that exist, but not often enough to pay for the rest.
+
+**3. "Predictable" expiry days: none held up.** These filters were fixed before seeing any result, using only what is known at 14:00:
+
+| Filter | Days at 14:00 | ₹10 option, first profit: first half / second half | 100 points out, sell at +50%: first half / second half |
+|---|---|---|---|
+| Your rule's stand-in: NIFTY 0.5%+ from yesterday and still moving that way over the last hour | 22 of 114 | +₹793 / −₹1,776 | +₹2,925 / −₹944 |
+| NIFTY 0.5%+ from today's open | 40 | +₹3,549 / −₹2,347 | +₹5,652 / −₹2,143 |
+| A big day: range 1%+ so far | 34 | +₹2,492 / −₹2,432 | +₹5,021 / −₹997 |
+| At the day's high or low (a breakout) | 38 | +₹462 / −₹2,198 | +₹1,746 / −₹2,500 |
+| Squeezed: last hour's range 0.25% or less (buy both sides) | 59 | −₹5,453 / −₹2,383 | −₹8,955 / −₹4,747 |
+| Options priced cheaper than past moves (buy both) | 2 | too few days | too few days |
+
+The first half runs from 3 Oct 2024 to 4 Nov 2025; the second from 11 Nov 2025 to 8 Dec 2026.
+
+- **The trend-day filters looked good on the first half and lost on the second.** That pattern means a past streak, not an edge.
+- **The best 10 variants on the first half** (ranked by average or by profit factor) **made money in the second half 0 times out of 10**. Together they lost ₹1.15 lakh.
+- **Only 11 of the 2,212 variants made money in both halves.** A coin toss would give about a quarter. None of them is the cheap-option rule: all 11 bought the at-the-money option (about ₹37, or ₹2,400 a lot) on trend days, 10 of them at 13:30. The best of them lost money when made at 14:00 or 14:30 instead.
+- **"Options priced cheaper than past moves" found only 2 days in 114.** At 14:00 on expiry, the options almost always price a bigger move than NIFTY then makes.
+
+**4. At 5 lots the fixed brokerage matters less, but the answer is the same.**
+- On trend days, the 100-points-out option sold at +50% averaged +₹125 to +₹156 a lot over the whole period.
+- Every one of them still lost in the second half.
+- The best 10 picked on the first half were profitable 0 times out of 10 in the second.
+
+**The verdict: not validated.**
+- Buying cheap options on expiry afternoon and selling at the first profit lost money on 114 real expiry days.
+- None of the "predictable day" tests found days where it reliably works.
+- The desk keeps its existing rule of no new buys on expiry day.
+
+**Caveats:**
+- 114 days is a small sample; a 20-day filter is smaller still.
+- Expiries moved from Thursday to Tuesday in Sep 2025, close to where the two halves split. The halves may differ partly for that reason, and these tests cannot tell.
+- Fills use minute closes. A resting order could do a little better or worse; the `limit_fill` column in the results shows a resting sell at the target.
+
+If you want to keep watching it, the version to watch is "your rule's trend day, 100 points out, sell at +50% or 15:15". It would need paper-only tracking on about 40 more expiries (around 10 months) before anyone could say it works.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
