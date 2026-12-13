@@ -1385,7 +1385,7 @@ function drawAT() {
 }
 
 /* ---------------- tabs ---------------- */
-const NEW = ['n50', 'oc', 'world', 'masters', 'live'], _setTab = setTab;
+const NEW = ['pro', 'n50', 'oc', 'world', 'masters', 'live'], _setTab = setTab;
 window.setTab = setTab = function (t) {
   _setTab(t);
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
@@ -1403,7 +1403,7 @@ window.setTab = setTab = function (t) {
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
 };
 document.querySelectorAll('#nav button').forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
-const TABS = ['co', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
+const TABS = ['co', 'pro', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
 route(); window.addEventListener('hashchange', route);
 const _mv = typeof mvLoad === 'function' ? mvLoad : null;
 setInterval(() => { if (!$('t-world').hidden) drawWorld(); if (!$('t-fno').hidden) gwDraw(); if (!$('t-over').hidden) drawMoves(); }, 10000);

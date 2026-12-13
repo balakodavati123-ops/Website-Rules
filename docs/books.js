@@ -20,6 +20,16 @@
 .ob-sp{width:100%;height:54px;display:block;margin:4px 0}
 .ob-tk{font-size:12px;color:#d6e0f2;line-height:1.5;padding:5px 0;border-top:1px solid rgba(29,47,82,.6)}.ob-tk:first-of-type{border-top:0}
 .ob-foot{font-size:11px;color:var(--dim);margin-top:7px;line-height:1.5}
+.af{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:8px 0 10px}
+.af-lv{font:800 12px var(--mono,monospace);letter-spacing:1.2px;padding:6px 10px;border-radius:9px;border:1px solid #2c3b58;color:#9fb0cc;display:flex;align-items:center;gap:6px}
+.af-lv.hot{color:#1a1200;background:#ffd27a;border-color:#ffd27a;box-shadow:0 0 14px rgba(255,210,122,.45);animation:afp 1.6s ease-in-out infinite}
+@keyframes afp{50%{box-shadow:0 0 4px rgba(255,210,122,.2)}}
+.af-a{flex:1 1 120px;min-width:110px;background:rgba(13,26,51,.75);border:1px solid #1d2f52;border-radius:9px;padding:5px 9px}
+.af-a small{display:block;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.af-a b{font:700 12.5px var(--mono,monospace);color:#dbe4f5}
+.af-a.up{border-color:#1f6b4a}.af-a.up b{color:#2de3a5}.af-a.down{border-color:#6b2433}.af-a.down b{color:#ff5f75}.af-a .ob-note{font-size:11px;color:#9fb0cc;margin-top:3px}
+.af-s{display:flex;gap:5px;flex-wrap:wrap;margin:-2px 0 8px}.af-s span{font:600 10.5px var(--mono,monospace);padding:2px 7px;border-radius:6px;background:#0d1a33;border:1px solid #1d2f52;color:#9fb0cc}
+.af-s span.up{color:#8ff0bf;border-color:#1f6b4a}.af-s span.down{color:#ffb3bf;border-color:#6b2433}
+.af-x{font-size:12.5px;color:#1a1200;background:#ffd27a;border-radius:8px;padding:6px 10px;margin:0 0 8px;font-weight:600}
 @media(max-width:640px){.ob-tb{font-size:10.5px}.ob-tb td,.ob-tb th{padding:2px 2px}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -47,7 +57,7 @@
     if (!W || !W.next_expiry) { box.append(el('div', 'ob-t', 'Starts with the engine\'s first minute on a market day.')); return box; }
     const tks = Object.values(W.tickets || {});
     const wait = Object.values(W.waiting || {}).join(' · ');
-    box.append(el('div', 'ob-t', W.expiry_today ? (wait ? wait + (tks.length ? '' : '.') : 'Both plays noted: followed to 15:15.') : `Next expiry ${dmy(W.next_expiry)}: from 12:00 the first time the ten heaviest show buyers or sellers in control (checked every 5 minutes) it notes 1 lot of the cheap option (out of the money, ₹10 or less) and the at-the-money option on that side, and follows them to 15:15. A second note is made for a strong signal between 12:30 and 13:00.`));
+    box.append(el('div', 'ob-t' + (W.expiry_today ? '' : ' ob-note'), W.expiry_today ? (wait ? wait + (tks.length ? '' : '.') : 'Both plays noted: followed to 15:15.') : `Next expiry ${dmy(W.next_expiry)}: from 12:00 the first time the ten heaviest show buyers or sellers in control (checked every 5 minutes) it notes 1 lot of the cheap option (out of the money, ₹10 or less) and the at-the-money option on that side, and follows them to 15:15. A second note is made for a strong signal between 12:30 and 13:00.`));
     tks.forEach((t) => {
       const d = el('div', 'ob-tk');
       d.innerHTML = `<b>${t.play === 'strong_1230' ? 'Strong signal, 12:30–13:00' : 'First signal, 12:00–14:00'}</b> · ${t.side > 0 ? 'buyers' : 'sellers'} at ${t.at} (NIFTY ${t.nifty ? Math.round(t.nifty).toLocaleString('en-IN') : '—'})<br>` +
@@ -64,13 +74,31 @@
     return box;
   }
 
+  function floor(F) {
+    const out = [];
+    if (!F || !F.agents) return out;
+    const hot = F.level && F.level.level === 'CLOSE WATCH', bar = el('div', 'af');
+    const lv = el('div', 'af-lv' + (hot ? ' hot' : ''), hot ? '◉ CLOSE WATCH' : '○ NORMAL'); lv.title = ((F.level || {}).why || []).join(' · ') || 'Nothing unusual: read once a minute';
+    bar.append(lv);
+    F.agents.forEach((a) => {
+      const t = el('div', 'af-a' + (a.tone > 0 ? ' up' : a.tone < 0 ? ' down' : '')); t.title = a.text || '';
+      t.append(el('small', '', a.name), el('b', '', a.verdict || '—'), el('div', 'ob-note', a.text || ''));
+      bar.append(t);
+    });
+    out.push(bar);
+    if (hot && (F.level.why || []).length) out.push(el('div', 'ob-note', 'Close watch: ' + F.level.why.join(' · ') + '. The books are read every 15 seconds.'));
+    ((F.strategist || {}).exit_watch || []).forEach((x) => out.push(el('div', 'af-x', '⚠ ' + x.text)));
+    if ((F.stocks || []).length) { const sc = el('div', 'af-s'); F.stocks.forEach((x) => { const c = el('span', x.side > 0 ? 'up' : x.side < 0 ? 'down' : '', `${x.sym} ${x.side > 0 ? '▲' : x.side < 0 ? '▼' : '·'}`); c.title = x.text || x.verdict || ''; sc.append(c); }); out.push(sc); }
+    return out;
+  }
+
   function draw() {
     const box = document.getElementById('tv-books'); if (!box) return;
     const D = B.d;
     if (!D || !D.now) { box.replaceChildren(el('div', 'tv-k gold', 'The ten heaviest stocks · buyers or sellers in control?'), el('div', 'ob-t', 'Starts with the engine\'s first minute on a market day: the order books of the ten heaviest NIFTY stocks are read and recorded every minute.')); return; }
     const R = D.now, n = ist(), live = D.day === n.day && n.wd >= 1 && n.wd <= 5 && n.hm >= '09:15' && n.hm <= '15:31';
     const top = el('div', 'ob-top');
-    top.append(el('span', 'tv-k gold', 'The ten heaviest NIFTY stocks · buyers or sellers in control? · their order books'), el('span', 'ob-at', live ? `read at ${D.at} IST, every minute` : `market closed · the last read, ${dmy(D.day)} at ${D.at} IST`));
+    top.append(el('span', 'tv-k gold', 'Agent floor · the ten heaviest NIFTY stocks · buyers or sellers in control?'), el('span', 'ob-at', live ? `read at ${D.at} IST, every minute` : `market closed · the last read, ${dmy(D.day)} at ${D.at} IST`));
     const h = el('div', 'ob-h'), side = R.side || 0;
     h.append(el('span', 'ob-b ' + (side > 0 ? 'up' : side < 0 ? 'down' : '') + (live ? '' : ' old'), (R.verdict || '—') + (R.strong ? ' · STRONG' : '')),
       el('div', 'ob-why', `${R.why || ''}${R.book_says ? ` · the order books: ${R.book_says} (${sg(R.book)} whole book, ${sg(R.top5)} best five)` : ''}.`));
@@ -89,12 +117,12 @@
     d1.append(el('small', '', `${R.n || 0} of the 10 read · weights from NSE, 30 Nov 2026`), tw, tot);
     const d2 = el('div', '');
     d2.append(el('small', '', 'Today: share of the weight up (green) and down (red) · 12:00–14:00 shaded'), spark(D.log));
-    const why = el('div', 'ob-t');
+    const why = el('div', 'ob-t ob-note');
     why.innerHTML = 'The rule: <b>buyers in control</b> when 60%+ of the ten\'s weight is up on the day and above VWAP, the last hour\'s trades lean to buyers, and NIFTY is not falling in the last 15 minutes (sellers: the mirror). <b>Strong</b>: 70%+ and a clear lean. The order-book numbers are recorded beside it every minute, not used yet: past order books are not kept anywhere we can reach, so whether they add anything is measured from these daily logs.';
     d2.append(why, watchBox(D.watch, D.summary));
     g.append(d1, d2);
     const foot = el('div', 'ob-foot', 'Tested on 114 NIFTY expiry days (Oct 2024–Dec 2026) from the ten stocks\' 1-minute trades and real expired option prices (README 4k). When this rule saw buyers or sellers in control at 12:30–13:00, NIFTY ran 100+ points that way about 4 times in 10, against about 2 in 10 on an average expiry afternoon. The cheap ₹10 option on that signal still roughly broke even at best: it reaches 10–15× only on fast 150+ point days, and the 15:00–15:30 settlement averaging caps late moves. The at-the-money option sold at 2× did better in the past, but that window was picked after looking, so it is a lead the paper watch must confirm. Paper only: nothing is ordered for you. Not investment advice.');
-    box.replaceChildren(top, h, g, foot);
+    box.replaceChildren(top, ...floor(D.floor), h, g, foot);
   }
   async function tick() {
     const tv = document.getElementById('t-co'); if (!tv || tv.hidden) return;
@@ -103,5 +131,5 @@
     const k = B.d ? [B.d.day, B.d.at].join('|') : 'none';
     if (k !== B.key) { B.key = k; draw(); }
   }
-  setInterval(tick, 30000); setTimeout(tick, 1600);
+  let slow = 0; setInterval(() => { const hot = B.d && B.d.floor && B.d.floor.level && B.d.floor.level.level === 'CLOSE WATCH'; if (hot || ++slow % 2 === 0) tick(); }, 15000); setTimeout(tick, 1600);
 })();

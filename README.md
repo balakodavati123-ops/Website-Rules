@@ -1487,6 +1487,53 @@ If you want to keep watching it, the version to watch is "your rule's trend day,
 - Fills use minute closes.
 - Expiries moved from Thursday to Tuesday in Sep 2025, close to where the halves split (11 Nov 2025).
 
+## 4l. The agent floor, the Charts page, and chart strategies tested on 2022–2026 NIFTY minutes (added 14 Dec 2026)
+
+**The agent floor (Desk TV, top of the order-books card).** Each agent watches one thing and passes its read to the strategist every minute (`backend/agent_floor.py`):
+
+| Agent | Watches | Says |
+|---|---|---|
+| Stock agents (10) | one heavyweight each: day change, VWAP, last hour's trades, its order book | BUYERS / SELLERS / MIXED per stock |
+| Order-book analyst | the ten together, by NIFTY weight (4k's rule) | buyers or sellers in control |
+| Volume agent | the last 5 minutes' volume against the day's 5-minute average | SURGE (2× or more), and which side traded |
+| News agent | today's scheduled events and fresh strong headlines (30 min) | HIGH / WATCH / QUIET |
+| Gamma agent | expiry day and the day before; how far the at-the-money option moves for 50 NIFTY points | EXPIRY / DAY BEFORE / NORMAL |
+| Strategist | your rule (4h, still the only call) and the floor | your rule's call, whether the books agree, and an **exit watch** on any option you hold when the books or 60%+ of the weight turn against it |
+
+**Close watch.** On expiry day, the day before it, a scheduled event, fresh strong news, a volume surge or India VIX up 5%+, the floor switches to CLOSE WATCH: the ten order books are read every 15 seconds instead of every minute, and the card glows. It changes how closely the desk looks, not what it buys.
+
+**The Charts page** (second tab). Real 1-minute exchange candles from Upstox, refreshed every 15 seconds (`backend/option_charts.py`, files `cx_*.json` on the data branch):
+- NIFTY, every NIFTY option in your INDmoney audit trail that has not expired (OPEN ones first), and the strikes near the money;
+- 1, 3 or 5-minute candles; a strategy dropdown that draws its lines on the chart (EMA 9/21, Supertrend, Bollinger, opening range, average price), RSI or MACD in a pane below, and ▲ / ▼ arrows where it turns;
+- on an option: its volume, your buys and sells (B / S) at their real times and prices, your price line, and NIFTY below it with the range the options price in and your breakevens (today and at expiry);
+- a side panel: what the strategy says now, its tested record, the floor's agents, and your profit or loss per lot at NIFTY levels every 50 points.
+- Charting by TradingView's open-source Lightweight Charts, loaded when the tab first opens. The page's indicators are the same arithmetic as the research below; `tests/test_chart_strategies.py` checks every indicator and every arrow against it.
+
+**Minimal text.** Long explanations on the dashboard are folded behind a small ⓘ on each card (`docs/tidy.js`).
+
+**The chart strategies, tested (`quant/run_chart_strategies.py`).** 1,219 days of NIFTY 1-minute candles, 3 Jan 2022 to 11 Dec 2026. Signals from 09:30 to 14:45 on 1, 3 and 5-minute bars. Scored by NIFTY's move 15, 30 and 60 minutes later, and held to the opposite signal. Rough option cost: an at-the-money option moves about half a point per NIFTY point, and the spread, charges and time decay cost about (1 + 60/65 + 0.08 × minutes held) option points, so a 30-minute hold needs about **8.6 NIFTY points** to break even. Halves: 2022–2024 and 2025–2026.
+
+| Strategy (best bar) | Signals a day | NIFTY went its way in 30 min | Average move | After the option cost (each half) |
+|---|---|---|---|---|
+| EMA 9 / 21 cross (1m) | 14.1 | 49.0% | 0.0 pts | −8.5 / −8.9 |
+| RSI 14 bounce 30 / 70 (1m) | 8.7 | 49.0% | −1.0 | −10.1 / −8.9 |
+| RSI 14 push 60 / 40 (3m) | 8.0 | 49.7% | +0.8 | −7.6 / −8.2 |
+| Supertrend 10, 3 (3m) | 2.7 | 48.1% | +0.4 | −8.1 / −8.6 |
+| MACD 12, 26, 9 (5m) | 4.4 | 47.8% | +0.3 | −7.9 / −8.9 |
+| Bollinger 20, 2 breakout (5m) | 3.2 | 50.5% | +2.2 | −6.6 / −6.2 |
+| Opening range breakout, 15 min (1m) | 1.0 | 51.4% | −1.2 | −11.0 / −8.1 |
+| Mix: EMA + RSI + average price (3m) | 9.2 | 50.5% | +1.4 | −7.1 / −7.5 |
+
+**With the heaviest stocks agreeing** (the 4k rule, 541 days from Oct 2024, halves split 7 Nov 2025): the hit rate rises to 51–54% and the average move to about +1 to +2.7 points (Mix on 5-minute bars: 50.6%, +2.7 points; the heavyweights' rule alone on 3-minute bars: 52.4%, +1.8). Still 5–8 points short of the option cost in both halves.
+
+**What this means:**
+- **No chart strategy here pays for an option buyer on its own.** On NIFTY minutes, EMA, RSI, MACD, Supertrend and Bollinger signals are close to a coin toss, and the moves they catch are smaller than what an option costs to hold.
+- **The heavyweights' agreement helps a little**, about 1–2 points, not enough.
+- **The arrows are a read of the move, not a reason to buy.** Each strategy's record sits beside it on the page, marked NO EDGE.
+- **The one lead still open** is 4k's expiry-day 12:30–13:00 at-the-money play. It was picked after looking at the data, so the paper watch has to confirm it first.
+
+**Run it:** `python quant/run_chart_strategies.py` (about 40 s). It writes `quant/results/chart_strategies.json` and the page's `docs/models/strategy_record.json`.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
