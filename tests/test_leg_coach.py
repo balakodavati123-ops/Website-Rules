@@ -10,34 +10,34 @@ import leg_coach as LC  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
 RULE = {"win": 0.3, "trail": 0.1, "loser": "cost", "stop": None}
-CE, PE = "NIFTY|2026-12-15|25900|CE", "NIFTY|2026-12-15|25900|PE"
+CE, PE = "NIFTY|2026-12-15|26000|CE", "NIFTY|2026-12-15|26000|PE"
 
 
-def row(kind, qty, avg, strike=25900, realized=0.0, sid=None):
+def row(kind, qty, avg, strike=26000, realized=0.0, sid=None):
     return {"symbol": "NIFTY", "kind": kind, "strike": strike, "expiry": "2026-12-15", "qty": qty, "avg": avg, "ltp": avg, "realized": realized,
             "security_id": sid or (1 if kind == "CE" else 2)}
 
 
 def pair():
-    return LC._new_pair({"key": CE, "name": "25900 CE", "avg": 100.0, "qty": 65, "expiry": "2026-12-15"},
-                        {"key": PE, "name": "25900 PE", "avg": 100.0, "qty": 65, "expiry": "2026-12-15"})
+    return LC._new_pair({"key": CE, "name": "26000 CE", "avg": 100.0, "qty": 65, "expiry": "2026-12-15"},
+                        {"key": PE, "name": "26000 PE", "avg": 100.0, "qty": 65, "expiry": "2026-12-15"})
 
 
 def test_a_call_and_a_put_on_one_expiry_are_one_trade():
-    op, shut = LC.legs_from({"positions": [row("CE", 65, 105.55), row("PE", 65, 99.15), row("CE", 130, 50.0, strike=26100)]})
+    op, shut = LC.legs_from({"positions": [row("CE", 65, 104.0), row("PE", 65, 98.0), row("CE", 130, 50.0, strike=26100)]})
     P = LC.match_pairs({}, op, shut)
-    assert len(P) == 1 and P[0]["ce"] == CE and P[0]["pe"] == PE and P[0]["entry"] == {CE: 105.55, PE: 99.15}
-    op, shut = LC.legs_from({"positions": [row("CE", 65, 105.55), row("PE", 130, 99.15)]})
+    assert len(P) == 1 and P[0]["ce"] == CE and P[0]["pe"] == PE and P[0]["entry"] == {CE: 104.0, PE: 98.0}
+    op, shut = LC.legs_from({"positions": [row("CE", 65, 104.0), row("PE", 130, 98.0)]})
     assert LC.match_pairs({}, op, shut) == []                       # different sizes: two singles
 
 
 def test_a_leg_whose_partner_you_sold_today_is_rebuilt_as_the_second_half():
-    op, shut = LC.legs_from({"positions": [row("CE", 65, 105.55), row("PE", 0, 156.0, realized=3695.25)]})
+    op, shut = LC.legs_from({"positions": [row("CE", 65, 104.0), row("PE", 0, 150.0, realized=3250.0)]})
     P = LC.match_pairs({}, op, shut)
-    assert P and P[0]["win"] == PE and P[0]["sold"][PE]["rs"] == 3695.25
-    acts = LC.plan_pair(P[0], {CE: 80.0}, RULE, "13:00", {CE}, {PE: 3695.25})
-    floor = 105.55 - 3695.25 / 65
-    assert acts[CE]["action"] == "HOLD" and acts[CE]["level_up"] == 105.55 and abs(acts[CE]["level_down"] - floor) < 0.01
+    assert P and P[0]["win"] == PE and P[0]["sold"][PE]["rs"] == 3250.0
+    acts = LC.plan_pair(P[0], {CE: 80.0}, RULE, "13:00", {CE}, {PE: 3250.0})
+    floor = 104.0 - 3250.0 / 65
+    assert acts[CE]["action"] == "HOLD" and acts[CE]["level_up"] == 104.0 and abs(acts[CE]["level_down"] - floor) < 0.01
 
 
 def test_winner_trail_then_the_other_leg_at_cost():
@@ -96,12 +96,12 @@ def test_the_phone_hears_changes_sells_and_reminders_not_noise():
     assert pushes == []                                             # nothing changed
     book, pushes = LC.step(_now("10:10"), broker, q(80, 140), book, RULE, eye)
     book, pushes = LC.step(_now("10:11"), broker, q(80, 125), book, RULE, eye)
-    sells = [p for p in pushes if p[0].startswith("SELL NIFTY 25900 PE")]
+    sells = [p for p in pushes if p[0].startswith("SELL NIFTY 26000 PE")]
     assert sells and sells[0][2] == 5 and "NOW" in sells[0][0] and "market: with this leg" in sells[0][1] and "Alert only" in sells[0][1]
     book, pushes = LC.step(_now("10:13"), broker, q(80, 126), book, RULE, eye)
-    assert not [p for p in pushes if p[0].startswith("SELL NIFTY 25900 PE")]   # reminders every 5 minutes, not every pass
+    assert not [p for p in pushes if p[0].startswith("SELL NIFTY 26000 PE")]   # reminders every 5 minutes, not every pass
     book, pushes = LC.step(_now("10:16"), broker, q(80, 126), book, RULE, eye)
-    assert [p for p in pushes if p[0].startswith("SELL NIFTY 25900 PE")]
+    assert [p for p in pushes if p[0].startswith("SELL NIFTY 26000 PE")]
     assert {l["key"]: l["action"] for l in book["legs"]}[PE] == "SELL"
 
 
@@ -116,8 +116,8 @@ def test_single_options_keep_the_tested_exit_plan():
 def test_the_exit_plan_goes_quiet_on_legs_the_coach_runs():
     broker = {"ok": True, "open": [row("CE", 65, 100.0) | {"ltp": 50.0}]}
     now = _now("11:00")
-    _, loud = EXT.step(now, broker, 25900.0, {}, {}, set())
-    _, hush = EXT.step(now, broker, 25900.0, {}, {}, set(), quiet={CE})
+    _, loud = EXT.step(now, broker, 26000.0, {}, {}, set())
+    _, hush = EXT.step(now, broker, 26000.0, {}, {}, set(), quiet={CE})
     assert loud and not hush
 
 
@@ -133,7 +133,7 @@ def test_the_gods_eye_view():
     ob = {"day": "2026-12-15", "now": {"side": -1, "book": -0.4}, "floor": {"strategist": {"rule": "BUY PUTS", "call": "BUY PUTS · sellers in control"}}}
     q = {"ok": True, "day": "2026-12-15", "close": [25700.0, 25820.0, 25950.0]}
     ch = {"day": "2026-12-15", "epm": {"moves": {"today": 160.0}}}
-    E = LC.eye(ob, q, ch, 25900.0, "2026-12-15")
+    E = LC.eye(ob, q, ch, 26000.0, "2026-12-15")
     assert E["tilt"] == -1 and any("sellers in control" in x for x in E["lines"]) and any("Quantum" in x for x in E["lines"]) and any("±160" in x for x in E["lines"])
     assert LC.eye({}, {}, {}, None, "2026-12-15")["tilt"] == 0
 

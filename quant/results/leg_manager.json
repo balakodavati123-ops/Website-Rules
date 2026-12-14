@@ -1,0 +1,578 @@
+{
+ "trades": 912,
+ "period": [
+  "2024-09-27",
+  "2026-12-08"
+ ],
+ "split": "2025-10-15",
+ "by": {
+  "straddle, before expiry day": {
+   "days": 342,
+   "hold to 15:15": {
+    "first_half": {
+     "n": 162,
+     "avg_rs": -606.9,
+     "total_rs": -98324,
+     "win_pct": 32.7,
+     "worst_rs": -9854
+    },
+    "second_half": {
+     "n": 180,
+     "avg_rs": -350.1,
+     "total_rs": -63026,
+     "win_pct": 30.6,
+     "worst_rs": -4365
+    },
+    "all": {
+     "n": 342,
+     "avg_rs": -471.8,
+     "total_rs": -161349,
+     "win_pct": 31.6,
+     "worst_rs": -9854
+    }
+   },
+   "fixed +50% / -35%": {
+    "first_half": {
+     "n": 162,
+     "avg_rs": -648.0,
+     "total_rs": -104969,
+     "win_pct": 32.7,
+     "worst_rs": -10084
+    },
+    "second_half": {
+     "n": 180,
+     "avg_rs": -271.5,
+     "total_rs": -48869,
+     "win_pct": 31.1,
+     "worst_rs": -4365
+    },
+    "all": {
+     "n": 342,
+     "avg_rs": -449.8,
+     "total_rs": -153838,
+     "win_pct": 31.9,
+     "worst_rs": -10084
+    }
+   },
+   "leg manager (picked on the first half)": {
+    "first_half": {
+     "n": 162,
+     "avg_rs": -18.8,
+     "total_rs": -3053,
+     "win_pct": 42.6,
+     "worst_rs": -5981
+    },
+    "second_half": {
+     "n": 180,
+     "avg_rs": -141.6,
+     "total_rs": -25495,
+     "win_pct": 36.7,
+     "worst_rs": -6953
+    },
+    "all": {
+     "n": 342,
+     "avg_rs": -83.5,
+     "total_rs": -28548,
+     "win_pct": 39.5,
+     "worst_rs": -6953
+    }
+   },
+   "leg_rule": "legs: winner at +30%, sold 10% off its best; other leg: hold",
+   "leg_rule_params": [
+    0.3,
+    0.1,
+    "hold",
+    null
+   ],
+   "top5_first_half": [
+    {
+     "rule": "legs: winner at +30%, sold 10% off its best; other leg: hold",
+     "first_half_avg": -18.8,
+     "second_half_avg": -141.6
+    },
+    {
+     "rule": "legs: winner at +30%, sold 10% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": -24.7,
+     "second_half_avg": -141.6
+    },
+    {
+     "rule": "legs: winner at +50%, sold 10% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": -157.0,
+     "second_half_avg": -125.2
+    },
+    {
+     "rule": "legs: winner at +50%, sold 10% off its best; other leg: hold",
+     "first_half_avg": -158.5,
+     "second_half_avg": -125.2
+    },
+    {
+     "rule": "legs: winner at +30%, sold 10% off its best; other leg: zero",
+     "first_half_avg": -159.7,
+     "second_half_avg": -305.0
+    }
+   ]
+  },
+  "straddle, expiry day": {
+   "days": 114,
+   "hold to 15:15": {
+    "first_half": {
+     "n": 54,
+     "avg_rs": -28.7,
+     "total_rs": -1547,
+     "win_pct": 40.7,
+     "worst_rs": -12749
+    },
+    "second_half": {
+     "n": 60,
+     "avg_rs": -1373.5,
+     "total_rs": -82412,
+     "win_pct": 31.7,
+     "worst_rs": -11682
+    },
+    "all": {
+     "n": 114,
+     "avg_rs": -736.5,
+     "total_rs": -83959,
+     "win_pct": 36.0,
+     "worst_rs": -12749
+    }
+   },
+   "fixed +50% / -35%": {
+    "first_half": {
+     "n": 54,
+     "avg_rs": -344.9,
+     "total_rs": -18622,
+     "win_pct": 31.5,
+     "worst_rs": -5003
+    },
+    "second_half": {
+     "n": 60,
+     "avg_rs": -672.9,
+     "total_rs": -40375,
+     "win_pct": 33.3,
+     "worst_rs": -5422
+    },
+    "all": {
+     "n": 114,
+     "avg_rs": -517.5,
+     "total_rs": -58997,
+     "win_pct": 32.5,
+     "worst_rs": -5422
+    }
+   },
+   "leg manager (picked on the first half)": {
+    "first_half": {
+     "n": 54,
+     "avg_rs": 403.5,
+     "total_rs": 21791,
+     "win_pct": 25.9,
+     "worst_rs": -4468
+    },
+    "second_half": {
+     "n": 60,
+     "avg_rs": -610.5,
+     "total_rs": -36632,
+     "win_pct": 23.3,
+     "worst_rs": -4795
+    },
+    "all": {
+     "n": 114,
+     "avg_rs": -130.2,
+     "total_rs": -14841,
+     "win_pct": 24.6,
+     "worst_rs": -4795
+    }
+   },
+   "leg_rule": "legs: winner at +100%, sold 20% off its best; other leg: zero; pair stop -30%",
+   "leg_rule_params": [
+    1.0,
+    0.2,
+    "zero",
+    0.3
+   ],
+   "top5_first_half": [
+    {
+     "rule": "legs: winner at +100%, sold 20% off its best; other leg: zero; pair stop -30%",
+     "first_half_avg": 403.5,
+     "second_half_avg": -610.5
+    },
+    {
+     "rule": "legs: winner at +100%, sold 20% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": 391.6,
+     "second_half_avg": -600.3
+    },
+    {
+     "rule": "legs: winner at +75%, sold 20% off its best; other leg: zero; pair stop -30%",
+     "first_half_avg": 375.2,
+     "second_half_avg": -769.3
+    },
+    {
+     "rule": "legs: winner at +100%, sold 30% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": 240.0,
+     "second_half_avg": -612.2
+    },
+    {
+     "rule": "legs: winner at +75%, sold 30% off its best; other leg: zero; pair stop -30%",
+     "first_half_avg": 177.8,
+     "second_half_avg": -457.4
+    }
+   ]
+  },
+  "strangle, before expiry day": {
+   "days": 342,
+   "hold to 15:15": {
+    "first_half": {
+     "n": 162,
+     "avg_rs": -509.7,
+     "total_rs": -82572,
+     "win_pct": 32.7,
+     "worst_rs": -9490
+    },
+    "second_half": {
+     "n": 180,
+     "avg_rs": -281.2,
+     "total_rs": -50608,
+     "win_pct": 31.1,
+     "worst_rs": -4272
+    },
+    "all": {
+     "n": 342,
+     "avg_rs": -389.4,
+     "total_rs": -133180,
+     "win_pct": 31.9,
+     "worst_rs": -9490
+    }
+   },
+   "fixed +50% / -35%": {
+    "first_half": {
+     "n": 162,
+     "avg_rs": -422.3,
+     "total_rs": -68419,
+     "win_pct": 34.0,
+     "worst_rs": -8034
+    },
+    "second_half": {
+     "n": 180,
+     "avg_rs": -198.3,
+     "total_rs": -35703,
+     "win_pct": 31.7,
+     "worst_rs": -4272
+    },
+    "all": {
+     "n": 342,
+     "avg_rs": -304.5,
+     "total_rs": -104122,
+     "win_pct": 32.7,
+     "worst_rs": -8034
+    }
+   },
+   "leg manager (picked on the first half)": {
+    "first_half": {
+     "n": 162,
+     "avg_rs": -38.9,
+     "total_rs": -6296,
+     "win_pct": 40.7,
+     "worst_rs": -5398
+    },
+    "second_half": {
+     "n": 180,
+     "avg_rs": -38.1,
+     "total_rs": -6859,
+     "win_pct": 38.3,
+     "worst_rs": -7928
+    },
+    "all": {
+     "n": 342,
+     "avg_rs": -38.5,
+     "total_rs": -13155,
+     "win_pct": 39.5,
+     "worst_rs": -7928
+    }
+   },
+   "leg_rule": "legs: winner at +30%, sold 10% off its best; other leg: hold",
+   "leg_rule_params": [
+    0.3,
+    0.1,
+    "hold",
+    null
+   ],
+   "top5_first_half": [
+    {
+     "rule": "legs: winner at +30%, sold 10% off its best; other leg: hold",
+     "first_half_avg": -38.9,
+     "second_half_avg": -38.1
+    },
+    {
+     "rule": "legs: winner at +30%, sold 10% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": -53.3,
+     "second_half_avg": -39.3
+    },
+    {
+     "rule": "legs: winner at +50%, sold 10% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": -54.0,
+     "second_half_avg": -179.3
+    },
+    {
+     "rule": "legs: winner at +50%, sold 10% off its best; other leg: hold",
+     "first_half_avg": -66.3,
+     "second_half_avg": -165.0
+    },
+    {
+     "rule": "legs: winner at +30%, sold 10% off its best; other leg: both",
+     "first_half_avg": -98.4,
+     "second_half_avg": -155.1
+    }
+   ]
+  },
+  "strangle, expiry day": {
+   "days": 114,
+   "hold to 15:15": {
+    "first_half": {
+     "n": 54,
+     "avg_rs": -82.4,
+     "total_rs": -4450,
+     "win_pct": 22.2,
+     "worst_rs": -8110
+    },
+    "second_half": {
+     "n": 60,
+     "avg_rs": -1196.3,
+     "total_rs": -71778,
+     "win_pct": 23.3,
+     "worst_rs": -8277
+    },
+    "all": {
+     "n": 114,
+     "avg_rs": -668.7,
+     "total_rs": -76229,
+     "win_pct": 22.8,
+     "worst_rs": -8277
+    }
+   },
+   "fixed +50% / -35%": {
+    "first_half": {
+     "n": 54,
+     "avg_rs": -159.8,
+     "total_rs": -8631,
+     "win_pct": 27.8,
+     "worst_rs": -3074
+    },
+    "second_half": {
+     "n": 60,
+     "avg_rs": -683.4,
+     "total_rs": -41002,
+     "win_pct": 25.0,
+     "worst_rs": -3428
+    },
+    "all": {
+     "n": 114,
+     "avg_rs": -435.4,
+     "total_rs": -49633,
+     "win_pct": 26.3,
+     "worst_rs": -3428
+    }
+   },
+   "leg manager (picked on the first half)": {
+    "first_half": {
+     "n": 54,
+     "avg_rs": 272.1,
+     "total_rs": 14696,
+     "win_pct": 9.3,
+     "worst_rs": -2157
+    },
+    "second_half": {
+     "n": 60,
+     "avg_rs": -425.1,
+     "total_rs": -25506,
+     "win_pct": 11.7,
+     "worst_rs": -1463
+    },
+    "all": {
+     "n": 114,
+     "avg_rs": -94.8,
+     "total_rs": -10811,
+     "win_pct": 10.5,
+     "worst_rs": -2157
+    }
+   },
+   "leg_rule": "legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%",
+   "leg_rule_params": [
+    0.3,
+    0.3,
+    "zero",
+    0.3
+   ],
+   "top5_first_half": [
+    {
+     "rule": "legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%",
+     "first_half_avg": 272.1,
+     "second_half_avg": -425.1
+    },
+    {
+     "rule": "legs: winner at +30%, sold 30% off its best; other leg: zero",
+     "first_half_avg": 252.2,
+     "second_half_avg": -353.8
+    },
+    {
+     "rule": "legs: winner at +50%, sold 30% off its best; other leg: zero; pair stop -30%",
+     "first_half_avg": 248.5,
+     "second_half_avg": -559.4
+    },
+    {
+     "rule": "legs: winner at +50%, sold 30% off its best; other leg: hold; pair stop -30%",
+     "first_half_avg": 233.5,
+     "second_half_avg": -619.6
+    },
+    {
+     "rule": "legs: winner at +50%, sold 30% off its best; other leg: zero",
+     "first_half_avg": 189.3,
+     "second_half_avg": -540.7
+    }
+   ]
+  }
+ },
+ "picked": {
+  "straddle, before expiry day": [
+   0.3,
+   0.1,
+   "hold",
+   null
+  ],
+  "straddle, expiry day": [
+   1.0,
+   0.2,
+   "zero",
+   0.3
+  ],
+  "strangle, before expiry day": [
+   0.3,
+   0.1,
+   "hold",
+   null
+  ],
+  "strangle, expiry day": [
+   0.3,
+   0.3,
+   "zero",
+   0.3
+  ]
+ },
+ "coach": {
+  "before expiry day": {
+   "params": [
+    0.3,
+    0.1,
+    "hold",
+    null
+   ],
+   "rule": "legs: winner at +30%, sold 10% off its best; other leg: hold",
+   "pairs": 684,
+   "coach": {
+    "first_half": {
+     "n": 324,
+     "avg_rs": -28.9,
+     "total_rs": -9349,
+     "win_pct": 41.7,
+     "worst_rs": -5981
+    },
+    "second_half": {
+     "n": 360,
+     "avg_rs": -89.9,
+     "total_rs": -32354,
+     "win_pct": 37.5,
+     "worst_rs": -7928
+    }
+   },
+   "hold": {
+    "first_half": {
+     "n": 324,
+     "avg_rs": -558.3,
+     "total_rs": -180896,
+     "win_pct": 32.7,
+     "worst_rs": -9854
+    },
+    "second_half": {
+     "n": 360,
+     "avg_rs": -315.6,
+     "total_rs": -113634,
+     "win_pct": 30.8,
+     "worst_rs": -4365
+    }
+   },
+   "fixed": {
+    "first_half": {
+     "n": 324,
+     "avg_rs": -535.1,
+     "total_rs": -173388,
+     "win_pct": 33.3,
+     "worst_rs": -10084
+    },
+    "second_half": {
+     "n": 360,
+     "avg_rs": -234.9,
+     "total_rs": -84572,
+     "win_pct": 31.4,
+     "worst_rs": -4365
+    }
+   }
+  },
+  "expiry day": {
+   "params": [
+    0.3,
+    0.3,
+    "zero",
+    0.3
+   ],
+   "rule": "legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%",
+   "pairs": 228,
+   "coach": {
+    "first_half": {
+     "n": 108,
+     "avg_rs": 186.1,
+     "total_rs": 20102,
+     "win_pct": 11.1,
+     "worst_rs": -4368
+    },
+    "second_half": {
+     "n": 120,
+     "avg_rs": -537.5,
+     "total_rs": -64497,
+     "win_pct": 13.3,
+     "worst_rs": -3482
+    }
+   },
+   "hold": {
+    "first_half": {
+     "n": 108,
+     "avg_rs": -55.5,
+     "total_rs": -5998,
+     "win_pct": 31.5,
+     "worst_rs": -12749
+    },
+    "second_half": {
+     "n": 120,
+     "avg_rs": -1284.9,
+     "total_rs": -154191,
+     "win_pct": 27.5,
+     "worst_rs": -11682
+    }
+   },
+   "fixed": {
+    "first_half": {
+     "n": 108,
+     "avg_rs": -252.3,
+     "total_rs": -27253,
+     "win_pct": 29.6,
+     "worst_rs": -5003
+    },
+    "second_half": {
+     "n": 120,
+     "avg_rs": -678.1,
+     "total_rs": -81377,
+     "win_pct": 29.2,
+     "worst_rs": -5422
+    }
+   }
+  }
+ }
+}

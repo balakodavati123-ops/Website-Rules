@@ -210,8 +210,9 @@ def plan_pair(p: dict, px: dict, rule: dict, hm: str, open_keys: set | None = No
     else:
         near = (L != "hold" and px[lo] <= floor * (1 + NEAR)) or (L in ("cost", "half") and px[lo] >= target * (1 - NEAR))
         acts[lo] = {"action": "HOLD", "urgent": False, "near": near, "level_up": round(target, 2), "level_down": round(floor, 2) if L != "hold" else None,
-                    "why": (f"SELL at ₹{target:.2f} (back to cost)" if L in ("cost", "half") else "hold") +
-                           (f" or at ₹{floor:.2f} (pair at zero)" if L in ("cost", "zero") else f" or at ₹{floor:.2f} (pair keeps half)" if L == "half" else "") + ", out by 15:15"}
+                    "why": (f"SELL at ₹{target:.2f} (back to cost)" if L in ("cost", "half") else
+                            f"HOLD to 15:15 (tested better than selling at cost ₹{target:.2f})" if L == "hold" else "hold") +
+                           (f" or at ₹{floor:.2f} (pair at zero)" if L in ("cost", "zero") else f" or at ₹{floor:.2f} (pair keeps half)" if L == "half" else "") + ("" if L == "hold" else ", out by 15:15")}
     return acts
 
 

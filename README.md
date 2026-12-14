@@ -1579,6 +1579,43 @@ If you want to keep watching it, the version to watch is "your rule's trend day,
 - **Good:** for a straddle, the plan that loses least is the short one (+20% / −15% / about 15 minutes). In the same model that cut the average loss from ₹1,275 to ₹371 a day. The paper straddle desk still uses its fixed exits.
 - **Not good:** it found no option-buying plan that beats the spread, the charges and time decay. With the honest check it says BUY on about 1 day in 80, and those days lost too. Expect WAIT most of the time: that is the measurement, not a fault.
 
+## 4o. The position coach: BUY / SELL / HOLD on your phone for each option you hold (added 14 Dec 2026)
+
+**What it does, every 15 seconds from 09:15 to 15:31** (`backend/leg_coach.py`, `positions_coach.json`, chips on Desk TV's agent floor, ntfy pushes to your phone):
+- **Reads your INDmoney positions** (`broker.json`, refreshed once a minute) and the live bid of each NIFTY option you hold (Upstox quotes).
+- **Pairs your call and put.** A call and a put with the same expiry and quantity are managed as one trade (a straddle or a strangle). If you already sold one leg today, the pair is rebuilt from your realized profit on it.
+- **The pair plan** (the rule tested below, `docs/models/leg_rule.json`):
+  1. Before either leg has run: HOLD both. A leg becomes the **winner** when it is up 30% from its buy price.
+  2. **The winner** is held while it climbs and SOLD when it falls 10% from its best price since then (a trailing exit: "the top is in").
+  3. **The other leg**: before expiry day, HOLD to 15:15 (the alert shows its cost; selling it back at cost tested worse). On expiry day, SELL it if it falls to the price where the whole pair is back to zero (cap the loss); the winner trails 30% there, and both are sold if the pair is down 30% before any winner.
+  4. Everything still open is SOLD at 15:15.
+  5. The rule can also be set to sell the other leg at its cost, at the pair's zero, at half the winner's profit, or with the winner (`leg_rule.json`); the coach follows whatever the study picked.
+- **Options you hold alone** follow the single-option exit plan (section 4f), shown on the same chips with no extra pushes.
+- **The God's-eye line** in every alert: which side the heaviest stocks' order books favour, what your breadth-and-flow rule says, the quantum desk's 80% range for NIFTY's close and its odds that the option reaches the sell price or the cut price first, and whether the market is with or against this leg.
+- **Phone alerts.** One when a leg's instruction changes, a GET READY when the price is within 5% of a sell level, and SELL reminders every 5 minutes (up to 3) while a SELL is not done. At most 12 a day. A **PAUSE** alert if you make 8 or more trades in 30 minutes (once an hour): every round trip pays the spread and the charges again.
+- **Alerts only.** Nothing is ordered: you place the order yourself in INDmoney.
+
+Example push:
+> **SELL NIFTY 26000 PE @ ~135.00 NOW**
+> down 10% from its best ₹150.00: the top is in · locks +₹2,275
+> This leg: bought ₹100.00, now ₹135.00, +₹2,275
+> Quantum odds: up to ₹150.00 first 20%, down to ₹120.00 first 65%
+> market: against this leg. Heaviest stocks: buyers in control, order books +0.20 · Your rule: BUY CALLS · Quantum: NIFTY 25,950–26,100 at the close (8 in 10)
+> Alert only: place the order yourself in INDmoney.
+
+**The leg study: which way of managing the two legs keeps the most** (`quant/run_leg_manager.py`, `quant/results/leg_manager.json`). Real NIFTY weekly option 1-minute prices from Upstox's expired-contract archive, every weekly expiry from 27 Sep 2024 to 8 Dec 2026: on each of the three sessions before an expiry and on expiry day, one lot of the at-the-money straddle and of the ±100-point strangle bought at 10:00, with 0.3% slippage and the full charges on every leg, followed minute by minute to 15:15. **912 pairs.** 120 leg rules were tried (the winner at +30/50/75/100%, sold 10/20/30% off its best; the other leg sold at its cost, at the pair's zero, at half the profit, with the winner, or held; with or without a 30% pair stop). The rule was **picked on the expiries before 15 Oct 2025 and scored on the expiries after it**, which the pick never saw.
+
+| Fresh days (after 15 Oct 2025), 1 lot, after charges | Pairs | Hold both to 15:15 | +50% / −35% on the pair | **The coach's rule** | Won (coach) |
+|---|---|---|---|---|---|
+| Before expiry day: winner at +30%, sold 10% off its best; **other leg held to 15:15** | 360 | −₹316 | −₹235 | **−₹90** | 38% |
+| Expiry day: winner at +30%, sold 30% off its best; other leg sold at the pair's zero; pair stop −30% | 120 | −₹1,285 | −₹678 | **−₹538** | 13% |
+
+**What it found:**
+- **Selling the winner on a trail from its top is what works.** It cut the average loss of a bought pair by about 70% before expiry day and by about 60% on expiry day, against holding both.
+- **Selling the other leg back at its cost did worse than holding it.** Same winner rule, other leg sold at its cost or at the pair's zero: −₹234 a pair on the fresh days, 20% won, against −₹90 for holding it to 15:15. So before expiry day the coach shows your cost but says HOLD to 15:15. On expiry day the tested rule cuts the other leg where the pair is back to zero.
+- **It still loses on average.** Bought pairs pay the spread, charges and time decay; the coach makes the loss smaller, it does not turn it into a profit. The median fresh day was −₹648, and on a big trend day selling the winner early costs a lot (the worst: −₹7,928 when holding made +₹7,309).
+- The rule on expiry day looked good on the first half (+₹186) and lost on the second (−₹538): expiry-day results swing, so treat that rule with less trust.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
