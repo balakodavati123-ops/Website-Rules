@@ -144,3 +144,18 @@ def test_the_rule_file_and_defaults(tmp_path):
     f.write_text('{"live": {"win": 0.75, "trail": 0.3, "loser": "zero", "stop": 0.3}, "text": "t"}')
     r = LC.load_rule(f)
     assert (r["win"], r["trail"], r["loser"], r["stop"], r["text"]) == (0.75, 0.3, "zero", 0.3, "t")
+    assert "expiry_day" not in r
+    f.write_text('{"live": {"win": 0.75}, "expiry_day": {"win": 1.0, "loser": "both"}}')
+    r = LC.load_rule(f)
+    assert r["win"] == 0.75 and r["expiry_day"]["win"] == 1.0 and r["expiry_day"]["loser"] == "both" and r["expiry_day"]["trail"] == LC.DEFAULT["trail"]
+
+
+def test_a_pair_stays_with_the_coach_until_both_legs_are_gone():
+    broker = {"ok": True, "positions": [row("CE", 65, 100.0), row("PE", 65, 100.0)]}
+    q = {CE: (90, 90.5, 90), PE: (95, 95.5, 95)}
+    book, pushes = LC.step(_now("15:16"), broker, q, {}, RULE, {"tilt": 0, "lines": []}, singles_advice={CE: {"action": "HOLD"}, PE: {"action": "HOLD"}})
+    assert {l["action"] for l in book["legs"]} == {"SELL"}
+    book, _ = LC.step(_now("15:22"), broker, q, book, RULE, {"tilt": 0, "lines": []}, singles_advice={CE: {"action": "HOLD"}, PE: {"action": "HOLD"}})
+    assert {l["action"] for l in book["legs"]} == {"SELL"} and all(l["pair"] for l in book["legs"])   # not handed back to the single plan
+    book, _ = LC.step(_now("15:25"), {"ok": True, "positions": []}, {}, book, RULE, {"tilt": 0, "lines": []})
+    assert book["pairs"][0]["status"] == "DONE" if book["pairs"] else True

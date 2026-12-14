@@ -28,8 +28,11 @@ def load_rule(path: Path | str) -> dict:
     """The tested parameters for a pair held before expiry day (docs/models/leg_rule.json), else the defaults."""
     try:
         r = json.loads(Path(path).read_text())
-        p = (r.get("live") or {})
-        return {**DEFAULT, **{k: p[k] for k in DEFAULT if k in p}, "record": r.get("record"), "text": r.get("text")}
+        p, x = (r.get("live") or {}), (r.get("expiry_day") or {})
+        out = {**DEFAULT, **{k: p[k] for k in DEFAULT if k in p}, "record": r.get("record"), "text": r.get("text")}
+        if x:                                                         # the rule tested on expiry-day pairs, used when the pair expires today
+            out["expiry_day"] = {**DEFAULT, **{k: x[k] for k in DEFAULT if k in x}}
+        return out
     except (OSError, ValueError):
         return dict(DEFAULT)
 
@@ -239,7 +242,7 @@ def message(leg: dict, act: dict, eye_: dict, qheld: dict | None, pair: dict | N
     od = _odds(qheld)
     if od:
         lines.append(od)
-    lines.append(_with(leg["kind"], eye_.get("tilt", 0)) + ". " + " · ".join(eye_.get("lines") or []))
+    lines.append(_with(leg["kind"], eye_.get("tilt", 0)) + (". " + " · ".join(eye_["lines"]) if eye_.get("lines") else ""))
     lines.append("Alert only: place the order yourself in INDmoney.")
     pr = 5 if a == "SELL" and act.get("urgent") else 4 if act.get("near") or a == "BUY" else 3
     tags = "rotating_light" if a == "SELL" else "eyes" if act.get("near") else "white_check_mark"
@@ -273,7 +276,8 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
     in_pair = set()
     realized = {l["key"]: l["realized"] for l in shut}
     for p in pairs:
-        acts = plan_pair(p, px, rule, hm, {k for k in (p["ce"], p["pe"]) if k in legs}, realized)
+        r_ = rule.get("expiry_day") if p.get("expiry") == today and rule.get("expiry_day") else rule
+        acts = plan_pair(p, px, r_, hm, {k for k in (p["ce"], p["pe"]) if k in legs}, realized)
         for k, act in acts.items():
             in_pair.add(k)
             leg = legs.get(k)
@@ -281,7 +285,7 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
                 continue
             out_legs.append({**leg, "pair": p["id"], **act})
             pushes += _maybe(sent, leg, act, hm, eye_, qh.get(leg["name"]), p)
-        if all(k in p["sold"] or k not in legs for k in (p["ce"], p["pe"])):
+        if all(k not in legs for k in (p["ce"], p["pe"])):          # done when both legs have left your account, not when the plan says sell
             p["status"] = "DONE"
     for l in op:
         if l["key"] in in_pair:
