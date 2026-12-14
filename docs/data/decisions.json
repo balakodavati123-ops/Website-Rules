@@ -12,168 +12,22 @@
   "pnl_rs": 0.0,
   "streak_loss_rs": 0.0
  },
- "day": "2026-12-14",
- "payloads": [
-  {
-   "id": "2026-12-14-premarket",
-   "type": "premarket",
-   "agent": "pre-market",
-   "time": "09:00",
-   "directional_bias": "BULLISH",
-   "expected_gap_pts": 108,
-   "expected_gap_pct": 0.42,
-   "first_10min_range": [
-    25793,
-    26088
-   ],
-   "extreme_gap": false,
-   "entry_window": "No early entry: wait for 09:45 and the live call",
-   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
-   "paper_only": true
-  }
- ],
+ "day": "2026-12-15",
+ "payloads": [],
  "positions": [],
- "mc": {
-  "paths": 1000,
-  "p5": 25848.2,
-  "p10": 25857.7,
-  "p25": 25869.4,
-  "p50": 25882.6,
-  "p75": 25895.5,
-  "p90": 25908.1,
-  "p95": 25914.3,
-  "p_break_up": 0.0,
-  "p_break_down": 0.002,
-  "p_inside": 0.998,
-  "exp_range": 13.7,
-  "hist": {
-   "from": 25836.0,
-   "step": 3.89,
-   "counts": [
-    8,
-    9,
-    23,
-    11,
-    25,
-    35,
-    42,
-    58,
-    70,
-    56,
-    69,
-    84,
-    85,
-    76,
-    71,
-    63,
-    47,
-    42,
-    33,
-    29,
-    16,
-    12,
-    8,
-    8
-   ]
-  },
-  "at": "15:30",
-  "spot": 25885.8,
-  "day_high": 26046.4,
-  "day_low": 25798.1,
-  "drift_pts": -3.9,
-  "drift_parts": {
-   "flow": -1.3,
-   "news": -2.6
-  },
-  "minutes_left": 5,
-  "iv": 15.0,
-  "flow": -0.236,
-  "atr15": 46.2
- },
- "mc10": {
-  "p10": 25736.9,
-  "p50": 25896.2,
-  "p90": 26065.3,
-  "p_break_up": 0.128,
-  "p_break_down": 0.466,
-  "p_inside": 0.406,
-  "day_high": 26046.4,
-  "day_low": 25885.5
- },
- "pm": {
-  "directional_bias": "BULLISH",
-  "expected_gap_pts": 108,
-  "expected_gap_pct": 0.42,
-  "first_10min_range": [
-   25793,
-   26088
-  ],
-  "extreme_gap": false,
-  "entry_window": "No early entry: wait for 09:45 and the live call",
-  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
-  "made_at": "09:00",
-  "prev_close": 25832.8
- },
+ "mc": null,
+ "mc10": null,
+ "pm": null,
  "expiry": {
-  "expiry_today": false,
+  "expiry_today": true,
   "monthly": false,
   "next_expiry": "2026-12-15",
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin (about Rs 33,711 a lot now); calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin; calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
- },
- "zones": {
-  "prev_close": 25921.8,
-  "day_sigma": 244.9,
-  "resistance": [
-   26117.8,
-   26215.7
-  ],
-  "support": [
-   25627.9,
-   25725.8
-  ],
-  "session_sigma": 28.2,
-  "call_wall": 26000.0,
-  "put_wall": 25500.0
- },
- "streak_mc": {
-  "p_win": 0.35,
-  "streak_p50": 8,
-  "streak_p95": 14,
-  "risk_per_trade_pct": 0.71
- },
- "risk": {
-  "p_win": 0.35,
-  "streak_p50": 8,
-  "streak_p95": 14,
-  "risk_per_trade_pct": 0.71,
-  "current_losing_streak": 0,
-  "streak_loss_rs": 0,
-  "streak_used_pct": 0.0,
-  "halted": false,
-  "equity_rs": 12870,
-  "capital_source": "INDmoney buying power",
-  "streak_risk_remaining_rs": 1287
- },
- "pm_scored": {
-  "actual_pts": 78,
-  "in_range": true
- },
- "used_ev": [
-  "rbi_cut-09:34"
- ],
- "last_skip": {
-  "time": "09:45",
-  "agent": "event-agent",
-  "why": "a call setup from the event-agent was dropped: your rule is not saying calls: only 5 of the 10 heaviest are rising (needs 6); the option flow is -0.20 (needs +0.20 or more)"
- },
- "mc_scored": {
-  "close": 25882.7,
-  "inside_10_90": true
  }
 }
