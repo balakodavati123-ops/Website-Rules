@@ -14426,5 +14426,272 @@
    "viability": "Needs \u20b97,886 to hold."
   },
   "instrument_key": "NSE_EQ|INE982J01020"
+ },
+ {
+  "id": "K261214-171",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "SAIL long",
+  "side": "LONG",
+  "entry": 158.0316,
+  "last": 158.0184,
+  "qty": 253,
+  "status": "LOSS",
+  "pnl_rs": -41.03,
+  "exit": 158.0184,
+  "why": "time",
+  "day": "2026-12-14",
+  "opened": "09:59:24",
+  "closed": "10:09:27",
+  "ts": 1797222566.7268178,
+  "symbol": "SAIL",
+  "stop": 157.55,
+  "target_px": 158.6,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7996,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "long pullback to the 9-bar average on the 1-minute chart at 09:57: price above VWAP (157.33), averages stacked up, a strong bar on 8.1 times the usual volume. Stop 157.55, target 158.60, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.28%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "SAIL long",
+   "news": [
+    "US markets averaged +0.35% at the 11/12 close.",
+    "Asia averaged +1.32%."
+   ],
+   "data": [
+    "SAIL at 158.03; 1-minute bars: close 158.04, VWAP 157.33, 9-bar average 157.82, 21-bar average 157.64, volume 8.1 times the 20-bar average.",
+    "Size 253 shares = Rs 39,982 of stock on about Rs 7,996 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "158.03",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "157.55",
+     "Costs about \u20b9122"
+    ],
+    [
+     "Target (exit if right)",
+     "158.60",
+     "Earns about \u20b9144"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "46% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,996",
+     "7% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 38",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.8 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,996 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE114A01011"
+ },
+ {
+  "id": "K261214-172",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "SAIL long",
+  "side": "LONG",
+  "entry": 158.3817,
+  "last": 158.3083,
+  "qty": 252,
+  "status": "LOSS",
+  "pnl_rs": -56.15,
+  "exit": 158.3083,
+  "why": "time",
+  "day": "2026-12-14",
+  "opened": "10:33:16",
+  "closed": "10:43:22",
+  "ts": 1797224599.3829348,
+  "symbol": "SAIL",
+  "stop": 157.95,
+  "target_px": 158.85,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7982,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "long pullback to the 9-bar average on the 1-minute chart at 10:30: price above VWAP (157.65), averages stacked up, a strong bar on 4.7 times the usual volume. Stop 157.95, target 158.85, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.19%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "SAIL long",
+   "news": [
+    "US markets averaged +0.35% at the 11/12 close.",
+    "Asia averaged +1.32%."
+   ],
+   "data": [
+    "SAIL at 158.38; 1-minute bars: close 158.38, VWAP 157.65, 9-bar average 158.26, 21-bar average 158.20, volume 4.7 times the 20-bar average.",
+    "Size 252 shares = Rs 39,912 of stock on about Rs 7,982 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "158.38",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "157.95",
+     "Costs about \u20b9109"
+    ],
+    [
+     "Target (exit if right)",
+     "158.85",
+     "Earns about \u20b9118"
+    ],
+    [
+     "Reward for the risk",
+     "1.1 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "48% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,982",
+     "7% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 38",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.1 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,982 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE114A01011"
+ },
+ {
+  "id": "K261214-173",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "APOLLOHOSP short",
+  "side": "SHORT",
+  "entry": 9423.6149,
+  "last": 9423.3843,
+  "qty": 4,
+  "status": "LOSS",
+  "pnl_rs": -35.97,
+  "exit": 9423.3843,
+  "why": "time",
+  "day": "2026-12-14",
+  "opened": "10:35:29",
+  "closed": "10:45:39",
+  "ts": 1797224732.045603,
+  "symbol": "APOLLOHOSP",
+  "stop": 9455.2,
+  "target_px": 9385.75,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7539,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 10:33: price below VWAP (9,445.21), averages stacked down, a strong bar on 1.7 times the usual volume. Stop 9,455.20, target 9,385.75, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.33%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "APOLLOHOSP short",
+   "news": [
+    "US markets averaged +0.35% at the 11/12 close.",
+    "Asia averaged +1.32%."
+   ],
+   "data": [
+    "APOLLOHOSP at 9,423.61; 1-minute bars: close 9,419.00, VWAP 9,445.21, 9-bar average 9,432.33, 21-bar average 9,436.11, volume 1.7 times the 20-bar average.",
+    "Size 4 shares = Rs 37,694 of stock on about Rs 7,539 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "9,423.61",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "9,455.20",
+     "Costs about \u20b9126"
+    ],
+    [
+     "Target (exit if right)",
+     "9,385.75",
+     "Earns about \u20b9151"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "45% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,539",
+     "7% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 37",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "4.1 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,539 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE437A01024"
  }
 ]

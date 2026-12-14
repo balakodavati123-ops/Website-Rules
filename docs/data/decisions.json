@@ -2,9 +2,9 @@
  "calib": {
   "mc_days": 5,
   "mc_inside_10_90": 4,
-  "pm_days": 5,
-  "pm_dir_right": 1,
-  "pm_in_range": 3,
+  "pm_days": 6,
+  "pm_dir_right": 2,
+  "pm_in_range": 4,
   "setups": 1,
   "r_total": 0.27,
   "wins": 1,
@@ -13,11 +13,107 @@
   "streak_loss_rs": 0.0
  },
  "day": "2026-12-14",
- "payloads": [],
+ "payloads": [
+  {
+   "id": "2026-12-14-premarket",
+   "type": "premarket",
+   "agent": "pre-market",
+   "time": "09:00",
+   "directional_bias": "BULLISH",
+   "expected_gap_pts": 108,
+   "expected_gap_pct": 0.42,
+   "first_10min_range": [
+    25793,
+    26088
+   ],
+   "extreme_gap": false,
+   "entry_window": "No early entry: wait for 09:45 and the live call",
+   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+   "paper_only": true
+  }
+ ],
  "positions": [],
- "mc": null,
- "mc10": null,
- "pm": null,
+ "mc": {
+  "paths": 1000,
+  "p5": 25610.6,
+  "p10": 25648.4,
+  "p25": 25716.3,
+  "p50": 25787.9,
+  "p75": 25858.7,
+  "p90": 25926.6,
+  "p95": 25966.2,
+  "p_break_up": 0.008,
+  "p_break_down": 0.536,
+  "p_inside": 0.456,
+  "exp_range": 140.6,
+  "hist": {
+   "from": 25507.0,
+   "step": 22.06,
+   "counts": [
+    1,
+    4,
+    6,
+    19,
+    22,
+    25,
+    40,
+    43,
+    58,
+    57,
+    85,
+    85,
+    67,
+    76,
+    83,
+    76,
+    69,
+    40,
+    33,
+    34,
+    24,
+    8,
+    14,
+    11
+   ]
+  },
+  "at": "12:17",
+  "spot": 25809.8,
+  "day_high": 26046.4,
+  "day_low": 25798.1,
+  "drift_pts": -24.0,
+  "drift_parts": {
+   "flow": -6.7,
+   "news": -17.3
+  },
+  "minutes_left": 193,
+  "iv": 12.8,
+  "flow": -0.224,
+  "atr15": 51.6
+ },
+ "mc10": {
+  "p10": 25736.9,
+  "p50": 25896.2,
+  "p90": 26065.3,
+  "p_break_up": 0.128,
+  "p_break_down": 0.466,
+  "p_inside": 0.406,
+  "day_high": 26046.4,
+  "day_low": 25885.5
+ },
+ "pm": {
+  "directional_bias": "BULLISH",
+  "expected_gap_pts": 108,
+  "expected_gap_pct": 0.42,
+  "first_10min_range": [
+   25793,
+   26088
+  ],
+  "extreme_gap": false,
+  "entry_window": "No early entry: wait for 09:45 and the live call",
+  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+  "made_at": "09:00",
+  "prev_close": 25832.8
+ },
  "expiry": {
   "expiry_today": false,
   "monthly": false,
@@ -25,9 +121,55 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin; calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,553 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
+ },
+ "zones": {
+  "prev_close": 25921.8,
+  "day_sigma": 209.0,
+  "resistance": [
+   26089.0,
+   26172.6
+  ],
+  "support": [
+   25671.0,
+   25754.6
+  ],
+  "session_sigma": 149.3,
+  "call_wall": 26000.0,
+  "put_wall": 25800.0
+ },
+ "streak_mc": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71
+ },
+ "risk": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71,
+  "current_losing_streak": 0,
+  "streak_loss_rs": 0,
+  "streak_used_pct": 0.0,
+  "halted": false,
+  "equity_rs": 22833,
+  "capital_source": "INDmoney buying power",
+  "streak_risk_remaining_rs": 2283
+ },
+ "pm_scored": {
+  "actual_pts": 78,
+  "in_range": true
+ },
+ "used_ev": [
+  "rbi_cut-09:34"
+ ],
+ "last_skip": {
+  "time": "09:45",
+  "agent": "event-agent",
+  "why": "a call setup from the event-agent was dropped: your rule is not saying calls: only 5 of the 10 heaviest are rising (needs 6); the option flow is -0.20 (needs +0.20 or more)"
  }
 }

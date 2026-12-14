@@ -1,6 +1,82 @@
 {
- "intents": {},
+ "intents": {
+  "K261214-171": {
+   "id": "K261214-171",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "SAIL",
+   "label": "SAIL long",
+   "side": "BUY",
+   "qty": 253,
+   "entry": 158.0316,
+   "stop": 157.55,
+   "target": 158.6,
+   "created": "09:59:30",
+   "day": "2026-12-14",
+   "hold_min": 10,
+   "qty_sent": 253,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.73,
+   "status": "REJECTED"
+  },
+  "K261214-172": {
+   "id": "K261214-172",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "SAIL",
+   "label": "SAIL long",
+   "side": "BUY",
+   "qty": 252,
+   "entry": 158.3817,
+   "stop": 157.95,
+   "target": 158.85,
+   "created": "10:33:21",
+   "day": "2026-12-14",
+   "hold_min": 10,
+   "qty_sent": 252,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.7,
+   "status": "REJECTED"
+  },
+  "K261214-173": {
+   "id": "K261214-173",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "APOLLOHOSP",
+   "label": "APOLLOHOSP short",
+   "side": "SELL",
+   "qty": 4,
+   "entry": 9423.6149,
+   "stop": 9455.2,
+   "target": 9385.75,
+   "created": "10:35:34",
+   "day": "2026-12-14",
+   "hold_min": 10,
+   "qty_sent": 4,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.88,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "10:35:34",
+   "text": "REJECTED APOLLOHOSP short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "10:33:21",
+   "text": "REJECTED SAIL long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "09:59:30",
+   "text": "REJECTED SAIL long: target is less than 1.2 times the risk"
+  },
   {
    "t": "11:21:09",
    "text": "REJECTED PAYTM long: target is less than 1.2 times the risk"
@@ -293,7 +369,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-14T06:37:50+05:30",
+ "updated_at": "2026-12-14T12:18:38+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,
