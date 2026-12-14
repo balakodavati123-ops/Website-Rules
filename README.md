@@ -1553,6 +1553,32 @@ If you want to keep watching it, the version to watch is "your rule's trend day,
 
 **Upstox load.** The engine now waits a moment and tries once more when Upstox answers "too many requests" (HTTP 429). The status line shows how many calls it made in the last minute and how many were refused.
 
+## 4n. The quantum desk: the best entry and exit plan, from every past day that looks like today (added 14 Dec 2026)
+
+**What it does, once a minute from 09:20** (`backend/quantum.py`, `quantum.json`, the Charts page and a Quantum tile on Desk TV):
+- **Every possible rest-of-day at once.** Each NIFTY session since Jan 2022 (1,218 days of 1-minute candles, `docs/models/qbank.npz`) is one possible future for the rest of today: its remaining minute-by-minute moves, replayed from today's price and scaled by today's India VIX against that day's.
+- **Weights.** Each past day is weighted by how much it looks like today so far: India VIX and its change, the gap, the move and the range since the open, and how fast prices are moving. The 400 closest days are used.
+- **Every plan, on every path.** For calls and puts at the money and 1–2 strikes either side, and the at-the-money straddle, it tries every plan: enter now or on a 20/40-point pullback within the hour, take profit at +20% to +100% or not at all, stop at −15% to −50% or none, hold 15 minutes to 15:15. That is 150 exit plans × 3 entries × 7 options. Each one is played on all 400 paths at the live bid and ask, with the full charges, and priced by Black-Scholes on each option's own implied volatility.
+- **The answer.** The plan with the best weighted average result, its chance of profit, its worst 1-in-20 result, the cone of where NIFTY goes (5/25/50/75/95%, purple on the Charts page), and a hold-or-sell plan (sell price, cut price, time) for each NIFTY option you hold.
+- **The honest check.** The best of thousands of plans always looks better than it is. So the plan is also picked on half of the past days and scored on the other half. It says **BUY only when both are above zero**; otherwise WAIT.
+- **The quantum circuit.** The best plan's chance of profit is measured a second time by amplitude estimation on a simulated quantum computer (`backend/qcircuit.py`, Qiskit 2.6): the results are loaded into the amplitudes of a 4-qubit register (16 profit bands), a comparator flags the bands above zero, and Grover iterations read off the probability. It is a simulator, not quantum hardware. On 60 test days it matched the plain count within **0.4 points** (average 0.1), and the count sat inside the circuit's 95% range every time (`quant/quantum_check.py`). The desk runs without Qiskit if it is not installed.
+- **Paper desk.** At most one paper trade a day: the first BUY between 09:30 and 14:00, run on its own plan at live bid and ask, out by 15:15 (`quantum_paper.json`). Nothing is ordered.
+
+**Tested walk-forward, 972 days, Jan 2023–Dec 2026** (`quant/run_quantum_backtest.py`, `docs/models/quantum_record.json`): each day at 10:00 the desk saw only earlier days, picked its plan, and the plan was played on what NIFTY actually did. Option prices are modelled from India VIX, as in the straddle backtest, with a 0.4% + ₹0.25 half spread and full charges.
+
+| | Days | Average a day (1 lot) | Won |
+|---|---|---|---|
+| Its best plan, every day | 972 | −₹107 | 13% |
+| Only when the average looked positive (before the honest check) | 268 | −₹211 | 9% |
+| **Its BUY signal (with the honest check)** | **12** | **−₹488** | **0%** |
+| The daily straddle on the desk's exit plan | 972 | −₹371 | 3% |
+| The daily straddle on fixed exits (+50% / −35% / 15:15) | 972 | −₹1,275 | 16% |
+
+**What it is good for, and what not:**
+- **Good:** the forecasts are calibrated. NIFTY's close fell inside the 80% range **78%** of the time. When it said a 40–50% chance of profit, the plan won **44%** of the time (158 days); at 30–40% it won 37%. Its forecast of the straddle's average loss (−₹377) matched what happened (−₹371).
+- **Good:** for a straddle, the plan that loses least is the short one (+20% / −15% / about 15 minutes). In the same model that cut the average loss from ₹1,275 to ₹371 a day. The paper straddle desk still uses its fixed exits.
+- **Not good:** it found no option-buying plan that beats the spread, the charges and time decay. With the honest check it says BUY on about 1 day in 80, and those days lost too. Expect WAIT most of the time: that is the measurement, not a fault.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

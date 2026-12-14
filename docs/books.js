@@ -85,6 +85,14 @@
       t.append(el('small', '', a.name), el('b', '', a.verdict || '—'), el('div', 'ob-note', a.text || ''));
       bar.append(t);
     });
+    const Q = B.q;
+    if (Q && Q.day === (B.d || {}).day) {                                     /* the quantum desk: the best entry and exit plan across the past days most like today */
+      const buy = Q.ok && Q.verdict === 'BUY', t = el('div', 'af-a' + (buy ? ' up' : '')), c = Q.circuit;
+      t.title = Q.ok ? Q.best + (c ? ` · quantum circuit ${Math.round(c.p * 100)}% chance of profit` : '') : (Q.why || '');
+      t.append(el('small', '', 'Quantum'), el('b', '', Q.ok ? Q.verdict : '—'), el('div', 'ob-note', t.title));
+      t.style.cursor = 'pointer'; t.onclick = () => { if (window.CHXopen) { const b = document.querySelector('[data-t="pro"]'); if (b) b.click(); } };
+      bar.append(t);
+    }
     out.push(bar);
     if (hot && (F.level.why || []).length) out.push(el('div', 'ob-note', 'Close watch: ' + F.level.why.join(' · ') + '. The books are read every 15 seconds.'));
     ((F.strategist || {}).exit_watch || []).forEach((x) => out.push(el('div', 'af-x', '⚠ ' + x.text)));
@@ -128,7 +136,8 @@
     const tv = document.getElementById('t-co'); if (!tv || tv.hidden) return;
     let d = null; try { d = typeof get === 'function' ? await get('order_books') : null; } catch (e) { d = null; }
     if (d) B.d = d;
-    const k = B.d ? [B.d.day, B.d.at].join('|') : 'none';
+    try { const q = typeof get === 'function' ? await get('quantum') : null; if (q) B.q = q; } catch (e) { }
+    const k = B.d ? [B.d.day, B.d.at, (B.q || {}).at].join('|') : 'none';
     if (k !== B.key) { B.key = k; draw(); }
   }
   let slow = 0; setInterval(() => { const hot = B.d && B.d.floor && B.d.floor.level && B.d.floor.level.level === 'CLOSE WATCH'; if (hot || ++slow % 2 === 0) tick(); }, 15000); setTimeout(tick, 1600);

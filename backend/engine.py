@@ -65,6 +65,8 @@ import exit_plan as EXT      # noqa: E402
 import order_books as OB     # noqa: E402
 import option_charts as OCH  # noqa: E402
 import agent_floor as AF     # noqa: E402
+import quantum as QM         # noqa: E402
+import qcircuit as QCC       # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -315,6 +317,7 @@ def run() -> None:
     ob_watch: dict = ob_state.get("watch") or {}                     # the expiry gamma watch: paper only
     ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
     chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
+    qm = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {})}   # the quantum desk (backend/quantum.py): best entry and exit plan, once a minute
     gw = GW.Gateway(DOCS / "gateway.json", ind, master, {**os.environ, "EXEC_MODE": os.environ.get("GATEWAY_MODE", "dry")})   # INDmoney route: its own switch; EXEC_MODE is the Upstox order desk
     fc_try = [0.0]
     fc, fc_hist = load("forecast.json", {}), load("forecast_history.json", [])
@@ -803,6 +806,68 @@ def run() -> None:
                 status["desks"]["option_charts"] = f"error: {str(e)[:100]}"
         chf_thread[0] = threading.Thread(target=_work, daemon=True)
         chf_thread[0].start()
+
+    def quantum_tick(now, hhmm: str, today: str, q_idx: dict) -> None:
+        """Once a minute 09:20-15:16 (plans to 15:10, the paper trade to its 15:15 exit), off the price loop: every past day that looks like today so far, played forward, and the option plan
+        that does best across them (backend/quantum.py), its chance of profit read again by a simulated quantum circuit (backend/qcircuit.py),
+        and a plan for each NIFTY option you hold. Writes quantum.json. Paper only: it suggests, it never orders."""
+        if not ("09:20" <= hhmm <= "15:16") or qm["min"] == hhmm or (qm["thread"] and qm["thread"].is_alive()):
+            return
+        qm["min"] = hhmm
+        bars = list(ob_bars.get("NIFTY") or [])
+        nq_, vq_ = dict(q_idx.get(IDX["nifty"]) or {}), dict(q_idx.get(IDX["vix"]) or {})
+
+        def _work():
+            try:
+                if qm["bank"] is None:
+                    qm["bank"] = QM.load_bank()
+                spot = nq_.get("last_price")
+                prev = spot - nq_["net_change"] if spot and nq_.get("net_change") is not None else None
+                vprev = next((r[2] for r in reversed(sdl.get("closes") or []) if r[0] < today and r[2]), None)
+                if not vprev and vq_.get("last_price") and vq_.get("net_change") is not None:
+                    vprev = vq_["last_price"] - vq_["net_change"]
+                chain = load("fno_chain.json", {})
+                if chain.get("day") != today:
+                    chain = {}
+                cpx = {o["key"]: (o.get("bid"), o.get("ask")) for r in chain.get("rows") or [] for o in (r.get("ce") or {}, r.get("pe") or {}) if o.get("key")}
+                held = []
+                for r_ in load("broker.json", {}).get("open") or []:                 # your NIFTY options in INDmoney: hold with a plan, or sell
+                    if r_.get("symbol") != "NIFTY" or r_.get("kind") not in ("CE", "PE") or not r_.get("security_id") or not r_.get("expiry"):
+                        continue
+                    k_ = "NSE_FO|" + str(r_["security_id"])
+                    b_, a_ = cpx.get(k_, (None, None))
+                    if not (b_ and a_):
+                        d_ = ((U.quotes([k_], token).get(k_) or {}).get("depth") or {})
+                        b_, a_ = (d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price")
+                    if b_ and a_:
+                        held.append({"name": f"{float(r_.get('strike') or 0):.0f} {r_['kind']}", "strike": float(r_.get("strike") or 0), "kind": r_["kind"],
+                                     "bid": float(b_), "ask": float(a_), "expiry": r_["expiry"], "paid": r_.get("avg")})
+                out = QM.snapshot(qm["bank"], today, bars, spot, vq_.get("last_price"), vprev, prev, (nq_.get("ohlc") or {}).get("open"), chain, held, QCC.p_profit)
+
+                def quote(keys):                                                  # bid and ask: the chain first, else one quote call
+                    got = {k: cpx[k] for k in keys if k in cpx and cpx[k][0] and cpx[k][1]}
+                    rest = [k for k in keys if k not in got]
+                    if rest:
+                        for k, v in (U.quotes(rest, token) or {}).items():
+                            d_ = v.get("depth") or {}
+                            got[k] = ((d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price"))
+                        for k in rest:                                            # Upstox may answer under another spelling of the key
+                            if k not in got:
+                                v = next((x for kk, x in got.items() if kk.split("|")[-1] == k.split("|")[-1]), None)
+                                if v:
+                                    got[k] = v
+                    return got
+                hm_ = int(hhmm[:2]) * 60 + int(hhmm[3:]) - 556                   # the last finished minute
+                QM.paper_step(qm["paper"], today, hm_, out, spot, quote, int(chain.get("lot") or 65))
+                save("quantum_paper.json", qm["paper"])
+                out["paper"] = {"ticket": qm["paper"].get("ticket"), "record": QM.paper_summary(qm["paper"]), "last": (qm["paper"].get("record") or [])[-10:]}
+                (DOCS / "quantum.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
+                c_ = out.get("circuit") or {}
+                status["desks"]["quantum"] = (f"{out['verdict']} · {out['best'][:80]} · {out['days_used']} past days" + (f" · circuit {c_['p']:.0%} vs count {c_['exact']:.0%}" if c_ else "")) if out.get("ok") else out.get("why")
+            except Exception as e:                                        # never stops the desks
+                status["desks"]["quantum"] = f"error: {str(e)[:100]}"
+        qm["thread"] = threading.Thread(target=_work, daemon=True)
+        qm["thread"].start()
 
     def pulse_scan(now) -> None:
         """Every headline and NSE filing, scored for emotion and matched to one company; handed to the intraday hunters."""
@@ -1889,6 +1954,11 @@ def run() -> None:
             charts_tick(now)
         except Exception as e:
             status["desks"]["charts"] = f"error: {str(e)[:100]}"
+        if token and ses["fno"] and q_idx:
+            try:
+                quantum_tick(now, hhmm, today, q_idx)
+            except Exception as e:
+                status["desks"]["quantum"] = f"error: {str(e)[:100]}"
         if time.time() - last_pub >= PUBLISH_EVERY:
             publish()
             last_pub = time.time()

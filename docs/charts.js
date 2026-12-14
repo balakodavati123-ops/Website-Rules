@@ -193,6 +193,7 @@ details.ex[open] summary{margin-bottom:6px}details.ex p{margin:4px 0;line-height
     const ex = el('details', 'ex'); ex.innerHTML = '<summary>ⓘ How to read this</summary>' +
       '<p>Real 1-minute exchange candles from Upstox, every 15 seconds. ▲ CALL / ▼ PUT on NIFTY: where the chosen strategy turns up or down (09:30–14:45). On an option: ▲ BUY, ▼ EXIT. B and S dots: your INDmoney buys and sells.</p>' +
       '<p>"Tested" is each strategy\'s record on NIFTY minutes since 2022 (quant/run_chart_strategies.py): how often NIFTY went its way in 30 minutes, and the rough result for one lot of an at-the-money option after the spread, charges and time decay. No strategy here has paid for itself on its own; treat the arrows as a read of the move, not a reason to buy.</p>' +
+      '<p>Quantum desk (purple cone): each past day since 2022 is one possible rest-of-day, weighted by how much it looks like today so far (India VIX, gap, move, range, speed). The cone holds the middle 50% (solid) and 90% (dashed) of where NIFTY goes on those days. Every option plan (which strike, enter now or on a pullback, target, stop, how long) is played on every path at real bid and ask with charges; the box shows the best. "On fresh past days": the plan picked on half the days and scored on the other half, because the best of thousands of plans always looks better than it is. BUY only when both are above zero. Its chance of profit is read again by a simulated quantum circuit (amplitude estimation). Tested 2023–2026: it said BUY on 12 days in 972 and those lost, so it mostly says wait; its 80% close range held 78% of the time.</p>' +
       '<p>Breakeven: the NIFTY level where your option is worth what you paid plus charges, at expiry and at today\'s close (Black-Scholes on the option\'s own implied volatility). The range is the move the options price in. Nothing here places an order.</p>';
     root.append(top, body, ex);
   }
@@ -318,6 +319,13 @@ details.ex[open] summary{margin-bottom:6px}details.ex p{margin:4px 0;line-height
       bars.forEach((b) => { if (!have.has(b.t)) pts.push({ time: ist(b.t) }); });   /* the option's earlier sessions as blank space, so the three panes share one time axis */
       pts.sort((a, b) => a.time - b.time); tgt.setData(pts); tgt.setMarkers(MN.mk);
     }
+    const Q = P.q;
+    if (Q && Q.ok && Q.day === CHX.clock(Date.now()).today && (Q.cone || []).length && (isOpt ? nb.length : true)) {   /* the quantum desk's cone: where NIFTY ends up on the past days most like today */
+      const t0 = Date.parse(Q.day + 'T09:15:00+05:30') / 1000, on = isOpt ? C.c3 : C.c1;
+      [[1, 'rgba(199,146,255,.35)', 1, 2], [5, 'rgba(199,146,255,.35)', 1, 2], [2, 'rgba(199,146,255,.65)', 1, 0], [4, 'rgba(199,146,255,.65)', 1, 0], [3, '#c792ff', 1.5, 2]].forEach(([i, col, w, ls]) => {
+        add(on, 'addLineSeries', { color: col, lineWidth: w, lineStyle: ls, priceLineVisible: false, lastValueVisible: i === 3, crosshairMarkerVisible: false, title: i === 3 ? 'Q mid' : '' })
+          .setData(Q.cone.map((r) => ({ time: ist(t0 + r[0] * 60), value: r[i] }))); });
+    }
     const ep = (P.chain || {}).epm || {}, rg = (ep.ranges || {}).session;
     if (rg && (isOpt ? nb.length : true)) rg.forEach((v, i) => tgt.createPriceLine({ price: v, color: '#5b6b8a', lineWidth: 1, lineStyle: 1, axisLabelVisible: true, title: i ? 'range high' : 'range low' }));
     const BE = [];
@@ -334,8 +342,30 @@ details.ex[open] summary{margin-bottom:6px}details.ex p{margin:4px 0;line-height
   }
   const hhmm = (t) => new Date((t + 19800) * 1000).toISOString().slice(11, 16);
   const sameDay = (t) => new Date((t + 19800) * 1000).toISOString().slice(0, 10) === CHX.clock(Date.now()).today;
+  function qBox(meta, isOpt) {
+    const Q = P.q; if (!Q || Q.day !== CHX.clock(Date.now()).today) return null;
+    const b = el('div', 'px-box'); b.append(el('small', '', `Quantum desk · ${Q.at || ''}`));
+    if (!Q.ok) { b.append(el('div', 'px-t', Q.why || 'waiting')); return b; }
+    const mine = isOpt ? (Q.plans || []).find((p) => p.legs.length === 1 && +p.legs[0].strike === +meta.strike && p.legs[0].kind === meta.kind) : null;
+    const held = isOpt ? (Q.held || []).find((h) => h.name === `${Math.round(meta.strike)} ${meta.kind}`) : null, top = (Q.plans || [])[0] || {};
+    const p = held || mine || top, buy = held ? held.ev > 0 : mine ? mine.ev > 0 && mine.ev_check > 0 : Q.verdict === 'BUY';
+    b.append(el('div', 'px-big ' + (buy ? 'up' : 'flat'), held ? (buy ? '◆ HOLD' : '▼ SELL') : buy ? '▲ BUY' : '◆ WAIT'));
+    b.append(el('div', 'px-t', held || mine ? p.words : Q.best));
+    const k = el('div', 'px-k'), c = Q.circuit;
+    [['Average result', rs(p.ev)], held ? null : ['On fresh past days', rs(mine ? p.ev_check : Q.check)], ['Chance of profit', Math.round(p.p_profit * 100) + '%'], ['Worst 1 in 20', rs(p.worst5)],
+      ['Close, 8 in 10 days', `${f0(Q.close[0])} – ${f0(Q.close[2])}`], ['Past days used', String(Q.days_used)]].filter(Boolean).forEach(([a, v]) => k.append(el('span', '', a), el('b', '', v)));
+    if (c && !held && !mine) k.append(el('span', '', 'Quantum circuit'), el('b', '', `${Math.round(c.p * 100)}% (count ${Math.round(c.exact * 100)}%)`));
+    b.append(k);
+    const R = (P.qrec || {}).buy_signal;
+    if (R && R.n) { const r = el('div', 'px-t'); r.style.marginTop = '6px'; r.innerHTML = `Tested ${P.qrec.period[0].slice(0, 4)}–${P.qrec.period[1].slice(0, 4)} on its BUY days: <b>${R.n}</b> trades · win <b>${R.win_pct}%</b> · avg <b>${rs(R.avg_rs)}</b><span class="px-tag ${R.avg_rs > 0 ? 'ok' : 'no'}">${R.avg_rs > 0 ? 'WORKS' : 'NO EDGE'}</span>`; b.append(r); }
+    const pp = Q.paper;
+    if (pp) { const t = pp.ticket, rc = pp.record || {}, r = el('div', 'px-t');
+      r.innerHTML = `Paper: ${t ? `<b>${t.name}</b> ${t.status.toLowerCase()}${t.pnl_rs != null ? ' ' + rs(t.pnl_rs) : t.pnl_now != null ? ' · ' + rs(t.pnl_now) + ' now' : ''}` : 'no trade today'} · record ${rc.trades || 0} trades, ${rs(rc.total_rs || 0)}`; b.append(r); }
+    return b;
+  }
   function sidePanel(meta, isOpt, nSig, oSig, nbars, last, BE) {
-    const out = [];
+    const out = [], qb = qBox(meta, isOpt);
+    if (qb) out.push(qb);
     const b1 = el('div', 'px-box'); b1.append(el('small', '', isOpt ? 'NIFTY · the strategy says' : 'The strategy says'));
     const fresh = nSig && nbars.length && nSig.t >= nbars[Math.max(0, nbars.length - Math.ceil(30 / P.bar))].t && sameDay(nSig.t), s = fresh ? nSig.s : 0;
     let big = s > 0 ? '▲ CALLS' : s < 0 ? '▼ PUTS' : '◆ WAIT';
@@ -386,13 +416,15 @@ details.ex[open] summary{margin-bottom:6px}details.ex p{margin:4px 0;line-height
   }
   async function refresh(first) {
     if ($('t-pro').hidden) return;
-    const [idx, ch, ob] = await Promise.all([jget('cx_index'), jget('fno_chain'), jget('order_books')]);
-    if (idx) P.idx = idx; if (ch) P.chain = ch; if (ob) P.ob = ob;
+    const [idx, ch, ob, q] = await Promise.all([jget('cx_index'), jget('fno_chain'), jget('order_books'), jget('quantum')]);
+    if (idx) P.idx = idx; if (ch) P.chain = ch; if (ob) P.ob = ob; if (q) P.q = q;
     if (first || !P.audit || Date.now() - (P.auditAt || 0) > 120000) { const a = await jget('audit_trail'); if (a) { P.audit = a; P.auditAt = Date.now(); } }
-    if (!P.rec) { const base = typeof RAWB !== 'undefined' ? RAWB.replace('/docs/data/', '/docs/models/') : 'models/'; P.rec = await jraw(base + 'strategy_record.json') || await jraw('models/strategy_record.json'); }
+    const base = typeof RAWB !== 'undefined' ? RAWB.replace('/docs/data/', '/docs/models/') : 'models/';
+    if (!P.rec) P.rec = await jraw(base + 'strategy_record.json') || await jraw('models/strategy_record.json');
+    if (!P.qrec) P.qrec = await jraw(base + 'quantum_record.json') || await jraw('models/quantum_record.json');
     if (P.idx && !(P.idx.series || []).some((s) => s.file === P.sel + '.json')) P.sel = 'cx_NIFTY';
     chips(); await load();
-    const k = [P.sel, P.bar, P.strat, (P.data[P.sel] || {}).at, (P.ob || {}).at].join('|');
+    const k = [P.sel, P.bar, P.strat, (P.data[P.sel] || {}).at, (P.ob || {}).at, (P.q || {}).at].join('|');
     if (k !== P.key || first) { P.key = k; draw(first); }
   }
   async function open() {
