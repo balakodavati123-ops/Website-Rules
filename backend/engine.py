@@ -67,6 +67,7 @@ import option_charts as OCH  # noqa: E402
 import agent_floor as AF     # noqa: E402
 import quantum as QM         # noqa: E402
 import qcircuit as QCC       # noqa: E402
+import leg_coach as LC       # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -317,7 +318,8 @@ def run() -> None:
     ob_watch: dict = ob_state.get("watch") or {}                     # the expiry gamma watch: paper only
     ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
     chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
-    qm = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {})}   # the quantum desk (backend/quantum.py): best entry and exit plan, once a minute
+    qdesk = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {}), "told": ""}   # the quantum desk (backend/quantum.py), once a minute
+    lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
     gw = GW.Gateway(DOCS / "gateway.json", ind, master, {**os.environ, "EXEC_MODE": os.environ.get("GATEWAY_MODE", "dry")})   # INDmoney route: its own switch; EXEC_MODE is the Upstox order desk
     fc_try = [0.0]
     fc, fc_hist = load("forecast.json", {}), load("forecast_history.json", [])
@@ -811,16 +813,16 @@ def run() -> None:
         """Once a minute 09:20-15:16 (plans to 15:10, the paper trade to its 15:15 exit), off the price loop: every past day that looks like today so far, played forward, and the option plan
         that does best across them (backend/quantum.py), its chance of profit read again by a simulated quantum circuit (backend/qcircuit.py),
         and a plan for each NIFTY option you hold. Writes quantum.json. Paper only: it suggests, it never orders."""
-        if not ("09:20" <= hhmm <= "15:16") or qm["min"] == hhmm or (qm["thread"] and qm["thread"].is_alive()):
+        if not ("09:20" <= hhmm <= "15:16") or qdesk["min"] == hhmm or (qdesk["thread"] and qdesk["thread"].is_alive()):
             return
-        qm["min"] = hhmm
+        qdesk["min"] = hhmm
         bars = list(ob_bars.get("NIFTY") or [])
         nq_, vq_ = dict(q_idx.get(IDX["nifty"]) or {}), dict(q_idx.get(IDX["vix"]) or {})
 
         def _work():
             try:
-                if qm["bank"] is None:
-                    qm["bank"] = QM.load_bank()
+                if qdesk["bank"] is None:
+                    qdesk["bank"] = QM.load_bank()
                 spot = nq_.get("last_price")
                 prev = spot - nq_["net_change"] if spot and nq_.get("net_change") is not None else None
                 vprev = next((r[2] for r in reversed(sdl.get("closes") or []) if r[0] < today and r[2]), None)
@@ -831,6 +833,7 @@ def run() -> None:
                     chain = {}
                 cpx = {o["key"]: (o.get("bid"), o.get("ask")) for r in chain.get("rows") or [] for o in (r.get("ce") or {}, r.get("pe") or {}) if o.get("key")}
                 held = []
+                lvl = {l_["key"]: {"up": l_.get("level_up"), "down": l_.get("level_down")} for l_ in (lc["book"].get("legs") or []) if lc["book"].get("day") == today}
                 for r_ in load("broker.json", {}).get("open") or []:                 # your NIFTY options in INDmoney: hold with a plan, or sell
                     if r_.get("symbol") != "NIFTY" or r_.get("kind") not in ("CE", "PE") or not r_.get("security_id") or not r_.get("expiry"):
                         continue
@@ -840,9 +843,10 @@ def run() -> None:
                         d_ = ((U.quotes([k_], token).get(k_) or {}).get("depth") or {})
                         b_, a_ = (d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price")
                     if b_ and a_:
+                        lv_ = lvl.get(f"NIFTY|{r_['expiry']}|{int(float(r_.get('strike') or 0))}|{r_['kind']}") or {}
                         held.append({"name": f"{float(r_.get('strike') or 0):.0f} {r_['kind']}", "strike": float(r_.get("strike") or 0), "kind": r_["kind"],
-                                     "bid": float(b_), "ask": float(a_), "expiry": r_["expiry"], "paid": r_.get("avg")})
-                out = QM.snapshot(qm["bank"], today, bars, spot, vq_.get("last_price"), vprev, prev, (nq_.get("ohlc") or {}).get("open"), chain, held, QCC.p_profit)
+                                     "bid": float(b_), "ask": float(a_), "expiry": r_["expiry"], "paid": r_.get("avg"), "levels": lv_})
+                out = QM.snapshot(qdesk["bank"], today, bars, spot, vq_.get("last_price"), vprev, prev, (nq_.get("ohlc") or {}).get("open"), chain, held, QCC.p_profit)
 
                 def quote(keys):                                                  # bid and ask: the chain first, else one quote call
                     got = {k: cpx[k] for k in keys if k in cpx and cpx[k][0] and cpx[k][1]}
@@ -858,16 +862,56 @@ def run() -> None:
                                     got[k] = v
                     return got
                 hm_ = int(hhmm[:2]) * 60 + int(hhmm[3:]) - 556                   # the last finished minute
-                QM.paper_step(qm["paper"], today, hm_, out, spot, quote, int(chain.get("lot") or 65))
-                save("quantum_paper.json", qm["paper"])
-                out["paper"] = {"ticket": qm["paper"].get("ticket"), "record": QM.paper_summary(qm["paper"]), "last": (qm["paper"].get("record") or [])[-10:]}
+                QM.paper_step(qdesk["paper"], today, hm_, out, spot, quote, int(chain.get("lot") or 65))
+                save("quantum_paper.json", qdesk["paper"])
+                out["paper"] = {"ticket": qdesk["paper"].get("ticket"), "record": QM.paper_summary(qdesk["paper"]), "last": (qdesk["paper"].get("record") or [])[-10:]}
                 (DOCS / "quantum.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
+                if out.get("verdict") == "BUY" and qdesk["told"] != today:               # rare: the best plan also held up on fresh past days
+                    qdesk["told"] = today
+                    b0_ = out["plans"][0]
+                    N.push(f"BUY (quantum) {b0_['name']}", f"{out['best']}\nAverage {b0_['ev']:+.0f} a lot, {b0_['p_profit'] * 100:.0f}% chance of profit, worst 1 in 20 "
+                           f"{b0_['worst5']:+.0f}. Tested 2023-2026: its BUY days lost on average, so treat it as a paper call.\nAlert only: nothing is ordered.", 3, "atom_symbol")
                 c_ = out.get("circuit") or {}
                 status["desks"]["quantum"] = (f"{out['verdict']} · {out['best'][:80]} · {out['days_used']} past days" + (f" · circuit {c_['p']:.0%} vs count {c_['exact']:.0%}" if c_ else "")) if out.get("ok") else out.get("why")
             except Exception as e:                                        # never stops the desks
                 status["desks"]["quantum"] = f"error: {str(e)[:100]}"
-        qm["thread"] = threading.Thread(target=_work, daemon=True)
-        qm["thread"].start()
+        qdesk["thread"] = threading.Thread(target=_work, daemon=True)
+        qdesk["thread"].start()
+
+    def coach_tick(now, hhmm: str, today: str, q_idx: dict) -> None:
+        """Every 15 seconds while the market is open: a BUY / SELL / HOLD for each NIFTY option you hold, a straddle or strangle run as one
+        trade (backend/leg_coach.py), pushed to your phone when it changes. Alerts only: never an order."""
+        if not token or not ("09:15" <= hhmm <= "15:31") or time.time() - lc["at"] < 15:
+            return
+        lc["at"] = time.time()
+        bs_ = load("broker.json", {})
+        if not bs_.get("ok"):
+            return
+        op_, _ = LC.legs_from(bs_)
+        if not op_ and not any(p_.get("status") != "DONE" for p_ in lc["book"].get("pairs") or []):
+            return
+        if lc["rule"] is None:
+            lc["rule"] = LC.load_rule(ROOT / "docs/models/leg_rule.json")
+        ks_ = ["NSE_FO|" + str(l_["sid"]) for l_ in op_ if l_.get("sid")]
+        qq_ = U.quotes(ks_, token) if ks_ else {}
+        quotes = {}
+        for l_ in op_:
+            v_ = qq_.get("NSE_FO|" + str(l_.get("sid"))) or {}
+            d_ = v_.get("depth") or {}
+            quotes[l_["key"]] = ((d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price"), v_.get("last_price"))
+        qj_ = load("quantum.json", {})
+        eye_ = LC.eye(load("order_books.json", {}), qj_, load("fno_chain.json", {}), (q_idx.get(IDX["nifty"]) or {}).get("last_price"), today)
+        adv_ = {p_["key"]: p_.get("advice") for p_ in load("exit_plan.json", {}).get("positions") or []}
+        book_, pushes_ = LC.step(now, bs_, quotes, lc["book"], lc["rule"], eye_, qj_, adv_)
+        ch_ = LC.churn(bs_, now, book_.setdefault("sent", {}))
+        if ch_:
+            pushes_.append(ch_)
+        lc["book"] = book_
+        save("positions_coach.json", book_)
+        for ti_, bo_, pr_, tg_ in pushes_:
+            N.push(ti_, bo_, pr_, tg_)
+        status["desks"]["coach"] = f"{len(book_.get('legs') or [])} legs, {sum(p_.get('status') != 'DONE' for p_ in book_.get('pairs') or [])} pairs: " + \
+            ", ".join(f"{l_['action']} {l_['name']}" for l_ in book_.get("legs") or []) + f"; {len(pushes_)} alerts at {hhmm}"
 
     def pulse_scan(now) -> None:
         """Every headline and NSE filing, scored for emotion and matched to one company; handed to the intraday hunters."""
@@ -1276,7 +1320,8 @@ def run() -> None:
                 "caution": out_.get("caution"), "lean": (why_.get("brief") or {}).get("lean_day") if why_.get("day") == td_ else None,
                 "setups": [p_ for p_ in dec_.get("payloads") or [] if p_.get("type") in ("setup", "breakout")] if dec_.get("day") == td_ else []}
         spot_ = (ind_.get("nifty") or {}).get("last")
-        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_}, mkt_, mac["event_study"])
+        quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" for k_ in (p_["ce"], p_["pe"])}
+        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_}, mkt_, mac["event_study"], quiet_)
         save("exit_plan.json", book_)
         for ti_, bo_, pr_, tg_ in pushes_:
             N.push(ti_, bo_, pr_, tg_)
@@ -1959,6 +2004,10 @@ def run() -> None:
                 quantum_tick(now, hhmm, today, q_idx)
             except Exception as e:
                 status["desks"]["quantum"] = f"error: {str(e)[:100]}"
+            try:
+                coach_tick(now, hhmm, today, q_idx)
+            except Exception as e:
+                status["desks"]["coach"] = f"error: {str(e)[:100]}"
         if time.time() - last_pub >= PUBLISH_EVERY:
             publish()
             last_pub = time.time()

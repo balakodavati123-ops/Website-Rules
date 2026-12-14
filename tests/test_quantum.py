@@ -204,3 +204,18 @@ def test_the_paper_desk_gives_up_on_a_pullback_that_never_comes_and_leaves_by_15
     assert b2["ticket"]["status"] == "OPEN"
     Q.paper_step(b2, "2026-12-14", Q.EXIT_M, snap, 26000, q, 65)
     assert b2["ticket"]["status"] == "CLOSED" and b2["ticket"]["why"] == "15:15"
+
+
+def test_the_odds_of_the_coach_prices(B):
+    """For a held option: the chance its bid reaches the coach's upper price before its lower price by 15:15 (and the reverse)."""
+    i, m = 900, 120
+    d = str(B["days"][i])
+    f0 = Q.bank_features(B, m)[i]
+    spot, mte = 26000.0, 375 * 2
+    held = [{"name": "26000 CE", "strike": 26000.0, "kind": "CE", "bid": 150.0, "ask": 151.0, "levels": {"up": 180.0, "down": 120.0}},
+            {"name": "26000 PE", "strike": 26000.0, "kind": "PE", "bid": 150.0, "ask": 151.0, "levels": {"up": 1e6, "down": 1.0}}]
+    R = Q.plan(B, f0, m, spot, float(B["vix_open"][i]), [], mte, 65, before=d, held=held)
+    o = R["held"][0]["odds"]
+    assert 0 < o["up"] < 1 and 0 < o["down"] < 1 and o["up"] + o["down"] <= 1.0001 and o["up_px"] == 180.0
+    far = R["held"][1]["odds"]
+    assert far["up"] == 0 and far["down"] == 0                       # neither price is reachable today

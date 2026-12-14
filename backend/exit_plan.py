@@ -472,9 +472,10 @@ def alerts(pl: dict, now: datetime, sent: list[str], holidays: set) -> list[tupl
 
 
 def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dict, holidays: set,
-         mkt: dict | None = None, ev_model: dict | None = None) -> tuple[dict, list]:
+         mkt: dict | None = None, ev_model: dict | None = None, quiet: set | None = None) -> tuple[dict, list]:
     """One pass: plans for every open long NIFTY option, the alerts to push. book: the last exit_plan.json; mkt: live market signs
-    (nifty, vix, call, lean, events, caution, setups); ev_model: docs/models/event_study.json."""
+    (nifty, vix, call, lean, events, caution, setups); ev_model: docs/models/event_study.json. quiet: position keys the position coach runs
+    as one leg of a pair (backend/leg_coach.py): planned here, but their alerts come from the coach only, so the phone hears one voice."""
     if not spot or not broker.get("ok"):
         return book, []
     prev = {p["key"]: p for p in book.get("positions") or []}
@@ -489,11 +490,15 @@ def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dic
         pl = make_plan(p, now, float(spot), model, holidays, pv)
         plans.append(pl)
         s = sent.setdefault(pl["key"], [])
+        hush = pl["key"] in (quiet or set())
         for i, ti, bo, pr, tg in alerts(pl, now, s, holidays):
             s.append(i)
-            pushes.append((ti, bo, pr, tg))
+            if not hush:
+                pushes.append((ti, bo, pr, tg))
         pl["stopped"] = f"stop:{pl['made']}" in s
-        pushes += coach(pl, pv if pv and pv.get("made") == pl["made"] else None, now, mkt, ev_model, live)
+        cp = coach(pl, pv if pv and pv.get("made") == pl["made"] else None, now, mkt, ev_model, live)
+        if not hush:
+            pushes += cp
     keys = {p["key"] for p in plans}
     for k, old in prev.items():                                       # not in this snapshot (sold, or the broker briefly listed nothing):
         if k not in keys and old.get("expiry", "") >= today:          # keep the plan quietly until expiry, so a blip cannot reset it

@@ -27,6 +27,9 @@
 .af-a{flex:1 1 120px;min-width:110px;background:rgba(13,26,51,.75);border:1px solid #1d2f52;border-radius:9px;padding:5px 9px}
 .af-a small{display:block;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}.af-a b{font:700 12.5px var(--mono,monospace);color:#dbe4f5}
 .af-a.up{border-color:#1f6b4a}.af-a.up b{color:#2de3a5}.af-a.down{border-color:#6b2433}.af-a.down b{color:#ff5f75}.af-a .ob-note{font-size:11px;color:#9fb0cc;margin-top:3px}
+.af-p{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.af-p span{font:700 11.5px var(--mono,monospace);padding:5px 9px;border-radius:8px;border:1px solid #1d2f52;background:#0d1a33;color:#dbe4f5}
+.af-p span.sell{background:#4a1220;border-color:#ff5f75;color:#ffd0d8;animation:afp 1.2s ease-in-out infinite}.af-p span.hold{border-color:#1f6b4a}.af-p span.near{border-color:#ffd27a;color:#ffe7ae}
+.af-p span i{font-style:normal;font-weight:500;color:#9fb0cc;margin-left:6px}@keyframes afp{50%{box-shadow:0 0 0 3px rgba(255,95,117,.25)}}
 .af-s{display:flex;gap:5px;flex-wrap:wrap;margin:-2px 0 8px}.af-s span{font:600 10.5px var(--mono,monospace);padding:2px 7px;border-radius:6px;background:#0d1a33;border:1px solid #1d2f52;color:#9fb0cc}
 .af-s span.up{color:#8ff0bf;border-color:#1f6b4a}.af-s span.down{color:#ffb3bf;border-color:#6b2433}
 .af-x{font-size:12.5px;color:#1a1200;background:#ffd27a;border-radius:8px;padding:6px 10px;margin:0 0 8px;font-weight:600}
@@ -94,6 +97,18 @@
       bar.append(t);
     }
     out.push(bar);
+    const PC = B.pc;
+    if (PC && PC.day === (B.d || {}).day && (PC.legs || []).length) {   /* the position coach: one instruction per option you hold (backend/leg_coach.py) */
+      const row = el('div', 'af-p'), f2 = (v) => '₹' + (+v).toFixed(2);
+      PC.legs.forEach((l) => {
+        const c = el('span', l.action === 'SELL' ? 'sell' : l.near ? 'near' : 'hold', `${l.action} ${l.name}${l.action === 'SELL' ? ' NOW' : ''}`);
+        const lv = [l.level_up != null ? '↑ ' + f2(l.level_up) : '', l.level_down != null ? '↓ ' + f2(l.level_down) : ''].filter(Boolean).join(' ');
+        if (lv && l.action !== 'SELL') c.append(el('i', '', lv));
+        c.title = (l.why || '') + (l.px != null ? ` · now ${f2(l.px)}, bought ${f2(l.avg)}` : '');
+        row.append(c);
+      });
+      out.push(row);
+    }
     if (hot && (F.level.why || []).length) out.push(el('div', 'ob-note', 'Close watch: ' + F.level.why.join(' · ') + '. The books are read every 15 seconds.'));
     ((F.strategist || {}).exit_watch || []).forEach((x) => out.push(el('div', 'af-x', '⚠ ' + x.text)));
     if ((F.stocks || []).length) { const sc = el('div', 'af-s'); F.stocks.forEach((x) => { const c = el('span', x.side > 0 ? 'up' : x.side < 0 ? 'down' : '', `${x.sym} ${x.side > 0 ? '▲' : x.side < 0 ? '▼' : '·'}`); c.title = x.text || x.verdict || ''; sc.append(c); }); out.push(sc); }
@@ -137,7 +152,8 @@
     let d = null; try { d = typeof get === 'function' ? await get('order_books') : null; } catch (e) { d = null; }
     if (d) B.d = d;
     try { const q = typeof get === 'function' ? await get('quantum') : null; if (q) B.q = q; } catch (e) { }
-    const k = B.d ? [B.d.day, B.d.at, (B.q || {}).at].join('|') : 'none';
+    try { const pc = typeof get === 'function' ? await get('positions_coach') : null; if (pc) B.pc = pc; } catch (e) { }
+    const k = B.d ? [B.d.day, B.d.at, (B.q || {}).at, (B.pc || {}).at].join('|') : 'none';
     if (k !== B.key) { B.key = k; draw(); }
   }
   let slow = 0; setInterval(() => { const hot = B.d && B.d.floor && B.d.floor.level && B.d.floor.level.level === 'CLOSE WATCH'; if (hot || ++slow % 2 === 0) tick(); }, 15000); setTimeout(tick, 1600);

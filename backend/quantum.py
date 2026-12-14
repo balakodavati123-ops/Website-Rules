@@ -335,7 +335,16 @@ def plan(B: dict, f0: np.ndarray, m: int, spot: float, vix_now: float, cands: li
         now_bid = h["bid"]
         hs = min(0.2, max(0.002, (h["ask"] - h["bid"]) / max((h["ask"] + h["bid"]) / 2, 1e-9) / 2))
         ev = evaluate(V, w, np.full(len(P), now_bid), np.zeros(len(P), int), end, lot, 1, hs, charged=False)[0]   # against selling now: the sale costs the same either way
-        own.append({"name": h["name"], "now": now_bid, "paid": h.get("paid"), **_round(ev),
+        lv = h.get("levels") or {}
+        if lv.get("up") or lv.get("down"):                       # the coach's two prices: which comes first by 15:15?
+            bid_p = V[:, : end + 1] * (1 - hs)
+            iu = _first(bid_p >= lv["up"], np.zeros(len(P), int), end + 1) if lv.get("up") else np.full(len(P), end + 1)
+            idn = _first(bid_p <= lv["down"], np.zeros(len(P), int), end + 1) if lv.get("down") else np.full(len(P), end + 1)
+            odds = {"up_px": lv.get("up"), "down_px": lv.get("down"), "up": round(float(w[(iu <= end) & (iu < idn)].sum()), 3),
+                    "down": round(float(w[(idn <= end) & (idn <= iu)].sum()), 3)}
+        else:
+            odds = None
+        own.append({"name": h["name"], "now": now_bid, "paid": h.get("paid"), "odds": odds, **_round(ev),
                     "sell_at": round(now_bid * (1 + ev["target"]), 1) if ev["target"] else None,
                     "cut_at": round(now_bid * (1 - ev["stop"]), 1) if ev["stop"] else None})
     ess = float(1 / (w ** 2).sum())
