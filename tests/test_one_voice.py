@@ -100,7 +100,8 @@ def test_the_setup_engine_drops_a_setup_against_your_rule(monkeypatch):
 
 
 # ---------- the straddle desk
-def test_the_straddle_desk_is_off_while_your_rule_leads():
+def test_the_straddle_desk_trades_every_day_even_while_your_rule_leads():
+    """CEO, 14 Dec 2026: one paper straddle every trading day. It buys calls and puts together, so it is not a direction call."""
     now = datetime(2026, 11, 17, 10, 5, tzinfo=IST)
     base = {"spot": 25150.0, "prev": 25000.0, "chains": {"2026-11-19": up_chain(25150), "2026-11-26": up_chain(25150)}, "expiry": "2026-11-19", "lot": 65}
     sd = {"ok": True, "strike": 25100, "expiry": "2026-11-26", "entry": "10:00", "target": None, "stop": 0.3, "why": "matches",
@@ -108,9 +109,34 @@ def test_the_straddle_desk_is_off_while_your_rule_leads():
           "test": {"n": 200, "avg_rs": 80, "win_rate": 42}, "knn": {"k": 40, "avg_rs": 150, "win_rate": 48}}
     book = D.new_book()
     D.fno_step(book, now, {**base, "straddle": sd, "rule_leads": True}, set())
-    assert not book["trades"]
+    assert [t["strategy"] for t in book["trades"]] == ["long_straddle"]
+    D.fno_step(book, now, {**base, "straddle": sd, "rule_leads": True}, set())
+    assert len(book["trades"]) == 1                                                     # one a day
+
+
+def test_the_paper_desk_has_its_own_money():
+    """From 8 to 11 Dec the paper desk was sized from your INDmoney buying power, which your own trades had used: Rs 140 to Rs 15,000 free
+    against a Rs 21,000-28,000 straddle, so it skipped every day. It now trades its own paper money."""
+    open_ = [{"desk": "FNO", "status": "OPEN", "margin_rs": 21000}, {"desk": "FNO", "status": "WIN", "margin_rs": 99999}, {"desk": "EQUITY", "status": "OPEN", "margin_rs": 5000}]
+    assert D.paper_room([]) == D.PAPER_FNO_CAPITAL == 100000
+    assert D.paper_room(open_) == 79000 and D.paper_room(open_, 20000) == 0
+    now = datetime(2026, 11, 17, 10, 5, tzinfo=IST)
+    base = {"spot": 25150.0, "prev": 25000.0, "chains": {"2026-11-19": up_chain(25150), "2026-11-26": up_chain(25150)}, "expiry": "2026-11-19", "lot": 65,
+            "room": [D.paper_room([])], "real_bp": 1347.45}
+    sd = {"ok": True, "strike": 25100, "expiry": "2026-11-26", "entry": "10:00", "target": None, "stop": 0.3}
+    book = D.new_book()
     D.fno_step(book, now, {**base, "straddle": sd}, set())
-    assert [t["strategy"] for t in book["trades"]] == ["long_straddle"]                 # it still works when your rule does not lead
+    t = book["trades"][0]
+    assert t["strategy"] == "long_straddle" and t["fits_indmoney"] is False                # it trades on paper, and says your account could not
+
+
+def test_the_range_and_your_account_notes():
+    row = {"be_up": 26150, "be_dn": 25750}
+    assert "reaches it up and down" in D.range_note({"ranges": {"session": [25696, 26188]}}, row)[0]
+    assert "outside the range" in D.range_note({"ranges": {"session": [25800, 26100]}}, row)[0]
+    assert D.range_note(None, row) == [] and D.range_note({"ranges": {"session": [1, 2]}}, {}) == []
+    assert D.real_note(26164.5, 21000)[0].endswith("it would fit.") and "would not fit" in D.real_note(1347.45, 21000)[0]
+    assert D.real_note(None, 21000) == []
 
 
 # ---------- the one trade and the dashboard's agents list
@@ -146,7 +172,7 @@ def test_the_agents_are_shown_for_or_against_your_rule():
     A = out["agents"]
     by = {o["name"]: o for o in A["opinions"]}
     assert A["side"] == "UP" and by["Live call · all factors"]["agrees"] is False and by["News shock watch"]["agrees"] is False
-    assert A["against"] == 2 and A["rule_leads"] and any(d["name"] == "Straddle desk" and d["status"].startswith("off") for d in A["desks"])
+    assert A["against"] == 2 and A["rule_leads"] and any(d["name"] == "Straddle desk" and d["status"].startswith("on") for d in A["desks"])
     assert next(d for d in A["desks"] if d["name"] == "EMA9/VWAP desk")["lean"] == "UP"
     quiet = _build(FA.session_read(n50(), chain(), datetime(2026, 12, 13, 21, 40, tzinfo=IST)), datetime(2026, 12, 13, 21, 40, tzinfo=IST), macro)
     assert quiet["agents"]["side"] == "NONE" and all(o["agrees"] is None for o in quiet["agents"]["opinions"])

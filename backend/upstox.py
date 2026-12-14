@@ -7,6 +7,10 @@ from __future__ import annotations
 
 import gzip
 import json
+import random
+import threading
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -14,11 +18,37 @@ UA = "paper-desk/1.0"
 _cache: dict = {}
 
 
+LOAD = {"minute": "", "calls": 0, "refused": 0, "last": (0, 0)}   # Upstox calls this minute, and how many it refused (HTTP 429), for the status line
+_lock = threading.Lock()
+
+
+def _count(refused: bool = False) -> None:
+    m = time.strftime("%H:%M")
+    with _lock:
+        if LOAD["minute"] != m:
+            LOAD["last"], LOAD["minute"], LOAD["calls"], LOAD["refused"] = (LOAD["calls"], LOAD["refused"]), m, 0, 0
+        LOAD["calls"] += int(not refused)
+        LOAD["refused"] += int(refused)
+
+
 def _get(url: str, token: str = "") -> bytes:
     h = {"Accept": "application/json", "User-Agent": UA}
     if token and token != "proxy-injected":       # in the build sandbox the network proxy adds the real header itself
         h["Authorization"] = f"Bearer {token}"
-    return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60).read()
+    api = "api.upstox.com" in url
+    for attempt in (0, 1):
+        try:
+            if api:
+                _count()
+            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60).read()
+        except urllib.error.HTTPError as e:
+            if api and e.code == 429:
+                _count(refused=True)
+                if attempt == 0:                  # Upstox's per-second and per-minute limits: wait a moment and try once more
+                    time.sleep(1.0 + random.random())
+                    continue
+            raise
+    raise RuntimeError("unreachable")
 
 
 def _post(url: str, body: dict, token: str = "") -> bytes:

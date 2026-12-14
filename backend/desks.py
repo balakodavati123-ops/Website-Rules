@@ -383,7 +383,39 @@ def _build(name: str, spot: float, prev: float, rows: list[dict], sd: dict | Non
     return None
 
 
+PAPER_FNO_CAPITAL = 100000.0             # CEO, 14 Dec 2026: the paper F&O desk trades its own paper money, not your INDmoney buying power
+
+
+def paper_room(trades: list[dict], capital: float | None = None) -> float:
+    """The paper F&O desk's free money: its paper capital less what its open trades hold. Your real INDmoney buying power no longer limits
+    it (from 8 to 11 Dec it had Rs 140 to Rs 15,000 free while your own trades held the rest, so the daily straddle was skipped every day)."""
+    cap = PAPER_FNO_CAPITAL if capital is None else float(capital)
+    used = sum(float(t.get("margin_rs") or 0) for t in trades if t.get("desk") == "FNO" and t.get("status") == "OPEN")
+    return max(0.0, cap - used)
+
+
 FNO_STRATEGIES = ["long_straddle"]        # the CEO's rule: bought NIFTY straddles only (no sold option: no margin beyond the premium on a Rs 1,00,000 account)
+
+
+def range_note(epm: dict | None, sheet_row: dict) -> list[str]:
+    """Where the straddle pays against the range the options price for today (fno_chain.json's EPM ranges)."""
+    rg = ((epm or {}).get("ranges") or {}).get("session")
+    up, dn = sheet_row.get("be_up"), sheet_row.get("be_dn")
+    if not rg or up is None or dn is None:
+        return []
+    lo, hi = float(rg[0]), float(rg[1])
+    reach = [x for x, ok in (("up", hi >= float(up)), ("down", lo <= float(dn))) if ok]
+    return [f"Today's range the options price: {lo:,.0f} to {hi:,.0f}. The straddle pays beyond {float(up):,.0f} up or {float(dn):,.0f} down: "
+            + (f"the range reaches it {' and '.join(reach)}." if reach else "both are outside the range, so it needs a bigger move than the options expect today.")]
+
+
+def real_note(real_bp, margin) -> list[str]:
+    """Whether the same trade would fit your INDmoney F&O buying power right now (the paper desk no longer waits for it)."""
+    if not real_bp or not margin:
+        return []
+    free = float(real_bp) * 0.9
+    return [f"On your INDmoney account it would need Rs {float(margin):,.0f}; you have Rs {free:,.0f} free (90% of your F&O buying power): "
+            + ("it would fit." if free >= float(margin) else "it would not fit today. Paper only.")]
 
 
 def _unit_pnl(legs: list[dict], rows: list[dict]):
@@ -431,8 +463,6 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
     for name in FNO_STRATEGIES:
         if name in paused or book["seen"].get(f"{day}|{name}"):
             continue
-        if name == "long_straddle" and ctx.get("rule_leads"):
-            continue                          # your rule leads the desks: it buys one side when the 50 stocks and the option money agree; a straddle buys both
         if name == "long_straddle" and "straddle" in ctx:
             rows = ctx["chains"].get(sd.get("expiry") or ctx["expiry"])
             if not sd.get("ok") or not rows or not (mins(sd.get("entry", "09:45")) <= t <= mins(sd.get("entry", "09:45")) + 60):
@@ -503,6 +533,8 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
                            f"{sh_.get('cost_vs_move')}x the move the market expects; it pays beyond {sh_.get('be_up'):,} up ({sh_.get('need_up_pct')}%) or {sh_.get('be_dn'):,} down "
                            f"({sh_.get('need_dn_pct')}%); calls and puts together delta {sh_.get('net_delta')}; spreads up to {sh_.get('spread_pct')}%.",
                            "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+                           *range_note(ctx.get("epm"), sh_),
+                           *real_note(ctx.get("real_bp"), margin),
                            f"The historical backtest disagrees with trading this every day: {sd.get('backtest_note', '')}"]
         if name == "long_straddle" and sd.get("rule"):
             tr_, te_, kn_ = sd.get("train") or {}, sd.get("test") or {}, sd.get("knn") or {}
@@ -514,6 +546,7 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
            unit_base=base, target_u=round(base * p["target"], 2), stop_u=round(base * p["stop"], 2), risk_class=RISK[risk],
            max_gain_rs=round(gain * lot) if gain else None, max_loss_rs=round(loss * lot) if loss else None,
            margin_rs=margin, margin_src=src, thesis=th, **({"trail": {"stop": p["stop"]}} if name == "long_straddle" and sd.get("trail") else {}),
+           **({"fits_indmoney": float(ctx["real_bp"]) * 0.9 >= margin} if ctx.get("real_bp") else {}),
            reason=f"NIFTY {spot:,.0f} ({(spot / prev - 1) * 100:+.2f}% on the close). {'Credit' if net > 0 else 'Debit'} {base:.1f} points; " + (f"target {p['target']:.0%} of it, " if p["target"] < 5 else "no target, ") + f"stop {p['stop']:.0%} of it; out by 15:15")
 
 

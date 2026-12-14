@@ -1264,7 +1264,7 @@ Three desks could also buy options on their own signals:
 | The one trade (Desk TV) | your rule (since 11 Dec) | your rule only |
 | EMA9/VWAP desk | bought on its own crossovers | buys a call or put only when your rule says the same side, 09:45–14:45, not on expiry day; skipped signals are logged with the reason |
 | Setup engine (spreads) | set up on the live call | a call or put setup is dropped unless your rule says the same side; the reason is shown |
-| Straddle desk | bought a call and a put together on its trained days | off: your rule buys one side |
+| Straddle desk | bought a call and a put together on its trained days | off from 13 Dec; **on again from 14 Dec**: one paper straddle every trading day (see 4m) |
 | "Live call" phone pushes | sent on every turn | not sent; only "Your rule" alerts, and only 09:45–14:45 |
 | NIFTY Today "Desk's call" | the momentum read | your rule; momentum is shown beside it as context |
 | News-shock WATCH text | "the desk does not buy calls against it" | context only: the desks buy what your rule says, and the rule sees a real selloff in the 50 stocks and the option money as it happens |
@@ -1533,6 +1533,25 @@ If you want to keep watching it, the version to watch is "your rule's trend day,
 - **The one lead still open** is 4k's expiry-day 12:30–13:00 at-the-money play. It was picked after looking at the data, so the paper watch has to confirm it first.
 
 **Run it:** `python quant/run_chart_strategies.py` (about 40 s). It writes `quant/results/chart_strategies.json` and the page's `docs/models/strategy_record.json`.
+
+## 4m. One paper straddle every trading day, on its own paper money (added 14 Dec 2026)
+
+**Why the paper desk took no F&O trade after 10 Dec.** Two things, both found in the engine's saved state:
+- **8–11 Dec: no money.** The paper F&O desk was sized from your real INDmoney F&O buying power (90% of it). Your own trades had used most of it, so the desk had ₹140 (8 Dec), ₹1,215 (9 Dec), ₹822 (10 Dec) and ₹15,163 then ₹6,290 (11 Dec) free, against a straddle that needed ₹21,000–28,000. It skipped every day with "needs more margin than the F&O limit has free". The morning checks said go, with High confidence, on each of those days.
+- **From 14 Dec: switched off.** The one-voice change (4i) turned the straddle desk off because your rule buys one side.
+
+**What changed:**
+- **The paper F&O desk trades its own paper money:** ₹1,00,000 (repository variable `PAPER_FNO_CAPITAL` to change it), less what its open trades hold. Your INDmoney balance no longer decides whether a paper trade happens. Each trade now says whether the same trade would have fit your INDmoney buying power that moment.
+- **The straddle desk is on every trading day.** It buys a call and a put together, so it is not a direction call: your rule still leads every call or put.
+- **Unchanged:** the same morning read (India VIX change, the gap, the first 45 minutes' range, the move from the open, strong news), the quant's strike choice (cost against the move the options price, breakevens, spreads, a lean of two strikes toward the morning's move), entry within an hour of 10:00, exits (take profit at +50%, stop at −35%, out by 15:15), one lot. On expiry day it buys next week's expiry.
+- **New on each straddle:** the range the options price for today against the straddle's breakevens, so you can see whether the range reaches them.
+
+**What history says about buying a straddle every day (read this before trusting it):**
+- The desk's own backtest (NIFTY 2022–2026, option prices modelled from India VIX, 1,219 days): an at-the-money straddle bought at 10:00 and closed by 15:15 lost on average **₹1,251 a day**. It won 23% of days, and no filter among the 2,592 tried (VIX, gap, the days most like today) turned it positive after time decay and costs.
+- The live paper record so far: 12 straddles, 5 won, +₹6,590 in all (three big wins in November, five losses in a row in December).
+- A bought straddle pays only when NIFTY moves more than the options already price in. On most days it does not. It is now traded every day **to build a live record**, not because it has an edge.
+
+**Upstox load.** The engine now waits a moment and tries once more when Upstox answers "too many requests" (HTTP 429). The status line shows how many calls it made in the last minute and how many were refused.
 
 ## 5. Strategies traders teach, where they fail, and the fix
 

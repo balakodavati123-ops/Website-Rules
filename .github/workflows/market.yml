@@ -51,6 +51,7 @@ jobs:
           LLM_CALLS_DAY: ${{ vars.LLM_CALLS_DAY }}
           INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}
           DESK_CAPITAL: ${{ vars.DESK_CAPITAL }}                         # the desk's capital base in rupees for the decision engine (default 25000)
+          PAPER_FNO_CAPITAL: ${{ vars.PAPER_FNO_CAPITAL }}               # the paper F&O desk's own money in rupees (default 100000); not your INDmoney balance
           INDMONEY_CLIENT_ID: ${{ secrets.INDMONEY_CLIENT_ID }}          # INDmoney, set once: the engine makes a fresh token every morning from these
           INDMONEY_MPIN: ${{ secrets.INDMONEY_MPIN }}
           INDMONEY_TOTP_SECRET: ${{ secrets.INDMONEY_TOTP_SECRET }}          # optional, read-only use here: funds, margin and charges for the dry-run; orders cannot be sent from GitHub (no static IP)

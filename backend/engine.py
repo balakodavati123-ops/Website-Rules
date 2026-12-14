@@ -797,9 +797,10 @@ def run() -> None:
                 only = None if full else {k for k, m in chf.meta.items() if m["src"] != "chain"}
                 for name, obj in chf.files(now, only).items():
                     (DOCS / name).write_text(json.dumps(obj, separators=(",", ":")))
-                status["desks"]["charts"] = f"{len(chf.c)} instruments charted, {sum(len(v) for v in chf.c.values())} candles"
+                status["desks"]["option_charts"] = f"{len(chf.c)} instruments charted, {sum(len(v) for v in chf.c.values())} candles"
+                status["desks"]["upstox_load"] = f"{U.LOAD['last'][0]} calls in the last full minute, {U.LOAD['last'][1]} refused (too many requests)"
             except Exception as e:                                        # never stops the desks
-                status["desks"]["charts"] = f"error: {str(e)[:100]}"
+                status["desks"]["option_charts"] = f"error: {str(e)[:100]}"
         chf_thread[0] = threading.Thread(target=_work, daemon=True)
         chf_thread[0].start()
 
@@ -1415,10 +1416,8 @@ def run() -> None:
             b_ = next((t["bucket"] for t in CO.TEAMS if t["id"] == tm_), None)
             if b_ in rm:
                 rm[b_] = [0.0]
-        if nonlocal_state.get("ind_bp"):              # the F&O desk sizes from your INDmoney F&O buying power (90%), less what its open trades hold
-            used_ = sum(float(t.get("margin_rs") or 0) for t in xb["trades"] if t.get("desk") == "FNO" and t.get("status") == "OPEN")
-            own_ = max(0.0, float(nonlocal_state["ind_bp"]) * 0.9 - used_)
-            rm["FNO"] = A.Room(own_, [own_])
+        own_ = D.paper_room(xb["trades"], float(os.environ.get("PAPER_FNO_CAPITAL") or D.PAPER_FNO_CAPITAL))
+        rm["FNO"] = A.Room(own_, [own_])                # the paper F&O desk trades its own paper money (CEO, 14 Dec 2026), not your INDmoney buying power
         for b_ in FOCUS_OFF:                            # the CEO's focus is Equity and F&O: no new commodity or crypto trades
             if b_ in rm:
                 rm[b_] = [0.0]
@@ -1541,7 +1540,8 @@ def run() -> None:
                 env = make_env()
                 vixq = (q_idx.get(IDX["vix"]) or {}).get("last_price")
                 ctx = {"spot": spot, "prev": prev_n, "chains": chains, "expiry": exps[0], "lot": U.lot_size(NIFTY, exps[0]), "room": rm["FNO"], "margin": M, "env": env, "vix": vixq,
-                       "iv": D.atm_iv(chains.get(exps[0]) or [], spot), "acct": acct[0], "rule_leads": FA.RULE_LEADS}
+                       "iv": D.atm_iv(chains.get(exps[0]) or [], spot), "acct": acct[0], "rule_leads": FA.RULE_LEADS,
+                       "real_bp": nonlocal_state.get("ind_bp"), "epm": (load("fno_chain.json", {}) or {}).get("epm")}
                 ctx["straddle"] = {"ok": False, "why": "no trained playbook yet"}
                 vin_ = {"feats": {}, "cond": None, "news": None}               # what the desk sees, for the F&O tab's plain-words view
                 if playbook and spot and vixq:

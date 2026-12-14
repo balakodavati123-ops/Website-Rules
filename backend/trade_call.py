@@ -444,7 +444,7 @@ def agents_vs_rule(rule: dict, voters: list[dict], macro: dict | None, ema: dict
              {"name": "EMA9/VWAP desk", "status": ("buys only when your rule says the same side" if FA.RULE_LEADS else "trades its own crossovers"),
               "lean": "UP" if "above" in str(en.get("side")) else "DOWN" if "below" in str(en.get("side")) else "NONE", "says": en.get("side") or ""},
              {"name": "Setup engine (spreads)", "status": "sets up only when your rule says the same side" if FA.RULE_LEADS else "uses the live call"},
-             {"name": "Straddle desk", "status": "off: it buys calls and puts together, your rule buys one side" if FA.RULE_LEADS else "trades its trained days"}]
+             {"name": "Straddle desk", "status": "on: one paper straddle every trading day (calls and puts together, so not a direction call)"}]
     agree, against = sum(1 for r in rows if r["agrees"] is True), sum(1 for r in rows if r["agrees"] is False)
     return {"side": "UP" if side > 0 else "DOWN" if side < 0 else "NONE", "lean": "UP" if lean_ > 0 else "DOWN" if lean_ < 0 else "NONE",
             "opinions": rows, "agree": agree, "against": against, "desks": desks, "rule_leads": FA.RULE_LEADS}
