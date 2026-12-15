@@ -1640,6 +1640,16 @@ Example push:
 
 **What it found:** every version made money on the half it was picked on and lost on the fresh half. After a fast break, NIFTY did not keep going far enough to pay for the option: over the next 10 minutes it moved between −14 and +4 points the call's way on average, and the heavyweights' confirmation did not change that. So the alert tells you, within seconds, that the market is breaking and the heaviest stocks are behind it. The trade attached to it is **not a proven edge**: its record is in every alert, and it is paper-tracked live with the order books, which the history does not have.
 
+## 4q. Quantum calls: BUY CALL / BUY PUT on your phone, on the quantum desk's own paper money (added 15 Dec 2026)
+
+**What it does** (`backend/qcall.py`, `quantum_calls.json`, a QUANTUM bar at the top of every page):
+- From 09:20 to 14:30, every time the quantum desk (4n) finds a single-option plan that passes **both** halves of its honest check and points the same way as your rule (4i), the phone gets **"BUY PUT · NIFTY 26050 PE @ ₹70.00 (quantum)"** with the stop, the target if any, the exit time (15:15 at the latest), the chance of profit, the 8-in-10 close range and the desk's tested record.
+- It then watches that option at the live bid. When the stop, the target or the time is hit, the phone gets **"SELL 26050 PE @ ₹… · STOP / TARGET / TIME (quantum)"**.
+- At most 4 calls a day, 15 minutes apart, one open at a time. Each is paper-tracked at the live ask in and the live bid out, less ₹60 charges a lot. It does not read or need the INDmoney wallet. Nothing is ordered.
+- The daily paper straddle (4m) is unchanged.
+
+**Read it with the record in 4n:** the BUY signal's tested days averaged −₹488 a lot, 0% won (12 days). Every alert carries that line.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

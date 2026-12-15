@@ -587,33 +587,36 @@ function czDraw() {
 }
 setInterval(czDraw, 5000); setTimeout(czDraw, 1500);
 
-/* ---------------- The fast call: NIFTY breaking with the heaviest stocks behind it, and the trade, on every tab ---------------- */
-let FCD = null, FCat = 0;
-async function fcDraw() {
-  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const d = await get('fast_call'); if (d) FCD = d; } catch (e) { } }
-  let bar = $('fc-bar');
+/* ---------------- The fast call and the quantum calls: the trade to take now, on every tab ---------------- */
+let FCD = null, QCD = null, FCat = 0;
+function callBar(id, F, tag, after) {
   const nav = $('nav'); if (!nav) return;
-  if (!bar) { bar = E('div', 'fc'); bar.id = 'fc-bar'; }
-  if (nav.nextSibling !== bar) nav.parentNode.insertBefore(bar, nav.nextSibling);         // first under the tabs, above the WATCH banner
-  const F = FCD && FCD.day === today() ? FCD : null, a = F && F.active;
+  let bar = $(id); if (!bar) { bar = E('div', 'fc'); bar.id = id; }
+  if (after.nextSibling !== bar) after.parentNode.insertBefore(bar, after.nextSibling);
+  F = F && F.day === today() ? F : null; const a = F && F.active;
   const last = F && !a ? (F.calls || []).filter((c) => c.status === 'CLOSED').slice(-1)[0] : null;
-  const nowM = (() => { const t = new Date(Date.now() + 330 * 60000); return t.getUTCHours() * 60 + t.getUTCMinutes(); })(), mm = (hm) => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
+  const t = new Date(Date.now() + 330 * 60000), nowM = t.getUTCHours() * 60 + t.getUTCMinutes(), mm = (hm) => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
+  const rs = (v) => `<i class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : '−'}₹${Math.abs(v).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</i>`;
   if (a) {
-    const dn = a.side === 'DOWN', pnl = a.now != null ? (a.now - a.entry) * a.lot : null;
+    const dn = a.side === 'DOWN' || a.side === 'PUT', pnl = a.now != null ? (a.now - a.entry) * a.lot : null;
     bar.hidden = false; bar.className = 'fc ' + (dn ? 'dn' : 'up');
-    bar.innerHTML = `<b>${dn ? '▼ NIFTY DOWN' : '▲ NIFTY UP'}</b><span class="fc-t">BUY ${a.name} @ ₹${a.entry.toFixed(2)}</span>` +
-      `<span>Target <b>₹${a.target.toFixed(2)}</b> · Stop <b>₹${a.stop.toFixed(2)}</b> · Exit by <b>${a.until}</b></span>` +
-      `<span class="fc-n">${a.at}${a.now != null ? ` · now ₹${a.now.toFixed(2)} <i class="${pnl >= 0 ? 'up' : 'down'}">${pnl >= 0 ? '+' : '−'}₹${Math.abs(pnl).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</i>` : ''}</span>` +
-      `<span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
-    return;
+    bar.innerHTML = `<b>${tag} · ${dn ? '▼ BUY PUT' : '▲ BUY CALL'}</b><span class="fc-t">${a.name} @ ₹${a.entry.toFixed(2)}</span>` +
+      `<span>${a.target ? `Target <b>₹${a.target.toFixed(2)}</b> · ` : ''}${a.stop ? `Stop <b>₹${a.stop.toFixed(2)}</b> · ` : 'No stop · '}Exit by <b>${a.until}</b></span>` +
+      `<span class="fc-n">${a.at}${a.now != null ? ` · now ₹${a.now.toFixed(2)} ${rs(pnl)}` : ''}</span><span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
+    return bar;
   }
   if (last && last.exit_at && nowM - mm(last.exit_at) <= 15) {
     bar.hidden = false; bar.className = 'fc out';
-    bar.innerHTML = `<b>SELL ${last.name} @ ₹${last.exit.toFixed(2)} · ${last.why_out}</b><span>bought ₹${last.entry.toFixed(2)} at ${last.at} · <i class="${last.rs >= 0 ? 'up' : 'down'}">${last.rs >= 0 ? '+' : '−'}₹${Math.abs(last.rs).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</i> a lot</span>` +
+    bar.innerHTML = `<b>${tag} · SELL ${last.name} @ ₹${last.exit.toFixed(2)} · ${last.why_out}</b><span>bought ₹${last.entry.toFixed(2)} at ${last.at} · ${rs(last.rs)} a lot</span>` +
       `<span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
-    return;
+    return bar;
   }
-  bar.hidden = true;
+  bar.hidden = true; return bar;
+}
+async function fcDraw() {
+  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const [f, q] = await Promise.all([get('fast_call'), get('quantum_calls')]); if (f) FCD = f; if (q) QCD = q; } catch (e) { } }
+  const nav = $('nav'); if (!nav) return;
+  const b1 = callBar('qc-bar', QCD, 'QUANTUM', nav); callBar('fc-bar', FCD, 'FAST', b1 || nav);       // first under the tabs, above the WATCH banner
 }
 setInterval(fcDraw, 3000); setTimeout(fcDraw, 1200);
 

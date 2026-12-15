@@ -69,6 +69,7 @@ import quantum as QM         # noqa: E402
 import qcircuit as QCC       # noqa: E402
 import leg_coach as LC       # noqa: E402
 import fast_call as FCALL    # noqa: E402
+import qcall as QCALL        # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -345,6 +346,7 @@ def run() -> None:
     ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
     chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
     qdesk = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {}), "told": ""}   # the quantum desk (backend/quantum.py), once a minute
+    qcalls = {"st": QCALL.restore(load("quantum_calls.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "record": None}   # quantum calls (backend/qcall.py)
     fcall = {"st": FCALL.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
           "pub": False}                                                     # the fast call (backend/fast_call.py): a break with the heaviest stocks behind it
     lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
@@ -895,11 +897,20 @@ def run() -> None:
                 save("quantum_paper.json", qdesk["paper"])
                 out["paper"] = {"ticket": qdesk["paper"].get("ticket"), "record": QM.paper_summary(qdesk["paper"]), "last": (qdesk["paper"].get("record") or [])[-10:]}
                 (DOCS / "quantum.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
-                if out.get("verdict") == "BUY" and qdesk["told"] != today:               # rare: the best plan also held up on fresh past days
-                    qdesk["told"] = today
-                    b0_ = out["plans"][0]
-                    N.push(f"BUY (quantum) {b0_['name']}", f"{out['best']}\nAverage {b0_['ev']:+.0f} a lot, {b0_['p_profit'] * 100:.0f}% chance of profit, worst 1 in 20 "
-                           f"{b0_['worst5']:+.0f}. Tested 2023-2026: its BUY days lost on average, so treat it as a paper call.\nAlert only: nothing is ordered.", 3, "atom_symbol")
+                if qcalls["record"] is None:                                    # every Buy Call / Buy Put it finds, on its own paper money
+                    try:
+                        qcalls["record"] = json.loads((ROOT / "docs/models/quantum_record.json").read_text())
+                    except (OSError, ValueError):
+                        qcalls["record"] = {}
+                rlq_ = rule_now(now)
+                rsq_ = FA.side_of(rlq_.get("direction") if rlq_.get("fire") else rlq_.get("lean"))
+                qcalls["st"], qps_ = QCALL.step(qcalls["st"], now, out, rsq_, "UP" if rsq_ > 0 else "DOWN" if rsq_ < 0 else "none", quote,
+                                                int(chain.get("lot") or 65), qcalls["record"])
+                for ti_, bo_, pr_, tg_ in qps_:
+                    N.push(ti_, bo_, pr_, tg_)
+                save("quantum_calls.json", QCALL.public(qcalls["st"], qcalls["record"]))
+                if qps_:
+                    fcall["pub"] = True
                 c_ = out.get("circuit") or {}
                 status["desks"]["quantum"] = (f"{out['verdict']} · {out['best'][:80]} · {out['days_used']} past days" + (f" · circuit {c_['p']:.0%} vs count {c_['exact']:.0%}" if c_ else "")) if out.get("ok") else out.get("why")
             except Exception as e:                                        # never stops the desks
@@ -973,6 +984,9 @@ def run() -> None:
         qj_ = load("quantum.json", {})
         eye_ = LC.eye(load("order_books.json", {}), qj_, load("fno_chain.json", {}), (q_idx.get(IDX["nifty"]) or {}).get("last_price"), today)
         adv_ = {p_["key"]: p_.get("advice") for p_ in load("exit_plan.json", {}).get("positions") or []}
+        qa_ = (qcalls["st"] or {}).get("active")
+        if qa_:
+            adv_[f"NIFTY|{qa_['expiry']}|{qa_['strike']}|{qa_['kind']}"] = {"action": "HOLD", "why": "quantum call: " + (f"SELL at ₹{qa_['target']:.2f} (target) or " if qa_.get("target") else "SELL ") + (f"₹{qa_['stop']:.2f} (stop), " if qa_.get("stop") else "") + f"by {qa_['until']}"}
         fa_ = (fcall["st"] or {}).get("active")
         if fa_:
             adv_[f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}"] = {"action": "HOLD", "why": f"fast call: SELL at ₹{fa_['target']:.2f} (target) or ₹{fa_['stop']:.2f} (stop), by {fa_['until']}"}
@@ -1395,6 +1409,9 @@ def run() -> None:
                 "setups": [p_ for p_ in dec_.get("payloads") or [] if p_.get("type") in ("setup", "breakout")] if dec_.get("day") == td_ else []}
         spot_ = (ind_.get("nifty") or {}).get("last")
         quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" for k_ in (p_["ce"], p_["pe"])}
+        qa_ = (qcalls["st"] or {}).get("active")
+        if qa_:
+            quiet_.add(f"NIFTY|{qa_['expiry']}|{qa_['strike']}|{qa_['kind']}")
         fa_ = (fcall["st"] or {}).get("active")
         if fa_:
             quiet_.add(f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}")
