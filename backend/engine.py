@@ -849,7 +849,8 @@ def run() -> None:
                         lv_ = lvl.get(f"NIFTY|{r_['expiry']}|{int(float(r_.get('strike') or 0))}|{r_['kind']}") or {}
                         held.append({"name": f"{float(r_.get('strike') or 0):.0f} {r_['kind']}", "strike": float(r_.get("strike") or 0), "kind": r_["kind"],
                                      "bid": float(b_), "ask": float(a_), "expiry": r_["expiry"], "paid": r_.get("avg"), "levels": lv_})
-                out = QM.snapshot(qdesk["bank"], today, bars, spot, vq_.get("last_price"), vprev, prev, (nq_.get("ohlc") or {}).get("open"), chain, held, QCC.p_profit)
+                out = QM.snapshot(qdesk["bank"], today, bars, spot, vq_.get("last_price"), vprev, prev, (nq_.get("ohlc") or {}).get("open"), chain, held,
+                                  QCC.p_profit if os.environ.get("QUANTUM_CIRCUIT") == "1" else None)   # Qiskit in this thread crashed the engine (15 Dec)
 
                 def quote(keys):                                                  # bid and ask: the chain first, else one quote call
                     got = {k: cpx[k] for k in keys if k in cpx and cpx[k][0] and cpx[k][1]}
