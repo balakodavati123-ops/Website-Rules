@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T05:21:00+05:30",
+ "updated_at": "2026-12-15T09:25:08+05:30",
  "ceo": {
   "name": "Balaji",
   "title": "CEO"
@@ -13,6 +13,21 @@
     "team": "scalp",
     "level": "warn",
     "text": "Scalping desk: targets hit 5 times against 31.8 expected by pure chance (z -6.33): no edge so far."
+   },
+   {
+    "team": null,
+    "level": "warn",
+    "text": "Data problem at the exit desk: error: 'st'. Trades there wait until it clears."
+   },
+   {
+    "team": null,
+    "level": "warn",
+    "text": "Data problem at the fast_call desk: error: 'params'. Trades there wait until it clears."
+   },
+   {
+    "team": "fno",
+    "level": "info",
+    "text": "1 trades were skipped today because the broker's margin did not fit the account: the desks only trade what is viable."
    },
    {
     "team": "intel",
@@ -100,424 +115,424 @@
  },
  "flows": [
   {
-   "t": "05:06:38",
+   "t": "09:17:37",
    "from": "src:upstox",
-   "to": "mcx-1",
+   "to": "mcx-2",
    "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+   "text": "Copper $5.28 (-1.8%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
   },
   {
-   "t": "05:06:38",
+   "t": "09:17:46",
+   "from": "src:indmoney",
+   "to": "scalp-2",
+   "kind": "data",
+   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+  },
+  {
+   "t": "09:17:46",
+   "from": "src:nse",
+   "to": "swing-1",
+   "kind": "data",
+   "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+  },
+  {
+   "t": "09:17:46",
+   "from": "src:nse",
+   "to": "fno-1",
+   "kind": "data",
+   "text": "2026-12-29: put-to-call 0.87, call wall 66,000, put wall 65,000"
+  },
+  {
+   "t": "09:17:46",
+   "from": "src:upstox",
+   "to": "intel-3",
+   "kind": "data",
+   "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
+  },
+  {
+   "t": "09:18:07",
    "from": "src:github",
    "to": "lab-4",
    "kind": "data",
    "text": "Data gaps: indmoney"
   },
   {
-   "t": "05:06:38",
-   "from": "src:yahoo",
+   "t": "09:18:07",
+   "from": "src:claude",
    "to": "news-2",
    "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+   "text": "9 on RBI, the Fed, rates and inflation. Latest: Indian bonds may gain as inflati"
   },
   {
-   "t": "05:07:25",
+   "t": "09:18:30",
    "from": "src:upstox",
-   "to": "mcx-1",
+   "to": "mcx-0",
    "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+   "text": "Brent crude $84.47 (+0.2%); WTI crude $77.34 (-1.3%); MCX crude (rupees) Rs 7,12"
   },
   {
-   "t": "05:07:25",
+   "t": "09:18:41",
+   "from": "src:upstox",
+   "to": "scalp-0",
+   "kind": "data",
+   "text": "6 liquid names on 1-minute bars"
+  },
+  {
+   "t": "09:18:41",
+   "from": "src:upstox",
+   "to": "swing-0",
+   "kind": "data",
+   "text": "5 open position(s): GAIL, PETRONET, PNB"
+  },
+  {
+   "t": "09:18:41",
+   "from": "src:upstox",
+   "to": "fno-0",
+   "kind": "data",
+   "text": "2026-12-15: put-to-call 0.75, call wall 26,000, put wall 25,500"
+  },
+  {
+   "t": "09:18:41",
+   "from": "src:yahoo",
+   "to": "intel-1",
+   "kind": "data",
+   "text": "NSE participant positions for 2026-12-14"
+  },
+  {
+   "t": "09:19:01",
    "from": "src:github",
    "to": "lab-2",
    "kind": "data",
    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
   },
   {
-   "t": "05:07:25",
+   "t": "09:19:01",
    "from": "src:yahoo",
-   "to": "news-2",
+   "to": "news-1",
    "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+   "text": "8 on wars, attacks, sanctions and tariffs. Latest: India\u2019s banks battle cyber at"
   },
   {
-   "t": "05:07:30",
-   "from": "coo",
-   "to": "ceo",
-   "kind": "report",
-   "text": "Company today \u20b90"
+   "t": "09:19:22",
+   "from": "src:yahoo",
+   "to": "mcx-3",
+   "kind": "data",
+   "text": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies"
   },
   {
-   "t": "05:08:14",
+   "t": "09:19:33",
    "from": "src:upstox",
-   "to": "mcx-1",
+   "to": "scalp-0",
    "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+   "text": "6 liquid names on 1-minute bars"
   },
   {
-   "t": "05:08:14",
+   "t": "09:19:33",
+   "from": "src:upstox",
+   "to": "swing-2",
+   "kind": "data",
+   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+  },
+  {
+   "t": "09:19:33",
+   "from": "src:upstox",
+   "to": "fno-2",
+   "kind": "data",
+   "text": "FIIs net -86,149 index futures, +274,956 puts"
+  },
+  {
+   "t": "09:19:33",
+   "from": "src:upstox",
+   "to": "intel-3",
+   "kind": "data",
+   "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
+  },
+  {
+   "t": "09:19:53",
    "from": "src:github",
    "to": "lab-4",
    "kind": "data",
    "text": "Data gaps: indmoney"
   },
   {
-   "t": "05:08:14",
+   "t": "09:19:53",
    "from": "src:news",
-   "to": "news-0",
+   "to": "news-3",
    "kind": "data",
-   "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
+   "text": "2 alert(s) today; latest 09:17: Live call: NIFTY up"
   },
   {
-   "t": "05:09:01",
+   "t": "09:20:15",
    "from": "src:upstox",
-   "to": "mcx-1",
+   "to": "mcx-0",
    "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+   "text": "Brent crude $84.47 (+0.2%); WTI crude $77.35 (-1.3%); MCX crude (rupees) Rs 7,12"
   },
   {
-   "t": "05:09:01",
+   "t": "09:20:26",
+   "from": "src:indmoney",
+   "to": "scalp-2",
+   "kind": "data",
+   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+  },
+  {
+   "t": "09:20:26",
+   "from": "src:nse",
+   "to": "swing-1",
+   "kind": "data",
+   "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+  },
+  {
+   "t": "09:20:26",
+   "from": "src:nse",
+   "to": "fno-1",
+   "kind": "data",
+   "text": "2026-12-29: put-to-call 0.88, call wall 66,000, put wall 65,000"
+  },
+  {
+   "t": "09:20:26",
+   "from": "src:yahoo",
+   "to": "intel-1",
+   "kind": "data",
+   "text": "NSE participant positions for 2026-12-14"
+  },
+  {
+   "t": "09:20:26",
+   "from": "coo",
+   "to": "ceo",
+   "kind": "report",
+   "text": "Company today \u20b90"
+  },
+  {
+   "t": "09:20:48",
    "from": "src:github",
    "to": "lab-2",
    "kind": "data",
    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
   },
   {
-   "t": "05:09:01",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-  },
-  {
-   "t": "05:09:47",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:09:47",
-   "from": "src:github",
-   "to": "lab-4",
-   "kind": "data",
-   "text": "Data gaps: indmoney"
-  },
-  {
-   "t": "05:09:47",
+   "t": "09:20:48",
    "from": "src:claude",
-   "to": "news-3",
-   "kind": "data",
-   "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-  },
-  {
-   "t": "05:10:33",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:10:33",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "05:10:33",
-   "from": "src:yahoo",
    "to": "news-2",
    "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+   "text": "10 on RBI, the Fed, rates and inflation. Latest: Indian bonds may gain as inflat"
   },
   {
-   "t": "05:11:24",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:11:24",
-   "from": "src:github",
-   "to": "lab-4",
-   "kind": "data",
-   "text": "Data gaps: indmoney"
-  },
-  {
-   "t": "05:11:24",
+   "t": "09:21:08",
    "from": "src:yahoo",
-   "to": "news-2",
+   "to": "mcx-3",
    "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+   "text": "Natural gas $3.88 (-0.8%). Natural gas moves city gas and fertiliser companies"
   },
   {
-   "t": "05:12:12",
+   "t": "09:21:18",
+   "from": "src:indmoney",
+   "to": "scalp-2",
+   "kind": "data",
+   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+  },
+  {
+   "t": "09:21:18",
+   "from": "src:nse",
+   "to": "swing-3",
+   "kind": "data",
+   "text": "1 open position(s): PNB"
+  },
+  {
+   "t": "09:21:18",
+   "from": "src:nse",
+   "to": "fno-3",
+   "kind": "data",
+   "text": "ATM straddle 134.8 points: the market prices about \u00b10.52% to 2026-12-15"
+  },
+  {
+   "t": "09:21:18",
    "from": "src:upstox",
-   "to": "mcx-1",
+   "to": "intel-3",
    "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+   "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
   },
   {
-   "t": "05:12:12",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "05:12:12",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-  },
-  {
-   "t": "05:12:35",
-   "from": "coo",
-   "to": "ceo",
-   "kind": "report",
-   "text": "Company today \u20b90"
-  },
-  {
-   "t": "05:12:58",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:12:58",
-   "from": "src:claude",
-   "to": "lab-3",
-   "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
-  },
-  {
-   "t": "05:12:58",
-   "from": "src:claude",
-   "to": "news-3",
-   "kind": "data",
-   "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-  },
-  {
-   "t": "05:13:44",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:13:44",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "05:13:44",
-   "from": "src:claude",
-   "to": "news-3",
-   "kind": "data",
-   "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-  },
-  {
-   "t": "05:14:34",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:14:34",
-   "from": "src:claude",
-   "to": "lab-3",
-   "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
-  },
-  {
-   "t": "05:14:34",
-   "from": "src:yahoo",
-   "to": "news-2",
-   "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
-  },
-  {
-   "t": "05:15:21",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:15:21",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "05:15:21",
-   "from": "src:yahoo",
-   "to": "news-2",
-   "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
-  },
-  {
-   "t": "05:16:09",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:16:09",
-   "from": "src:claude",
-   "to": "lab-3",
-   "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
-  },
-  {
-   "t": "05:16:09",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-  },
-  {
-   "t": "05:16:56",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:16:56",
+   "t": "09:21:42",
    "from": "src:github",
    "to": "lab-0",
    "kind": "data",
    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
   },
   {
-   "t": "05:16:56",
-   "from": "src:claude",
-   "to": "news-3",
-   "kind": "data",
-   "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-  },
-  {
-   "t": "05:17:36",
-   "from": "coo",
-   "to": "ceo",
-   "kind": "report",
-   "text": "Company today \u20b90"
-  },
-  {
-   "t": "05:17:49",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:17:49",
-   "from": "src:claude",
-   "to": "lab-3",
-   "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
-  },
-  {
-   "t": "05:17:49",
-   "from": "src:claude",
-   "to": "news-3",
-   "kind": "data",
-   "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-  },
-  {
-   "t": "05:18:37",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:18:37",
-   "from": "src:github",
-   "to": "lab-0",
-   "kind": "data",
-   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
-  },
-  {
-   "t": "05:18:37",
+   "t": "09:21:42",
    "from": "src:yahoo",
-   "to": "news-2",
+   "to": "news-1",
    "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Petronet LNG shares fell over"
   },
   {
-   "t": "05:19:26",
+   "t": "09:21:53",
    "from": "src:upstox",
-   "to": "mcx-1",
+   "to": "mcx-0",
    "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
+   "text": "Brent crude $84.47 (+0.2%); WTI crude $77.43 (-1.2%); MCX crude (rupees) Rs 7,11"
   },
   {
-   "t": "05:19:26",
-   "from": "src:claude",
-   "to": "lab-3",
+   "t": "09:22:14",
+   "from": "src:upstox",
+   "to": "scalp-0",
    "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
+   "text": "11 liquid names on 1-minute bars"
   },
   {
-   "t": "05:19:26",
+   "t": "09:22:14",
+   "from": "src:upstox",
+   "to": "swing-2",
+   "kind": "data",
+   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+  },
+  {
+   "t": "09:22:14",
+   "from": "src:upstox",
+   "to": "fno-2",
+   "kind": "data",
+   "text": "FIIs net -86,149 index futures, +274,956 puts"
+  },
+  {
+   "t": "09:22:14",
    "from": "src:yahoo",
-   "to": "news-2",
+   "to": "intel-1",
    "kind": "data",
-   "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+   "text": "NSE participant positions for 2026-12-14"
   },
   {
-   "t": "05:20:13",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:20:13",
-   "from": "src:github",
-   "to": "lab-0",
-   "kind": "data",
-   "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
-  },
-  {
-   "t": "05:20:13",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-  },
-  {
-   "t": "05:20:58",
-   "from": "src:upstox",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-  },
-  {
-   "t": "05:20:58",
+   "t": "09:22:34",
    "from": "src:github",
    "to": "lab-2",
    "kind": "data",
    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
   },
   {
-   "t": "05:20:58",
-   "from": "src:claude",
+   "t": "09:22:34",
+   "from": "src:news",
    "to": "news-3",
    "kind": "data",
-   "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
+   "text": "2 alert(s) today; latest 09:17: Live call: NIFTY up"
+  },
+  {
+   "t": "09:22:47",
+   "from": "src:yahoo",
+   "to": "mcx-3",
+   "kind": "data",
+   "text": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies"
+  },
+  {
+   "t": "09:23:08",
+   "from": "src:indmoney",
+   "to": "scalp-2",
+   "kind": "data",
+   "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+  },
+  {
+   "t": "09:23:08",
+   "from": "src:nse",
+   "to": "swing-1",
+   "kind": "data",
+   "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+  },
+  {
+   "t": "09:23:08",
+   "from": "src:nse",
+   "to": "fno-1",
+   "kind": "data",
+   "text": "2026-12-29: put-to-call 0.88, call wall 66,000, put wall 65,000"
+  },
+  {
+   "t": "09:23:08",
+   "from": "src:claude",
+   "to": "intel-4",
+   "kind": "data",
+   "text": "Nifty sideways, range 25,680 to 26,157"
+  },
+  {
+   "t": "09:24:09",
+   "from": "src:upstox",
+   "to": "scalp-0",
+   "kind": "data",
+   "text": "11 liquid names on 1-minute bars"
+  },
+  {
+   "t": "09:24:09",
+   "from": "src:upstox",
+   "to": "swing-0",
+   "kind": "data",
+   "text": "5 open position(s): GAIL, PETRONET, PNB"
+  },
+  {
+   "t": "09:24:09",
+   "from": "src:upstox",
+   "to": "fno-0",
+   "kind": "data",
+   "text": "2026-12-15: put-to-call 0.81, call wall 26,000, put wall 25,500"
+  },
+  {
+   "t": "09:24:09",
+   "from": "src:news",
+   "to": "intel-2",
+   "kind": "data",
+   "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+  },
+  {
+   "t": "09:24:09",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "09:24:24",
+   "from": "src:yahoo",
+   "to": "mcx-3",
+   "kind": "data",
+   "text": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies"
+  },
+  {
+   "t": "09:24:24",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "9 on wars, attacks, sanctions and tariffs. Latest: Petronet LNG shares fell over"
+  },
+  {
+   "t": "09:24:55",
+   "from": "src:upstox",
+   "to": "scalp-0",
+   "kind": "data",
+   "text": "11 liquid names on 1-minute bars"
+  },
+  {
+   "t": "09:24:55",
+   "from": "src:upstox",
+   "to": "swing-2",
+   "kind": "data",
+   "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+  },
+  {
+   "t": "09:24:55",
+   "from": "src:upstox",
+   "to": "fno-2",
+   "kind": "data",
+   "text": "FIIs net -86,149 index futures, +274,956 puts"
+  },
+  {
+   "t": "09:24:55",
+   "from": "src:claude",
+   "to": "intel-4",
+   "kind": "data",
+   "text": "Nifty sideways, range 25,680 to 26,157"
+  },
+  {
+   "t": "09:24:55",
+   "from": "src:github",
+   "to": "lab-4",
+   "kind": "data",
+   "text": "Data gaps: indmoney"
   }
  ],
  "teams": [
@@ -535,7 +550,7 @@
     {
      "name": "Riya",
      "role": "Lead analyst",
-     "doing": "Market closed: the scan restarts at 09:30.",
+     "doing": "Scanning the 11 most liquid stocks on 1-minute bars for VWAP pullbacks.",
      "tokens": 0
     },
     {
@@ -560,8 +575,8 @@
      "designation": "Associate",
      "role": "Universe scanner",
      "kind": "data",
-     "status": "idle",
-     "doing": "Market closed: waiting for the session",
+     "status": "active",
+     "doing": "11 liquid names on 1-minute bars",
      "record": {
       "trades": 73,
       "wins": 13,
@@ -576,7 +591,7 @@
      "role": "VWAP pullback hunter",
      "kind": "research",
      "status": "idle",
-     "doing": "Market closed: no pullback has met the rule yet today",
+     "doing": "No pullback has met the rule yet today",
      "record": {
       "trades": 73,
       "wins": 13,
@@ -590,8 +605,8 @@
      "designation": "Associate",
      "role": "Volatility quant",
      "kind": "quant",
-     "status": "idle",
-     "doing": "Market closed: keeps every stop at least one standard deviation of 10-minute noise away",
+     "status": "active",
+     "doing": "Keeps every stop at least one standard deviation of 10-minute noise away",
      "record": {
       "trades": 73,
       "wins": 13,
@@ -606,7 +621,7 @@
      "role": "Charges quant",
      "kind": "quant",
      "status": "idle",
-     "doing": "Market closed: skips any setup whose charges would eat more than a third of the target",
+     "doing": "Skips any setup whose charges would eat more than a third of the target",
      "record": {
       "trades": 73,
       "wins": 13,
@@ -621,7 +636,7 @@
      "role": "Trading manager",
      "kind": "trader",
      "status": "idle",
-     "doing": "Market closed: waiting: no setup has met the rules yet today.",
+     "doing": "Waiting: no setup has met the rules yet today.",
      "record": {
       "trades": 73,
       "wins": 13,
@@ -694,7 +709,7 @@
     {
      "name": "Ananya",
      "role": "Lead analyst",
-     "doing": "Preparing the morning plan at 08:45: equity names in the news and the day's NIFTY option setup.",
+     "doing": "Equity: 4 name(s) in the news, 6 results to read. F&O: NIFTY options for the day, all closed by 15:15.",
      "tokens": 0
     },
     {
@@ -720,7 +735,7 @@
      "role": "Filings & headlines hunter",
      "kind": "research",
      "status": "vacant",
-     "doing": "10 filings and 0 headline signal(s) lean one way: . Latest 00:11: FUSIONCX: Cessation",
+     "doing": "3 filings and 6 headline signal(s) lean one way: VBL (Optimism), IXIGO (Optimism), IRFC (Optimism). Latest 09:04: IRFC share price down 65% from record high; can Maharatna st",
      "record": {
       "trades": 5,
       "wins": 2,
@@ -735,7 +750,7 @@
      "role": "Gap & momentum scanner",
      "kind": "data",
      "status": "vacant",
-     "doing": "Scanning 0 liquid stocks for gaps, momentum and VWAP pressure",
+     "doing": "19 candidate(s) now: SONACOMS, SKYGOLD, GAIL, ANANTRAJ, PATANJALI",
      "record": {
       "trades": 17,
       "wins": 4,
@@ -1028,7 +1043,7 @@
      "role": "Backtest quant",
      "kind": "backtest",
      "status": "idle",
-     "doing": "Market closed: five-year tests decide which daily rules may trade",
+     "doing": "Five-year tests decide which daily rules may trade",
      "record": {
       "trades": 1,
       "wins": 0,
@@ -1095,7 +1110,7 @@
     {
      "name": "Neha",
      "role": "Lead analyst",
-     "doing": "NIFTY 2026-12-15: put-to-call 0.75, call wall 26,000, put wall 25,500.",
+     "doing": "NIFTY 2026-12-15: put-to-call 0.89, call wall 26,000, put wall 26,000.",
      "tokens": 0
     },
     {
@@ -1120,8 +1135,8 @@
      "designation": "Associate",
      "role": "NIFTY chain reader",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: 2026-12-15: put-to-call 0.75, call wall 26,000, put wall 25,500",
+     "status": "active",
+     "doing": "2026-12-15: put-to-call 0.89, call wall 26,000, put wall 26,000",
      "record": {
       "trades": 1,
       "wins": 0,
@@ -1135,8 +1150,8 @@
      "designation": "Associate",
      "role": "Bank Nifty chain reader",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: 2026-12-29: put-to-call 0.87, call wall 66,000, put wall 65,000",
+     "status": "active",
+     "doing": "2026-12-29: put-to-call 0.89, call wall 66,000, put wall 65,000",
      "record": {
       "trades": 1,
       "wins": 0,
@@ -1150,8 +1165,8 @@
      "designation": "Associate",
      "role": "OI & participants",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: fIIs net -86,149 index futures, +274,956 puts",
+     "status": "active",
+     "doing": "FIIs net -86,149 index futures, +274,956 puts",
      "record": {
       "trades": 2,
       "wins": 0,
@@ -1165,8 +1180,8 @@
      "designation": "Associate",
      "role": "IV vs realised quant",
      "kind": "quant",
-     "status": "idle",
-     "doing": "Market closed: compares implied with realised volatility to pick buying or selling",
+     "status": "active",
+     "doing": "ATM straddle 134.6 points: the market prices about \u00b10.52% to 2026-12-15",
      "record": {
       "trades": 2,
       "wins": 0,
@@ -1181,7 +1196,7 @@
      "role": "Margin checker",
      "kind": "quant",
      "status": "idle",
-     "doing": "Market closed: every structure is checked with the broker's margin calculator",
+     "doing": "Every structure is checked with the broker's margin calculator",
      "record": {
       "trades": 2,
       "wins": 0,
@@ -1196,7 +1211,7 @@
      "role": "Trading manager",
      "kind": "trader",
      "status": "idle",
-     "doing": "Market closed: waiting: no setup has met the rules yet today.",
+     "doing": "Waiting: no setup has met the rules yet today.",
      "record": {
       "trades": 2,
       "wins": 0,
@@ -1255,7 +1270,7 @@
     {
      "name": "Pooja",
      "role": "Lead analyst",
-     "doing": "Big commodity moves since NIFTY's close: Silver -2.2%, Copper -1.5%.",
+     "doing": "Big commodity moves since NIFTY's close: Copper -1.8%.",
      "tokens": 0
     },
     {
@@ -1280,8 +1295,8 @@
      "designation": "Associate",
      "role": "Crude oil analyst",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: brent crude $84.50 (+0.3%); WTI crude $77.27 (-1.4%). About -1 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
+     "status": "active",
+     "doing": "Brent crude $84.61 (+0.4%); WTI crude $77.48 (-1.1%); MCX crude (rupees) Rs 7,120.00 (-0.5%). About -1 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1295,8 +1310,8 @@
      "designation": "Associate",
      "role": "Precious metals analyst",
      "kind": "research",
-     "status": "alert",
-     "doing": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
+     "status": "active",
+     "doing": "Gold $3,715.70 (+0.1%); Silver $42.56 (-0.8%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1310,8 +1325,8 @@
      "designation": "Associate",
      "role": "Base metals analyst",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: copper $5.30 (-1.5%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
+     "status": "active",
+     "doing": "Copper $5.28 (-1.8%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1325,8 +1340,8 @@
      "designation": "Associate",
      "role": "Energy analyst",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: natural gas $3.90 (-0.1%). Natural gas moves city gas and fertiliser companies",
+     "status": "active",
+     "doing": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1340,8 +1355,8 @@
      "designation": "Associate",
      "role": "Impact quant",
      "kind": "quant",
-     "status": "idle",
-     "doing": "Market closed: measures how much each commodity has moved NIFTY on past days (crude alone has been a weak guide; the rupee carries most of it)",
+     "status": "active",
+     "doing": "In India now: oil marketers -0.7%, oil producers -0.7%",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1356,7 +1371,7 @@
      "role": "Desk manager",
      "kind": "trader",
      "status": "idle",
-     "doing": "Market closed: sends an alert to your phone on a big move (crude \u00b12% and more).",
+     "doing": "Sends an alert to your phone on a big move (crude \u00b12% and more).",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1398,7 +1413,7 @@
     {
      "name": "Priya",
      "role": "Lead analyst",
-     "doing": "Nifty forecast bullish (score +0.38), range 25,706 to 26,192. FIIs net -86,149 index futures.",
+     "doing": "Nifty forecast sideways (score -0.18), range 25,680 to 26,157. FIIs net -86,149 index futures.",
      "tokens": 0
     },
     {
@@ -1423,8 +1438,8 @@
      "designation": "Associate",
      "role": "World markets",
      "kind": "data",
-     "status": "idle",
-     "doing": "Market closed: overnight US, Asia, dollar, crude and gold, refreshed every half hour before the open",
+     "status": "active",
+     "doing": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the open",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1438,8 +1453,8 @@
      "designation": "Associate",
      "role": "Smart money",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: nSE participant positions for 2026-12-14",
+     "status": "active",
+     "doing": "NSE participant positions for 2026-12-14",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1453,8 +1468,8 @@
      "designation": "Associate",
      "role": "Option walls",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: largest call and put open interest on NIFTY and Bank Nifty",
+     "status": "active",
+     "doing": "Largest call and put open interest on NIFTY and Bank Nifty",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1468,8 +1483,8 @@
      "designation": "Associate",
      "role": "Headlines desk",
      "kind": "research",
-     "status": "idle",
-     "doing": "Market closed: claude read the headlines: mixed. Nifty closed at 25,931.5, slightly above its previous close, after Sensex fell about 250 points in the afternoon, with Sun Pha",
+     "status": "active",
+     "doing": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nifty seen opening near 26,100, after the US-India trade deal was signed with a 17% ",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1483,8 +1498,8 @@
      "designation": "Associate",
      "role": "Forecast quant",
      "kind": "quant",
-     "status": "idle",
-     "doing": "Market closed: nifty bullish, range 25,706 to 26,192",
+     "status": "active",
+     "doing": "Nifty sideways, range 25,680 to 26,157",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1499,7 +1514,7 @@
      "role": "Chief forecaster",
      "kind": "trader",
      "status": "idle",
-     "doing": "Market closed: sends the day's bias and levels to the F&O and equity desks.",
+     "doing": "Sends the day's bias and levels to the F&O and equity desks.",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1679,7 +1694,7 @@
     {
      "name": "Kavya",
      "role": "Lead editor",
-     "doing": "3 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
+     "doing": "18 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
      "tokens": 0
     },
     {
@@ -1705,7 +1720,7 @@
      "role": "Global headlines reader",
      "kind": "research",
      "status": "active",
-     "doing": "3 market-moving headlines today: 2 bad, 0 good for Indian shares",
+     "doing": "18 market-moving headlines today: 12 bad, 4 good for Indian shares",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1719,8 +1734,8 @@
      "designation": "Associate",
      "role": "Geopolitics watcher",
      "kind": "research",
-     "status": "idle",
-     "doing": "No war, sanctions or tariff headline today",
+     "status": "alert",
+     "doing": "9 on wars, attacks, sanctions and tariffs. Latest: Petronet LNG shares fell over 3% after continued force majeure situation due to West Asia war",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1735,7 +1750,7 @@
      "role": "Central banks watcher",
      "kind": "research",
      "status": "active",
-     "doing": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's upper limit for second month, rate hike bets rise - The Economic Times",
+     "doing": "10 on RBI, the Fed, rates and inflation. Latest: Indian bonds may gain as inflation undershoots, oil eases",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1750,7 +1765,7 @@
      "role": "Impact scorer",
      "kind": "research",
      "status": "alert",
-     "doing": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares",
+     "doing": "2 alert(s) today; latest 09:17: Live call: NIFTY up",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1796,13 +1811,13 @@
    "id": "nse",
    "name": "NSE",
    "status": "ok",
-   "detail": "1 filings lean one way today; participant positions for 2026-12-14"
+   "detail": "3 filings lean one way today; participant positions for 2026-12-14"
   },
   {
    "id": "upstox",
    "name": "Upstox",
-   "status": "idle",
-   "detail": "market closed: quotes resume at 09:00"
+   "status": "ok",
+   "detail": "2548 stocks, real time"
   },
   {
    "id": "indmoney",
@@ -1814,19 +1829,19 @@
    "id": "yahoo",
    "name": "Yahoo Finance",
    "status": "ok",
-   "detail": "world markets refreshed 238 min ago"
+   "detail": "world markets refreshed 25 min ago"
   },
   {
    "id": "news",
    "name": "News feeds",
    "status": "ok",
-   "detail": "news pulse: 8 feeds read every minute in market hours, 4 signals today; 0 with the hunters now"
+   "detail": "news pulse: 9 feeds read every minute in market hours, 12 signals today; 6 with the hunters now"
   },
   {
    "id": "claude",
    "name": "Claude AI",
    "status": "ok",
-   "detail": "scheduled Claude analyst (your plan): last round 14 Dec 15:51, next on the hour's :20 from 09:20 to 16:20 IST on weekdays"
+   "detail": "scheduled Claude analyst (your plan): last round 15 Dec 08:51, next on the hour's :20 from 09:20 to 16:20 IST on weekdays"
   },
   {
    "id": "github",
@@ -2109,12 +2124,12 @@
  ],
  "company": {
   "pnl_today": 0,
-  "nifty_chg": null,
+  "nifty_chg": 0.19127316198445907,
   "equity": 113612.68,
   "sessions": {
-   "equity": false,
-   "fno": false,
-   "mcx": false,
+   "equity": true,
+   "fno": true,
+   "mcx": true,
    "crypto": false
   }
  },
@@ -2870,7 +2885,9 @@
     "day": "2026-12-15",
     "keys": [
      "Scalping desk: targets hit # times against # expected by pure chance (",
-     "The Nifty forecast was right on direction only # of # days: Aryan (Qua"
+     "The Nifty forecast was right on direction only # of # days: Aryan (Qua",
+     "Data problem at the exit desk: error: 'st'. Trades there wait until it",
+     "Data problem at the fast_call desk: error: 'params'. Trades there wait"
     ]
    }
   },
@@ -2948,564 +2965,564 @@
   },
   "flows": [
    {
-    "t": "05:00:47",
-    "from": "src:claude",
-    "to": "news-3",
+    "t": "09:15:16",
+    "from": "src:nse",
+    "to": "swing-1",
     "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
    },
    {
-    "t": "05:01:36",
-    "from": "src:upstox",
-    "to": "mcx-1",
+    "t": "09:15:16",
+    "from": "src:nse",
+    "to": "fno-1",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "2026-12-29: put-to-call 0.87, call wall 66,000, put wall 65,000"
    },
    {
-    "t": "05:01:36",
-    "from": "src:github",
-    "to": "lab-4",
+    "t": "09:15:16",
+    "from": "src:nse",
+    "to": "intel-0",
     "kind": "data",
-    "text": "Data gaps: indmoney"
+    "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
    },
    {
-    "t": "05:01:36",
-    "from": "src:yahoo",
-    "to": "news-2",
-    "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
-   },
-   {
-    "t": "05:02:25",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:02:25",
-    "from": "src:github",
-    "to": "lab-2",
-    "kind": "data",
-    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
-   },
-   {
-    "t": "05:02:25",
-    "from": "src:yahoo",
-    "to": "news-2",
-    "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
-   },
-   {
-    "t": "05:02:25",
+    "t": "09:15:16",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
     "text": "Company today \u20b90"
    },
    {
-    "t": "05:03:14",
-    "from": "src:upstox",
-    "to": "mcx-1",
+    "t": "09:15:27",
+    "from": "src:claude",
+    "to": "lab-1",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
    },
    {
-    "t": "05:03:14",
+    "t": "09:15:27",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "9 on RBI, the Fed, rates and inflation. Latest: Indian bonds may gain as inflati"
+   },
+   {
+    "t": "09:15:48",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.28 (-1.8%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "09:16:08",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "3 liquid names on 1-minute bars"
+   },
+   {
+    "t": "09:16:08",
+    "from": "src:upstox",
+    "to": "swing-0",
+    "kind": "data",
+    "text": "5 open position(s): GAIL, PETRONET, PNB"
+   },
+   {
+    "t": "09:16:08",
+    "from": "src:upstox",
+    "to": "fno-0",
+    "kind": "data",
+    "text": "2026-12-15: put-to-call 0.75, call wall 26,000, put wall 25,500"
+   },
+   {
+    "t": "09:16:08",
+    "from": "src:upstox",
+    "to": "intel-3",
+    "kind": "data",
+    "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
+   },
+   {
+    "t": "09:16:21",
     "from": "src:github",
     "to": "lab-4",
     "kind": "data",
     "text": "Data gaps: indmoney"
    },
    {
-    "t": "05:03:14",
-    "from": "src:news",
-    "to": "news-0",
+    "t": "09:16:21",
+    "from": "src:yahoo",
+    "to": "news-1",
     "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
+    "text": "8 on wars, attacks, sanctions and tariffs. Latest: India\u2019s banks battle cyber at"
    },
    {
-    "t": "05:04:06",
+    "t": "09:16:41",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "mcx-0",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "Brent crude $84.47 (+0.2%); WTI crude $77.35 (-1.3%); MCX crude (rupees) Rs 7,12"
    },
    {
-    "t": "05:04:06",
-    "from": "src:github",
-    "to": "lab-2",
-    "kind": "data",
-    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
-   },
-   {
-    "t": "05:04:06",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:05:04",
+    "t": "09:16:54",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "scalp-0",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "4 liquid names on 1-minute bars"
    },
    {
-    "t": "05:05:04",
-    "from": "src:github",
-    "to": "lab-0",
-    "kind": "data",
-    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
-   },
-   {
-    "t": "05:05:04",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:05:52",
+    "t": "09:16:54",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "swing-2",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
    },
    {
-    "t": "05:05:52",
-    "from": "src:github",
-    "to": "lab-2",
+    "t": "09:16:54",
+    "from": "src:upstox",
+    "to": "fno-2",
     "kind": "data",
-    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+    "text": "FIIs net -86,149 index futures, +274,956 puts"
    },
    {
-    "t": "05:05:52",
+    "t": "09:16:54",
+    "from": "src:nse",
+    "to": "intel-0",
+    "kind": "data",
+    "text": "Overnight US, Asia, dollar, crude and gold, refreshed every half hour before the"
+   },
+   {
+    "t": "09:17:14",
     "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   },
+   {
+    "t": "09:17:14",
+    "from": "src:news",
     "to": "news-3",
     "kind": "data",
     "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
    },
    {
-    "t": "05:06:38",
+    "t": "09:17:37",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "mcx-2",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "Copper $5.28 (-1.8%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
    },
    {
-    "t": "05:06:38",
+    "t": "09:17:46",
+    "from": "src:indmoney",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "09:17:46",
+    "from": "src:nse",
+    "to": "swing-1",
+    "kind": "data",
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+   },
+   {
+    "t": "09:17:46",
+    "from": "src:nse",
+    "to": "fno-1",
+    "kind": "data",
+    "text": "2026-12-29: put-to-call 0.87, call wall 66,000, put wall 65,000"
+   },
+   {
+    "t": "09:17:46",
+    "from": "src:upstox",
+    "to": "intel-3",
+    "kind": "data",
+    "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
+   },
+   {
+    "t": "09:18:07",
     "from": "src:github",
     "to": "lab-4",
     "kind": "data",
     "text": "Data gaps: indmoney"
    },
    {
-    "t": "05:06:38",
-    "from": "src:yahoo",
+    "t": "09:18:07",
+    "from": "src:claude",
     "to": "news-2",
     "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+    "text": "9 on RBI, the Fed, rates and inflation. Latest: Indian bonds may gain as inflati"
    },
    {
-    "t": "05:07:25",
+    "t": "09:18:30",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "mcx-0",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "Brent crude $84.47 (+0.2%); WTI crude $77.34 (-1.3%); MCX crude (rupees) Rs 7,12"
    },
    {
-    "t": "05:07:25",
+    "t": "09:18:41",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "6 liquid names on 1-minute bars"
+   },
+   {
+    "t": "09:18:41",
+    "from": "src:upstox",
+    "to": "swing-0",
+    "kind": "data",
+    "text": "5 open position(s): GAIL, PETRONET, PNB"
+   },
+   {
+    "t": "09:18:41",
+    "from": "src:upstox",
+    "to": "fno-0",
+    "kind": "data",
+    "text": "2026-12-15: put-to-call 0.75, call wall 26,000, put wall 25,500"
+   },
+   {
+    "t": "09:18:41",
+    "from": "src:yahoo",
+    "to": "intel-1",
+    "kind": "data",
+    "text": "NSE participant positions for 2026-12-14"
+   },
+   {
+    "t": "09:19:01",
     "from": "src:github",
     "to": "lab-2",
     "kind": "data",
     "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
    },
    {
-    "t": "05:07:25",
+    "t": "09:19:01",
     "from": "src:yahoo",
-    "to": "news-2",
+    "to": "news-1",
     "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+    "text": "8 on wars, attacks, sanctions and tariffs. Latest: India\u2019s banks battle cyber at"
    },
    {
-    "t": "05:07:30",
+    "t": "09:19:22",
+    "from": "src:yahoo",
+    "to": "mcx-3",
+    "kind": "data",
+    "text": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies"
+   },
+   {
+    "t": "09:19:33",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "6 liquid names on 1-minute bars"
+   },
+   {
+    "t": "09:19:33",
+    "from": "src:upstox",
+    "to": "swing-2",
+    "kind": "data",
+    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+   },
+   {
+    "t": "09:19:33",
+    "from": "src:upstox",
+    "to": "fno-2",
+    "kind": "data",
+    "text": "FIIs net -86,149 index futures, +274,956 puts"
+   },
+   {
+    "t": "09:19:33",
+    "from": "src:upstox",
+    "to": "intel-3",
+    "kind": "data",
+    "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
+   },
+   {
+    "t": "09:19:53",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "09:19:53",
+    "from": "src:news",
+    "to": "news-3",
+    "kind": "data",
+    "text": "2 alert(s) today; latest 09:17: Live call: NIFTY up"
+   },
+   {
+    "t": "09:20:15",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $84.47 (+0.2%); WTI crude $77.35 (-1.3%); MCX crude (rupees) Rs 7,12"
+   },
+   {
+    "t": "09:20:26",
+    "from": "src:indmoney",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "09:20:26",
+    "from": "src:nse",
+    "to": "swing-1",
+    "kind": "data",
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+   },
+   {
+    "t": "09:20:26",
+    "from": "src:nse",
+    "to": "fno-1",
+    "kind": "data",
+    "text": "2026-12-29: put-to-call 0.88, call wall 66,000, put wall 65,000"
+   },
+   {
+    "t": "09:20:26",
+    "from": "src:yahoo",
+    "to": "intel-1",
+    "kind": "data",
+    "text": "NSE participant positions for 2026-12-14"
+   },
+   {
+    "t": "09:20:26",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
     "text": "Company today \u20b90"
    },
    {
-    "t": "05:08:14",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:08:14",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "05:08:14",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:09:01",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:09:01",
+    "t": "09:20:48",
     "from": "src:github",
     "to": "lab-2",
     "kind": "data",
     "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
    },
    {
-    "t": "05:09:01",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:09:47",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:09:47",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "05:09:47",
+    "t": "09:20:48",
     "from": "src:claude",
-    "to": "news-3",
-    "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-   },
-   {
-    "t": "05:10:33",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:10:33",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "05:10:33",
-    "from": "src:yahoo",
     "to": "news-2",
     "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+    "text": "10 on RBI, the Fed, rates and inflation. Latest: Indian bonds may gain as inflat"
    },
    {
-    "t": "05:11:24",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:11:24",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "05:11:24",
+    "t": "09:21:08",
     "from": "src:yahoo",
-    "to": "news-2",
+    "to": "mcx-3",
     "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+    "text": "Natural gas $3.88 (-0.8%). Natural gas moves city gas and fertiliser companies"
    },
    {
-    "t": "05:12:12",
+    "t": "09:21:18",
+    "from": "src:indmoney",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "09:21:18",
+    "from": "src:nse",
+    "to": "swing-3",
+    "kind": "data",
+    "text": "1 open position(s): PNB"
+   },
+   {
+    "t": "09:21:18",
+    "from": "src:nse",
+    "to": "fno-3",
+    "kind": "data",
+    "text": "ATM straddle 134.8 points: the market prices about \u00b10.52% to 2026-12-15"
+   },
+   {
+    "t": "09:21:18",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "intel-3",
     "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
+    "text": "Claude read the headlines: bullish. GIFT Nifty is up about 160 points, with Nift"
    },
    {
-    "t": "05:12:12",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "05:12:12",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:12:35",
-    "from": "coo",
-    "to": "ceo",
-    "kind": "report",
-    "text": "Company today \u20b90"
-   },
-   {
-    "t": "05:12:58",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:12:58",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "05:12:58",
-    "from": "src:claude",
-    "to": "news-3",
-    "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-   },
-   {
-    "t": "05:13:44",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:13:44",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "05:13:44",
-    "from": "src:claude",
-    "to": "news-3",
-    "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-   },
-   {
-    "t": "05:14:34",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,682.20 (-0.8%); Silver $41.98 (-2.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:14:34",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "05:14:34",
-    "from": "src:yahoo",
-    "to": "news-2",
-    "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
-   },
-   {
-    "t": "05:15:21",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:15:21",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "05:15:21",
-    "from": "src:yahoo",
-    "to": "news-2",
-    "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
-   },
-   {
-    "t": "05:16:09",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:16:09",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "05:16:09",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:16:56",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:16:56",
+    "t": "09:21:42",
     "from": "src:github",
     "to": "lab-0",
     "kind": "data",
     "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
    },
    {
-    "t": "05:16:56",
-    "from": "src:claude",
-    "to": "news-3",
-    "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-   },
-   {
-    "t": "05:17:36",
-    "from": "coo",
-    "to": "ceo",
-    "kind": "report",
-    "text": "Company today \u20b90"
-   },
-   {
-    "t": "05:17:49",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:17:49",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "05:17:49",
-    "from": "src:claude",
-    "to": "news-3",
-    "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
-   },
-   {
-    "t": "05:18:37",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:18:37",
-    "from": "src:github",
-    "to": "lab-0",
-    "kind": "data",
-    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
-   },
-   {
-    "t": "05:18:37",
+    "t": "09:21:42",
     "from": "src:yahoo",
-    "to": "news-2",
+    "to": "news-1",
     "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Petronet LNG shares fell over"
    },
    {
-    "t": "05:19:26",
+    "t": "09:21:53",
     "from": "src:upstox",
-    "to": "mcx-1",
+    "to": "mcx-0",
     "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
+    "text": "Brent crude $84.47 (+0.2%); WTI crude $77.43 (-1.2%); MCX crude (rupees) Rs 7,11"
    },
    {
-    "t": "05:19:26",
-    "from": "src:claude",
-    "to": "lab-3",
+    "t": "09:22:14",
+    "from": "src:upstox",
+    "to": "scalp-0",
     "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
+    "text": "11 liquid names on 1-minute bars"
    },
    {
-    "t": "05:19:26",
+    "t": "09:22:14",
+    "from": "src:upstox",
+    "to": "swing-2",
+    "kind": "data",
+    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+   },
+   {
+    "t": "09:22:14",
+    "from": "src:upstox",
+    "to": "fno-2",
+    "kind": "data",
+    "text": "FIIs net -86,149 index futures, +274,956 puts"
+   },
+   {
+    "t": "09:22:14",
     "from": "src:yahoo",
-    "to": "news-2",
+    "to": "intel-1",
     "kind": "data",
-    "text": "3 on RBI, the Fed, rates and inflation. Latest: Retail inflation breaches RBI's "
+    "text": "NSE participant positions for 2026-12-14"
    },
    {
-    "t": "05:20:13",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:20:13",
-    "from": "src:github",
-    "to": "lab-0",
-    "kind": "data",
-    "text": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day"
-   },
-   {
-    "t": "05:20:13",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "3 market-moving headlines today: 2 bad, 0 good for Indian shares"
-   },
-   {
-    "t": "05:20:58",
-    "from": "src:upstox",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,676.70 (-0.9%); Silver $41.94 (-2.2%). A jump means investors are runnin"
-   },
-   {
-    "t": "05:20:58",
+    "t": "09:22:34",
     "from": "src:github",
     "to": "lab-2",
     "kind": "data",
     "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
    },
    {
-    "t": "05:20:58",
-    "from": "src:claude",
+    "t": "09:22:34",
+    "from": "src:news",
     "to": "news-3",
     "kind": "data",
-    "text": "1 alert(s) today; latest 00:57: WATCH: shock against Indian shares"
+    "text": "2 alert(s) today; latest 09:17: Live call: NIFTY up"
+   },
+   {
+    "t": "09:22:47",
+    "from": "src:yahoo",
+    "to": "mcx-3",
+    "kind": "data",
+    "text": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies"
+   },
+   {
+    "t": "09:23:08",
+    "from": "src:indmoney",
+    "to": "scalp-2",
+    "kind": "data",
+    "text": "Keeps every stop at least one standard deviation of 10-minute noise away"
+   },
+   {
+    "t": "09:23:08",
+    "from": "src:nse",
+    "to": "swing-1",
+    "kind": "data",
+    "text": "5 open position(s): LAURUSLABS, MAHABANK, PAYTM, SONACOMS"
+   },
+   {
+    "t": "09:23:08",
+    "from": "src:nse",
+    "to": "fno-1",
+    "kind": "data",
+    "text": "2026-12-29: put-to-call 0.88, call wall 66,000, put wall 65,000"
+   },
+   {
+    "t": "09:23:08",
+    "from": "src:claude",
+    "to": "intel-4",
+    "kind": "data",
+    "text": "Nifty sideways, range 25,680 to 26,157"
+   },
+   {
+    "t": "09:24:09",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "11 liquid names on 1-minute bars"
+   },
+   {
+    "t": "09:24:09",
+    "from": "src:upstox",
+    "to": "swing-0",
+    "kind": "data",
+    "text": "5 open position(s): GAIL, PETRONET, PNB"
+   },
+   {
+    "t": "09:24:09",
+    "from": "src:upstox",
+    "to": "fno-0",
+    "kind": "data",
+    "text": "2026-12-15: put-to-call 0.81, call wall 26,000, put wall 25,500"
+   },
+   {
+    "t": "09:24:09",
+    "from": "src:news",
+    "to": "intel-2",
+    "kind": "data",
+    "text": "Largest call and put open interest on NIFTY and Bank Nifty"
+   },
+   {
+    "t": "09:24:09",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "09:24:24",
+    "from": "src:yahoo",
+    "to": "mcx-3",
+    "kind": "data",
+    "text": "Natural gas $3.88 (-0.7%). Natural gas moves city gas and fertiliser companies"
+   },
+   {
+    "t": "09:24:24",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "9 on wars, attacks, sanctions and tariffs. Latest: Petronet LNG shares fell over"
+   },
+   {
+    "t": "09:24:55",
+    "from": "src:upstox",
+    "to": "scalp-0",
+    "kind": "data",
+    "text": "11 liquid names on 1-minute bars"
+   },
+   {
+    "t": "09:24:55",
+    "from": "src:upstox",
+    "to": "swing-2",
+    "kind": "data",
+    "text": "3 open position(s): HAL, HCLTECH, PAYTM"
+   },
+   {
+    "t": "09:24:55",
+    "from": "src:upstox",
+    "to": "fno-2",
+    "kind": "data",
+    "text": "FIIs net -86,149 index futures, +274,956 puts"
+   },
+   {
+    "t": "09:24:55",
+    "from": "src:claude",
+    "to": "intel-4",
+    "kind": "data",
+    "text": "Nifty sideways, range 25,680 to 26,157"
+   },
+   {
+    "t": "09:24:55",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
    }
   ],
   "flow_seen": {
@@ -3532,20 +3549,28 @@
    "sig:N000115-1": "2026-12-15",
    "sig:N000115-2": "2026-12-15",
    "sig:N000115-3": "2026-12-15",
-   "sig:N001121-4": "2026-12-15"
+   "sig:N001121-4": "2026-12-15",
+   "sig:N083105-5": "2026-12-15",
+   "sig:N084539-6": "2026-12-15",
+   "sig:N084742-7": "2026-12-15",
+   "sig:N084742-8": "2026-12-15",
+   "sig:N085256-9": "2026-12-15",
+   "sig:N085720-10": "2026-12-15",
+   "sig:N085825-11": "2026-12-15",
+   "sig:N090439-12": "2026-12-15"
   },
   "flow_at": {
    "crypto": 1795229124.147547,
-   "lab": 1797292258.552712,
-   "ceo": 1797292056.307909,
-   "mcx": 1797292258.552712,
-   "scalp": 1797243018.438562,
+   "lab": 1797306895.8574,
+   "ceo": 1797306626.200425,
+   "mcx": 1797306864.982898,
+   "scalp": 1797306895.8574,
    "intraday": 1795405911.526052,
-   "swing": 1797243018.438562,
-   "intel": 1797243018.438562,
+   "swing": 1797306895.8574,
+   "intel": 1797306895.8574,
    "ipo": 1795774263.123947,
-   "fno": 1797242420.970885,
-   "news": 1797292258.552712
+   "fno": 1797306895.8574,
+   "news": 1797306864.982898
   },
   "done_cmds": [
    "C261123-1",
