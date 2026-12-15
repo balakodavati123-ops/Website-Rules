@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T16:59:52+05:30",
+ "updated_at": "2026-12-15T22:40:50+05:30",
  "ceo": {
   "name": "Balaji",
   "title": "CEO"
@@ -18,6 +18,11 @@
     "team": "scalp",
     "level": "info",
     "text": "The gateway refused 4 scalping orders today: target is less than 1.2 times the risk. Dev (Quant) is reviewing the stop and size rules."
+   },
+   {
+    "team": null,
+    "level": "warn",
+    "text": "Data problem at the ceo_inbox desk: error: HTTP Error 503: Service Unavailable. Trades there wait until it clears."
    },
    {
     "team": "fno",
@@ -110,424 +115,424 @@
  },
  "flows": [
   {
-   "t": "16:44:45",
-   "from": "src:claude",
-   "to": "news-2",
-   "kind": "data",
-   "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-  },
-  {
-   "t": "16:45:35",
+   "t": "22:25:45",
    "from": "src:yahoo",
    "to": "mcx-1",
    "kind": "data",
-   "text": "Gold $3,725.20 (+0.0%); Silver $42.92 (+0.1%). A jump means investors are runnin"
+   "text": "Gold $3,718.80 (-0.2%); Silver $43.13 (+0.5%). A jump means investors are runnin"
   },
   {
-   "t": "16:45:35",
-   "from": "src:claude",
-   "to": "lab-1",
+   "t": "22:25:45",
+   "from": "src:github",
+   "to": "lab-2",
    "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
   },
   {
-   "t": "16:45:35",
-   "from": "src:news",
-   "to": "news-0",
+   "t": "22:25:45",
+   "from": "src:yahoo",
+   "to": "news-1",
    "kind": "data",
-   "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
+   "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
   },
   {
-   "t": "16:45:55",
-   "from": "src:news",
-   "to": "intraday-1",
-   "kind": "data",
-   "text": "Euphoria \u00b7 LOKESHMACH: Multibagger Lokesh Machines shares surge 10% on heavy volumes, rall"
-  },
-  {
-   "t": "16:45:55",
-   "from": "src:nse",
-   "to": "intraday-0",
-   "kind": "data",
-   "text": "Optimism \u00b7 JSLL: JSLL: General Updates"
-  },
-  {
-   "t": "16:46:15",
+   "t": "22:26:04",
    "from": "coo",
    "to": "ceo",
    "kind": "report",
    "text": "Company today \u2212\u20b9180"
   },
   {
-   "t": "16:46:29",
-   "from": "src:upstox",
-   "to": "mcx-4",
+   "t": "22:26:36",
+   "from": "src:yahoo",
+   "to": "mcx-3",
    "kind": "data",
-   "text": "In India now: oil marketers +0.4%, oil producers -0.9%"
+   "text": "Natural gas $3.88 (-0.1%). Natural gas moves city gas and fertiliser companies"
   },
   {
-   "t": "16:46:29",
+   "t": "22:26:36",
    "from": "src:github",
    "to": "lab-4",
    "kind": "data",
    "text": "Data gaps: indmoney"
   },
   {
-   "t": "16:46:29",
+   "t": "22:26:36",
    "from": "src:news",
    "to": "news-3",
    "kind": "data",
    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
   },
   {
-   "t": "16:47:17",
-   "from": "src:yahoo",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "16:47:17",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "16:47:17",
-   "from": "src:yahoo",
-   "to": "news-1",
-   "kind": "data",
-   "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
-  },
-  {
-   "t": "16:48:03",
+   "t": "22:27:28",
    "from": "src:upstox",
-   "to": "mcx-4",
+   "to": "mcx-2",
    "kind": "data",
-   "text": "In India now: oil marketers +0.4%, oil producers -0.9%"
+   "text": "Copper $5.31 (+0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
   },
   {
-   "t": "16:48:03",
+   "t": "22:27:28",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "22:27:28",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+  },
+  {
+   "t": "22:28:15",
+   "from": "src:upstox",
+   "to": "mcx-0",
+   "kind": "data",
+   "text": "Brent crude $81.64 (-1.0%); WTI crude $75.92 (-1.3%); MCX crude (rupees) Rs 6,98"
+  },
+  {
+   "t": "22:28:15",
    "from": "src:github",
    "to": "lab-4",
    "kind": "data",
    "text": "Data gaps: indmoney"
   },
   {
-   "t": "16:48:03",
+   "t": "22:28:15",
    "from": "src:news",
    "to": "news-0",
    "kind": "data",
-   "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
+   "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
   },
   {
-   "t": "16:48:50",
-   "from": "src:yahoo",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "16:48:50",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "16:48:50",
-   "from": "src:claude",
-   "to": "news-2",
-   "kind": "data",
-   "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-  },
-  {
-   "t": "16:49:37",
+   "t": "22:29:03",
    "from": "src:yahoo",
    "to": "mcx-3",
    "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+   "text": "Natural gas $3.88 (-0.1%). Natural gas moves city gas and fertiliser companies"
   },
   {
-   "t": "16:49:37",
-   "from": "src:claude",
-   "to": "lab-3",
+   "t": "22:29:03",
+   "from": "src:github",
+   "to": "lab-2",
    "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
   },
   {
-   "t": "16:49:37",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
-  },
-  {
-   "t": "16:50:30",
-   "from": "src:yahoo",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "16:50:30",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "16:50:30",
+   "t": "22:29:03",
    "from": "src:news",
    "to": "news-3",
    "kind": "data",
    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
   },
   {
-   "t": "16:51:19",
+   "t": "22:29:52",
    "from": "src:yahoo",
-   "to": "mcx-3",
+   "to": "mcx-1",
    "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+   "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
   },
   {
-   "t": "16:51:19",
-   "from": "src:claude",
-   "to": "lab-3",
+   "t": "22:29:52",
+   "from": "src:github",
+   "to": "lab-4",
    "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
+   "text": "Data gaps: indmoney"
   },
   {
-   "t": "16:51:19",
+   "t": "22:29:52",
    "from": "src:yahoo",
    "to": "news-1",
    "kind": "data",
-   "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
+   "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
   },
   {
-   "t": "16:51:19",
+   "t": "22:30:43",
+   "from": "src:upstox",
+   "to": "mcx-0",
+   "kind": "data",
+   "text": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,99"
+  },
+  {
+   "t": "22:30:43",
+   "from": "src:github",
+   "to": "lab-2",
+   "kind": "data",
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+  },
+  {
+   "t": "22:30:43",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
+  },
+  {
+   "t": "22:31:08",
    "from": "coo",
    "to": "ceo",
    "kind": "report",
    "text": "Company today \u2212\u20b9180"
   },
   {
-   "t": "16:52:06",
-   "from": "src:yahoo",
-   "to": "mcx-1",
+   "t": "22:31:36",
+   "from": "src:upstox",
+   "to": "mcx-2",
    "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+   "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
   },
   {
-   "t": "16:52:06",
-   "from": "src:claude",
-   "to": "lab-1",
+   "t": "22:31:36",
+   "from": "src:github",
+   "to": "lab-4",
    "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   "text": "Data gaps: indmoney"
   },
   {
-   "t": "16:52:06",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
-  },
-  {
-   "t": "16:52:54",
-   "from": "src:yahoo",
-   "to": "mcx-3",
-   "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
-  },
-  {
-   "t": "16:52:54",
-   "from": "src:claude",
-   "to": "lab-3",
-   "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
-  },
-  {
-   "t": "16:52:54",
+   "t": "22:31:36",
    "from": "src:claude",
    "to": "news-2",
    "kind": "data",
-   "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
+   "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
   },
   {
-   "t": "16:53:45",
+   "t": "22:32:24",
    "from": "src:yahoo",
    "to": "mcx-1",
    "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+   "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
   },
   {
-   "t": "16:53:45",
-   "from": "src:claude",
-   "to": "lab-1",
+   "t": "22:32:24",
+   "from": "src:github",
+   "to": "lab-2",
    "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
   },
   {
-   "t": "16:53:45",
+   "t": "22:32:24",
    "from": "src:yahoo",
    "to": "news-1",
    "kind": "data",
-   "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
+   "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
   },
   {
-   "t": "16:54:39",
+   "t": "22:33:13",
    "from": "src:yahoo",
    "to": "mcx-3",
    "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+   "text": "Natural gas $3.89 (-0.0%). Natural gas moves city gas and fertiliser companies"
   },
   {
-   "t": "16:54:39",
-   "from": "src:claude",
-   "to": "lab-3",
+   "t": "22:33:13",
+   "from": "src:github",
+   "to": "lab-4",
    "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
+   "text": "Data gaps: indmoney"
   },
   {
-   "t": "16:54:39",
+   "t": "22:33:13",
    "from": "src:news",
    "to": "news-3",
    "kind": "data",
    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
   },
   {
-   "t": "16:55:27",
+   "t": "22:33:59",
    "from": "src:yahoo",
    "to": "mcx-1",
    "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+   "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
   },
   {
-   "t": "16:55:27",
+   "t": "22:33:59",
    "from": "src:claude",
    "to": "lab-1",
    "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
   },
   {
-   "t": "16:55:27",
-   "from": "src:claude",
-   "to": "news-2",
-   "kind": "data",
-   "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-  },
-  {
-   "t": "16:56:12",
+   "t": "22:33:59",
    "from": "src:yahoo",
-   "to": "mcx-3",
+   "to": "news-1",
    "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+   "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
   },
   {
-   "t": "16:56:12",
-   "from": "src:claude",
-   "to": "lab-3",
+   "t": "22:34:48",
+   "from": "src:upstox",
+   "to": "mcx-0",
    "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
+   "text": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,98"
   },
   {
-   "t": "16:56:12",
+   "t": "22:34:48",
+   "from": "src:github",
+   "to": "lab-4",
+   "kind": "data",
+   "text": "Data gaps: indmoney"
+  },
+  {
+   "t": "22:34:48",
    "from": "src:news",
    "to": "news-0",
    "kind": "data",
-   "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
+   "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
   },
   {
-   "t": "16:56:24",
+   "t": "22:35:35",
+   "from": "src:upstox",
+   "to": "mcx-2",
+   "kind": "data",
+   "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+  },
+  {
+   "t": "22:35:35",
+   "from": "src:claude",
+   "to": "lab-1",
+   "kind": "data",
+   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
+  },
+  {
+   "t": "22:35:35",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+  },
+  {
+   "t": "22:36:10",
    "from": "coo",
    "to": "ceo",
    "kind": "report",
    "text": "Company today \u2212\u20b9180"
   },
   {
-   "t": "16:57:03",
+   "t": "22:36:25",
    "from": "src:yahoo",
    "to": "mcx-1",
    "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+   "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
   },
   {
-   "t": "16:57:03",
+   "t": "22:36:25",
+   "from": "src:github",
+   "to": "lab-4",
+   "kind": "data",
+   "text": "Data gaps: indmoney"
+  },
+  {
+   "t": "22:36:25",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
+  },
+  {
+   "t": "22:37:13",
+   "from": "src:yahoo",
+   "to": "mcx-3",
+   "kind": "data",
+   "text": "Natural gas $3.89 (-0.0%). Natural gas moves city gas and fertiliser companies"
+  },
+  {
+   "t": "22:37:13",
    "from": "src:claude",
    "to": "lab-1",
    "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
   },
   {
-   "t": "16:57:03",
+   "t": "22:37:13",
    "from": "src:news",
    "to": "news-3",
    "kind": "data",
    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
   },
   {
-   "t": "16:57:52",
-   "from": "src:yahoo",
-   "to": "mcx-3",
+   "t": "22:38:02",
+   "from": "src:upstox",
+   "to": "mcx-2",
    "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+   "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
   },
   {
-   "t": "16:57:52",
-   "from": "src:claude",
-   "to": "lab-3",
+   "t": "22:38:02",
+   "from": "src:github",
+   "to": "lab-4",
    "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
+   "text": "Data gaps: indmoney"
   },
   {
-   "t": "16:57:52",
-   "from": "src:yahoo",
-   "to": "news-1",
-   "kind": "data",
-   "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
-  },
-  {
-   "t": "16:58:45",
-   "from": "src:yahoo",
-   "to": "mcx-1",
-   "kind": "data",
-   "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-  },
-  {
-   "t": "16:58:45",
-   "from": "src:claude",
-   "to": "lab-1",
-   "kind": "data",
-   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-  },
-  {
-   "t": "16:58:45",
-   "from": "src:news",
-   "to": "news-0",
-   "kind": "data",
-   "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
-  },
-  {
-   "t": "16:59:32",
-   "from": "src:yahoo",
-   "to": "mcx-3",
-   "kind": "data",
-   "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
-  },
-  {
-   "t": "16:59:32",
-   "from": "src:claude",
-   "to": "lab-3",
-   "kind": "data",
-   "text": "Challenging scalp vwap pullback v2: failed a check"
-  },
-  {
-   "t": "16:59:32",
+   "t": "22:38:02",
    "from": "src:claude",
    "to": "news-2",
    "kind": "data",
-   "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
+   "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+  },
+  {
+   "t": "22:38:48",
+   "from": "src:upstox",
+   "to": "mcx-0",
+   "kind": "data",
+   "text": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,98"
+  },
+  {
+   "t": "22:38:48",
+   "from": "src:claude",
+   "to": "lab-1",
+   "kind": "data",
+   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
+  },
+  {
+   "t": "22:38:48",
+   "from": "src:news",
+   "to": "news-0",
+   "kind": "data",
+   "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
+  },
+  {
+   "t": "22:39:35",
+   "from": "src:upstox",
+   "to": "mcx-2",
+   "kind": "data",
+   "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+  },
+  {
+   "t": "22:39:35",
+   "from": "src:claude",
+   "to": "lab-3",
+   "kind": "data",
+   "text": "Challenging scalp vwap pullback v2: failed a check"
+  },
+  {
+   "t": "22:39:35",
+   "from": "src:claude",
+   "to": "news-2",
+   "kind": "data",
+   "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+  },
+  {
+   "t": "22:40:22",
+   "from": "src:yahoo",
+   "to": "mcx-1",
+   "kind": "data",
+   "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
+  },
+  {
+   "t": "22:40:22",
+   "from": "src:claude",
+   "to": "lab-1",
+   "kind": "data",
+   "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
+  },
+  {
+   "t": "22:40:22",
+   "from": "src:yahoo",
+   "to": "news-1",
+   "kind": "data",
+   "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
   }
  ],
  "teams": [
@@ -551,7 +556,7 @@
     {
      "name": "Dev",
      "role": "Quant analyst",
-     "doing": "PAYTM long: reward 1.2\u00d7 the risk; a random walk reaches the target first 46% of the time; break-even needs 60% wins after charges; stop is 2.73\u03c3 of noise.",
+     "doing": "PAYTM long: reward 1.2\u00d7 the risk; a random walk reaches the target first 46% of the time; break-even needs 60% wins after charges.",
      "tokens": 0
     },
     {
@@ -571,7 +576,7 @@
      "role": "Universe scanner",
      "kind": "data",
      "status": "idle",
-     "doing": "Market closed: 61 liquid names on 1-minute bars",
+     "doing": "Market closed: waiting for the session",
      "record": {
       "trades": 77,
       "wins": 13,
@@ -730,7 +735,7 @@
      "role": "Filings & headlines hunter",
      "kind": "research",
      "status": "vacant",
-     "doing": "18 filings and 5 headline signal(s) lean one way: LAURUSLABS (Optimism), RKFORGE (Euphoria), RICOAUTO (Optimism). Latest 16:45: JSLL: General Updates",
+     "doing": "18 filings and 0 headline signal(s) lean one way: . Latest 22:13: Oracle shares climb 11% after Q2 earnings beat estimates; cl",
      "record": {
       "trades": 5,
       "wins": 2,
@@ -1176,7 +1181,7 @@
      "role": "IV vs realised quant",
      "kind": "quant",
      "status": "idle",
-     "doing": "Market closed: aTM straddle 30.7 points: the market prices about \u00b10.12% to 2026-12-15",
+     "doing": "Market closed: compares implied with realised volatility to pick buying or selling",
      "record": {
       "trades": 2,
       "wins": 0,
@@ -1265,7 +1270,7 @@
     {
      "name": "Pooja",
      "role": "Lead analyst",
-     "doing": "Watching crude, gold, silver, copper and natural gas live for anything that can move Indian shares.",
+     "doing": "Big commodity moves since NIFTY's close: MCX crude (rupees) -2.4%.",
      "tokens": 0
     },
     {
@@ -1290,8 +1295,8 @@
      "designation": "Associate",
      "role": "Crude oil analyst",
      "kind": "research",
-     "status": "active",
-     "doing": "Brent crude $82.36 (-0.1%); WTI crude $76.82 (-0.1%); MCX crude (rupees) Rs 7,090.00 (-0.9%). About +0 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
+     "status": "alert",
+     "doing": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,985.00 (-2.4%). About +4 NIFTY points. Dearer crude hurts oil marketers, paints and airlines and weakens the rupee",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1306,7 +1311,7 @@
      "role": "Precious metals analyst",
      "kind": "research",
      "status": "active",
-     "doing": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
+     "doing": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are running for safety; it moves jewellers and gold loan companies",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1321,7 +1326,7 @@
      "role": "Base metals analyst",
      "kind": "research",
      "status": "active",
-     "doing": "Copper $5.31 (+0.2%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
+     "doing": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) and reads China's demand",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1336,7 +1341,7 @@
      "role": "Energy analyst",
      "kind": "research",
      "status": "active",
-     "doing": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies",
+     "doing": "Natural gas $3.89 (-0.0%). Natural gas moves city gas and fertiliser companies",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1350,8 +1355,8 @@
      "designation": "Associate",
      "role": "Impact quant",
      "kind": "quant",
-     "status": "active",
-     "doing": "In India now: oil marketers +0.4%, oil producers -0.9%",
+     "status": "idle",
+     "doing": "Measures how much each commodity has moved NIFTY on past days (crude alone has been a weak guide; the rupee carries most of it)",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1548,7 +1553,7 @@
     {
      "name": "Priyanka",
      "role": "Research agent",
-     "doing": "Backtests new strategies after every close; last run 2026-12-12: 31 multi-day strategies passed every period.",
+     "doing": "Backtests new strategies after every close; last run 2026-12-15: 30 multi-day strategies passed every period.",
      "tokens": 0
     },
     {
@@ -1574,7 +1579,7 @@
      "role": "Research agent",
      "kind": "research",
      "status": "active",
-     "doing": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day in the last run (2026-12-12 16:56 UTC)",
+     "doing": "Builds new strategies from 20 families of rules: 2312 intraday and 162 multi-day in the last run (2026-12-15 08:57 UTC)",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1589,7 +1594,7 @@
      "role": "Backtest agent",
      "kind": "backtest",
      "status": "active",
-     "doing": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-day strategies passed all three periods; 0 intraday ones survive option costs",
+     "doing": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-day strategies passed all three periods; 0 intraday ones survive option costs",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1689,7 +1694,7 @@
     {
      "name": "Kavya",
      "role": "Lead editor",
-     "doing": "35 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
+     "doing": "41 headlines today that can move Indian markets, grouped into crude, rupee, rates, wars and fund flows.",
      "tokens": 0
     },
     {
@@ -1715,7 +1720,7 @@
      "role": "Global headlines reader",
      "kind": "research",
      "status": "active",
-     "doing": "35 market-moving headlines today: 20 bad, 11 good for Indian shares",
+     "doing": "41 market-moving headlines today: 23 bad, 13 good for Indian shares",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1730,7 +1735,7 @@
      "role": "Geopolitics watcher",
      "kind": "research",
      "status": "alert",
-     "doing": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight Risks for the Global Economy in 2027 - Yahoo Finance",
+     "doing": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour unsafe; FSSAI sanctions prosecution against firm - India Today",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1745,7 +1750,7 @@
      "role": "Central banks watcher",
      "kind": "research",
      "status": "active",
-     "doing": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s 2027 growth forecast to 6.9%, sees another RBI rate hike - ThePrint",
+     "doing": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes prior approval for new trustees of trusts that control NBFCs - PropNewsTime",
      "record": {
       "trades": 0,
       "wins": 0,
@@ -1806,13 +1811,13 @@
    "id": "nse",
    "name": "NSE",
    "status": "ok",
-   "detail": "24 filings lean one way today; participant positions for 2026-12-14"
+   "detail": "0 filings lean one way today; participant positions for 2026-12-14"
   },
   {
    "id": "upstox",
    "name": "Upstox",
    "status": "ok",
-   "detail": "2803 stocks, real time"
+   "detail": "4 MCX futures, real time"
   },
   {
    "id": "indmoney",
@@ -1824,13 +1829,13 @@
    "id": "yahoo",
    "name": "Yahoo Finance",
    "status": "ok",
-   "detail": "world markets refreshed 238 min ago"
+   "detail": "world markets refreshed 91 min ago"
   },
   {
    "id": "news",
    "name": "News feeds",
    "status": "ok",
-   "detail": "news pulse: 9 feeds read every minute in market hours, 76 signals today; 5 with the hunters now"
+   "detail": "news pulse: 9 feeds read every minute in market hours, 84 signals today; 0 with the hunters now"
   },
   {
    "id": "claude",
@@ -2147,12 +2152,7 @@
    "used_p": 0.065,
    "p_source": "team record",
    "ev_rs": -131.01,
-   "kelly": -0.715,
-   "stop_sigma": 2.29,
-   "target_sigma": 2.74,
-   "warnings": [
-    "target is more than 2.5 standard deviations away for the holding time: unlikely to be reached in time"
-   ]
+   "kelly": -0.715
   },
   "K261215-176": {
    "risk_rs": 122.35,
@@ -2163,10 +2163,7 @@
    "used_p": 0.065,
    "p_source": "team record",
    "ev_rs": -142.5,
-   "kelly": -0.714,
-   "stop_sigma": 1.84,
-   "target_sigma": 2.2,
-   "warnings": []
+   "kelly": -0.714
   },
   "K261215-175": {
    "risk_rs": 109.89,
@@ -2177,12 +2174,7 @@
    "used_p": 0.065,
    "p_source": "team record",
    "ev_rs": -132.01,
-   "kelly": -0.73,
-   "stop_sigma": 2.42,
-   "target_sigma": 2.85,
-   "warnings": [
-    "target is more than 2.5 standard deviations away for the holding time: unlikely to be reached in time"
-   ]
+   "kelly": -0.73
   },
   "K261215-174": {
    "risk_rs": 119.52,
@@ -2193,12 +2185,7 @@
    "used_p": 0.065,
    "p_source": "team record",
    "ev_rs": -140.04,
-   "kelly": -0.715,
-   "stop_sigma": 2.73,
-   "target_sigma": 3.27,
-   "warnings": [
-    "target is more than 2.5 standard deviations away for the holding time: unlikely to be reached in time"
-   ]
+   "kelly": -0.715
   },
   "S3": {
    "risk_rs": 242.15
@@ -2949,7 +2936,8 @@
      "Data problem at the exit desk: error: 'st'. Trades there wait until it",
      "Data problem at the fast_call desk: error: 'params'. Trades there wait",
      "Data problem at the coach desk: error: float division by zero. Trades ",
-     "Data problem at the coach desk: error: unsupported format string passe"
+     "Data problem at the coach desk: error: unsupported format string passe",
+     "Data problem at the ceo_inbox desk: error: HTTP Error #: Service Unava"
     ]
    }
   },
@@ -3027,564 +3015,564 @@
   },
   "flows": [
    {
-    "t": "16:39:41",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "16:39:41",
+    "t": "22:19:57",
     "from": "src:news",
     "to": "news-3",
     "kind": "data",
     "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
    },
    {
-    "t": "16:40:31",
-    "from": "src:yahoo",
-    "to": "mcx-1",
+    "t": "22:20:46",
+    "from": "src:upstox",
+    "to": "mcx-2",
     "kind": "data",
-    "text": "Gold $3,725.20 (+0.0%); Silver $42.92 (+0.1%). A jump means investors are runnin"
+    "text": "Copper $5.31 (+0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
    },
    {
-    "t": "16:40:31",
+    "t": "22:20:46",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "22:20:46",
     "from": "src:claude",
-    "to": "lab-1",
+    "to": "news-2",
     "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
    },
    {
-    "t": "16:40:31",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
-   },
-   {
-    "t": "16:41:12",
+    "t": "22:21:00",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
     "text": "Company today \u2212\u20b9180"
    },
    {
-    "t": "16:41:18",
-    "from": "src:yahoo",
-    "to": "mcx-3",
-    "kind": "data",
-    "text": "Natural gas $3.90 (+0.3%). Natural gas moves city gas and fertiliser companies"
-   },
-   {
-    "t": "16:41:18",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "16:41:18",
-    "from": "src:news",
-    "to": "news-3",
-    "kind": "data",
-    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
-   },
-   {
-    "t": "16:42:17",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.20 (+0.0%); Silver $42.92 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:42:17",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:42:17",
-    "from": "src:claude",
-    "to": "news-2",
-    "kind": "data",
-    "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-   },
-   {
-    "t": "16:43:08",
+    "t": "22:21:34",
     "from": "src:upstox",
-    "to": "mcx-4",
+    "to": "mcx-0",
     "kind": "data",
-    "text": "In India now: oil marketers +0.4%, oil producers -0.9%"
+    "text": "Brent crude $81.64 (-1.0%); WTI crude $75.92 (-1.3%); MCX crude (rupees) Rs 6,98"
    },
    {
-    "t": "16:43:08",
+    "t": "22:21:34",
     "from": "src:github",
     "to": "lab-4",
     "kind": "data",
     "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:43:08",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
-   },
-   {
-    "t": "16:43:56",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.20 (+0.0%); Silver $42.92 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:43:56",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:43:56",
-    "from": "src:news",
-    "to": "news-3",
-    "kind": "data",
-    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
-   },
-   {
-    "t": "16:44:45",
-    "from": "src:upstox",
-    "to": "mcx-4",
-    "kind": "data",
-    "text": "In India now: oil marketers +0.4%, oil producers -0.9%"
-   },
-   {
-    "t": "16:44:45",
-    "from": "src:github",
-    "to": "lab-4",
-    "kind": "data",
-    "text": "Data gaps: indmoney"
-   },
-   {
-    "t": "16:44:45",
-    "from": "src:claude",
-    "to": "news-2",
-    "kind": "data",
-    "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-   },
-   {
-    "t": "16:45:35",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.20 (+0.0%); Silver $42.92 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:45:35",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:45:35",
+    "t": "22:21:34",
     "from": "src:news",
     "to": "news-0",
     "kind": "data",
-    "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
+    "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
    },
    {
-    "t": "16:45:55",
+    "t": "22:22:23",
+    "from": "src:yahoo",
+    "to": "mcx-3",
+    "kind": "data",
+    "text": "Natural gas $3.88 (-0.1%). Natural gas moves city gas and fertiliser companies"
+   },
+   {
+    "t": "22:22:23",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "22:22:23",
     "from": "src:news",
-    "to": "intraday-1",
+    "to": "news-3",
     "kind": "data",
-    "text": "Euphoria \u00b7 LOKESHMACH: Multibagger Lokesh Machines shares surge 10% on heavy volumes, rall"
+    "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
    },
    {
-    "t": "16:45:55",
-    "from": "src:nse",
-    "to": "intraday-0",
+    "t": "22:23:18",
+    "from": "src:yahoo",
+    "to": "mcx-1",
     "kind": "data",
-    "text": "Optimism \u00b7 JSLL: JSLL: General Updates"
+    "text": "Gold $3,718.80 (-0.2%); Silver $43.13 (+0.5%). A jump means investors are runnin"
    },
    {
-    "t": "16:46:15",
+    "t": "22:23:18",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "22:23:18",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
+   },
+   {
+    "t": "22:24:06",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $81.64 (-1.0%); WTI crude $75.92 (-1.3%); MCX crude (rupees) Rs 6,98"
+   },
+   {
+    "t": "22:24:06",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "22:24:06",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
+   },
+   {
+    "t": "22:24:57",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.31 (+0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "22:24:57",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "22:24:57",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+   },
+   {
+    "t": "22:25:45",
+    "from": "src:yahoo",
+    "to": "mcx-1",
+    "kind": "data",
+    "text": "Gold $3,718.80 (-0.2%); Silver $43.13 (+0.5%). A jump means investors are runnin"
+   },
+   {
+    "t": "22:25:45",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "22:25:45",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
+   },
+   {
+    "t": "22:26:04",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
     "text": "Company today \u2212\u20b9180"
    },
    {
-    "t": "16:46:29",
-    "from": "src:upstox",
-    "to": "mcx-4",
+    "t": "22:26:36",
+    "from": "src:yahoo",
+    "to": "mcx-3",
     "kind": "data",
-    "text": "In India now: oil marketers +0.4%, oil producers -0.9%"
+    "text": "Natural gas $3.88 (-0.1%). Natural gas moves city gas and fertiliser companies"
    },
    {
-    "t": "16:46:29",
+    "t": "22:26:36",
     "from": "src:github",
     "to": "lab-4",
     "kind": "data",
     "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:46:29",
+    "t": "22:26:36",
     "from": "src:news",
     "to": "news-3",
     "kind": "data",
     "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
    },
    {
-    "t": "16:47:17",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:47:17",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:47:17",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
-   },
-   {
-    "t": "16:48:03",
+    "t": "22:27:28",
     "from": "src:upstox",
-    "to": "mcx-4",
+    "to": "mcx-2",
     "kind": "data",
-    "text": "In India now: oil marketers +0.4%, oil producers -0.9%"
+    "text": "Copper $5.31 (+0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
    },
    {
-    "t": "16:48:03",
+    "t": "22:27:28",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "22:27:28",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+   },
+   {
+    "t": "22:28:15",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $81.64 (-1.0%); WTI crude $75.92 (-1.3%); MCX crude (rupees) Rs 6,98"
+   },
+   {
+    "t": "22:28:15",
     "from": "src:github",
     "to": "lab-4",
     "kind": "data",
     "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:48:03",
+    "t": "22:28:15",
     "from": "src:news",
     "to": "news-0",
     "kind": "data",
-    "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
+    "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
    },
    {
-    "t": "16:48:50",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:48:50",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:48:50",
-    "from": "src:claude",
-    "to": "news-2",
-    "kind": "data",
-    "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-   },
-   {
-    "t": "16:49:37",
+    "t": "22:29:03",
     "from": "src:yahoo",
     "to": "mcx-3",
     "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+    "text": "Natural gas $3.88 (-0.1%). Natural gas moves city gas and fertiliser companies"
    },
    {
-    "t": "16:49:37",
-    "from": "src:claude",
-    "to": "lab-3",
+    "t": "22:29:03",
+    "from": "src:github",
+    "to": "lab-2",
     "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
    },
    {
-    "t": "16:49:37",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
-   },
-   {
-    "t": "16:50:30",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:50:30",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:50:30",
+    "t": "22:29:03",
     "from": "src:news",
     "to": "news-3",
     "kind": "data",
     "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
    },
    {
-    "t": "16:51:19",
+    "t": "22:29:52",
     "from": "src:yahoo",
-    "to": "mcx-3",
+    "to": "mcx-1",
     "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+    "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
    },
    {
-    "t": "16:51:19",
-    "from": "src:claude",
-    "to": "lab-3",
+    "t": "22:29:52",
+    "from": "src:github",
+    "to": "lab-4",
     "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
+    "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:51:19",
+    "t": "22:29:52",
     "from": "src:yahoo",
     "to": "news-1",
     "kind": "data",
-    "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
    },
    {
-    "t": "16:51:19",
+    "t": "22:30:43",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,99"
+   },
+   {
+    "t": "22:30:43",
+    "from": "src:github",
+    "to": "lab-2",
+    "kind": "data",
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
+   },
+   {
+    "t": "22:30:43",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
+   },
+   {
+    "t": "22:31:08",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
     "text": "Company today \u2212\u20b9180"
    },
    {
-    "t": "16:52:06",
-    "from": "src:yahoo",
-    "to": "mcx-1",
+    "t": "22:31:36",
+    "from": "src:upstox",
+    "to": "mcx-2",
     "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+    "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
    },
    {
-    "t": "16:52:06",
-    "from": "src:claude",
-    "to": "lab-1",
+    "t": "22:31:36",
+    "from": "src:github",
+    "to": "lab-4",
     "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+    "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:52:06",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
-   },
-   {
-    "t": "16:52:54",
-    "from": "src:yahoo",
-    "to": "mcx-3",
-    "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
-   },
-   {
-    "t": "16:52:54",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "16:52:54",
+    "t": "22:31:36",
     "from": "src:claude",
     "to": "news-2",
     "kind": "data",
-    "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
    },
    {
-    "t": "16:53:45",
+    "t": "22:32:24",
     "from": "src:yahoo",
     "to": "mcx-1",
     "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+    "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
    },
    {
-    "t": "16:53:45",
-    "from": "src:claude",
-    "to": "lab-1",
+    "t": "22:32:24",
+    "from": "src:github",
+    "to": "lab-2",
     "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+    "text": "Paper records of 29 strategies: 6 tested, 0 approved, 1 to investigate"
    },
    {
-    "t": "16:53:45",
+    "t": "22:32:24",
     "from": "src:yahoo",
     "to": "news-1",
     "kind": "data",
-    "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
    },
    {
-    "t": "16:54:39",
+    "t": "22:33:13",
     "from": "src:yahoo",
     "to": "mcx-3",
     "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+    "text": "Natural gas $3.89 (-0.0%). Natural gas moves city gas and fertiliser companies"
    },
    {
-    "t": "16:54:39",
-    "from": "src:claude",
-    "to": "lab-3",
+    "t": "22:33:13",
+    "from": "src:github",
+    "to": "lab-4",
     "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
+    "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:54:39",
+    "t": "22:33:13",
     "from": "src:news",
     "to": "news-3",
     "kind": "data",
     "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
    },
    {
-    "t": "16:55:27",
+    "t": "22:33:59",
     "from": "src:yahoo",
     "to": "mcx-1",
     "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+    "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
    },
    {
-    "t": "16:55:27",
+    "t": "22:33:59",
     "from": "src:claude",
     "to": "lab-1",
     "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
    },
    {
-    "t": "16:55:27",
-    "from": "src:claude",
-    "to": "news-2",
-    "kind": "data",
-    "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
-   },
-   {
-    "t": "16:56:12",
+    "t": "22:33:59",
     "from": "src:yahoo",
-    "to": "mcx-3",
+    "to": "news-1",
     "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
    },
    {
-    "t": "16:56:12",
-    "from": "src:claude",
-    "to": "lab-3",
+    "t": "22:34:48",
+    "from": "src:upstox",
+    "to": "mcx-0",
     "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
+    "text": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,98"
    },
    {
-    "t": "16:56:12",
+    "t": "22:34:48",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "22:34:48",
     "from": "src:news",
     "to": "news-0",
     "kind": "data",
-    "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
+    "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
    },
    {
-    "t": "16:56:24",
+    "t": "22:35:35",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "22:35:35",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
+   },
+   {
+    "t": "22:35:35",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+   },
+   {
+    "t": "22:36:10",
     "from": "coo",
     "to": "ceo",
     "kind": "report",
     "text": "Company today \u2212\u20b9180"
    },
    {
-    "t": "16:57:03",
+    "t": "22:36:25",
     "from": "src:yahoo",
     "to": "mcx-1",
     "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
+    "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
    },
    {
-    "t": "16:57:03",
+    "t": "22:36:25",
+    "from": "src:github",
+    "to": "lab-4",
+    "kind": "data",
+    "text": "Data gaps: indmoney"
+   },
+   {
+    "t": "22:36:25",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
+   },
+   {
+    "t": "22:37:13",
+    "from": "src:yahoo",
+    "to": "mcx-3",
+    "kind": "data",
+    "text": "Natural gas $3.89 (-0.0%). Natural gas moves city gas and fertiliser companies"
+   },
+   {
+    "t": "22:37:13",
     "from": "src:claude",
     "to": "lab-1",
     "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
    },
    {
-    "t": "16:57:03",
+    "t": "22:37:13",
     "from": "src:news",
     "to": "news-3",
     "kind": "data",
     "text": "4 alert(s) today; latest 15:28: Brent crude -2.0%"
    },
    {
-    "t": "16:57:52",
-    "from": "src:yahoo",
-    "to": "mcx-3",
+    "t": "22:38:02",
+    "from": "src:upstox",
+    "to": "mcx-2",
     "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
+    "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
    },
    {
-    "t": "16:57:52",
-    "from": "src:claude",
-    "to": "lab-3",
+    "t": "22:38:02",
+    "from": "src:github",
+    "to": "lab-4",
     "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
+    "text": "Data gaps: indmoney"
    },
    {
-    "t": "16:57:52",
-    "from": "src:yahoo",
-    "to": "news-1",
-    "kind": "data",
-    "text": "16 on wars, attacks, sanctions and tariffs. Latest: AI, Oil, Debt and War: Eight"
-   },
-   {
-    "t": "16:58:45",
-    "from": "src:yahoo",
-    "to": "mcx-1",
-    "kind": "data",
-    "text": "Gold $3,725.70 (+0.0%); Silver $42.95 (+0.1%). A jump means investors are runnin"
-   },
-   {
-    "t": "16:58:45",
-    "from": "src:claude",
-    "to": "lab-1",
-    "kind": "data",
-    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 31 multi-"
-   },
-   {
-    "t": "16:58:45",
-    "from": "src:news",
-    "to": "news-0",
-    "kind": "data",
-    "text": "35 market-moving headlines today: 20 bad, 11 good for Indian shares"
-   },
-   {
-    "t": "16:59:32",
-    "from": "src:yahoo",
-    "to": "mcx-3",
-    "kind": "data",
-    "text": "Natural gas $3.89 (+0.0%). Natural gas moves city gas and fertiliser companies"
-   },
-   {
-    "t": "16:59:32",
-    "from": "src:claude",
-    "to": "lab-3",
-    "kind": "data",
-    "text": "Challenging scalp vwap pullback v2: failed a check"
-   },
-   {
-    "t": "16:59:32",
+    "t": "22:38:02",
     "from": "src:claude",
     "to": "news-2",
     "kind": "data",
-    "text": "14 on RBI, the Fed, rates and inflation. Latest: Oxford Economics raises India\u2019s"
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+   },
+   {
+    "t": "22:38:48",
+    "from": "src:upstox",
+    "to": "mcx-0",
+    "kind": "data",
+    "text": "Brent crude $81.57 (-1.1%); WTI crude $75.90 (-1.3%); MCX crude (rupees) Rs 6,98"
+   },
+   {
+    "t": "22:38:48",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
+   },
+   {
+    "t": "22:38:48",
+    "from": "src:news",
+    "to": "news-0",
+    "kind": "data",
+    "text": "41 market-moving headlines today: 23 bad, 13 good for Indian shares"
+   },
+   {
+    "t": "22:39:35",
+    "from": "src:upstox",
+    "to": "mcx-2",
+    "kind": "data",
+    "text": "Copper $5.30 (-0.1%). Copper leads metal stocks (Hindalco, Tata Steel, Vedanta) "
+   },
+   {
+    "t": "22:39:35",
+    "from": "src:claude",
+    "to": "lab-3",
+    "kind": "data",
+    "text": "Challenging scalp vwap pullback v2: failed a check"
+   },
+   {
+    "t": "22:39:35",
+    "from": "src:claude",
+    "to": "news-2",
+    "kind": "data",
+    "text": "18 on RBI, the Fed, rates and inflation. Latest: Amid Tata row, RBI proposes pri"
+   },
+   {
+    "t": "22:40:22",
+    "from": "src:yahoo",
+    "to": "mcx-1",
+    "kind": "data",
+    "text": "Gold $3,717.00 (-0.2%); Silver $43.04 (+0.3%). A jump means investors are runnin"
+   },
+   {
+    "t": "22:40:22",
+    "from": "src:claude",
+    "to": "lab-1",
+    "kind": "data",
+    "text": "Backtests every strategy on NIFTY's 1-minute history after each close: 30 multi-"
+   },
+   {
+    "t": "22:40:22",
+    "from": "src:yahoo",
+    "to": "news-1",
+    "kind": "data",
+    "text": "19 on wars, attacks, sanctions and tariffs. Latest: D'Mart Premia rice flour uns"
    }
   ],
   "flow_seen": {
@@ -3691,20 +3679,28 @@
    "sig:N161530-73": "2026-12-15",
    "sig:N163541-74": "2026-12-15",
    "sig:N164546-75": "2026-12-15",
-   "sig:N164546-76": "2026-12-15"
+   "sig:N164546-76": "2026-12-15",
+   "sig:N170053-77": "2026-12-15",
+   "sig:N173105-78": "2026-12-15",
+   "sig:N174110-79": "2026-12-15",
+   "sig:N181129-80": "2026-12-15",
+   "sig:N200214-81": "2026-12-15",
+   "sig:N203229-82": "2026-12-15",
+   "sig:N203229-83": "2026-12-15",
+   "sig:N221302-84": "2026-12-15"
   },
   "flow_at": {
    "crypto": 1795229124.147547,
-   "lab": 1797334172.766945,
-   "ceo": 1797333984.658924,
-   "mcx": 1797334172.766945,
+   "lab": 1797354622.058546,
+   "ceo": 1797354370.080434,
+   "mcx": 1797354622.058546,
    "scalp": 1797329452.620863,
    "intraday": 1795405911.526052,
    "swing": 1797329452.620863,
    "intel": 1797329452.620863,
    "ipo": 1795774263.123947,
    "fno": 1797328845.54702,
-   "news": 1797334172.766945
+   "news": 1797354622.058546
   },
   "done_cmds": [
    "C261123-1",
