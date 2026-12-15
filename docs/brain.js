@@ -40,6 +40,7 @@ const css = `
 .lab-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lab-strip button{font:inherit;font-size:11.5px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:4px 10px;cursor:pointer}.lab-strip button.on{color:#fff;border-color:var(--blue);background:#12295a}
 .bm-h{margin:14px 0 6px;font-size:12px;letter-spacing:.4px;color:var(--mut);font-weight:600}.bm-svg{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.bm-ax{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);margin-top:4px}.bm-l{margin:0;padding-left:18px;font-size:13px;line-height:1.55}.bm-l li{margin:4px 0}
 .bm-dec{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;text-align:center;font-size:10.5px}.bm-dec div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:96px}.bm-dec i{display:block;width:70%;border-radius:3px 3px 0 0}.bm-dec b{font-family:var(--mono);font-size:10px;margin-top:2px}.bm-dec span{color:var(--mut)}.bm-dec em{font-style:normal;font-size:9.5px}
+.fc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.4;color:#fff}.fc>b{font:800 17px var(--mono);letter-spacing:1px}.fc .fc-t{font:800 17px var(--mono)}.fc.dn{background:linear-gradient(90deg,#7a1024,#2a0b14);border:2px solid #ff5f75;animation:czp 1.2s ease-in-out infinite}.fc.up{background:linear-gradient(90deg,#0d5c3f,#0b2a1f);border:2px solid #2de3a5;animation:fcg 1.2s ease-in-out infinite}.fc.out{background:#1b2540;border:2px solid #c9a227}.fc .fc-n{opacity:.85}.fc .fc-r{margin-left:auto;cursor:help;opacity:.7}.fc i{font-style:normal;font-weight:700}@keyframes fcg{0%,100%{box-shadow:0 0 0 rgba(45,227,165,0)}50%{box-shadow:0 0 22px rgba(45,227,165,.45)}}
 .cz{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4}.cz b{font:800 14px var(--mono);letter-spacing:1px}.cz.hi{background:linear-gradient(90deg,#5c1020,#2a0b14);border:1px solid #ff5f75;color:#ffd5dc;animation:czp 1.6s ease-in-out infinite}.cz.wa{background:linear-gradient(90deg,#4a3a10,#1f1a0b);border:1px solid #c9a227;color:#ffe7a3}.cz-h{font-style:italic;opacity:.9}.cz-d{margin-left:auto;font-weight:600}@keyframes czp{0%,100%{box-shadow:0 0 0 rgba(255,95,117,0)}50%{box-shadow:0 0 22px rgba(255,95,117,.45)}}@media(max-width:600px){.cz-d{margin-left:0}}
 .n50-sum{display:grid;gap:8px;margin-bottom:10px}.n50-mood{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.n50-mood b{font:800 20px var(--mono)}.n50-mood.up b{color:#5ff0b9}.n50-mood.down b{color:#ff8fa3}.n50-mood.side b{color:#9cc2ff}.n50-mood span{color:var(--mut);font-size:13px}
 .n50-br{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#12223f}.n50-br i{display:block;height:100%}.n50-br .u{background:#2de3a5}.n50-br .f{background:#4a5878}.n50-br .d{background:#ff5f75}
@@ -585,6 +586,36 @@ function czDraw() {
     `<span class="cz-d">Desk: no call buys against it${call === 'DOWN' ? ' · live call DOWN: puts favoured' : call === 'UP' ? ' · live call still UP' : ''}</span>`;
 }
 setInterval(czDraw, 5000); setTimeout(czDraw, 1500);
+
+/* ---------------- The fast call: NIFTY breaking with the heaviest stocks behind it, and the trade, on every tab ---------------- */
+let FCD = null, FCat = 0;
+async function fcDraw() {
+  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const d = await get('fast_call'); if (d) FCD = d; } catch (e) { } }
+  let bar = $('fc-bar');
+  const nav = $('nav'); if (!nav) return;
+  if (!bar) { bar = E('div', 'fc'); bar.id = 'fc-bar'; }
+  if (nav.nextSibling !== bar) nav.parentNode.insertBefore(bar, nav.nextSibling);         // first under the tabs, above the WATCH banner
+  const F = FCD && FCD.day === today() ? FCD : null, a = F && F.active;
+  const last = F && !a ? (F.calls || []).filter((c) => c.status === 'CLOSED').slice(-1)[0] : null;
+  const nowM = (() => { const t = new Date(Date.now() + 330 * 60000); return t.getUTCHours() * 60 + t.getUTCMinutes(); })(), mm = (hm) => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
+  if (a) {
+    const dn = a.side === 'DOWN', pnl = a.now != null ? (a.now - a.entry) * a.lot : null;
+    bar.hidden = false; bar.className = 'fc ' + (dn ? 'dn' : 'up');
+    bar.innerHTML = `<b>${dn ? '▼ NIFTY DOWN' : '▲ NIFTY UP'}</b><span class="fc-t">BUY ${a.name} @ ₹${a.entry.toFixed(2)}</span>` +
+      `<span>Target <b>₹${a.target.toFixed(2)}</b> · Stop <b>₹${a.stop.toFixed(2)}</b> · Exit by <b>${a.until}</b></span>` +
+      `<span class="fc-n">${a.at}${a.now != null ? ` · now ₹${a.now.toFixed(2)} <i class="${pnl >= 0 ? 'up' : 'down'}">${pnl >= 0 ? '+' : '−'}₹${Math.abs(pnl).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</i>` : ''}</span>` +
+      `<span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
+    return;
+  }
+  if (last && last.exit_at && nowM - mm(last.exit_at) <= 15) {
+    bar.hidden = false; bar.className = 'fc out';
+    bar.innerHTML = `<b>SELL ${last.name} @ ₹${last.exit.toFixed(2)} · ${last.why_out}</b><span>bought ₹${last.entry.toFixed(2)} at ${last.at} · <i class="${last.rs >= 0 ? 'up' : 'down'}">${last.rs >= 0 ? '+' : '−'}₹${Math.abs(last.rs).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</i> a lot</span>` +
+      `<span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
+    return;
+  }
+  bar.hidden = true;
+}
+setInterval(fcDraw, 3000); setTimeout(fcDraw, 1200);
 
 /* ---------------- NIFTY 50: heatmap of the stocks inside the index ---------------- */
 let N50 = null, N50sel = null; const N50prev = {};

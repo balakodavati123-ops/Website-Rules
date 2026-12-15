@@ -234,17 +234,14 @@ def message(leg: dict, act: dict, eye_: dict, qheld: dict | None, pair: dict | N
     px = leg.get("px")
     pnl = (px - leg["avg"]) * leg["qty"] if px is not None and leg.get("avg") else None
     title = f"{a} NIFTY {leg['name']}" + (f" @ ~{px:.2f}" if px is not None else "") + (" NOW" if act.get("urgent") else "")
-    lines = [act["why"].strip()]
+    lines = [act["why"].strip()]                                     # short: the reason, the money, the market in one line each
     if pnl is not None:
-        lines.append(f"This leg: bought ₹{leg['avg']:.2f}, now ₹{px:.2f}, {'+' if pnl >= 0 else '-'}₹{abs(pnl):,.0f}")
-    if pair:
-        sold = [f"{k.split('|')[2]} {k.split('|')[3]} {'+' if v['rs'] >= 0 else '-'}₹{abs(v['rs']):,.0f}" for k, v in pair["sold"].items()]
-        lines.append(f"Pair {pair['name']}" + (f" · sold: {', '.join(sold)}" if sold else ""))
+        lines.append(f"Bought ₹{leg['avg']:.2f} → ₹{px:.2f}: {'+' if pnl >= 0 else '-'}₹{abs(pnl):,.0f}" +
+                     (" · pair sold: " + ", ".join(f"{k.split('|')[2]} {k.split('|')[3]} {'+' if v['rs'] >= 0 else '-'}₹{abs(v['rs']):,.0f}"
+                                                  for k, v in pair["sold"].items()) if pair and pair.get("sold") else ""))
     od = _odds(qheld)
-    if od:
-        lines.append(od)
-    lines.append(_with(leg["kind"], eye_.get("tilt", 0)) + (". " + " · ".join(eye_["lines"]) if eye_.get("lines") else ""))
-    lines.append("Alert only: place the order yourself in INDmoney.")
+    lines.append(_with(leg["kind"], eye_.get("tilt", 0)) + (f" · {(eye_.get('lines') or [''])[0]}" if eye_.get("lines") else "") + (f" · {od}" if od else ""))
+    lines.append("Alert only: you place the order.")
     pr = 5 if a == "SELL" and act.get("urgent") else 4 if act.get("near") or a == "BUY" else 3
     tags = "rotating_light" if a == "SELL" else "eyes" if act.get("near") else "white_check_mark"
     return title, "\n".join(lines), pr, tags

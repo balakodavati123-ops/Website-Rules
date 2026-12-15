@@ -496,7 +496,11 @@ table.wyt td,table.wyt th{font-size:12px;padding:5px 7px}table.wyt .e{color:var(
 </div>
 <script src="floor.js"></script><script src="candles.js"></script><script src="bt.js"></script><script>
 const RAW='https://raw.githubusercontent.com/balakodavati123-ops/Website-Rules/data/',B='data/',$=(i)=>document.getElementById(i);
-const get=async(f)=>{for(const u of [RAW+f+'.json?t='+Date.now(),B+f+'.json?t='+Date.now()]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null};
+/* raw.githubusercontent.com keeps each file for 5 minutes whatever the query string, so read the data branch at its latest commit (one small
+   GitHub API call every 70 s, 60 an hour allowed per address; on any failure the old address is used) */
+let DSHA=null,DSHA_at=0,DSHA_p=null;
+const dsha=()=>{if(Date.now()-DSHA_at<70000)return Promise.resolve(DSHA);if(DSHA_p)return DSHA_p;DSHA_p=(async()=>{try{const r=await fetch('https://api.github.com/repos/balakodavati123-ops/Website-Rules/commits/data',{headers:{Accept:'application/vnd.github.sha'},cache:'no-store'});if(r.ok){const x=(await r.text()).trim();DSHA=/^[0-9a-f]{40}$/.test(x)?x:null;DSHA_at=Date.now()}else{DSHA=null;DSHA_at=Date.now()+(r.status===403||r.status===429?530000:0)}}catch(e){DSHA=null;DSHA_at=Date.now()}DSHA_p=null;return DSHA})();return DSHA_p};
+const get=async(f)=>{const sh=await dsha();for(const u of [...(sh?[RAW.replace('/data/','/'+sh+'/')+f+'.json']:[]),RAW+f+'.json?t='+Date.now(),B+f+'.json?t='+Date.now()]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null};
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const inr=(v,d=0)=>v==null||v===''||isNaN(v)?'—':(v<0?'−₹':'₹')+Math.abs(+v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const num=(v,d=2)=>v==null||v===''||isNaN(v)?'—':(+v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
