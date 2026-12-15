@@ -1616,6 +1616,30 @@ Example push:
 - **It still loses on average.** Bought pairs pay the spread, charges and time decay; the coach makes the loss smaller, it does not turn it into a profit. The median fresh day was −₹648, and on a big trend day selling the winner early costs a lot (the worst: −₹7,928 when holding made +₹7,309).
 - The rule on expiry day looked good on the first half (+₹186) and lost on the second (−₹538): expiry-day results swing, so treat that rule with less trust.
 
+## 4p. The fast call: NIFTY breaking with the heaviest stocks behind it, and the trade (added 15 Dec 2026)
+
+**What it does, every engine pass (about 5 seconds), 09:30 to 14:30** (`backend/fast_call.py`, `fast_call.json`, a banner on every tab, ntfy):
+- **The break:** NIFTY goes below the lowest price of its last few minutes (above the highest) and has moved fast in the last 3 minutes, seen on two passes in a row.
+- **Sellers (buyers) overwhelming the other side:** at least 70% of the ten heaviest stocks' weight is falling (rising) over those 3 minutes, on at least 1.5 times their usual volume for the day, and their last finished minutes closed near the lows (highs). The live best-five order-book balance is shown too.
+- **Your rule:** no call against your breadth-and-flow rule's side.
+- **One alert with the trade:** `NIFTY DOWN ▼ BUY 26000 PE @ ₹90.00`, then target, stop and exit time, why in one line, and the tested record. Then **one SELL alert** when the option reaches the target, the stop or the time. At most 3 calls a day, 20 minutes apart. Every call is paper-tracked with its result. If you buy it, the position coach follows the same target and stop.
+- **The page is faster too.** raw.githubusercontent.com served data files up to 5 minutes old, whatever the `?t=` on the address. The page now reads the data branch at its latest commit (one GitHub API call every 70 seconds, within the 60-an-hour limit; it falls back to the old address if that fails). Phone alerts were never delayed: they go out from the engine within seconds.
+
+**Tested** (`quant/run_fast_call.py`, `quant/results/fast_call.json`, `docs/models/fast_call.json`): real NIFTY minutes, the ten heaviest stocks' real 1-minute candles with volume, and real weekly option minutes from Upstox's expired-contract archive (the four sessions up to each weekly expiry, 27 Sep 2024 to 8 Dec 2026). The at-the-money option was bought at the minute's close plus 0.3% slippage, with full charges and 1 lot. 2,160 combinations were tried (range 10/15/30/60 min; move 0.05–0.25% in 3 min; target +15/25/40%; stop −10/15/25%; hold 10/20/40 min). The best was **picked on the expiries before 15 Oct 2025 and scored on the ones after**.
+
+| Day | Confirm | Picked on (calls · avg) | Fresh days (calls · avg · won) | NIFTY's next 10 min, pts the call's way |
+|---|---|---|---|---|
+| not expiry day | price only | 79 · +₹197 | 68 · **−₹36** · 38% won | +3.7 |
+| not expiry day | broad: 70% of the heavyweights' weight moving that way | 78 · +₹221 | 68 · **−₹36** · 38% won | +3.7 |
+| not expiry day | broad + volume 1.5x their pace | 25 · +₹797 | 25 · **−₹250** · 36% won | -2.0 |
+| not expiry day | overwhelm: broad + volume + closes at the lows (highs) | 23 · +₹967 | 21 · **−₹117** · 38% won | -1.2 |
+| expiry day | price only | 41 · +₹343 | 46 · **−₹308** · 24% won | -13.8 |
+| expiry day | broad: 70% of the heavyweights' weight moving that way | 19 · +₹316 | 30 · **−₹165** · 33% won | -3.5 |
+| expiry day | broad + volume 1.5x their pace | 18 · +₹552 | 18 · **−₹728** · 11% won | -6.4 |
+| expiry day | overwhelm: broad + volume + closes at the lows (highs) | 15 · +₹509 | 13 · **−₹366** · 15% won | -3.9 |
+
+**What it found:** every version made money on the half it was picked on and lost on the fresh half. After a fast break, NIFTY did not keep going far enough to pay for the option: over the next 10 minutes it moved between −14 and +4 points the call's way on average, and the heavyweights' confirmation did not change that. So the alert tells you, within seconds, that the market is breaking and the heaviest stocks are behind it. The trade attached to it is **not a proven edge**: its record is in every alert, and it is paper-tracked live with the order books, which the history does not have.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
