@@ -1588,47 +1588,47 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "INVESTIGATE",
-   "closed": 43,
+   "closed": 47,
    "open": 0,
-   "net_rs": -3344.09,
-   "win_rate": 11.6,
+   "net_rs": -3523.97,
+   "win_rate": 10.6,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": true,
-     "value": "43 closed",
+     "value": "47 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-3,344",
+     "value": "\u20b9-3,524",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-4,204",
+     "value": "\u20b9-4,464",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-1,101 on the latest 13",
+     "value": "\u20b9-1,081 on the latest 15",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 3 vs 19.7 by chance (z -5.11)",
+     "value": "targets 3 vs 21.5 by chance (z -5.42)",
      "need": "z of 1.0 or more"
     },
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "0 of 10 days",
+     "value": "0 of 11 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1639,8 +1639,8 @@
     }
    ],
    "lessons": [
-    "33 of 43 trades ended at the time.",
-    "Average win \u20b9104 against average loss \u20b9102."
+    "37 of 47 trades ended at the time.",
+    "Average win \u20b9104 against average loss \u20b996."
    ]
   },
   {
@@ -1720,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-14",
-  "time": "14 Dec 15:51",
-  "text": "What worked\nLittle. The company lost Rs 133.15, which matches the Scalping desk's three losing trades (-35.97, -56.15, -41.03); no other desk closed a trade. The gateway refused 3 scalping orders whose target was under 1.2 times the risk, and 4 trades were skipped for margin. The desk's gap-direction record is 2 of 2.\n\nWhat did not\nAll 3 scalping trades lost, each closing on time. The COO notes say scalping hit targets 5 times against 31.8 expected by chance (z -6.33): no edge so far. The Nifty forecast was right on direction only 33% of 18 days, and the desk's close-direction record is 0 of 2. Three desks hit data errors (HTTP 429 and a quantum desk error).\n\nWhat I am changing tomorrow\nPaper results are not proof of an edge. Dev should review the scalping stop and size rules, and Aryan the forecast weights. I will treat the lab's long_breakout +12,003.75 as unproven, since it rests on only 5 closed trades.\n\nWatch tomorrow\nTuesday is weekly expiry day: the 26,000 call wall and 25,500 put wall, US futures ahead of Oracle earnings and central bank decisions, SpiceJet's SEBI probe, and the 13 open swing positions.",
+  "day": "2026-12-15",
+  "time": "15 Dec 15:51",
+  "text": "What worked\nLittle. The company lost Rs 179.88, which matches the Scalping desk's four losing trades (-79.23, -32.71, -57.72, -10.22); no other desk closed a trade. The gateway refused 4 scalping orders whose target was under 1.2 times the risk, and 4 trades were skipped for margin. My gap calls have been right 3 of 3 per the desk's record.\n\nWhat did not\nAll 4 scalping trades lost, each closing on time. The COO notes say scalping hit targets 5 times against 33.6 expected by chance (z -6.58): no edge so far. The Nifty forecast was right on direction only 37% of 19 days, and the desk's close-direction record is 0 of 2. Nifty closed at 25,900.6, below the roughly 09:45 level my close is scored against.\n\nWhat I am changing tomorrow\nPaper results are not proof of an edge. Dev should review the scalping stop and size rules, and Aryan the forecast weights. I will treat the lab's long_breakout +12,003.75 as unproven, since it rests on only 5 closed trades, and size gap calls more cautiously: Tuesday's gap was smaller than I called.\n\nWatch tomorrow\nWednesday's gap after Wall Street ended lower while US futures rose on Oracle's beat, Patanjali's buyback board meeting, the 25,900 put wall, and the 13 open swing positions.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "15 Dec 10:50",
+  "last": "15 Dec 15:51",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
