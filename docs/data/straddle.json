@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-15T09:25:02+05:30",
+ "updated_at": "2026-12-15T11:13:32+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,114",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,229",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1113.9,
+   "avg_rs": -1229.1,
    "win_rate": 17.5,
    "dates": [
     "2025-02-14",
     "2026-09-16",
-    "2024-01-05",
     "2023-12-01",
-    "2024-01-12"
+    "2024-01-05",
+    "2026-12-09"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 59.5,
    "rv_iv": 0.58,
    "gap": 0.33,
-   "vix_chg": -2.47,
+   "vix_chg": -0.8,
    "dte": 7,
    "prev_close": 25931.5
   },
-  "strike": 26000,
+  "strike": 25850,
   "expiry": "2026-12-22",
   "entry": "10:00",
   "target": 0.4,
@@ -52,33 +52,37 @@
    "win_rate": 15.6,
    "pf": 0.21
   },
-  "at": "09:25",
+  "at": "11:13",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
-  "lean": 1,
+  "lean": -1,
   "steps": 2,
-  "basis": "the gap (+0.33%)",
-  "confidence": "Normal",
+  "basis": "the morning's move from the open (-0.60%), which is reversing the gap",
+  "confidence": "High",
   "news_support": 1,
   "news_against": 1,
   "reasons": [
-   "market-wide news today: Petronet LNG shares fell over 3% after continued force majeure situation due to West Asia ; US markets today: Why Anthropic stock rise 2% despite Nvidia, Broadcom, other AI stocks' c"
+   "the first 45 minutes covered 0.91% (high to low): the market is moving",
+   "NIFTY is -0.60% from its open by 10:00",
+   "market-wide news today: GAIL (India) shares crash 7% as JPMorgan questions valuation upside: What should investors; 11:11 | US-India trade deal, Oracle results, Bibi's Israel, Trump-Modi meeting and much mo"
   ],
   "go_signals": [
-   "market-wide news today: Petronet LNG shares fell over 3% after continued force majeure situation due to West Asia ; US markets today: Why Anthropic stock rise 2% despite Nvidia, Broadcom, other AI stocks' c"
+   "the first 45 minutes covered 0.91% (high to low): the market is moving",
+   "NIFTY is -0.60% from its open by 10:00",
+   "market-wide news today: GAIL (India) shares crash 7% as JPMorgan questions valuation upside: What should investors; 11:11 | US-India trade deal, Oracle results, Bibi's Israel, Trump-Modi meeting and much mo"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 1,
-   "net": -1,
+   "strong": 2,
+   "net": 2,
    "macro": [
-    "Petronet LNG shares fell over 3% after continued force majeure situation due to West Asia ",
-    "US markets today: Why Anthropic stock rise 2% despite Nvidia, Broadcom, other AI stocks' c",
-    "Robinhood has plunged 40% in three months. Why Piper Sandler thinks the sell-off is overdo"
+    "GAIL (India) shares crash 7% as JPMorgan questions valuation upside: What should investors",
+    "11:11 | US-India trade deal, Oracle results, Bibi's Israel, Trump-Modi meeting and much mo",
+    "Petronet LNG shares fall over 4% after continued force majeure situation due to West Asia "
    ],
-   "mood": "bullish",
+   "mood": "mixed",
    "fc": -0.18
   }
  },
