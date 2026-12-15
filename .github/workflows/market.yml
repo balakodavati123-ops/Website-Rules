@@ -75,7 +75,18 @@ jobs:
           EXEC_SANDBOX_WALLET_RS: ${{ vars.EXEC_SANDBOX_WALLET_RS }}
           GATEWAY_MODE: ${{ vars.GATEWAY_MODE }}
           LOOP_SECONDS: "20400"
-        run: python backend/engine.py
+        run: |
+          # if the engine stops early (a crash), start it again with the time left in this run (15 Dec: a crash at 09:23 stopped the desks)
+          END=$(( T0 + LOOP_SECONDS + 30 ))
+          for i in 1 2 3 4 5 6; do
+            LEFT=$(( END - $(date +%s) ))
+            [ "$LEFT" -lt 300 ] && break
+            rc=0; LOOP_SECONDS=$LEFT python backend/engine.py || rc=$?
+            [ "$rc" -eq 0 ] && break
+            if [ "$rc" -eq 75 ]; then echo "new engine code: next run starts on it"; touch /tmp/new_code; break; fi
+            echo "engine stopped early (exit $rc); restart $i"
+            sleep 5
+          done
       - name: Save state to the branch
         if: always()
         run: |
@@ -95,4 +106,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ $(( $(date +%s) - T0 )) -gt 600 ]; then gh workflow run market.yml --ref "${{ github.ref_name }}"; else echo "run was short, not chaining"; fi
+          if [ -f /tmp/new_code ] || [ $(( $(date +%s) - T0 )) -gt 600 ]; then gh workflow run market.yml --ref "${{ github.ref_name }}"; else echo "run was short, not chaining"; fi

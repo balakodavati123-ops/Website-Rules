@@ -68,7 +68,7 @@ import agent_floor as AF     # noqa: E402
 import quantum as QM         # noqa: E402
 import qcircuit as QCC       # noqa: E402
 import leg_coach as LC       # noqa: E402
-import fast_call as FC       # noqa: E402
+import fast_call as FCALL    # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -184,6 +184,31 @@ def close_stale(eq: dict, xb: dict, today: str) -> None:
 def _git(*a, check=True):
     import subprocess
     return subprocess.run(["git", "-c", "user.name=desk-bot", "-c", "user.email=desk-bot@users.noreply.github.com", *a], cwd=ROOT, check=check, capture_output=True, text=True)
+
+
+CODE = {"sha": None, "at": 0.0, "new": False}
+CODE_PATHS = ("backend/", "docs/models/", ".github/workflows/market.yml")
+
+
+def new_code() -> bool:
+    """Every 2 minutes: has the branch got new engine code since this run started? (Data and analyst commits do not count.) The run then
+    ends cleanly and the workflow starts a fresh run on the new code, so a fix goes live without cancelling anything."""
+    if not os.environ.get("GITHUB_REF_NAME") or time.time() - CODE["at"] < 120:
+        return False
+    CODE["at"] = time.time()
+    try:
+        if CODE["sha"] is None:
+            CODE["sha"] = _git("rev-parse", "HEAD").stdout.strip()
+        if _git("fetch", "-q", "--depth=1", "origin", os.environ["GITHUB_REF_NAME"], check=False).returncode != 0:
+            return False
+        head = _git("rev-parse", "FETCH_HEAD").stdout.strip()
+        if not head or head == CODE["sha"]:
+            return False
+        changed = _git("diff", "--name-only", CODE["sha"], head, check=False).stdout.split()
+        CODE["new"] = any(f.startswith(CODE_PATHS) for f in changed)
+        return CODE["new"]
+    except Exception:
+        return False
 
 
 def sync_daily() -> None:
@@ -320,7 +345,7 @@ def run() -> None:
     ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
     chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
     qdesk = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {}), "told": ""}   # the quantum desk (backend/quantum.py), once a minute
-    fc = {"st": FC.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
+    fcall = {"st": FCALL.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
           "pub": False}                                                     # the fast call (backend/fast_call.py): a break with the heaviest stocks behind it
     lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
     gw = GW.Gateway(DOCS / "gateway.json", ind, master, {**os.environ, "EXEC_MODE": os.environ.get("GATEWAY_MODE", "dry")})   # INDmoney route: its own switch; EXEC_MODE is the Upstox order desk
@@ -887,8 +912,8 @@ def run() -> None:
         then one SELL alert at its target, stop or time (backend/fast_call.py). Paper-tracked; alerts only."""
         if not ("09:15" <= hhmm <= "15:20"):
             return
-        if fc["params"] is None:
-            fc["params"] = FC.load_params(ROOT / "docs/models/fast_call.json")
+        if fcall["params"] is None:
+            fcall["params"] = FCALL.load_params(ROOT / "docs/models/fast_call.json")
         nifty_ = (q_idx.get(IDX["nifty"]) or {}).get("last_price")
         rs_ = {r_["symbol"]: r_ for r_ in rows_now if r_.get("symbol") in OB.SYMS}
         stocks_ = {s_: (r_.get("price"), r_.get("volume")) for s_, r_ in rs_.items()}
@@ -902,23 +927,23 @@ def run() -> None:
         rd_ = "CALL" if sd_ > 0 else "PUT" if sd_ < 0 else "NONE"
 
         def q_(key):
-            if time.time() - fc["q_at"] < 8:
+            if time.time() - fcall["q_at"] < 8:
                 return None, None, None
-            fc["q_at"] = time.time()
+            fcall["q_at"] = time.time()
             try:
                 v_ = U.quotes([key], token).get(key) or {}
             except Exception:
                 return None, None, None
             d_ = v_.get("depth") or {}
             return (d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price"), v_.get("last_price")
-        fc["st"], pushes_ = FC.tick(fc["st"], now, nifty_, stocks_, OB.HEAVY, ob_bars, chain_, rd_, fc["params"], exp_today, q_, books_)
+        fcall["st"], pushes_ = FCALL.tick(fcall["st"], now, nifty_, stocks_, OB.HEAVY, ob_bars, chain_, rd_, fcall["params"], exp_today, q_, books_)
         for ti_, bo_, pr_, tg_ in pushes_:
             N.push(ti_, bo_, pr_, tg_)
-        if pushes_ or time.time() - fc["at"] >= 10:
-            pub_ = FC.public(fc["st"], fc["params"], exp_today)
+        if pushes_ or time.time() - fcall["at"] >= 10:
+            pub_ = FCALL.public(fcall["st"], fcall["params"], exp_today)
             save("fast_call.json", pub_)
-            fc["at"] = time.time()
-            fc["pub"] = fc["pub"] or bool(pushes_)
+            fcall["at"] = time.time()
+            fcall["pub"] = fcall["pub"] or bool(pushes_)
             a_, sn_ = pub_["active"], pub_.get("seen") or {}
             status["desks"]["fast_call"] = (f"OPEN {a_['side']}: {a_['name']} bought ₹{a_['entry']} at {a_['at']}, target ₹{a_['target']}, stop ₹{a_['stop']}"
                                             if a_ else f"{len(pub_['calls'])} calls today, paper ₹{pub_['today_rs']:+,.0f}" +
@@ -948,7 +973,7 @@ def run() -> None:
         qj_ = load("quantum.json", {})
         eye_ = LC.eye(load("order_books.json", {}), qj_, load("fno_chain.json", {}), (q_idx.get(IDX["nifty"]) or {}).get("last_price"), today)
         adv_ = {p_["key"]: p_.get("advice") for p_ in load("exit_plan.json", {}).get("positions") or []}
-        fa_ = (fc["st"] or {}).get("active")
+        fa_ = (fcall["st"] or {}).get("active")
         if fa_:
             adv_[f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}"] = {"action": "HOLD", "why": f"fast call: SELL at ₹{fa_['target']:.2f} (target) or ₹{fa_['stop']:.2f} (stop), by {fa_['until']}"}
         book_, pushes_ = LC.step(now, bs_, quotes, lc["book"], lc["rule"], eye_, qj_, adv_)
@@ -1370,7 +1395,7 @@ def run() -> None:
                 "setups": [p_ for p_ in dec_.get("payloads") or [] if p_.get("type") in ("setup", "breakout")] if dec_.get("day") == td_ else []}
         spot_ = (ind_.get("nifty") or {}).get("last")
         quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" for k_ in (p_["ce"], p_["pe"])}
-        fa_ = (fc["st"] or {}).get("active")
+        fa_ = (fcall["st"] or {}).get("active")
         if fa_:
             quiet_.add(f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}")
         book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_}, mkt_, mac["event_study"], quiet_)
@@ -2064,11 +2089,14 @@ def run() -> None:
                 coach_tick(now, hhmm, today, q_idx)
             except Exception as e:
                 status["desks"]["coach"] = f"error: {str(e)[:100]}"
-        if time.time() - last_pub >= PUBLISH_EVERY or fc["pub"]:
+        if time.time() - last_pub >= PUBLISH_EVERY or fcall["pub"]:
             publish()
             last_pub = time.time()
-            fc["pub"] = False
+            fcall["pub"] = False
         if time.time() + 5 >= end:
+            break
+        if new_code():
+            print("new engine code on the branch: ending this run so a fresh one starts on it")
             break
         time.sleep(5)
     persist()
@@ -2078,3 +2106,4 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
+    sys.exit(75 if CODE["new"] else 0)          # 75: new code, the workflow starts the next run at once
