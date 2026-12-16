@@ -155,6 +155,7 @@ if (typeof document !== 'undefined') (() => {
 .px-box{background:#0b1730;border:1px solid #1d2f52;border-radius:10px;padding:9px 10px}.px-box small{display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
 .px-big{font:800 20px var(--mono,monospace);letter-spacing:.5px}.px-big.up{color:#2de3a5}.px-big.down{color:#ff5f75}.px-big.flat{color:#cbd6ea}
 .px-t{font-size:12px;color:#b8c7e0;line-height:1.45}.px-t b{color:#e8eef9}.px-k{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12px;color:#b8c7e0}.px-k b{font:600 12px var(--mono,monospace);color:#e8eef9;text-align:right}
+.px-tk{margin-top:6px;padding-top:6px;border-top:1px solid #1d2f52;grid-template-columns:auto 1fr}.px-tk span{white-space:nowrap}.px-pl{margin-top:6px;font-size:11px;color:#b8c7e0}.px-pl summary{cursor:pointer;color:#9fb3d6}.px-tb{margin-top:4px;font:11px/1.45 var(--mono,monospace);color:#cbd6ea}.px-tb>div{padding:3px 0;border-top:1px solid #16243f}.px-tb>div.ok{color:#8ff0bf}.px-tb b{color:#e8eef9}
 .px-tag{display:inline-block;font:700 10px var(--mono,monospace);padding:2px 6px;border-radius:5px;margin-left:6px}.px-tag.no{background:#3a1520;color:#ffb3bf}.px-tag.ok{background:#0f3a2a;color:#8ff0bf}
 table.px-pl{width:100%;border-collapse:collapse;font:11.5px var(--mono,monospace);color:#cbd6ea}table.px-pl td,table.px-pl th{padding:2px 3px;text-align:right}table.px-pl th{color:var(--mut);font-weight:500;font-size:10px}
 table.px-pl td:first-child,table.px-pl th:first-child{text-align:left}table.px-pl .u{color:#8ff0bf}table.px-pl .d{color:#ffb3bf}table.px-pl tr.now td{background:rgba(79,140,255,.12)}
@@ -193,7 +194,7 @@ details.ex[open] summary{margin-bottom:6px}details.ex p{margin:4px 0;line-height
     const ex = el('details', 'ex'); ex.innerHTML = '<summary>ⓘ How to read this</summary>' +
       '<p>Real 1-minute exchange candles from Upstox, every 15 seconds. ▲ CALL / ▼ PUT on NIFTY: where the chosen strategy turns up or down (09:30–14:45). On an option: ▲ BUY, ▼ EXIT. B and S dots: your INDmoney buys and sells.</p>' +
       '<p>"Tested" is each strategy\'s record on NIFTY minutes since 2022 (quant/run_chart_strategies.py): how often NIFTY went its way in 30 minutes, and the rough result for one lot of an at-the-money option after the spread, charges and time decay. No strategy here has paid for itself on its own; treat the arrows as a read of the move, not a reason to buy.</p>' +
-      '<p>Quantum desk (purple cone): each past day since 2022 is one possible rest-of-day, weighted by how much it looks like today so far (India VIX, gap, move, range, speed). The cone holds the middle 50% (solid) and 90% (dashed) of where NIFTY goes on those days. Every option plan (which strike, enter now or on a pullback, target, stop, how long) is played on every path at real bid and ask with charges; the box shows the best. "On fresh past days": the plan picked on half the days and scored on the other half, because the best of thousands of plans always looks better than it is. BUY only when both are above zero. Its chance of profit is read again by a simulated quantum circuit (amplitude estimation). Tested 2023–2026: it said BUY on 12 days in 972 and those lost, so it mostly says wait; its 80% close range held 78% of the time.</p>' +
+      '<p>Quantum desk (purple cone): each past day since 2022 is one possible rest-of-day, weighted by how much it looks like today so far (India VIX, gap, move, range, speed). The cone holds the middle 50% (solid) and 90% (dashed) of where NIFTY goes on those days. Every option plan (which strike, enter now or on a pullback, target, stop, how long) is played on every path at real bid and ask with charges; the box shows the best. "On fresh past days": the plan picked on half the days and scored on the other half, because the best of thousands of plans always looks better than it is. BUY only when both are above zero. Its chance of profit is read again by a simulated quantum circuit (amplitude estimation). Every plan is a whole trade: enter (now, or at a NIFTY level by a time), target and stop as option prices with the NIFTY level each is about at, and the exit time: 15:40 on an option that does not expire today (NSE trades those to 15:45), 15:15 on one that does. Tested 2023–2026 with 15:40 exits: it said BUY on 11 days in 970 and those lost, so it mostly says wait; its 80% close range held 78% of the time.</p>' +
       '<p>Breakeven: the NIFTY level where your option is worth what you paid plus charges, at expiry and at today\'s close (Black-Scholes on the option\'s own implied volatility). The range is the move the options price in. Nothing here places an order.</p>';
     root.append(top, body, ex);
   }
@@ -356,12 +357,33 @@ details.ex[open] summary{margin-bottom:6px}details.ex p{margin:4px 0;line-height
       ['Close, 8 in 10 days', `${f0(Q.close[0])} – ${f0(Q.close[2])}`], ['Past days used', String(Q.days_used)]].filter(Boolean).forEach(([a, v]) => k.append(el('span', '', a), el('b', '', v)));
     if (c && !held && !mine) k.append(el('span', '', 'Quantum circuit'), el('b', '', `${Math.round(c.p * 100)}% (count ${Math.round(c.exact * 100)}%)`));
     b.append(k);
+    if (!held && p.ticket) b.append(qTicket(p));
+    const pl = (Q.plans || []).filter((x) => x.ticket);
+    if (pl.length) {
+      const d = el('details', 'px-pl'), t = el('div', 'px-tb');
+      d.append(el('summary', '', `All ${pl.length} plans · exit by ${Q.exit_by || '15:40'}`));
+      t.innerHTML = pl.map((x) => {
+        const T = x.ticket, e = T.entry, ok = x.ev > 0 && x.ev_check > 0, px = (v) => '₹' + v.toFixed(1);
+        return `<div class="${ok ? 'ok' : ''}"><b>${x.name}</b> · win ${Math.round(x.p_profit * 100)}% · avg ${rs(x.ev)} · fresh ${rs(x.ev_check)}<br>` +
+          `${e.how === 'dip' ? `NIFTY ${f0(e.nifty)} by ${e.within}` : 'now'} → ${px(e.pay)} · T ${T.target.px ? px(T.target.px) : '—'} · S ${T.stop.px ? px(T.stop.px) : '—'} · out ${T.exit_by}</div>`;
+      }).join('');
+      d.append(t); b.append(d);
+    }
     const R = (P.qrec || {}).buy_signal;
     if (R && R.n) { const r = el('div', 'px-t'); r.style.marginTop = '6px'; r.innerHTML = `Tested ${P.qrec.period[0].slice(0, 4)}–${P.qrec.period[1].slice(0, 4)} on its BUY days: <b>${R.n}</b> trades · win <b>${R.win_pct}%</b> · avg <b>${rs(R.avg_rs)}</b><span class="px-tag ${R.avg_rs > 0 ? 'ok' : 'no'}">${R.avg_rs > 0 ? 'WORKS' : 'NO EDGE'}</span>`; b.append(r); }
     const pp = Q.paper;
     if (pp) { const t = pp.ticket, rc = pp.record || {}, r = el('div', 'px-t');
       r.innerHTML = `Paper: ${t ? `<b>${t.name}</b> ${t.status.toLowerCase()}${t.pnl_rs != null ? ' ' + rs(t.pnl_rs) : t.pnl_now != null ? ' · ' + rs(t.pnl_now) + ' now' : ''}` : 'no trade today'} · record ${rc.trades || 0} trades, ${rs(rc.total_rs || 0)}`; b.append(r); }
     return b;
+  }
+  function qTicket(p) {   /* one plan's whole trade, in prices: how to get in, where to take profit, where to cut, when to be out */
+    const T = p.ticket, e = T.entry, k = el('div', 'px-k px-tk'), nf = (o) => o && o.nifty ? ` (NIFTY ≈ ${f0(o.nifty)})` : '';
+    [['Enter', e.how === 'dip' ? `NIFTY ${f0(e.nifty)} by ${e.within} → ₹${e.pay.toFixed(2)}` : `now → ₹${e.pay.toFixed(2)}`],
+      ['Target', T.target.px ? `₹${T.target.px.toFixed(2)}${nf(T.target)}` : 'none: ride to exit'],
+      ['Stop', T.stop.px ? `₹${T.stop.px.toFixed(2)}${nf(T.stop)}` : 'none: exit by time'],
+      ['Exit by', T.exit_by + (T.hold_min ? ` (≤ ${T.hold_min} min)` : '')], ['One lot', T.lot_cost ? '₹' + T.lot_cost.toLocaleString('en-IN') : '—']]
+      .forEach(([a, v]) => k.append(el('span', '', a), el('b', '', v)));
+    return k;
   }
   function sidePanel(meta, isOpt, nSig, oSig, nbars, last, BE) {
     const out = [], qb = qBox(meta, isOpt);

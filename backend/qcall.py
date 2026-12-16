@@ -4,7 +4,8 @@ positions. Alerts only: nothing is ordered.
 
 A call needs the plan to buy now (not on a later dip) to be worth it on the similar past days AND on the half of them it was not picked
 from (the desk's honest check), and not to be against your breadth-and-flow rule. One open call at a time, 15 minutes between calls,
-at most 4 a day, 09:20 to 14:30. Each alert carries the desk's tested record, whatever it is."""
+at most 4 a day, 09:20 to 14:30. Out by 15:40 (15:15 on the option's own expiry day: it stops trading at 15:30). Each alert carries the
+desk's tested record, whatever it is."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -71,14 +72,18 @@ def step(st: dict, now: datetime, out: dict | None, rule_side: int, rule_word: s
     e = float(g["ask"])
     stop = round(e * (1 - p["stop"]), 2) if p.get("stop") else None
     target = round(e * (1 + p["target"]), 2) if p.get("target") else None
-    until = min(_hm(_m(hm) + int(p["hold"])), OUT_HM) if p.get("hold") else OUT_HM
+    ex_ = out.get("exit_by") or OUT_HM                                  # 15:40, or 15:15 on the option's expiry day
+    until = min(_hm(_m(hm) + int(p["hold"])), ex_) if p.get("hold") else ex_
+    tk = p.get("ticket") or {}
+    nl = lambda x: f" (≈ NIFTY {x:,.0f})" if x else ""
     call = {"at": hm, "name": p["name"], "key": g["key"], "strike": int(float(g["strike"])), "kind": g["kind"], "expiry": out.get("expiry"),
             "side": "CALL" if p["side"] > 0 else "PUT", "entry": e, "stop": stop, "target": target, "until": until, "lot": lot, "status": "OPEN",
             "ev": round(p["ev"]), "check": round(p["ev_check"]), "p_profit": p["p_profit"], "spot": out.get("spot"), "words": p.get("words")}
     st["calls"].append(call)
     st["active"] = call
     lo, mid, hi = (out.get("close") or [None, None, None])[:3]
-    lines = [(f"Target ₹{target:.2f} · " if target else "") + (f"Stop ₹{stop:.2f} · " if stop else "No stop · ") + f"Exit by {until}",
+    lines = [(f"Target ₹{target:.2f}{nl((tk.get('target') or {}).get('nifty'))} · " if target else "No target · ") +
+             (f"Stop ₹{stop:.2f}{nl((tk.get('stop') or {}).get('nifty'))} · " if stop else "No stop · ") + f"Exit by {until}",
              f"{out.get('days_used', 0)} similar past days: {p['p_profit'] * 100:.0f}% chance of profit, average {'+' if p['ev'] >= 0 else '-'}₹{abs(p['ev']):,.0f} a lot "
              f"(+₹{p['ev_check']:,.0f} on the days it was not picked from)",
              f"NIFTY {out.get('spot', 0):,.0f}" + (f" · close 8 in 10: {lo:,.0f}–{hi:,.0f}" if lo and hi else "") +
@@ -87,6 +92,33 @@ def step(st: dict, now: datetime, out: dict | None, rule_side: int, rule_word: s
              "Alert only: you place the order."]
     pushes.append((f"BUY {call['side']} · NIFTY {p['name']} @ ₹{e:.2f} (quantum)", "\n".join(lines), 5, "atom_symbol"))
     return st, pushes
+
+
+def open_preopen(st: dict, now: datetime, p: dict, R: dict, key: str, bid_ask: tuple, lot: int, rule_word: str, rec_line: str) -> tuple[dict, list]:
+    """At 09:20: the pre-open plan confirmed (backend/preopen_q.py confirm) becomes the day's first quantum call, bought at the live ask,
+    its target and stop the plan's percentages of that price, out at the plan's time. Returns (state, pushes)."""
+    day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+    if st.get("day") != day:
+        st = {"day": day, "calls": [], "active": None}
+    if st.get("active") or not bid_ask or not bid_ask[1]:
+        return st, []
+    g = p["legs"][0]
+    e = float(bid_ask[1])
+    stop = round(e * (1 - p["stop"]), 2) if p.get("stop") else None
+    target = round(e * (1 + p["target"]), 2) if p.get("target") else None
+    until = min(_hm(_m(hm) + int(p["hold"])), R["exit_by"]) if p.get("hold") else R["exit_by"]
+    call = {"at": hm, "name": p["name"], "key": key, "strike": int(float(g["strike"])), "kind": g["kind"], "expiry": g.get("expiry") or R.get("expiry"),
+            "side": "CALL" if p["side"] > 0 else "PUT", "entry": e, "stop": stop, "target": target, "until": until, "lot": lot, "status": "OPEN",
+            "ev": round(p["ev"]), "check": round(p["ev_check"]), "p_profit": p["p_profit"], "spot": None, "source": "pre-open plan", "words": None}
+    st["calls"].append(call)
+    st["active"] = call
+    lines = [(f"Target ₹{target:.2f} · " if target else "No target · ") + (f"Stop ₹{stop:.2f} · " if stop else "No stop · ") + f"Exit by {until}",
+             f"The plan made before the open: {p['p_profit'] * 100:.0f}% chance of profit on {R.get('days_used', 0)} similar past days, average "
+             f"{'+' if p['ev'] >= 0 else '-'}₹{abs(p['ev']):,.0f} a lot ({'+' if p['ev_check'] >= 0 else '-'}₹{abs(p['ev_check']):,.0f} on the days it was not picked from)",
+             f"NIFTY inside the {R['band_920'][0]:,}–{R['band_920'][1]:,} it needed at 09:20" + (f" · your rule: {rule_word}" if rule_word else ""),
+             rec_line + ". Paper-tracked.",
+             "Alert only: you place the order."]
+    return st, [(f"BUY {call['side']} · NIFTY {p['name']} @ ₹{e:.2f} (quantum pre-open plan, confirmed)", "\n".join(lines), 5, "atom_symbol")]
 
 
 def restore(pub: dict, today: str) -> dict:

@@ -134,7 +134,11 @@ def test_snapshot_fills_gaps_and_stops_late(B):
     assert S["ok"] and S["at"] == "10:15" and S["verdict"] in ("BUY", "WAIT") and S["plans"][0]["words"].startswith("BUY ")
     assert S["held"][0]["words"].split()[0] in ("HOLD", "SELL")
     late = [[f"{(555 + m) // 60:02d}:{(555 + m) % 60:02d}", 0, 0, 0, 26000.0, 0] for m in range(358)]
-    assert not Q.snapshot(B, "2026-12-14", late, 26000, 14, 14, 25990, 26000, ch)["ok"]
+    assert not Q.snapshot(B, "2026-12-15", late, 26000, 14, 14, 25990, 26000, ch)["ok"]                   # 15:12 on its expiry day: out by 15:15
+    L = Q.snapshot(B, "2026-12-14", late, 26000, 14, 14, 25990, 26000, ch)                               # 15:12 the day before: it trades to 15:45
+    assert L["ok"] and L["exit_by"] == "15:40" and all(p["ticket"]["exit_by"] <= "15:40" for p in L["plans"])
+    later = [[f"{(555 + m) // 60:02d}:{(555 + m) % 60:02d}", 0, 0, 0, 26000.0, 0] for m in range(376)]
+    assert not Q.snapshot(B, "2026-12-14", later, 26000, 14, 14, 25990, 26000, ch)["ok"]                  # 15:35: too late for a new plan
 
 
 def test_the_plan_in_words():
@@ -219,3 +223,29 @@ def test_the_odds_of_the_coach_prices(B):
     assert 0 < o["up"] < 1 and 0 < o["down"] < 1 and o["up"] + o["down"] <= 1.0001 and o["up_px"] == 180.0
     far = R["held"][1]["odds"]
     assert far["up"] == 0 and far["down"] == 0                       # neither price is reachable today
+
+
+def test_every_plan_carries_its_whole_trade_in_prices(B):
+    ch = {"expiry": "2026-12-22", "lot": 65, "rows": chain_from(26000, 375 * 5)}
+    bars = [[f"{(555 + m) // 60:02d}:{(555 + m) % 60:02d}", 0, 0, 0, 26000.0 + m % 5, 0] for m in range(60)]
+    S = Q.snapshot(B, "2026-12-16", bars, 26002, 14, 14.1, 25990, 26000, ch)
+    assert S["ok"] and S["exit_by"] == "15:40"
+    for p in S["plans"]:
+        t = p["ticket"]
+        assert t["entry"]["pay"] > 0 and t["lot_cost"] == round(t["entry"]["pay"] * 65) and "10:15" <= t["exit_by"] <= "15:40"
+        if p.get("target"):
+            assert t["target"]["px"] == round(t["entry"]["pay"] * (1 + p["target"]), 2)
+        if p.get("stop"):
+            assert t["stop"]["px"] == round(t["entry"]["pay"] * (1 - p["stop"]), 2)
+        if len(p["legs"]) == 1 and p.get("target") and t["target"]["nifty"]:          # a call's target is above NIFTY now, a put's below
+            assert (t["target"]["nifty"] > 26002) == (p["side"] > 0)
+        if p.get("dip"):
+            assert t["entry"]["how"] == "dip" and abs(t["entry"]["nifty"] - 26002) == p["dip"]
+
+
+def test_paths_after_1529_hold_still_and_exit_later_than_1515():
+    B = Q.load_bank()
+    idx = np.arange(5)
+    P = Q.paths(B, idx, 300, 26000.0, 14.0, upto=Q.LATE_M)
+    assert P.shape[1] == Q.LATE_M - 300 and np.allclose(P[:, Q.BANK_END - 300 - 1:], P[:, [Q.BANK_END - 300 - 1]])
+    assert Q.exit_at("2026-12-16", "2026-12-22") == Q.LATE_M and Q.exit_at("2026-12-22", "2026-12-22") == Q.EXIT_M

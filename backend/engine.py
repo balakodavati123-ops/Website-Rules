@@ -8,6 +8,7 @@ taken, so the page, the scoreboard and the learning loop all read the same trade
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 import threading
@@ -70,6 +71,7 @@ import qcircuit as QCC       # noqa: E402
 import leg_coach as LC       # noqa: E402
 import fast_call as FCALL    # noqa: E402
 import qcall as QCALL        # noqa: E402
+import preopen_q as PREQ     # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -147,7 +149,7 @@ def sessions(now: datetime) -> dict:
         if ex in hol["open"]:
             return wk and hol["open"][ex][0] <= now.timestamp() <= hol["open"][ex][1]
         return ok and ex not in hol["closed"]
-    return {"equity": open_("NSE", wk and D.mins("09:10") <= t <= D.mins("15:40")), "fno": open_("NFO", wk and D.mins("09:15") <= t <= D.mins("15:30")),
+    return {"equity": open_("NSE", wk and D.mins("09:10") <= t <= D.mins("15:40")), "fno": open_("NFO", wk and D.mins("09:15") <= t <= D.mins("15:45")),     # options not expiring today trade to 15:45 (NSE, 7 Dec 2026)
             "mcx": open_("MCX", wk and D.mins("09:00") <= t <= D.mins("23:30")), "crypto": CRYPTO_ON}
 
 
@@ -348,6 +350,7 @@ def run() -> None:
     chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
     qdesk = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {}), "told": ""}   # the quantum desk (backend/quantum.py), once a minute
     qcalls = {"st": QCALL.restore(load("quantum_calls.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "record": None}   # quantum calls (backend/qcall.py)
+    qpre = {"day": None, "base": None, "R": None, "stage": None, "conf": None, "src": None, "rec": None}   # the quantum desk's pre-open plan (backend/preopen_q.py)
     fcall = {"st": FCALL.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
           "pub": False}                                                     # the fast call (backend/fast_call.py): a break with the heaviest stocks behind it
     lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
@@ -840,11 +843,83 @@ def run() -> None:
         chf_thread[0] = threading.Thread(target=_work, daemon=True)
         chf_thread[0].start()
 
+    def preopen_rec(mode: str) -> str:
+        """The pre-open plan's tested record, for its alerts."""
+        if qpre["rec"] is None:
+            try:
+                qpre["rec"] = json.loads((ROOT / "docs/models/quantum_preopen_record.json").read_text())
+            except (OSError, ValueError):
+                qpre["rec"] = {}
+        r_ = qpre["rec"].get(mode) or {}
+        b_ = r_.get("buy_signal") or {}
+        if not b_.get("n"):
+            return "Record: not tested yet"
+        per_ = qpre["rec"].get("period") or ["?", "?"]
+        return (f"Tested {str(per_[0])[:4]}-{str(per_[1])[:4]} ({'open known' if mode == 'auction' else 'open not known'}): its BUY days "
+                f"{'+' if b_['avg_rs'] >= 0 else '-'}₹{abs(b_['avg_rs']):,.0f} a day, {b_['win_pct']:.0f}% won ({b_['n']} days)")
+
+    def preopen_tick(now, hhmm: str, today: str) -> None:
+        """Before the open (backend/preopen_q.py): at 08:45 from world markets, at 09:09 from NSE's pre-open auction price, the call or put
+        to buy at 09:20 with its target, stop and exit time, or no trade. Pushed to the phone; confirmed or called off at 09:20 (quantum_tick)."""
+        if qpre["day"] != today:
+            pub_ = load("quantum_preopen.json", {})
+            same_ = pub_.get("day") == today
+            qpre.update(day=today, base=None, R=pub_.get("plan") if same_ else None, stage=pub_.get("stage") if same_ else None,
+                        conf=pub_.get("confirm") if same_ else None, src=pub_.get("source") if same_ else None)
+        stage = "early" if hhmm < "09:09" else "auction"
+        if qpre["stage"] in (stage, "auction") or (HOL["day"] == today and "NFO" in HOL["closed"]):
+            return
+        if qpre["base"] is None:
+            d0, d1 = now.date() - timedelta(days=15), now.date() - timedelta(days=1)
+            cl_ = [(r[0][:10], r[4]) for r in SL.fetch(U._get, token, NIFTY, "days/1", d0, d1, 30) if r[0][:10] < today]
+            vx_ = [r[4] for r in SL.fetch(U._get, token, IDX["vix"], "days/1", d0, d1, 30) if r[0][:10] < today]
+            exps = [e for e in U.expiries(token, NIFTY) if e >= today]
+            if len(cl_) < 2 or not vx_ or not exps:
+                return
+            ex_ = exps[1] if exps[0] == today and len(exps) > 1 else exps[0]          # never an option that expires today
+            qpre["base"] = {"pc": cl_[-1][1], "pm": math.log(cl_[-1][1] / cl_[-2][1]), "vix": vx_[-1], "exp": ex_, "lot": U.lot_size(NIFTY, ex_)}
+        b_ = qpre["base"]
+        if stage == "early":
+            po_ = (mac.get("last") or {}).get("pre_open") or {}
+            if po_.get("pct") is None:
+                return
+            open_, src_, mode_ = b_["pc"] * (1 + float(po_["pct"]) / 100), "world markets", "no_gap"
+        else:
+            lp_ = ((U.quotes([NIFTY], token) or {}).get(NIFTY) or {}).get("last_price")
+            if lp_ and abs(float(lp_) - b_["pc"]) >= 0.05:
+                open_, src_, mode_ = float(lp_), "NSE pre-open auction", "auction"
+            elif hhmm < "09:14":
+                return                                                    # the auction price is not in yet: look again
+            elif qpre["R"]:
+                qpre["stage"] = "auction"                                 # no auction price: the 08:45 plan stands
+                return
+            else:
+                po_ = (mac.get("last") or {}).get("pre_open") or {}
+                open_, src_, mode_ = b_["pc"] * (1 + float(po_.get("pct") or 0) / 100), "world markets", "no_gap"
+        if qdesk["bank"] is None:
+            qdesk["bank"] = QM.load_bank()
+        R_ = PREQ.plan(qdesk["bank"], today, b_["pc"], open_, b_["vix"], b_["pm"], b_["exp"], b_["lot"])
+        preopen_rec(mode_)
+        R_ = PREQ.gate(R_, qpre["rec"], mode_)                            # a BUY only if its kind made money in the test
+        rows_ = get_chain("NIFTY", b_["exp"], 60)                         # each option's instrument, for the 09:20 price
+        kmap_ = {(float(r["strike_price"]), k_.upper()[:2]): ((r.get(side_) or {}).get("instrument_key"))
+                 for r in rows_ or [] for side_, k_ in (("call_options", "CE"), ("put_options", "PE"))}
+        for p_ in R_["plans"]:
+            for g_ in p_["legs"]:
+                g_["key"] = kmap_.get((float(g_["strike"]), g_["kind"]))
+        qpre.update(R=R_, stage=stage, src=src_, conf=None)
+        ti_, bo_ = PREQ.words(R_, src_)
+        buy_ = R_["verdict"] == "BUY"
+        bo_ += "\n" + preopen_rec(mode_) + ("\nAt 09:20 I confirm it at the live price, or call it off." if buy_ else "") + "\nAlert only: you place the order."
+        save("quantum_preopen.json", {"day": today, "stage": stage, "source": src_, "mode": mode_, "at": hhmm, "plan": R_, "confirm": None, "record": preopen_rec(mode_)})
+        if N.enabled():
+            N.push(ti_, bo_, (5 if stage == "auction" else 4) if buy_ else 3, "atom_symbol")
+
     def quantum_tick(now, hhmm: str, today: str, q_idx: dict) -> None:
-        """Once a minute 09:20-15:16 (plans to 15:10, the paper trade to its 15:15 exit), off the price loop: every past day that looks like today so far, played forward, and the option plan
+        """Once a minute 09:20-15:41 (new plans to 15:25, or 15:10 on expiry day; trades out by 15:40, or 15:15 on the option's expiry day), off the price loop: every past day that looks like today so far, played forward, and the option plan
         that does best across them (backend/quantum.py), its chance of profit read again by a simulated quantum circuit (backend/qcircuit.py),
         and a plan for each NIFTY option you hold. Writes quantum.json. Paper only: it suggests, it never orders."""
-        if not ("09:20" <= hhmm <= "15:16") or qdesk["min"] == hhmm or (qdesk["thread"] and qdesk["thread"].is_alive()):
+        if not ("09:20" <= hhmm <= "15:41") or qdesk["min"] == hhmm or (qdesk["thread"] and qdesk["thread"].is_alive()):
             return
         qdesk["min"] = hhmm
         bars = list(ob_bars.get("NIFTY") or [])
@@ -905,6 +980,23 @@ def run() -> None:
                         qcalls["record"] = {}
                 rlq_ = rule_now(now)
                 rsq_ = FA.side_of(rlq_.get("direction") if rlq_.get("fire") else rlq_.get("lean"))
+                if qpre["day"] == today and qpre["R"] and qpre["conf"] is None and spot:     # 09:20: the pre-open plan, confirmed or called off
+                    p0_, why0_ = PREQ.confirm(qpre["R"], spot, rsq_)
+                    qpre["conf"] = why0_
+                    if qpre["R"].get("verdict") == "BUY":
+                        k0_ = ((p0_ or {}).get("legs") or [{}])[0].get("key")
+                        ba0_ = (quote([k0_]) or {}).get(k0_) if k0_ else None
+                        if p0_ and ba0_ and ba0_[1]:
+                            qcalls["st"], ps0_ = QCALL.open_preopen(qcalls["st"], now, p0_, qpre["R"], k0_, ba0_, int(qpre["R"].get("lot") or 65),
+                                                                     "UP" if rsq_ > 0 else "DOWN" if rsq_ < 0 else "", preopen_rec("auction" if qpre["src"] == "NSE pre-open auction" else "no_gap"))
+                        else:
+                            qpre["conf"] = why0_ if not p0_ else "no live price for the option at 09:20"
+                            ps0_ = [(f"Pre-open plan OFF: {qpre['R']['best']} (quantum)", f"{qpre['conf'][:1].upper() + qpre['conf'][1:]}. Not bought.\nThe live quantum desk takes over from now.", 4, "atom_symbol")]
+                        for ti_, bo_, pr_, tg_ in ps0_:
+                            N.push(ti_, bo_, pr_, tg_)
+                    pub0_ = load("quantum_preopen.json", {})
+                    if pub0_.get("day") == today:
+                        save("quantum_preopen.json", {**pub0_, "confirm": qpre["conf"], "confirm_at": hhmm})
                 qcalls["st"], qps_ = QCALL.step(qcalls["st"], now, out, rsq_, "UP" if rsq_ > 0 else "DOWN" if rsq_ < 0 else "none", quote,
                                                 int(chain.get("lot") or 65), qcalls["record"])
                 for ti_, bo_, pr_, tg_ in qps_:
@@ -2110,6 +2202,11 @@ def run() -> None:
             charts_tick(now)
         except Exception as e:
             status["desks"]["charts"] = f"error: {str(e)[:100]}"
+        if token and now.weekday() < 5 and "08:40" <= hhmm < "09:15":
+            try:
+                preopen_tick(now, hhmm, today)
+            except Exception as e:
+                status["desks"]["preopen"] = f"error: {str(e)[:100]}"
         if token and ses["fno"] and q_idx:
             try:
                 fast_tick(now, hhmm, today, q_idx, rows_now)

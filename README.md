@@ -1669,6 +1669,46 @@ Example push:
 - **Never at night.** His warnings go to the phone only on weekdays from 08:30 to 15:45. One found at night waits for the morning.
 - The two other warnings that night were measurements, not faults. The scalping desk has no edge so far (5 targets hit where chance alone gives 34), and the NIFTY forecast was right on direction 37% of 19 days.
 
+## 4s. Quantum: a whole plan for every trade, exits to 15:40, and a pre-open map (added 16 Dec 2026)
+
+**The new hours.** Since 7 Dec 2026, NSE trades NIFTY options that do not expire that day until 15:45. Options expiring that day stop at 15:30.
+- **Quantum plans** now run to 15:40 on an option that does not expire today, and to 15:15 on one that does. No new plan after 15:25 (15:10 on expiry day).
+- **After 15:29** the minute history ends, so the simulated NIFTY is held still and only time decay is charged. The last 10 minutes are not tested.
+- **Unchanged:** the daily paper straddle (+50% / −35% / out by 15:15), the position coach and the fast call.
+
+**Every plan is a whole trade.** Each plan on the Charts page and on the phone carries:
+- **Enter:** now at about ₹x, or "if NIFTY reaches y by HH:MM, at about ₹x".
+- **Target and stop:** option prices, each with the NIFTY level it is about at.
+- **Exit by:** a time, and the cost of one lot.
+- The Charts page quantum box lists all plans in a table ("All plans").
+
+**The pre-open map** (backend/preopen_q.py), on the phone and in the purple QUANTUM bar:
+- **08:45:** from world markets (the pre-open model). **09:09:** from the NSE pre-open auction price, which sets the open.
+- **From the 400 past days most like today** (India VIX, the gap, yesterday's move), it gives:
+  - where NIFTY will likely be at 09:20 and at the close;
+  - the call or put to buy at 09:20, with its target, stop and exit.
+- **09:20:** the plan is bought at the live price only if NIFTY is inside its range and your rule agrees. Otherwise it is called off.
+- **Locked:** a BUY alert goes out only if that kind of plan made money in the test below. It did not, so today it sends the map with "no trade before 09:20".
+
+**Tested:** walk-forward from 2 Jan 2023 to 9 Dec 2026, 970 days. Each day is planned only from earlier days. Exits use the plan's own target, stop and time. Spread and charges are included.
+
+| | Open known (09:08 auction) | Open not known (yesterday's close) |
+|---|---|---|
+| Days it said BUY | 114 (12%) | 62 (6%) |
+| Result a lot, those days | **−₹221 average**, 26% won | **−₹452 average**, 34% won |
+| What it expected those days | +₹100 | +₹85 |
+| By year (open known) | 2023 −₹535 · 2024 −₹76 · 2025 +₹191 · 2026 −₹678 | |
+| NIFTY at 09:20 inside its 8-in-10 range | 73% | 39% |
+| Close inside its 8-in-10 range | 79% | 71% |
+
+- **The ranges hold; the trade does not.**
+- **It liked a put every single day.** The model prices calls and puts with one volatility, and past days fall faster than they rise, so puts look cheap to it. Real put prices already carry that. This flaw is known and not yet fixed.
+
+**The in-day quantum desk with 15:40 exits** (decision at 10:00, 970 days):
+- **BUY days:** 11, none won, −₹129 average (with 15:15 exits: 12 days, −₹488).
+- **Its best plan every day:** −₹95 a day (−₹107 before).
+- **Verdict:** still no edge, so it mostly says wait.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

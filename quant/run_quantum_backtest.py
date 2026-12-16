@@ -4,7 +4,8 @@ Each day at 10:00 the desk sees only the days before it, weights them against to
 best. The pick is then played on what NIFTY actually did that day. Option prices are modelled (Black-Scholes, India VIX at the previous
 close scaled by the desk's days-to-expiry factors, 0.4% + Rs 0.25 half spread, full charges), the same model as the straddle desk's own
 backtest; real bids, asks and intraday changes in volatility differ. Weekly expiry: Thursday to Aug 2025, Tuesday from Sep 2025; on expiry
-day the next week's (the desk never buys options that expire today).
+day the next week's (the desk never buys options that expire today). Exits by 15:40 (those options trade to 15:45 since 7 Dec 2026); the
+bank ends at 15:29, so after it NIFTY is held still and a later exit earns only time decay.
 
     python quant/run_quantum_backtest.py <nifty 1-minute db dir>"""
 from __future__ import annotations
@@ -25,7 +26,7 @@ from run_open_close import load_days      # noqa: E402
 OUT = ROOT / "quant" / "results" / "quantum_backtest.json"
 PAGE = ROOT / "docs" / "models" / "quantum_record.json"
 M0, LOT, FROM = 44, 65, "2023-01-01"      # decide after the 09:59 minute (10:00)
-FIXED = (0.5, 0.35, None)                 # the straddle desk's fixed exits: +50%, -35%, out by 15:15
+FIXED = (0.5, 0.35, None)                 # the straddle desk's fixed exits: +50%, -35%, out at the session's exit
 
 
 def iv_mult(dte_days: int) -> float:
@@ -62,7 +63,9 @@ def legs_for(spot: float, iv: float, mte: float, hs_frac: float = 0.004) -> list
 
 
 def realize(c: dict, plan: dict, actual: np.ndarray, spot: float, mte: float, end: int) -> float:
-    """The plan on the day's real path (one row)."""
+    """The plan on the day's real path (one row), held still after 15:29 to the exit."""
+    if actual.shape[1] < end + 1:
+        actual = np.concatenate([actual, np.repeat(actual[:, -1:], end + 1 - actual.shape[1], axis=1)], axis=1)
     T = mte - np.arange(1, actual.shape[1] + 1)
     V = sum(Q.bs(actual, g["strike"], T, g["iv"], g["kind"]) for g in c["legs"])
     ask = sum(g["ask"] for g in c["legs"])
@@ -99,8 +102,9 @@ def run(db: str) -> dict:
         mte, cal = mins_to(d, e, M0)
         iv = B["vix_prev"][i] / 100 * iv_mult(cal)
         C = legs_for(spot, iv, mte)
-        R = Q.plan(B, f0, M0, spot, float(B["vix_open"][i]), C, mte, LOT, before=d)
-        end = Q.EXIT_M - (M0 + 1)
+        ex_m = Q.exit_at(d, e.isoformat())
+        R = Q.plan(B, f0, M0, spot, float(B["vix_open"][i]), C, mte, LOT, before=d, exit_m=ex_m)
+        end = ex_m - (M0 + 1)
         actual = a[M0 + 1:, 3][None, :]
         byname = {c["name"]: c for c in C}
         best = R["plans"][0]

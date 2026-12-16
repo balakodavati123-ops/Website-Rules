@@ -22,10 +22,12 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "docs" / "models" / "qbank.npz"
 DAY_MIN, YEAR_MIN = 375, 375 * 252
-EXIT_M = 360                                   # 15:15: every plan is out by then
+EXIT_M = 360                                   # 15:15: out by then on an option that expires today (its trading stops at 15:30)
+LATE_M = 385                                   # 15:40: out by then on any other NIFTY option (they trade to 15:45 since 7 Dec 2026)
+BANK_END = 374                                 # 15:29, the bank's last minute: after it the paths hold still and only time decay works
 TARGETS = (0.2, 0.3, 0.5, 0.75, 1.0, None)
 STOPS = (0.15, 0.25, 0.35, 0.5, None)
-HOLDS = (15, 30, 60, 120, None)                # minutes, None = to 15:15
+HOLDS = (15, 30, 60, 120, None)                # minutes, None = to the session's exit (15:15 or 15:40)
 DIPS = (0, 20, 40)                             # enter now, or on a pullback of 20 / 40 NIFTY points within the next hour
 KEEP = 400
 FEATS = ("vix", "vix_chg", "gap", "move", "range", "rv")
@@ -80,10 +82,20 @@ def weights(B: dict, f0: np.ndarray, m: int, before: str | None = None, keep: in
     return idx[order], w / w.sum()
 
 
-def paths(B: dict, idx: np.ndarray, m: int, spot: float, vix_now: float) -> np.ndarray:
-    """NIFTY after each remaining minute (m+1 .. 374) on every chosen past day, scaled by today's VIX against that day's."""
+def exit_at(day: str, expiry: str | None) -> int:
+    """The minute every plan is out by: 15:15 on an option expiring today, 15:40 on any other (NSE trades them to 15:45 since 7 Dec 2026)."""
+    return EXIT_M if (expiry or day) <= day else LATE_M
+
+
+def paths(B: dict, idx: np.ndarray, m: int, spot: float, vix_now: float, upto: int = BANK_END) -> np.ndarray:
+    """NIFTY after each remaining minute (m+1 .. upto) on every chosen past day, scaled by today's VIX against that day's. The bank ends at
+    15:29 (the index stops at 15:30); minutes after it repeat the 15:29 level, so a later exit earns no move, only time decay."""
     s = np.clip(vix_now / B["vix_prev"][idx], 0.5, 2.0)[:, None]
-    return spot * np.exp(np.cumsum(B["r"][idx, m + 1:] * s, axis=1))
+    P = spot * np.exp(np.cumsum(B["r"][idx, m + 1:] * s, axis=1))
+    if upto > BANK_END:
+        last = P[:, -1:] if P.shape[1] else np.full((len(idx), 1), float(spot))
+        P = np.concatenate([P, np.repeat(last, upto - max(BANK_END, m), axis=1)], axis=1)
+    return P
 
 
 def wq(x: np.ndarray, w: np.ndarray, qs) -> list[float]:
@@ -275,12 +287,14 @@ def mins_to(day: str, expiry: str, m: int) -> float:
 
 
 def plan(B: dict, f0: np.ndarray, m: int, spot: float, vix_now: float, cands: list[dict], mins_to_expiry: float, lot: int,
-         before: str | None = None, dips=DIPS, held: list[dict] | None = None, circuit=None) -> dict:
+         before: str | None = None, dips=DIPS, held: list[dict] | None = None, circuit=None, exit_m: int = EXIT_M, w_idx=None) -> dict:
     """The whole measurement: weights, paths, the cone, and every candidate's best plan. mins_to_expiry: trading minutes from now.
-    circuit(pnl, w): an optional second measurement of the best plan's chance of profit (backend/qcircuit.py)."""
-    idx, w = weights(B, f0, m, before)
-    P = paths(B, idx, m, spot, vix_now)
-    end = min(EXIT_M - (m + 1), P.shape[1] - 1)
+    exit_m: the minute every plan is out by (exit_at). circuit(pnl, w): an optional second measurement of the best plan's chance of profit
+    (backend/qcircuit.py). w_idx: (past days, weights) chosen by the caller (the pre-open plan), else weighted on today so far."""
+    idx, w = w_idx if w_idx is not None else weights(B, f0, m, before)
+    P = paths(B, idx, m, spot, vix_now, upto=max(BANK_END, exit_m))
+    real = P[:, : max(1, BANK_END - m)]                       # the part the bank has really seen (to 15:29)
+    end = min(exit_m - (m + 1), P.shape[1] - 1)
     if end < 1:
         return {"ok": False, "why": "too late in the day"}
     T = mins_to_expiry - np.arange(1, P.shape[1] + 1)
@@ -310,8 +324,8 @@ def plan(B: dict, f0: np.ndarray, m: int, spot: float, vix_now: float, cands: li
                 best = {**stats(O, j, w), "dip": dip}
                 keep[c["name"]] = (V, epx, e_at, len(c["legs"]), hs)
         pick_a, pick_b = max(pick_a, ca), max(pick_b, cb)
-        res.append({"name": c["name"], "side": c["side"], "legs": [{k: g[k] for k in ("strike", "kind", "ask", "bid", "key")} for g in c["legs"]],
-                    "cost": round(ask, 2), **_round({**best, "ev_check": (ca[1] + cb[1]) / 2})})
+        res.append({"name": c["name"], "side": c["side"], "legs": [{k: g[k] for k in ("strike", "kind", "ask", "bid", "key", "iv")} for g in c["legs"]],
+                    "cost": round(ask, 2), "hs": round(hs, 4), **_round({**best, "ev_check": (ca[1] + cb[1]) / 2})})
     res.sort(key=lambda r: -r["ev"])
     check = round((pick_a[1] + pick_b[1]) / 2, 1) if res else None
     qc = None
@@ -334,22 +348,25 @@ def plan(B: dict, f0: np.ndarray, m: int, spot: float, vix_now: float, cands: li
         V = bs(P, h["strike"], mh - np.arange(1, P.shape[1] + 1), iv_h, h["kind"])
         now_bid = h["bid"]
         hs = min(0.2, max(0.002, (h["ask"] - h["bid"]) / max((h["ask"] + h["bid"]) / 2, 1e-9) / 2))
-        ev = evaluate(V, w, np.full(len(P), now_bid), np.zeros(len(P), int), end, lot, 1, hs, charged=False)[0]   # against selling now: the sale costs the same either way
+        end_h = min(int(h.get("exit_m") or exit_m) - (m + 1), P.shape[1] - 1)
+        if end_h < 1:
+            continue
+        ev = evaluate(V, w, np.full(len(P), now_bid), np.zeros(len(P), int), end_h, lot, 1, hs, charged=False)[0]   # against selling now: the sale costs the same either way
         lv = h.get("levels") or {}
         if lv.get("up") or lv.get("down"):                       # the coach's two prices: which comes first by 15:15?
-            bid_p = V[:, : end + 1] * (1 - hs)
-            iu = _first(bid_p >= lv["up"], np.zeros(len(P), int), end + 1) if lv.get("up") else np.full(len(P), end + 1)
-            idn = _first(bid_p <= lv["down"], np.zeros(len(P), int), end + 1) if lv.get("down") else np.full(len(P), end + 1)
-            odds = {"up_px": lv.get("up"), "down_px": lv.get("down"), "up": round(float(w[(iu <= end) & (iu < idn)].sum()), 3),
-                    "down": round(float(w[(idn <= end) & (idn <= iu)].sum()), 3)}
+            bid_p = V[:, : end_h + 1] * (1 - hs)
+            iu = _first(bid_p >= lv["up"], np.zeros(len(P), int), end_h + 1) if lv.get("up") else np.full(len(P), end_h + 1)
+            idn = _first(bid_p <= lv["down"], np.zeros(len(P), int), end_h + 1) if lv.get("down") else np.full(len(P), end_h + 1)
+            odds = {"up_px": lv.get("up"), "down_px": lv.get("down"), "up": round(float(w[(iu <= end_h) & (iu < idn)].sum()), 3),
+                    "down": round(float(w[(idn <= end_h) & (idn <= iu)].sum()), 3)}
         else:
             odds = None
-        own.append({"name": h["name"], "now": now_bid, "paid": h.get("paid"), "odds": odds, **_round(ev),
+        own.append({"name": h["name"], "now": now_bid, "paid": h.get("paid"), "odds": odds, "exit_m": int(h.get("exit_m") or exit_m), **_round(ev),
                     "sell_at": round(now_bid * (1 + ev["target"]), 1) if ev["target"] else None,
                     "cut_at": round(now_bid * (1 - ev["stop"]), 1) if ev["stop"] else None})
     ess = float(1 / (w ** 2).sum())
-    return {"ok": True, "m": m, "spot": spot, "days_used": len(idx), "effective_days": round(ess), "cone": cone(P, w, m),
-            "close": [round(v, 1) for v in wq(P[:, -1], w, (0.1, 0.5, 0.9))],
+    return {"ok": True, "m": m, "spot": spot, "days_used": len(idx), "effective_days": round(ess), "cone": cone(real, w, m), "exit_m": exit_m,
+            "close": [round(v, 1) for v in wq(real[:, -1], w, (0.1, 0.5, 0.9))],
             "nearest": [str(B["days"][i]) for i in idx[:5]], "plans": res, "held": own, "circuit": qc, "check": check}
 
 
@@ -362,12 +379,49 @@ def _hm(m: int) -> str:
     return f"{x // 60:02d}:{x % 60:02d}"
 
 
-def words(p: dict, now_m: int) -> str:
+def words(p: dict, now_m: int, exit_m: int = EXIT_M) -> str:
     """One line: what to do and how to get out."""
     ent = "now" if not p.get("dip") else f"on a {p['dip']}-point {'dip' if p['side'] > 0 else 'rise' if p['side'] < 0 else 'move'} within the hour"
     ex = [f"+{p['target'] * 100:.0f}%" if p.get("target") else None, f"-{p['stop'] * 100:.0f}%" if p.get("stop") else None,
-          f"by {_hm(min(now_m + p['hold'], EXIT_M))}" if p.get("hold") else "by 15:15"]
+          f"by {_hm(min(now_m + p['hold'], exit_m))}" if p.get("hold") else f"by {_hm(exit_m)}"]
     return f"BUY {p['name']} {ent} · exit {' / '.join(x for x in ex if x)}"
+
+
+def _level(legs: list[dict], px: float, hs: float, mins: float, spot: float) -> float | None:
+    """The NIFTY level at which one option's bid would be `px` (Black-Scholes on its own volatility, `mins` to expiry): '≈ NIFTY 25,640'."""
+    if len(legs) != 1 or not legs[0].get("iv"):
+        return None
+    g = legs[0]
+    f = lambda S: float(bs(S, g["strike"], mins, g["iv"], g["kind"])) * (1 - hs) - px
+    lo, hi = spot * 0.9, spot * 1.1
+    if f(lo) * f(hi) > 0:
+        return None
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if f(lo) * f(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    return round((lo + hi) / 2)
+
+
+def ticket(p: dict, spot: float, m: int, mte: float, exit_m: int) -> dict:
+    """The whole plan for one trade, in prices: how to enter (now at the ask, or the NIFTY level of the pullback and the price to pay then),
+    the target and the stop as option prices (the bid you sell at) with the NIFTY level each is about at, and the exit time."""
+    hs, legs, side = float(p.get("hs") or 0.005), p["legs"], p["side"]
+    if p.get("dip"):
+        trig = spot - p["dip"] if side > 0 else spot + p["dip"]
+        pay = sum(float(bs(trig, g["strike"], mte - 15, g.get("iv") or 0, g["kind"])) for g in legs) * (1 + hs) if all(g.get("iv") for g in legs) else p["cost"]
+        entry = {"how": "dip", "nifty": round(trig), "within": _hm(min(m + 60, exit_m)), "pay": round(pay, 2)}
+    else:
+        entry = {"how": "now", "nifty": round(spot), "pay": round(p["cost"], 2)}
+    e, mx = entry["pay"], mte - min(float(p.get("avg_hold") or 30), 120) / 2
+    tg = round(e * (1 + p["target"]), 2) if p.get("target") else None
+    sp = round(e * (1 - p["stop"]), 2) if p.get("stop") else None
+    return {"entry": entry, "target": {"px": tg, "nifty": _level(legs, tg, hs, mx, spot) if tg else None},
+            "stop": {"px": sp, "nifty": _level(legs, sp, hs, mx, spot) if sp else None},
+            "exit_by": _hm(min(m + p["hold"], exit_m)) if p.get("hold") and not p.get("dip") else _hm(exit_m),
+            "hold_min": p.get("hold"), "lot_cost": None}
 
 
 # ----------------------------------------------------------------------------------------------------------------- the live desk
@@ -396,29 +450,34 @@ def snapshot(B: dict, day: str, bars: list[list], spot: float, vix_now: float, v
     if len(closes) < 5 or not (spot and vix_now and vix_prev and prev_close and day_open):
         return {"ok": False, "day": day, "why": "waiting for the first 5 minutes of NIFTY, India VIX and yesterday's close"}
     f0, m = live_features(vix_prev, vix_now, prev_close, day_open, closes)
-    if m + 1 >= EXIT_M - 5:
-        return {"ok": False, "day": day, "m": m, "why": "after 15:10: every plan is out by 15:15"}
     exp = chain.get("expiry")
+    ex_m = exit_at(day, exp)
+    last_new = min(ex_m - 5, BANK_END - 4)              # no new plan after 15:10 on expiry day, 15:25 otherwise (NIFTY stops at 15:30)
+    if m + 1 >= last_new:
+        return {"ok": False, "day": day, "m": m, "why": f"after {_hm(last_new)}: no new plan; open plans run to {_hm(ex_m)}"}
     if not exp or not chain.get("rows"):
         return {"ok": False, "day": day, "m": m, "why": "no option chain yet"}
     mte = mins_to(day, exp, m)
-    hl = [{**h, "mins": mins_to(day, h["expiry"], m)} for h in held or [] if h.get("expiry") and h.get("bid") and h.get("ask")]
-    R = plan(B, f0, m, spot, vix_now, candidates(chain["rows"], spot, mte), mte, int(chain.get("lot") or 65), held=hl, circuit=circuit)
+    hl = [{**h, "mins": mins_to(day, h["expiry"], m), "exit_m": exit_at(day, h["expiry"])} for h in held or [] if h.get("expiry") and h.get("bid") and h.get("ask")]
+    R = plan(B, f0, m, spot, vix_now, candidates(chain["rows"], spot, mte), mte, int(chain.get("lot") or 65), held=hl, circuit=circuit, exit_m=ex_m)
     if not R.get("ok") or not R["plans"]:
         return {"ok": False, "day": day, "m": m, "why": R.get("why") or "no option with both a bid and an ask"}
     best = R["plans"][0]
     st = next((p for p in R["plans"] if p["side"] == 0), None)
     R["plans"] = R["plans"][:top] + ([st] if st and st not in R["plans"][:top] else [])
+    lot = int(chain.get("lot") or 65)
     for p in R["plans"]:
-        p["words"] = words(p, m)
+        p["words"] = words(p, m, ex_m)
+        p["ticket"] = ticket(p, spot, m, mte, ex_m)
+        p["ticket"]["lot_cost"] = round(p["ticket"]["entry"]["pay"] * lot)
     for h in R["held"]:
         if h["ev"] > 0:
             h["words"] = f"HOLD {h['name']}" + "".join(x for x in (f" · sell at {h['sell_at']}" if h.get("sell_at") else "", f" · cut at {h['cut_at']}" if h.get("cut_at") else "",
-                                                                       f" · out by {_hm(min(m + h['hold'], EXIT_M))}" if h.get("hold") else " · out by 15:15"))
+                                                                       f" · out by {_hm(min(m + h['hold'], h['exit_m']))}" if h.get("hold") else f" · out by {_hm(h['exit_m'])}"))
         else:
             h["words"] = f"SELL {h['name']} now: holding loses on average"
     hm = _hm(m + 1)
-    return {**R, "day": day, "at": hm, "expiry": exp, "lot": int(chain.get("lot") or 65), "vix": round(vix_now, 2),
+    return {**R, "day": day, "at": hm, "expiry": exp, "lot": lot, "vix": round(vix_now, 2), "exit_by": _hm(ex_m),
             "verdict": "BUY" if best["ev"] > 0 and (R["check"] or 0) > 0 else "WAIT",
             "best": best["words"] if best["ev"] > 0 and (R["check"] or 0) > 0 else "No plan makes money on average right now: wait." if best["ev"] <= 0 else
             "The best plan only looks good on the days it was picked from: wait.",
@@ -437,6 +496,7 @@ def paper_step(book: dict, day: str, m: int, snap: dict | None, spot: float | No
     if t is None and snap and snap.get("ok") and snap.get("verdict") == "BUY" and 15 <= m <= 285:
         p = snap["plans"][0]
         t = book["ticket"] = {"day": day, "name": p["name"], "side": p["side"], "keys": [g["key"] for g in p["legs"]], "legs": len(p["legs"]), "plan": [p["target"], p["stop"], p["hold"]],
+                              "exit_m": int(snap.get("exit_m") or EXIT_M),
                               "dip": p.get("dip") or 0, "words": p.get("words"), "seen_at": _hm(m), "spot_seen": spot, "ev": p["ev"], "check": snap.get("check"), "p_profit": p["p_profit"],
                               "status": "WAITING" if p.get("dip") else "OPEN", "wait_to": m + 60}
         if t["dip"]:
@@ -451,7 +511,7 @@ def paper_step(book: dict, day: str, m: int, snap: dict | None, spot: float | No
     if t["status"] == "WAITING":
         if spot and ((t["side"] > 0 and spot <= t["trigger"]) or (t["side"] < 0 and spot >= t["trigger"])):
             t["status"] = "OPEN"
-        elif m > t["wait_to"] or m >= EXIT_M:
+        elif m > t["wait_to"] or m >= t.get("exit_m", EXIT_M):
             t.update({"status": "MISSED", "pnl_rs": 0.0, "why": "the pullback did not come within the hour"})
             book["record"].append(t)
             return book
@@ -463,7 +523,7 @@ def paper_step(book: dict, day: str, m: int, snap: dict | None, spot: float | No
     ret = bid / t["entry"] - 1
     tg, sp, hd = t["plan"]
     why = "target" if tg is not None and ret >= tg else "stop" if sp is not None and ret <= -sp else "time" if hd is not None and m >= t["open_m"] + hd else \
-        "15:15" if m >= EXIT_M else None
+        _hm(t.get("exit_m", EXIT_M)) if m >= t.get("exit_m", EXIT_M) else None
     t.update({"now": round(bid, 2), "pnl_now": round((bid - t["entry"]) * lot, 1)})
     if why:
         pnl = (bid - t["entry"]) * lot - t["legs"] * charges(t["entry"] * lot / t["legs"], bid * lot / t["legs"])
