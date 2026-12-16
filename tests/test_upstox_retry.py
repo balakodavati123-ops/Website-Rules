@@ -29,11 +29,13 @@ def test_one_retry_after_a_429(monkeypatch):
     assert U.LOAD["calls"] == 2 and U.LOAD["refused"] == 1
 
 
-def test_gives_up_after_the_second_429_and_never_retries_other_errors(monkeypatch):
+def test_gives_up_after_the_second_429_retries_a_server_fault_once_and_never_a_refusal(monkeypatch):
     monkeypatch.setattr(U.time, "sleep", lambda s: None)
     monkeypatch.setattr(U.urllib.request, "urlopen", _fake([429, 429]))
     with pytest.raises(urllib.error.HTTPError):
         U._get("https://api.upstox.com/v2/x", "t")
-    monkeypatch.setattr(U.urllib.request, "urlopen", _fake([500, 200]))
+    monkeypatch.setattr(U.urllib.request, "urlopen", _fake([502, 200]))             # a passing 502 / 503: asked once more (16 Dec 2026)
+    assert U._get("https://api.upstox.com/v2/x", "t") == b'{"ok": 1}'
+    monkeypatch.setattr(U.urllib.request, "urlopen", _fake([401, 200]))             # a refused token is not a passing fault: no retry
     with pytest.raises(urllib.error.HTTPError):
         U._get("https://api.upstox.com/v2/x", "t")

@@ -58,7 +58,10 @@ def _key(text: str) -> str:
 
 
 def warnings(st: dict, now: datetime, notes: list | None) -> list[tuple]:
-    """The COO's warnings (level 'warn') not yet sent today, as one message."""
+    """The COO's warnings (level 'warn') not yet sent today, as one message. Only on weekdays from 08:30 to 15:45: a warning found at
+    night waits for the morning (it is still on Desk TV), so the phone does not ring at midnight."""
+    if now.weekday() >= 5 or not ("08:30" <= now.strftime("%H:%M") <= "15:45"):
+        return []
     said = st.setdefault("said", {})
     day = now.strftime("%Y-%m-%d")
     pn = said.get("phone_notes") or {}

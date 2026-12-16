@@ -1650,6 +1650,25 @@ Example push:
 
 **Read it with the record in 4n:** the BUY signal's tested days averaged −₹488 a lot, 0% won (12 days). Every alert carries that line.
 
+## 4r. The daily straddle's missed days, and no more false data alarms (added 16 Dec 2026)
+
+**Why the paper straddle took no trade on 14 and 15 Dec:**
+- **14 Dec:** the change that switched it back on (4m) went live at 10:21, after that morning's engine had started on the old code. Its 10:00–11:00 window ran on the old code, where the straddle was still off.
+- **15 Dec:** the engine crashed at 09:23 and was down until 11:08, the whole window. The morning read had said go. Crashes now restart in seconds (4p).
+- Its record was never paused: 12 paper straddles, 5 won, +₹6,590 in all.
+
+**What changed:**
+- **If the straddle is not bought by 11:01**, the phone says why: no two-sided market, not enough paper money, the rule off today, or the desk not running in the window.
+- **If the broker's margin calculator does not answer**, the straddle is bought on its premium alone. A bought option needs nothing more, so the desk no longer skips the day for that.
+- The rule itself is unchanged: 10:00 entry after the first 45 minutes, the quant's strike, +50% / −35% / out by 15:15, one lot.
+
+**The COO's data warnings** ("HTTP Error 502", "503", "read operation timed out"):
+- **Retried.** Upstox and GitHub reads are retried once after a passing server fault or a timeout. A quote now waits 20 seconds, not 60, before it is asked again. Writes are never repeated.
+- **Cleared.** A desk's error line now clears when it reads cleanly again. Ten desks used to keep an old error all day, which is how one timeout came back at midnight.
+- **Only lasting ones.** The COO warns only when a desk's data problem lasts 5 minutes in market hours.
+- **Never at night.** His warnings go to the phone only on weekdays from 08:30 to 15:45. One found at night waits for the morning.
+- The two other warnings that night were measurements, not faults. The scalping desk has no edge so far (5 targets hit where chance alone gives 34), and the NIFTY forecast was right on direction 37% of 19 days.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

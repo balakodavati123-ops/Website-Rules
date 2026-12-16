@@ -460,12 +460,23 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
     if not (spot and prev and rows) or not (mins(R["first"]) <= t <= mins(R["last"])):
         return
     sd = ctx.get("straddle") or {}
+
+    def why_not(name_: str, why: str) -> None:            # the straddle's last reason for not buying today, for the 11:00 phone note
+        if name_ == "long_straddle":
+            book["straddle_why"] = {"day": day, "at": now.strftime("%H:%M"), "why": why}
     for name in FNO_STRATEGIES:
         if name in paused or book["seen"].get(f"{day}|{name}"):
+            if name in paused:
+                why_not(name, "the strategy is paused")
             continue
         if name == "long_straddle" and "straddle" in ctx:
             rows = ctx["chains"].get(sd.get("expiry") or ctx["expiry"])
-            if not sd.get("ok") or not rows or not (mins(sd.get("entry", "09:45")) <= t <= mins(sd.get("entry", "09:45")) + 60):
+            in_window = mins(sd.get("entry", "09:45")) <= t <= mins(sd.get("entry", "09:45")) + 60
+            if in_window and not sd.get("ok"):
+                why_not(name, sd.get("why") or "the straddle rule is off today")
+            elif in_window and not rows:
+                why_not(name, f"no option chain for the {sd.get('expiry') or ctx['expiry']} expiry")
+            if not sd.get("ok") or not rows or not in_window:
                 continue                      # trade only when the trained rule and the days like today agree, within an hour of the trained entry time
         exp_ = sd.get("expiry") if name == "long_straddle" and sd.get("expiry") else ctx["expiry"]
         if name == "long_straddle" and sd.get("quant"):
@@ -474,6 +485,7 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
             book["straddle_sheet"] = {"day": day, "at": now.strftime("%H:%M"), "expiry": exp_, "spot": spot, "sheet": sheet_, "conditions": cond_}
             best_ = next((x for x in sheet_ if x.get("chosen")), None)
             if not best_:
+                why_not(name, "no strike had a two-sided market")
                 continue                      # no strike with a two-sided market right now
             sd = {**sd, "strike": k_}
         b = _build(name, spot, prev, rows, sd)
@@ -490,10 +502,12 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
                 break
             legs.append({"side": side, "strike": strike, "kind": kind, "entry": round(e, 2), "last": round(e, 2), "key": _key(rows, strike, kind)})
         if not ok:
+            why_not(name, "the options had no two-sided market or too wide a spread")
             continue
         net = sum(l["entry"] if l["side"] == "S" else -l["entry"] for l in legs)        # + credit, - debit (points per unit)
         base = abs(net)
         if base < 3 or (risk == "fixed" and (net <= 0 or net < 0.12 * (p["width"] or 1))):
+            why_not(name, f"the options cost only {base:.1f} points: too cheap to be real")
             continue                          # a fixed-return structure must pay at least 12% of its width, or the odds are bad
         lot = ctx["lot"]
         gain = (net if net > 0 else (p["width"] - base if p["width"] else None))
@@ -502,16 +516,20 @@ def fno_step(book: dict, now: datetime, ctx: dict, paused: set) -> None:
         src, M = "estimate (largest possible loss)", ctx.get("margin")
         if M:
             real = M.final([(l["key"], lot, "BUY" if l["side"] == "B" else "SELL") for l in legs])
+            if real is None and all(l["side"] == "B" for l in legs):
+                real, src = round(base * lot), "premium (the margin calculator did not answer; a bought option needs only its premium)"
             if real is None or (ctx.get("room") is not None and real > ctx["room"][0]):
+                why_not(name, f"needs ₹{real:,.0f} and the paper desk has ₹{ctx['room'][0] if ctx.get('room') is not None else 0:,.0f} free" if real else "the margin could not be checked")
                 M.skip("FNO", f"NIFTY {name.replace('_', ' ')} (daily)", real, ctx["room"][0] if ctx.get("room") is not None else 0,
                        "needs more margin than the F&O limit has free" if real else "margin could not be checked", now)
                 continue                              # not viable on this account today: the broker would ask for more than we can post
-            margin, src = real, "Upstox margin calculator"
+            margin, src = real, (src if src.startswith("premium") else "Upstox margin calculator")
             if net > 0 and gain and real and gain * lot / real < MIN_ROM:
                 M.skip("FNO", f"NIFTY {name.replace('_', ' ')} (daily)", real, ctx["room"][0] if ctx.get("room") is not None else 0,
                        f"the most it can make, Rs {gain * lot:,.0f}, is only {gain * lot / real * 100:.1f}% of the Rs {real:,.0f} margin it locks up; the desk needs {MIN_ROM:.0%}", now)
                 continue
         elif ctx.get("room") is not None and margin > ctx["room"][0]:
+            why_not(name, f"needs ₹{margin:,.0f} and the paper desk has ₹{ctx['room'][0]:,.0f} free")
             continue                                  # the account cannot carry this structure's margin today
         if ctx.get("room") is not None:
             ctx["room"][0] -= margin

@@ -36,17 +36,23 @@ def _get(url: str, token: str = "") -> bytes:
     if token and token != "proxy-injected":       # in the build sandbox the network proxy adds the real header itself
         h["Authorization"] = f"Bearer {token}"
     api = "api.upstox.com" in url
+    wait = 20 if "/market-quote/" in url else 60   # a quote that has not come in 20 seconds is better asked again than waited for
     for attempt in (0, 1):
         try:
             if api:
                 _count()
-            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60).read()
+            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=wait).read()
         except urllib.error.HTTPError as e:
             if api and e.code == 429:
                 _count(refused=True)
-                if attempt == 0:                  # Upstox's per-second and per-minute limits: wait a moment and try once more
-                    time.sleep(1.0 + random.random())
-                    continue
+            if attempt == 0 and (e.code == 429 or e.code >= 500):   # a rate limit or a passing server fault (502, 503, 504): wait a moment and try once more
+                time.sleep(1.0 + random.random())
+                continue
+            raise
+        except (TimeoutError, OSError) as e:      # a read that timed out or a dropped connection: a read is safe to repeat once
+            if attempt == 0 and not isinstance(e, urllib.error.HTTPError):
+                time.sleep(0.5 + random.random())
+                continue
             raise
     raise RuntimeError("unreachable")
 

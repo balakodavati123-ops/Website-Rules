@@ -319,7 +319,8 @@ def run() -> None:
         cst.setdefault(k_, v_)
     clock = threading.Lock()
     paused = CO.paused_strategies(cst, {s["strategy"] for s in load("strategy_stats.json", []) if s["verdict"] == "PAUSED"}, {})
-    news, status, i = {}, {"desks": {}}, 0
+    news, status, i = {}, {"desks": CO.Desks()}, 0
+    err_since: dict = {}                               # when each desk's data problem began: the COO warns only if it lasts (CO.lasting_errors)
     news_thread = None
     mcx_c: list = []
     filled, snap, series, last_slow = False, {}, load("pnl_series.json", {}), 0.0
@@ -1286,7 +1287,8 @@ def run() -> None:
         lab_v[0] = lab
         save("lab.json", lab)
         with clock:
-            view = CO.build(cst, now, allt, stats, {"plan": plan, "fc": fc, "sm": sm, "gw": gw.st, "via": load("viability.json", {}), "desks": status["desks"], "world": make_env()["world"],
+            view = CO.build(cst, now, allt, stats, {"plan": plan, "fc": fc, "sm": sm, "gw": gw.st, "via": load("viability.json", {}),
+                                                   "desks": CO.lasting_errors(status["desks"], err_since, time.time(), now.weekday() < 5 and "09:15" <= now.strftime("%H:%M") <= "15:30"), "world": make_env()["world"],
                                                    "nifty_chg": nf, "equity": acct[0], "scalp_n": len(scalp_bars), "scalp_params": {**SC.R, **((cst["variants"].get("scalp") or {}).get("params") or {})},
                                                    "sessions": status.get("sessions"), "quant_notes": qn, "headlines": headlines, "intraday_diag": eq.get("diag"), "mcx": snap.get("mcx"),
                                                    "crypto": snap.get("crypto"), "fno_snap": snap.get("fno"), "news_n": len(load("news_feed.json", [])), "sources": sources_status(now),
@@ -1633,6 +1635,7 @@ def run() -> None:
         if token and (ses["fno"] or ses["mcx"] or ses["equity"]):
             try:
                 q_idx = U.quotes(list(IDX.values()), token)
+                info["indices"] = f"{len(q_idx)} indices, real time"          # a good read clears an earlier error
             except Exception as e:
                 info["indices"] = f"error: {e}"
         if token and ses["equity"]:
@@ -1815,6 +1818,18 @@ def run() -> None:
                     traceback.print_exc()
                     info["fno_hold"] = f"error: {str(e)[:100]}"
                 D.fno_step(xb, now, ctx, paused)
+                try:                                          # the daily paper straddle: if its hour passed with no trade, say why on the phone (once a day)
+                    se_ = (ctx.get("straddle") or {}).get("entry") or "10:00"
+                    end_ = (datetime.strptime(se_, "%H:%M") + timedelta(minutes=61)).strftime("%H:%M")
+                    if hhmm >= end_ and hhmm <= "15:30" and xb.get("straddle_told") != today:
+                        xb["straddle_told"] = today
+                        got_ = any(t.get("strategy") == "long_straddle" and t.get("day") == today for t in xb["trades"] + list(archive.values()))
+                        w_ = xb.get("straddle_why") or {}
+                        if not got_ and N.enabled():
+                            why_ = f"{w_['why']} (last checked {w_['at']})" if w_.get("day") == today else f"the desk was not running between {se_} and {end_}"
+                            N.push("Paper straddle: not bought today", f"{why_[:1].upper() + why_[1:]}.\nIt tries again on the next trading day at {se_}.", 4, "warning")
+                except Exception as e:
+                    info["straddle_note"] = f"error: {str(e)[:80]}"
                 try:                                          # the EMA9 / VWAP book: the CEO's crossover strategy, kept apart from the straddle
                     if ev_["day"] != today:
                         futs = [x for x in U.instruments("NSE") if x.get("segment") == "NSE_FO" and x.get("instrument_type") == "FUT" and x.get("name") == "NIFTY" and x.get("expiry", 0) / 1000 > time.time()]
@@ -2062,11 +2077,13 @@ def run() -> None:
             inbox_at[0] = time.time()
 
             def _inbox(at=now):
+                bad_ = None
                 for fn_ in (ceo_inbox, ceo_commands):
                     try:
                         fn_(at)
                     except Exception as e:
-                        status["desks"]["ceo_inbox"] = f"error: {str(e)[:80]}"
+                        bad_ = f"error: {str(e)[:80]}"
+                status["desks"]["ceo_inbox"] = bad_ or f"read at {datetime.now(IST).strftime('%H:%M')}"     # a good read clears an earlier error
             inbox_thread[0] = threading.Thread(target=_inbox, daemon=True)
             inbox_thread[0].start()
         every_ = 60 if now.weekday() < 5 and "08:30" <= hm_ <= "15:35" else 600     # once a minute in market hours, every 10 minutes otherwise

@@ -160,6 +160,40 @@ def apply(st: dict, cmd: dict, now: datetime) -> str:
     return text
 
 
+ERR_HOLD = 300          # seconds a desk must stay in error before the COO warns: a passing 502 or timeout clears on the next read
+ERR_FRESH = 900         # an error line not written again for 15 minutes is old news: that desk has read cleanly since (some never overwrite it)
+
+
+class Desks(dict):
+    """The engine's desk status lines, each with the time it was last written (`at`), so an old error line that nothing overwrote is
+    not mistaken for a problem that is still going on."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.at: dict = {}
+
+    def __setitem__(self, k, v):
+        import time as _t
+        self.at[k] = _t.time()
+        super().__setitem__(k, v)
+
+
+def lasting_errors(desks: dict, since: dict, t: float, market: bool, hold: float = ERR_HOLD, fresh: float = ERR_FRESH) -> dict:
+    """The desks whose data problem has lasted `hold` seconds, in market hours only (outside them no trade waits on it). `since` remembers
+    when each desk's error began and forgets it the moment the desk reads cleanly again, or when its error line is older than `fresh`."""
+    at = getattr(desks, "at", {})
+    for k, v in (desks or {}).items():
+        if "error" in str(v) and t - at.get(k, t) <= fresh:
+            since.setdefault(k, t)
+        else:
+            since.pop(k, None)
+    for k in [k for k in since if k not in (desks or {})]:
+        since.pop(k)
+    if not market:
+        return {}
+    return {k: desks[k] for k, t0 in since.items() if t - t0 >= hold}
+
+
 def _fmt(x: float) -> str:
     return f"{'+' if x > 0 else '−' if x < 0 else ''}₹{abs(x):,.0f}"
 
@@ -242,7 +276,7 @@ def build(st: dict, now: datetime, trades: list[dict], stats: list[dict], ctx: d
     refused = Counter((x.get("reasons") or [""])[0].split(":")[0] for x in (gw.get("intents") or {}).values() if x.get("status") == "REJECTED")
     for why, n in refused.most_common(2):
         notes.append({"team": "scalp", "level": "info", "text": f"The gateway refused {n} scalping order{'s' if n > 1 else ''} today: {why}. Dev (Quant) is reviewing the stop and size rules."})
-    for k, v in (ctx.get("desks") or {}).items():
+    for k, v in (ctx.get("desks") or {}).items():        # the engine passes only problems that lasted 5 minutes in market hours (lasting_errors)
         if "error" in str(v):
             notes.append({"team": None, "level": "warn", "text": f"Data problem at the {k} desk: {str(v)[:90]}. Trades there wait until it clears."})
     skips = (ctx.get("via") or {}).get("skipped") or []

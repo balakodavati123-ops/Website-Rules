@@ -8,15 +8,30 @@ COO as a note. The COO's reply is posted as a comment and the issue is closed.
 from __future__ import annotations
 
 import json
+import time
+import urllib.error
 import urllib.request
 
 API = "https://api.github.com"
 
 
 def _call(method: str, url: str, token: str, body: dict | None = None):
-    req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "desk-bot", "Content-Type": "application/json"})
-    return json.loads(urllib.request.urlopen(req, timeout=20).read() or b"null")
+    for attempt in (0, 1):
+        req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                     headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "desk-bot", "Content-Type": "application/json"})
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=20).read() or b"null")
+        except urllib.error.HTTPError as e:
+            if method == "GET" and attempt == 0 and e.code >= 500:     # GitHub's passing 502 / 503: a read is safe to ask again
+                time.sleep(2)
+                continue
+            raise
+        except (TimeoutError, OSError):
+            if method == "GET" and attempt == 0:
+                time.sleep(2)
+                continue
+            raise
+    return None
 
 
 def parse(title: str, body: str = "") -> dict | None:
