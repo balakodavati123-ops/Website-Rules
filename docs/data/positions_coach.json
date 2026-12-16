@@ -1,41 +1,88 @@
 {
- "day": "2026-12-15",
- "pairs": [],
- "sent": {
-  "NIFTY|2026-12-15|25800|CE": {
-   "last": "HOLD",
-   "at": "11:50",
-   "n": 1,
-   "near": null,
-   "sell_n": 0
-  },
-  "NIFTY|2026-12-15|25800|PE": {
-   "last": "HOLD",
-   "at": "11:50",
-   "n": 1,
-   "near": null,
-   "sell_n": 0
-  },
-  "NIFTY|2026-12-15|26000|PE": {
-   "last": "SELL",
-   "at": "14:24",
-   "n": 4,
-   "near": null,
-   "sell_n": 3
+ "day": "2026-12-16",
+ "pairs": [
+  {
+   "id": "NIFTY|2026-12-22|25800|CE+NIFTY|2026-12-22|25800|PE",
+   "ce": "NIFTY|2026-12-22|25800|CE",
+   "pe": "NIFTY|2026-12-22|25800|PE",
+   "name": "25800 CE + 25800 PE",
+   "expiry": "2026-12-22",
+   "qty": 65.0,
+   "entry": {
+    "NIFTY|2026-12-22|25800|CE": 155.9,
+    "NIFTY|2026-12-22|25800|PE": 215.9
+   },
+   "peak": {
+    "NIFTY|2026-12-22|25800|CE": 155.55,
+    "NIFTY|2026-12-22|25800|PE": 249.45
+   },
+   "win": "NIFTY|2026-12-22|25800|PE",
+   "sold": {
+    "NIFTY|2026-12-22|25800|CE": {
+     "rs": -4481.75,
+     "at": "12:25",
+     "by": "you"
+    },
+    "NIFTY|2026-12-22|25800|PE": {
+     "rs": 523.25,
+     "at": "12:41",
+     "by": "plan",
+     "px": 223.95,
+     "why": "down 10% from its best \u20b9249.45: the top is in \u00b7 locks +\u20b9523"
+    }
+   },
+   "status": "OPEN",
+   "floor": 88.95,
+   "target": 155.9
   }
+ ],
+ "sent": {
+  "NIFTY|2026-12-22|25800|CE": {
+   "last": "HOLD",
+   "at": "09:34",
+   "n": 1,
+   "near": null,
+   "sell_n": 0
+  },
+  "NIFTY|2026-12-22|25800|PE": {
+   "last": "SELL",
+   "at": "12:52",
+   "n": 9,
+   "near": "HOLD|224.5",
+   "sell_n": 3
+  },
+  "churn": "12:34"
  },
- "at": "2026-12-15T14:55:08+05:30",
- "legs": [],
+ "at": "2026-12-16T13:54:14+05:30",
+ "legs": [
+  {
+   "key": "NIFTY|2026-12-22|25800|PE",
+   "sid": "58679",
+   "kind": "PE",
+   "strike": 25800.0,
+   "expiry": "2026-12-22",
+   "qty": 130.0,
+   "avg": 239.2,
+   "ltp": 207.0,
+   "realized": 4351.75,
+   "name": "25800 PE",
+   "px": 205.9,
+   "pair": "NIFTY|2026-12-22|25800|CE+NIFTY|2026-12-22|25800|PE",
+   "action": "SELL",
+   "urgent": true,
+   "why": "down 10% from its best \u20b9249.45: the top is in \u00b7 locks +\u20b9523 (still held)"
+  }
+ ],
  "eye": {
-  "tilt": 0,
-  "votes": -1,
+  "tilt": -1,
+  "votes": -2,
   "lines": [
-   "Heaviest stocks: sellers in control, order books -0.26",
-   "Your rule: NO TRADE \u00b7 order books: sellers in control",
-   "Quantum: NIFTY 25,855-25,963 at the close (8 in 10), middle 25,911",
-   "Options price \u00b133 pts for the rest of today"
+   "Heaviest stocks: sellers in control, order books -0.22",
+   "Your rule: BUY PUTS \u00b7 the order books agree",
+   "Quantum: NIFTY 25,611-25,808 at the close (8 in 10), middle 25,706",
+   "Options price \u00b1109 pts for the rest of today"
   ],
-  "spot": 25925.4
+  "spot": 25708.95
  },
  "rule": {
   "win": 0.3,

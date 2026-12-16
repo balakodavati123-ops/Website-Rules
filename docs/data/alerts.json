@@ -1,107 +1,11 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "settings": {
   "nifty": true,
   "options": true,
   "atm": true
  },
  "levels": [
-  {
-   "id": "L14",
-   "what": "NIFTY",
-   "op": "above",
-   "level": 26105.0,
-   "repeat": false,
-   "note": "",
-   "created": "2026-12-14 11:05",
-   "status": "cancelled",
-   "fired_n": 0,
-   "fired_at": null,
-   "fired_px": null,
-   "key": "NIFTY",
-   "name": "NIFTY",
-   "buf": 26.11,
-   "armed": true
-  },
-  {
-   "id": "L15",
-   "what": "NIFTY",
-   "op": "below",
-   "level": 25690.0,
-   "repeat": false,
-   "note": "",
-   "created": "2026-12-14 11:05",
-   "status": "cancelled",
-   "fired_n": 0,
-   "fired_at": null,
-   "fired_px": null,
-   "key": "NIFTY",
-   "name": "NIFTY",
-   "buf": 25.69,
-   "armed": true
-  },
-  {
-   "id": "L16",
-   "what": "OPTION",
-   "op": "above",
-   "level": 189.0,
-   "repeat": false,
-   "note": "",
-   "created": "2026-12-14 11:06",
-   "status": "cancelled",
-   "fired_n": 0,
-   "fired_at": null,
-   "fired_px": null,
-   "key": "NSE_FO|52815",
-   "strike": 25900.0,
-   "kind": "PE",
-   "expiry": "2026-12-15",
-   "name": "NIFTY 25900 PE 15 Dec",
-   "buf": 9.45,
-   "armed": true
-  },
-  {
-   "id": "L17",
-   "what": "OPTION",
-   "op": "above",
-   "level": 183.0,
-   "repeat": false,
-   "note": "",
-   "created": "2026-12-14 11:06",
-   "status": "cancelled",
-   "fired_n": 0,
-   "fired_at": null,
-   "fired_px": null,
-   "key": "NSE_FO|52814",
-   "strike": 25900.0,
-   "kind": "CE",
-   "expiry": "2026-12-15",
-   "name": "NIFTY 25900 CE 15 Dec",
-   "buf": 9.15,
-   "armed": true
-  },
-  {
-   "id": "L19",
-   "what": "OPTION",
-   "op": "below",
-   "level": 59.0,
-   "repeat": false,
-   "note": "",
-   "created": "2026-12-14 11:08",
-   "status": "fired",
-   "fired_n": 1,
-   "fired_at": "2026-12-15 09:15",
-   "fired_px": 29.65,
-   "key": "NSE_FO|52815",
-   "strike": 25900.0,
-   "kind": "PE",
-   "expiry": "2026-12-15",
-   "name": "NIFTY 25900 PE 15 Dec",
-   "buf": 2.95,
-   "armed": true,
-   "fired_t": 555,
-   "fired_day": "2026-12-15"
-  },
   {
    "id": "L20",
    "what": "NIFTY",
@@ -110,14 +14,16 @@
    "repeat": false,
    "note": "",
    "created": "2026-12-15 12:41",
-   "status": "active",
-   "fired_n": 0,
-   "fired_at": null,
-   "fired_px": null,
+   "status": "fired",
+   "fired_n": 1,
+   "fired_at": "2026-12-16 09:15",
+   "fired_px": 25825.5,
    "key": "NIFTY",
    "name": "NIFTY",
    "buf": 25.85,
-   "armed": true
+   "armed": true,
+   "fired_t": 555,
+   "fired_day": "2026-12-16"
   }
  ],
  "watch": [],
@@ -125,157 +31,141 @@
   "NIFTY": {
    "name": "NIFTY",
    "src": "index",
-   "hi": 26050.2,
-   "lo": 25815.25,
-   "hi_t": "09:22",
-   "lo_t": "11:09",
-   "ah": 26050.2,
-   "al": 25815.25,
-   "ah_at": "09:22",
-   "al_at": "11:09",
+   "hi": 25880.4,
+   "lo": 25662.75,
+   "hi_t": "09:16",
+   "lo_t": "12:35",
+   "ah": 25880.4,
+   "al": 25685.35,
+   "ah_at": "09:16",
+   "al_at": "12:23",
    "ah_t": null,
-   "al_t": null,
+   "al_t": 743,
    "nh": 0,
-   "nl": 0,
-   "last": 25939.65,
-   "prev": 25931.5
+   "nl": 3,
+   "last": 25708.95,
+   "prev": 25900.600000000002
   },
-  "NSE_FO|52818": {
-   "name": "NIFTY 26000 CE 15 Dec",
-   "src": "atm",
-   "hi": 106.0,
-   "lo": 0.05,
-   "hi_t": "09:20",
-   "lo_t": "15:27",
-   "ah": 106.0,
-   "al": 3.55,
-   "ah_at": "09:20",
-   "al_at": "14:23",
+  "NSE_FO|58678": {
+   "name": "NIFTY 25800 CE 22 Dec",
+   "src": "position",
+   "hi": 256.65,
+   "lo": 133.6,
+   "hi_t": "09:16",
+   "lo_t": "12:34",
+   "ah": 256.65,
+   "al": 134.15,
+   "ah_at": "09:16",
+   "al_at": "12:33",
    "ah_t": null,
-   "al_t": 863,
+   "al_t": 753,
    "nh": 0,
    "nl": 5,
-   "last": 0.05,
-   "prev": 54.949999999999996
+   "last": 151.0,
+   "prev": 303.85
   },
-  "NSE_FO|52819": {
-   "name": "NIFTY 26000 PE 15 Dec",
+  "NSE_FO|58679": {
+   "name": "NIFTY 25800 PE 22 Dec",
    "src": "atm",
-   "hi": 207.85,
-   "lo": 29.95,
-   "hi_t": "11:09",
-   "lo_t": "13:21",
-   "ah": 207.85,
-   "al": 29.95,
-   "ah_at": "11:09",
-   "al_at": "13:25",
-   "ah_t": null,
-   "al_t": 805,
-   "nh": 0,
-   "nl": 2,
-   "last": 80.2,
-   "prev": 171.05
+   "hi": 251.4,
+   "lo": 133.7,
+   "hi_t": "12:34",
+   "lo_t": "09:20",
+   "ah": 250.0,
+   "al": 133.7,
+   "ah_at": "12:33",
+   "al_at": "09:20",
+   "ah_t": 753,
+   "al_t": null,
+   "nh": 3,
+   "nl": 0,
+   "last": 205.9,
+   "prev": 108.45
   },
-  "NSE_FO|52812": {
-   "name": "NIFTY 25850 CE 15 Dec",
+  "NSE_FO|58667": {
+   "name": "NIFTY 25750 PE 22 Dec",
    "src": "position",
-   "hi": 225.7,
-   "lo": 46.3,
-   "hi_t": "11:15",
-   "lo_t": "11:15",
-   "ah": 225.7,
-   "al": 46.3,
-   "ah_at": "11:15",
-   "al_at": "11:15",
+   "hi": 204.0,
+   "lo": 115.1,
+   "hi_t": "09:57",
+   "lo_t": "09:57",
+   "ah": 204.0,
+   "al": 115.1,
+   "ah_at": "09:57",
+   "al_at": "09:57",
    "ah_t": null,
    "al_t": null,
    "nh": 0,
    "nl": 0,
-   "last": 79.4,
-   "prev": 111.95
-  },
-  "NSE_FO|52802": {
-   "name": "NIFTY 25800 CE 15 Dec",
-   "src": "position",
-   "hi": 271.9,
-   "lo": 71.4,
-   "hi_t": "11:25",
-   "lo_t": "11:25",
-   "ah": 271.9,
-   "al": 71.4,
-   "ah_at": "11:25",
-   "al_at": "11:25",
-   "ah_t": null,
-   "al_t": null,
-   "nh": 0,
-   "nl": 0,
-   "last": 163.0,
-   "prev": 140.7
-  },
-  "NSE_FO|52803": {
-   "name": "NIFTY 25800 PE 15 Dec",
-   "src": "position",
-   "hi": 69.7,
-   "lo": 6.45,
-   "hi_t": "11:27",
-   "lo_t": "11:27",
-   "ah": 69.7,
-   "al": 6.45,
-   "ah_at": "11:27",
-   "al_at": "11:27",
-   "ah_t": null,
-   "al_t": null,
-   "nh": 0,
-   "nl": 0,
-   "last": 8.35,
-   "prev": 57.5
+   "last": 182.7,
+   "prev": 92.74999999999999
   }
  },
  "log": [
   {
-   "at": "14:23",
-   "title": "NIFTY 26000 CE 15 Dec new day low 3.55",
-   "body": "NIFTY 26000 CE 15 Dec 3.55, -90.63% today. Previous low 6.4 at 14:13. Day range 3.55 to 106. Opening at-the-money option. NIFTY 25,946, +0.05% today. Day-low alert 5 of 5 today."
+   "at": "12:33",
+   "title": "NIFTY 25800 PE 22 Dec new day high 250",
+   "body": "NIFTY 25800 PE 22 Dec 250, +128.31% today. Previous high 231 at 09:47. Day range 133.7 to 250. Your INDmoney position. NIFTY 25,666, -0.91% today. Day-high alert 3 of 5 today."
   },
   {
-   "at": "14:13",
-   "title": "NIFTY 26000 CE 15 Dec new day low 6.4",
-   "body": "NIFTY 26000 CE 15 Dec 6.4, -87.99% today. Previous low 8.35 at 14:03. Day range 6.4 to 106. Opening at-the-money option. NIFTY 25,947, +0.06% today. Day-low alert 4 of 5 today."
+   "at": "12:33",
+   "title": "NIFTY 25800 CE 22 Dec new day low 134.15",
+   "body": "NIFTY 25800 CE 22 Dec 134.15, -55.83% today. Previous low 147.2 at 12:15. Day range 134.15 to 256.65. Opening at-the-money option. NIFTY 25,669, -0.89% today. Day-low alert 5 of 5 today."
   },
   {
-   "at": "14:03",
-   "title": "NIFTY 26000 CE 15 Dec new day low 8.35",
-   "body": "NIFTY 26000 CE 15 Dec 8.35, -83.71% today. Previous low 9.65 at 13:48. Day range 8.35 to 106. Opening at-the-money option. NIFTY 25,953, +0.08% today. Day-low alert 3 of 5 today."
+   "at": "12:23",
+   "title": "NIFTY new day low 25,685",
+   "body": "NIFTY 25,685, -0.83% today. Previous low 25,713 at 09:46. Day range 25,685 to 25,880 (195 pts). Day-low alert 3 of 5 today."
   },
   {
-   "at": "13:48",
-   "title": "NIFTY 26000 CE 15 Dec new day low 9.65",
-   "body": "NIFTY 26000 CE 15 Dec 9.65, -81.44% today. Previous low 11.5 at 12:07. Day range 9.65 to 106. Opening at-the-money option. NIFTY 25,942, +0.04% today. Day-low alert 2 of 5 today."
+   "at": "12:15",
+   "title": "NIFTY 25800 CE 22 Dec new day low 147.2",
+   "body": "NIFTY 25800 CE 22 Dec 147.2, -51.34% today. Previous low 160.05 at 09:51. Day range 147.2 to 256.65. Your INDmoney position. NIFTY 25,705, -0.75% today. Day-low alert 4 of 5 today."
   },
   {
-   "at": "13:25",
-   "title": "NIFTY 26000 PE 15 Dec new day low 29.95",
-   "body": "NIFTY 26000 PE 15 Dec 29.95, -78.66% today. Previous low 35.15 at 13:15. Day range 29.95 to 207.85. Your INDmoney position. NIFTY 25,990, +0.22% today. Day-low alert 2 of 5 today."
+   "at": "09:51",
+   "title": "NIFTY 25800 CE 22 Dec new day low 160.05",
+   "body": "NIFTY 25800 CE 22 Dec 160.05, -44.18% today. Previous low 182.1 at 09:40. Day range 160.05 to 256.65. Your INDmoney position. NIFTY 25,730, -0.66% today. Day-low alert 3 of 5 today."
   },
   {
-   "at": "13:15",
-   "title": "NIFTY 26000 PE 15 Dec new day low 35.15",
-   "body": "NIFTY 26000 PE 15 Dec 35.15, -77.70% today. Previous low 38.2 at 09:22. Day range 35.15 to 207.85. Your INDmoney position. NIFTY 25,986, +0.21% today. Day-low alert 1 of 5 today."
+   "at": "09:47",
+   "title": "NIFTY 25800 PE 22 Dec new day high 231",
+   "body": "NIFTY 25800 PE 22 Dec 231, +102.40% today. Previous high 181.7 at 09:37. Day range 133.7 to 231. Opening at-the-money option. NIFTY 25,710, -0.74% today. Day-high alert 2 of 5 today."
   },
   {
-   "at": "12:07",
-   "title": "NIFTY 26000 CE 15 Dec new day low 11.5",
-   "body": "NIFTY 26000 CE 15 Dec 11.5, -78.98% today. Previous low 12.15 at 11:09. Day range 11.5 to 106. Opening at-the-money option. NIFTY 25,882, -0.19% today. Day-low alert 1 of 5 today."
+   "at": "09:46",
+   "title": "NIFTY new day low 25,713",
+   "body": "NIFTY 25,713, -0.72% today. Previous low 25,783 at 09:36. Day range 25,713 to 25,880 (168 pts). Day-low alert 2 of 5 today."
+  },
+  {
+   "at": "09:40",
+   "title": "NIFTY 25800 CE 22 Dec new day low 182.1",
+   "body": "NIFTY 25800 CE 22 Dec 182.1, -39.44% today. Previous low 206 at 09:30. Day range 182.1 to 256.65. Your INDmoney position. NIFTY 25,750, -0.58% today. Day-low alert 2 of 5 today."
+  },
+  {
+   "at": "09:37",
+   "title": "NIFTY 25800 PE 22 Dec new day high 181.7",
+   "body": "NIFTY 25800 PE 22 Dec 181.7, +66.48% today. Previous high 178.6 at 09:20. Day range 133.7 to 181.7. Opening at-the-money option. NIFTY 25,779, -0.47% today. Day-high alert 1 of 5 today."
+  },
+  {
+   "at": "09:36",
+   "title": "NIFTY new day low 25,783",
+   "body": "NIFTY 25,783, -0.45% today. Previous low 25,791 at 09:15. Day range 25,783 to 25,880 (98 pts). Day-low alert 1 of 5 today."
+  },
+  {
+   "at": "09:30",
+   "title": "NIFTY 25800 CE 22 Dec new day low 206",
+   "body": "NIFTY 25800 CE 22 Dec 206, -30.10% today. Previous low 208.45 at 09:30. Day range 206 to 256.65. Your INDmoney position. NIFTY 25,811, -0.35% today. Day-low alert 1 of 5 today."
   },
   {
    "at": "09:15",
-   "title": "NIFTY 25900 PE 15 Dec 29.65 - below your 59 level",
-   "body": "Your alert L19: NIFTY 25900 PE 15 Dec 29.65, -71.88% today. Day range 25.05 to 41.15. NIFTY 25,999. One-time alert: done. Alerts only; nothing was ordered."
+   "title": "NIFTY 25,826 - below your 25,850 level",
+   "body": "Your alert L20: NIFTY 25,826, -0.29% today. Day range 25,791 to 25,834. One-time alert: done. Alerts only; nothing was ordered."
   }
  ],
  "next": 21,
  "last": {
-  "NIFTY": 25939.65,
+  "NIFTY": 25708.95,
   "NSE_FO|52822": 38.0,
   "NSE_FO|52815": 47.95,
   "NSE_FO|52816": 86.55,
@@ -293,14 +183,17 @@
   "NSE_FO|58705": 228.1,
   "NSE_FO|52818": 0.05,
   "NSE_FO|52819": 80.2,
-  "NSE_FO|52803": 8.35
+  "NSE_FO|52803": 8.35,
+  "NSE_FO|58678": 151.0,
+  "NSE_FO|58679": 205.9,
+  "NSE_FO|58667": 182.7
  },
  "atm": {
-  "strike": 26000,
-  "expiry": "2026-12-15",
-  "ce": "NSE_FO|52818",
-  "pe": "NSE_FO|52819"
+  "strike": 25800,
+  "expiry": "2026-12-22",
+  "ce": "NSE_FO|58678",
+  "pe": "NSE_FO|58679"
  },
- "sent_today": 8,
- "at": "2026-12-15 15:30:50"
+ "sent_today": 12,
+ "at": "2026-12-16 13:54:14"
 }

@@ -2,9 +2,9 @@
  "calib": {
   "mc_days": 6,
   "mc_inside_10_90": 5,
-  "pm_days": 7,
-  "pm_dir_right": 3,
-  "pm_in_range": 5,
+  "pm_days": 8,
+  "pm_dir_right": 4,
+  "pm_in_range": 6,
   "setups": 1,
   "r_total": 0.27,
   "wins": 1,
@@ -13,11 +13,109 @@
   "streak_loss_rs": 0.0
  },
  "day": "2026-12-16",
- "payloads": [],
+ "payloads": [
+  {
+   "id": "2026-12-16-premarket",
+   "type": "premarket",
+   "agent": "pre-market",
+   "time": "09:00",
+   "directional_bias": "BEARISH",
+   "expected_gap_pts": -119,
+   "expected_gap_pct": -0.46,
+   "first_10min_range": [
+    25574,
+    25868
+   ],
+   "extreme_gap": false,
+   "entry_window": "No early entry: wait for 09:45 and the live call",
+   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+   "paper_only": true
+  }
+ ],
  "positions": [],
- "mc": null,
- "mc10": null,
- "pm": null,
+ "mc": {
+  "paths": 1000,
+  "p5": 25534.4,
+  "p10": 25569.4,
+  "p25": 25615.9,
+  "p50": 25664.2,
+  "p75": 25717.3,
+  "p90": 25764.1,
+  "p95": 25804.5,
+  "p_break_up": 0.004,
+  "p_break_down": 0.489,
+  "p_inside": 0.507,
+  "exp_range": 102.9,
+  "hist": {
+   "from": 25477.7,
+   "step": 15.88,
+   "counts": [
+    8,
+    8,
+    7,
+    28,
+    15,
+    33,
+    46,
+    57,
+    57,
+    73,
+    94,
+    91,
+    87,
+    66,
+    62,
+    60,
+    56,
+    41,
+    25,
+    15,
+    18,
+    15,
+    11,
+    7
+   ]
+  },
+  "at": "13:54",
+  "spot": 25706.0,
+  "day_high": 25880.4,
+  "day_low": 25662.8,
+  "drift_pts": -40.2,
+  "drift_parts": {
+   "call": -16.4,
+   "caution": -16.3,
+   "flow": 1.5,
+   "news": -8.9
+  },
+  "minutes_left": 96,
+  "iv": 13.3,
+  "flow": 0.068,
+  "atr15": 44.1
+ },
+ "mc10": {
+  "p10": 25521.0,
+  "p50": 25698.7,
+  "p90": 25887.2,
+  "p_break_up": 0.108,
+  "p_break_down": 0.49,
+  "p_inside": 0.402,
+  "day_high": 25880.4,
+  "day_low": 25695.7
+ },
+ "pm": {
+  "directional_bias": "BEARISH",
+  "expected_gap_pts": -119,
+  "expected_gap_pct": -0.46,
+  "first_10min_range": [
+   25574,
+   25868
+  ],
+  "extreme_gap": false,
+  "entry_window": "No early entry: wait for 09:45 and the live call",
+  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+  "made_at": "09:00",
+  "prev_close": 25840.2
+ },
  "expiry": {
   "expiry_today": false,
   "monthly": false,
@@ -25,9 +123,52 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin; calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,418 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
+ },
+ "zones": {
+  "prev_close": 25900.6,
+  "day_sigma": 217.0,
+  "resistance": [
+   26074.2,
+   26161.0
+  ],
+  "support": [
+   25640.2,
+   25727.0
+  ],
+  "session_sigma": 109.0,
+  "call_wall": 26000.0,
+  "put_wall": 25200.0
+ },
+ "streak_mc": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71
+ },
+ "risk": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71,
+  "current_losing_streak": 0,
+  "streak_loss_rs": 0,
+  "streak_used_pct": 0.0,
+  "halted": false,
+  "equity_rs": 11738,
+  "capital_source": "INDmoney buying power",
+  "streak_risk_remaining_rs": 1174
+ },
+ "pm_scored": {
+  "actual_pts": -2,
+  "in_range": true
+ },
+ "last_skip": {
+  "time": "10:06",
+  "agent": "layered-trend",
+  "why": "a put setup from the layered-trend was dropped: your rule is not saying puts: the future is rising right now (+0.23% in 15 minutes)"
  }
 }
