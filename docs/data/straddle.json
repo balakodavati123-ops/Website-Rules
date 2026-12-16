@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T13:54:14+05:30",
+ "updated_at": "2026-12-16T15:30:57+05:30",
  "today": {
   "ok": false,
   "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,262",
@@ -9,8 +9,8 @@
    "avg_rs": -1261.8,
    "win_rate": 15.0,
    "dates": [
-    "2026-01-21",
     "2024-10-18",
+    "2026-01-21",
     "2026-07-22",
     "2026-10-07",
     "2026-12-09"
@@ -21,11 +21,11 @@
    "vix_pct": 53.2,
    "rv_iv": 0.62,
    "gap": -0.42,
-   "vix_chg": 2.32,
+   "vix_chg": 2.25,
    "dte": 6,
    "prev_close": 25900.6
   },
-  "strike": 25700,
+  "strike": 25650,
   "expiry": "2026-12-22",
   "entry": "10:00",
   "target": 0.4,
@@ -52,33 +52,35 @@
    "win_rate": 15.6,
    "pf": 0.21
   },
-  "at": "13:54",
+  "at": "15:30",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.32%)",
+  "basis": "the morning's move from the open (-0.54%)",
   "confidence": "High",
   "news_support": 2,
   "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.84% (high to low): the market is moving",
-   "market-wide news today: Stock Market Live Updates: Sensex tumbles 750 pts, Nifty below 25,750; IT, PSU bank stocks; Sensex today | Stock Market Live: Sensex crashes over 800 pts, Nifty at 25,700 dragged by "
+   "the first 45 minutes covered 0.94% (high to low): the market is moving",
+   "NIFTY is -0.54% from its open by 10:00",
+   "market-wide news today: Stock Market Live Updates: Sensex tumbles over 850 pts, Nifty below 25,700; IT, PSU bank s; Stock Market Crash LIVE: Sensex slumps 800 pts; BoI, Bank of Maharashtra top MidCap losers"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.84% (high to low): the market is moving",
-   "market-wide news today: Stock Market Live Updates: Sensex tumbles 750 pts, Nifty below 25,750; IT, PSU bank stocks; Sensex today | Stock Market Live: Sensex crashes over 800 pts, Nifty at 25,700 dragged by "
+   "the first 45 minutes covered 0.94% (high to low): the market is moving",
+   "NIFTY is -0.54% from its open by 10:00",
+   "market-wide news today: Stock Market Live Updates: Sensex tumbles over 850 pts, Nifty below 25,700; IT, PSU bank s; Stock Market Crash LIVE: Sensex slumps 800 pts; BoI, Bank of Maharashtra top MidCap losers"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 0,
-   "net": 0,
+   "strong": 1,
+   "net": 1,
    "macro": [
-    "Stock Market Live Updates: Sensex tumbles 750 pts, Nifty below 25,750; IT, PSU bank stocks",
-    "Sensex today | Stock Market Live: Sensex crashes over 800 pts, Nifty at 25,700 dragged by ",
-    "Stock Market Crash LIVE: Sensex slumps 700 pts; BoI, Bank of Maharashtra top MidCap losers"
+    "Stock Market Live Updates: Sensex tumbles over 850 pts, Nifty below 25,700; IT, PSU bank s",
+    "Stock Market Crash LIVE: Sensex slumps 800 pts; BoI, Bank of Maharashtra top MidCap losers",
+    "Stock Market Crash LIVE: Sensex plunges 900 pts, Nifty below 25,650; banks, auto, IT share"
    ],
    "mood": "bearish",
    "fc": -0.39
@@ -209,18 +211,10 @@
   }
  },
  "live": {
-  "n": 12,
+  "n": 13,
   "wins": 5,
-  "total_rs": 6590,
+  "total_rs": 6383,
   "trades": [
-   {
-    "id": "F261119-37",
-    "day": "2026-11-19",
-    "label": "NIFTY long straddle \u00b7 11-23",
-    "status": "WIN",
-    "pnl_rs": 4447.25,
-    "why": "time"
-   },
    {
     "id": "F261120-53",
     "day": "2026-11-20",
@@ -307,6 +301,14 @@
     "label": "NIFTY long straddle \u00b7 12-08",
     "status": "LOSS",
     "pnl_rs": -613.0,
+    "why": "time"
+   },
+   {
+    "id": "F261216-178",
+    "day": "2026-12-16",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -206.75,
     "why": "time"
    }
   ]

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-16T13:54:02+05:30",
- "spot": 25707.3,
+ "at": "2026-12-16T19:34:58+05:30",
+ "spot": 25666.7,
  "rule": "Stop 40% below the plan price. No fixed target. At 15:15 on the session before expiry day, sell if the option is out of the money then; keep an in-the-money one with its stop. First seen on expiry day: stop 30% below, sell at +30%, out by 15:15.",
  "positions": [
   {
@@ -12,8 +12,8 @@
    "expiry": "2026-12-22",
    "qty": 130.0,
    "avg": 239.2,
-   "ltp": 207.0,
-   "spot": 25707.3,
+   "ltp": 231.8,
+   "spot": 25666.7,
    "ref": 239.2,
    "basis": "your buy price",
    "mode": "desk",
@@ -28,7 +28,7 @@
    "state": {
     "left": 5,
     "time": "afternoon",
-    "otm": -93,
+    "otm": -133,
     "money": "ITM 50-150",
     "expiry_day": false,
     "itm": true
@@ -38,51 +38,51 @@
     {
      "name": "stop",
      "price": 143.52,
-     "pct": -30.7,
-     "touch": 80.5
+     "pct": -38.1,
+     "touch": 77.5
     },
     {
      "name": "your buy price",
      "price": 239.2,
-     "pct": 15.6,
-     "touch": 78.3,
-     "before_stop": 65.1
+     "pct": 3.2,
+     "touch": 95.5,
+     "before_stop": 93.5
     },
     {
      "name": "+30% from now",
-     "price": 269.1,
+     "price": 301.34,
      "pct": 30.0,
      "touch": 66.2,
-     "before_stop": 48.2
+     "before_stop": 52.0
     },
     {
      "name": "+50% from now",
-     "price": 310.5,
+     "price": 347.7,
      "pct": 50.0,
      "touch": 53.0,
-     "before_stop": 36.0
+     "before_stop": 40.0
     },
     {
      "name": "+100% from now",
-     "price": 414.0,
+     "price": 463.6,
      "pct": 100.0,
      "touch": 34.7,
-     "before_stop": 23.1
+     "before_stop": 26.1
     },
     {
      "name": "+200% from now",
-     "price": 621.0,
+     "price": 695.4,
      "pct": 200.0,
      "touch": 14.2,
-     "before_stop": 10.1
+     "before_stop": 11.1
     }
    ],
-   "open": true,
-   "seen": "2026-12-16T13:54+05:30",
+   "open": false,
+   "seen": "2026-12-16T15:43+05:30",
    "cost_rs": 31096.0,
-   "pnl_rs": -4186.0,
-   "charges_rs": 99.09,
-   "pnl_net_rs": -4285.09,
+   "pnl_rs": -962.0,
+   "charges_rs": 103.65,
+   "pnl_net_rs": -1065.65,
    "odds": {
     "n": 219,
     "expires_worthless_pct": 39.7,
@@ -100,21 +100,15 @@
     "conditions": [
      {
       "sign": "NIFTY today",
-      "reading": "-0.75% (-193 pts)",
+      "reading": "-0.90% (-234 pts)",
       "vote": 1,
       "record": "what has happened, not a forecast"
      },
      {
       "sign": "Since the open",
-      "reading": "-0.33% (-84 pts)",
+      "reading": "-0.48% (-124 pts)",
       "vote": 1,
       "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
-     },
-     {
-      "sign": "Desk's live call",
-      "reading": "More likely to fall than rise for the rest of today",
-      "vote": 1,
-      "record": "In tests on 159 similar days (at 13:15), this was right 56 times in 100."
      },
      {
       "sign": "Pre-open lean for the day",
@@ -124,25 +118,31 @@
      },
      {
       "sign": "India VIX today",
-      "reading": "14.58 (+2.3%)",
+      "reading": "14.67 (+2.9%)",
       "vote": 0,
       "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
      },
      {
       "sign": "Caution mode",
-      "reading": "HIGH: a shock building down",
+      "reading": "WATCH: a shock building down",
       "vote": 1,
       "record": "headline and price alarm, no tested hit rate"
+     },
+     {
+      "sign": "Desk's trade setup today",
+      "reading": "bearish hedged_put at 13:58 (paper)",
+      "vote": 1,
+      "record": "new combined rule, scored live since 6 Dec"
      }
     ],
     "for": 5,
     "against": 0,
     "risks": [],
-    "at": "13:54",
+    "at": "15:43",
     "back_to_cost": {
      "price": 239.2,
-     "touch": 78.3,
-     "before_stop": 65.1
+     "touch": 95.5,
+     "before_stop": 93.5
     }
    },
    "flip": {
@@ -157,7 +157,8 @@
     "day": "2026-12-16",
     "n": 0,
     "checks": [
-     "13:00"
+     "13:00",
+     "14:45"
     ],
     "told": "HOLD"
    }

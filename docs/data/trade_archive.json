@@ -15051,6 +15051,139 @@
   "instrument_key": "NSE_EQ|INE935N01020"
  },
  {
+  "id": "F261216-178",
+  "desk": "FNO",
+  "strategy": "long_straddle",
+  "label": "NIFTY long straddle \u00b7 12-22",
+  "side": "LONG",
+  "entry": -374.0,
+  "last": -1.95,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -206.75,
+  "exit": -1.95,
+  "why": "time",
+  "day": "2026-12-16",
+  "opened": "10:00:09",
+  "closed": "15:15:10",
+  "ts": 1797395412.5268857,
+  "expiry": "2026-12-22",
+  "lot": 65,
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25850.0,
+    "kind": "CE",
+    "entry": 154.3,
+    "last": 117.2,
+    "key": "NSE_FO|58704"
+   },
+   {
+    "side": "B",
+    "strike": 25850.0,
+    "kind": "PE",
+    "entry": 219.7,
+    "last": 254.85,
+    "key": "NSE_FO|58705"
+   }
+  ],
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "unit_base": 374.0,
+  "target_u": 187.0,
+  "stop_u": 130.9,
+  "risk_class": "High return \u00b7 high loss",
+  "max_gain_rs": null,
+  "max_loss_rs": 24310,
+  "margin_rs": 24284,
+  "margin_src": "Upstox margin calculator",
+  "thesis": {
+   "horizon": "daily",
+   "headline": "Buy 25,850 CE, Buy 25,850 PE \u00b7 NIFTY 2026-12-22",
+   "news": [
+    "US markets averaged -1.26% at the 15/12 close.",
+    "Asia averaged -1.29%.",
+    "Brent crude 82.51 (-2.68%).",
+    "Asian Stocks Set to Drop as Fed Hike Bets Firm: Markets Wrap - Bloomberg (GoogleNews-Business)",
+    "Oil prices fall to four-month low as demand worries outweigh threats - Moneycontrol.com (GoogleNews-Business)",
+    "Walmart stocks fall for fifth straight session amid broader US market sell-off, $2.9 billion tariff refund lawsuit fear (Mint)",
+    "6 companies filed results or hold board meetings today."
+   ],
+   "data": [
+    "NIFTY 25,756, -0.56% on the previous close. India VIX 14.7.",
+    "Implied volatility at the money 13.8% a year. Over 6 days to 2026-12-22 that prices a one-standard-deviation move of about \u00b1455 points (\u00b11.8%), so the market gives roughly a 68% chance of finishing between 25,300 and 26,211.",
+    "Option positioning: put-to-call ratio 0.7, largest call open interest at 26,000 (a ceiling), largest put open interest at 25,000 (a floor), max pain 26,100.",
+    "Foreign institutions hold net -86,881 index futures, net +263,699 puts and -91,141 calls (NSE participant data, 2026-12-15).",
+    "Our forecast for today: Bearish (score -0.39); likely range 25,637 to 26,109.",
+    "Conditions at 10:00 (High confidence): India VIX is up 3.3% since yesterday's close (14.25 to 14.72): the market is pricing bigger moves; the first 45 minutes covered 0.71% (high to low): the market is moving; market-wide news today: US markets today: Oracle stocks rally 10% despite Dow Jones, Nasdaq crash; expert sees fur; Walmart stocks fall for fifth straight session amid broader US market sell-off, $2.9 billi.",
+    "Strike leans 2 strikes down with the move since yesterday's close (-0.56%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. The news or the forecast agrees (2).",
+    "The quant chose strike 25,850 from 5 strikes: cost 374.0 points, 0.81x the move the market expects; it pays beyond 26,224 up (1.82%) or 25,476 down (1.09%); calls and puts together delta -0.1; spreads up to 0.3%.",
+    "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+    "Today's range the options price: 25,542 to 25,962. The straddle pays beyond 26,224 up or 25,476 down: both are outside the range, so it needs a bigger move than the options expect today.",
+    "On your INDmoney account it would need Rs 24,284; you have Rs 21 free (90% of your F&O buying power): it would not fit today. Paper only.",
+    "The historical backtest disagrees with trading this every day: replayed on 916 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1241.8 a day (total Rs -1137470); the desk's live record decides from here.",
+    "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+    "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+    "Days like today (None most similar): None% won, average Rs None. ."
+   ],
+   "strategy": "Buy the at-the-money call and put.",
+   "why": [
+    "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+   ],
+   "numbers": [
+    [
+     "Net debit",
+     "374.0 points = \u20b924,310 per lot",
+     "What you receive (or pay) up front"
+    ],
+    [
+     "Most you can make",
+     "\u20b9484,056",
+     "At expiry, if everything goes right"
+    ],
+    [
+     "Most you can lose",
+     "\u20b924,040",
+     "At expiry, if everything goes wrong (fixed by the bought options)"
+    ],
+    [
+     "Break-even at expiry",
+     "25,476 and 26,224",
+     "Where the structure stops losing money"
+    ],
+    [
+     "Chance of profit at expiry",
+     "42%",
+     "From the options market's own implied volatility; not our edge, the market's odds"
+    ],
+    [
+     "Expected move to expiry",
+     "\u00b1455 points",
+     "6 days at 13.8% implied volatility"
+    ],
+    [
+     "Reward for the risk",
+     "20.14 to 1",
+     "Best case divided by worst case"
+    ],
+    [
+     "Margin the broker asks",
+     "\u20b924,284",
+     "21% of the account (Upstox margin calculator)"
+    ],
+    [
+     "Our exit levels",
+     "Take profit at \u20b912,155, cut at \u20b98,508",
+     "Rupees on one lot, before the exit rule below"
+    ]
+   ],
+   "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+   "viability": "One lot of 65 needs \u20b924,284 of margin, checked with the broker's calculator when the trade was booked."
+  },
+  "fits_indmoney": false,
+  "reason": "NIFTY 25,756 (-0.56% on the close). Debit 374.0 points; target 50% of it, stop 35% of it; out by 15:15"
+ },
+ {
   "id": "K261216-179",
   "desk": "EQUITY",
   "strategy": "scalp_vwap_pullback_v2",
