@@ -73,6 +73,7 @@ import fast_call as FCALL    # noqa: E402
 import qcall as QCALL        # noqa: E402
 import preopen_q as PREQ     # noqa: E402
 import loss_guard as LG      # noqa: E402
+import overnight as OVN      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -355,6 +356,7 @@ def run() -> None:
     fcall = {"st": FCALL.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
           "pub": False}                                                     # the fast call (backend/fast_call.py): a break with the heaviest stocks behind it
     lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
+    ovn = {"st": load("overnight.json", {}).get("state") or {}, "model": None, "at": 0.0, "gift_at": 0.0, "thread": None}   # overnight watch (backend/overnight.py)
     lg = {"st": load("loss_guard.json", {})}                           # your daily loss STOP (backend/loss_guard.py): ₹5,000 a day
 
     def hold_alert(title: str) -> bool:
@@ -418,6 +420,103 @@ def run() -> None:
     sdl = {"day": "", "closes": list(playbook.get("closes") or []), "view": {}}
     if playbook:
         save("straddle.json", {"updated_at": datetime.now(IST).isoformat(timespec="seconds"), "today": {}, "playbook": {k: v for k, v in playbook.items() if k not in ("table", "closes")}})
+
+    def overnight_tick(now) -> None:
+        """Once a minute from 15:30 to 09:15 (a thread): NIFTY's likely opening gap from world markets and GIFT Nifty, and what the
+        NIFTY options you carry overnight are likely worth at the open (backend/overnight.py). Alerts at 20:30, 06:45, 08:45 and at
+        the pre-open auction. Alerts only."""
+        hm_ = now.strftime("%H:%M")
+        if time.time() - ovn["at"] < 60 or (ovn["thread"] and ovn["thread"].is_alive()):
+            return
+        ovn["at"] = time.time()
+
+        def _work():
+            try:
+                st_, td_ = ovn["st"], now.strftime("%Y-%m-%d")
+                hol_ = {k_ for k_, v_ in XH.items() if v_}
+                if time.time() - ovn["gift_at"] >= (60 if "15:20" <= hm_ <= "15:45" else 300):      # GIFT Nifty on NSE IX
+                    ovn["gift_at"] = time.time()
+                    try:
+                        g_ = OVN.gift_read()
+                        if g_:
+                            st_["gift"] = {**g_, "read": now.isoformat(timespec="seconds")}
+                            r_ = st_.get("gift_ref") or {}
+                            off_ = lambda h_: abs(int(h_[:2]) * 60 + int(h_[3:5]) - 930)           # minutes from 15:30
+                            if OVN.trading_day(now.date(), hol_) and "15:20" <= hm_ <= "15:45" and (r_.get("day") != td_ or off_(hm_) < off_(r_.get("hm") or "15:45")):
+                                st_["gift_ref"] = {"day": td_, "hm": hm_, "px": g_["px"]}       # GIFT at NIFTY's close: the night's moves are measured from it
+                    except Exception as e:
+                        st_["gift_err"] = str(e)[:80]
+                if "09:15" <= hm_ < "15:31":
+                    return
+                if ovn["model"] is None:
+                    ovn["model"] = OVN.load_model(ROOT / "docs/models/overnight_gap.json")
+                od_ = OVN.next_open(now, hol_)
+                if st_.get("open_day") != od_.isoformat():
+                    st_.update(open_day=od_.isoformat(), sent={}, last_pct=None, spot=None, closes={}, legs_at=None)
+                if not st_.get("spot") and token and (hm_ >= "15:31" or hm_ < "09:00"):          # NIFTY's last trade, before the pre-open auction moves it
+                    lp_ = ((U.quotes([NIFTY], token) or {}).get(NIFTY) or {}).get("last_price")
+                    if lp_:
+                        st_["spot"] = float(lp_)
+                bs_ = load("broker.json", {})
+                if bs_.get("ok"):
+                    st_["book"] = {"at": bs_.get("at"), "open": [{k_: r_.get(k_) for k_ in ("symbol", "kind", "strike", "expiry", "qty", "avg", "security_id", "ltp")}
+                                                                 for r_ in bs_.get("open") or []]}
+                book_ = st_.get("book") or {}
+                sids_ = [str(r_["security_id"]) for r_ in book_.get("open") or [] if r_.get("symbol") == "NIFTY" and r_.get("security_id") and r_.get("qty")]
+                miss_ = [x_ for x_ in sids_ if x_ not in (st_.get("closes") or {})]
+                if miss_ and token and (hm_ >= "15:31" or hm_ < "09:00"):                         # each leg's closing price, once
+                    qq_ = U.quotes(["NSE_FO|" + x_ for x_ in miss_], token) or {}
+                    for k_, v_ in qq_.items():
+                        if v_.get("last_price"):
+                            st_.setdefault("closes", {})[str(v_.get("instrument_token") or k_).split("|")[-1]] = float(v_["last_price"])
+                legs_, skip_ = OVN.legs_from(book_, st_.get("closes") or {}, od_, hol_)
+                ma_ = mac.get("last") or {}
+                mv_ = {r_["key"]: r_.get("chg_pct") for r_ in ma_.get("factors") or [] if r_.get("key")}
+                est_ = OVN.estimate(ovn["model"], mv_, hm_)
+                gr_, gl_ = st_.get("gift_ref") or {}, st_.get("gift") or {}
+                gift_ = {**gl_, "pct": round((gl_["px"] / gr_["px"] - 1) * 100, 2), "ref_hm": gr_.get("hm")} if gr_.get("px") and gl_.get("px") and gr_.get("day") == (ma_.get("ref") or {}).get("day") else None
+                lim_ = float(os.environ.get("DAILY_LOSS_LIMIT") or LG.LIMIT_RS)
+                pub_ = {"open_day": od_.isoformat(), "at": now.isoformat(timespec="seconds"), "close_day": (ma_.get("ref") or {}).get("day"), "spot_close": st_.get("spot"),
+                        "gift": gift_, "legs_skipped": skip_, "book_at": book_.get("at"), "record": (st_.get("record") or [])[-30:]}
+                if est_:
+                    pub_["est"] = {k_: v_ for k_, v_ in est_.items() if k_ != "errors"}
+                if est_ and "es" not in est_["missing"] and legs_ and st_.get("spot"):         # S&P futures carry most of the estimate: no read without them
+                    v_ = OVN.view(legs_, st_["spot"], est_, lim_)
+                    pub_["view"] = v_
+                    kind_ = OVN.due(st_, now, est_, od_)
+                    lp_ = None
+                    if not kind_ and od_ == now.date() and "09:08" <= hm_ < "09:15" and "auction" not in st_["sent"] and token:
+                        lp_ = ((U.quotes([NIFTY], token) or {}).get(NIFTY) or {}).get("last_price")
+                        if lp_ and abs(float(lp_) - st_["spot"]) >= 0.05:
+                            kind_ = "auction"
+                    if kind_ == "auction":
+                        g0_ = round((float(lp_) / st_["spot"] - 1) * 100, 3)
+                        ea_ = {**est_, "check": "auction", "pct": g0_, "p10": g0_, "p90": g0_, "errors": [0.0], "edge": True}
+                        va_ = OVN.view(legs_, st_["spot"], ea_, lim_)
+                        pub_["auction"] = {"pct": g0_, "nifty": float(lp_), "book_rs": va_["likely_rs"], "legs": va_["legs"]}
+                        st_["record"] = ((st_.get("record") or []) + [{"day": od_.isoformat(), "model_pct": (st_.get("final") or {}).get("pct"),
+                                                                       "gift_pct": (st_.get("final") or {}).get("gift"), "open_pct": g0_,
+                                                                       "book_est_rs": (st_.get("final") or {}).get("book"), "book_open_rs": va_["likely_rs"]}])[-60:]
+                        ti_, bo_, pr_, tg_ = OVN.words("auction", ea_, va_, legs_, gift_, od_, lim_)
+                    elif kind_:
+                        ti_, bo_, pr_, tg_ = OVN.words(kind_, est_, v_, legs_, gift_, od_, lim_)
+                        st_["last_pct"] = est_["pct"]
+                        if kind_ in ("final", "change"):
+                            st_["final"] = {"pct": est_["pct"], "gift": (gift_ or {}).get("pct"), "book": v_["likely_rs"]}
+                    if kind_:
+                        st_["sent"][kind_] = hm_
+                        N.push(ti_, bo_, pr_, tg_)
+                    pub_["sent"] = st_["sent"]
+                    status["desks"]["overnight"] = (f"open {od_.isoformat()}: NIFTY {est_['pct']:+.2f}% likely ({est_['check']} model" + ("" if est_["edge"] else ", too early to call") +
+                                                    f"), your {len(legs_)} legs {v_['likely_rs']:+,.0f} at the open" + (f", GIFT {gift_['pct']:+.2f}%" if gift_ else ""))
+                else:
+                    status["desks"]["overnight"] = "no NIFTY options carried overnight" if not legs_ else "waiting for prices (NIFTY close or world markets)"
+                ovn["st"] = st_
+                save("overnight.json", {**pub_, "state": st_})
+            except Exception as e:
+                status["desks"]["overnight"] = f"error: {str(e)[:100]}"
+        ovn["thread"] = threading.Thread(target=_work, daemon=True)
+        ovn["thread"].start()
 
     def get_chain(under: str, expiry: str, ttl: float = 10.0):
         hit = chain_cache.get((under, expiry))
@@ -2245,6 +2344,10 @@ def run() -> None:
                 preopen_tick(now, hhmm, today)
             except Exception as e:
                 status["desks"]["preopen"] = f"error: {str(e)[:100]}"
+        try:
+            overnight_tick(now)
+        except Exception as e:
+            status["desks"]["overnight"] = f"error: {str(e)[:100]}"
         if token and ses["fno"] and q_idx:
             try:
                 fast_tick(now, hhmm, today, q_idx, rows_now)

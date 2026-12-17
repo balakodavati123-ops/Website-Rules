@@ -40,7 +40,7 @@ const css = `
 .lab-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lab-strip button{font:inherit;font-size:11.5px;color:var(--mut);background:#0b1730;border:1px solid #24385a;border-radius:999px;padding:4px 10px;cursor:pointer}.lab-strip button.on{color:#fff;border-color:var(--blue);background:#12295a}
 .bm-h{margin:14px 0 6px;font-size:12px;letter-spacing:.4px;color:var(--mut);font-weight:600}.bm-svg{width:100%;height:120px;display:block;background:#050c19;border:1px solid #1d2f52;border-radius:8px}.bm-ax{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);margin-top:4px}.bm-l{margin:0;padding-left:18px;font-size:13px;line-height:1.55}.bm-l li{margin:4px 0}
 .bm-dec{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;text-align:center;font-size:10.5px}.bm-dec div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:96px}.bm-dec i{display:block;width:70%;border-radius:3px 3px 0 0}.bm-dec b{font-family:var(--mono);font-size:10px;margin-top:2px}.bm-dec span{color:var(--mut)}.bm-dec em{font-style:normal;font-size:9.5px}
-.fc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.4;color:#fff}.fc>b{font:800 17px var(--mono);letter-spacing:1px}.fc .fc-t{font:800 17px var(--mono)}.fc.dn{background:linear-gradient(90deg,#7a1024,#2a0b14);border:2px solid #ff5f75;animation:czp 1.2s ease-in-out infinite}.fc.up{background:linear-gradient(90deg,#0d5c3f,#0b2a1f);border:2px solid #2de3a5;animation:fcg 1.2s ease-in-out infinite}.fc.out{background:#1b2540;border:2px solid #c9a227}.fc.pre{background:linear-gradient(90deg,#3b1a6e,#160c2c);border:2px solid #a78bfa}.fc.lg{background:#14213a;border:1px solid #2b3a5c;padding:7px 14px;font-size:13px}.fc.lg>b{font-size:14px}.fc.lg.warn{border:2px solid #f5b83d}.fc.lg.stop{background:linear-gradient(90deg,#8a0f1f,#2a0b14);border:2px solid #ff5f75}.fc .lg-m{flex:1 1 120px;max-width:220px;height:6px;border-radius:3px;background:#2b3a5c;overflow:hidden}.fc .lg-m>i{display:block;height:100%;background:#f5b83d}.fc .fc-n{opacity:.85}.fc .fc-r{margin-left:auto;cursor:help;opacity:.7}.fc i{font-style:normal;font-weight:700}@keyframes fcg{0%,100%{box-shadow:0 0 0 rgba(45,227,165,0)}50%{box-shadow:0 0 22px rgba(45,227,165,.45)}}
+.fc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.4;color:#fff}.fc>b{font:800 17px var(--mono);letter-spacing:1px}.fc .fc-t{font:800 17px var(--mono)}.fc.dn{background:linear-gradient(90deg,#7a1024,#2a0b14);border:2px solid #ff5f75;animation:czp 1.2s ease-in-out infinite}.fc.up{background:linear-gradient(90deg,#0d5c3f,#0b2a1f);border:2px solid #2de3a5;animation:fcg 1.2s ease-in-out infinite}.fc.out{background:#1b2540;border:2px solid #c9a227}.fc.pre{background:linear-gradient(90deg,#3b1a6e,#160c2c);border:2px solid #a78bfa}.fc.lg{background:#14213a;border:1px solid #2b3a5c;padding:7px 14px;font-size:13px}.fc.lg>b{font-size:14px}.fc.lg.warn{border:2px solid #f5b83d}.fc.lg.stop{background:linear-gradient(90deg,#8a0f1f,#2a0b14);border:2px solid #ff5f75}.fc .lg-m{flex:1 1 120px;max-width:220px;height:6px;border-radius:3px;background:#2b3a5c;overflow:hidden}.fc .lg-m>i{display:block;height:100%;background:#f5b83d}.fc .fc-n{opacity:.85}.fc .fc-r{margin-left:auto;cursor:help;opacity:.7}.fc i{font-style:normal;font-weight:700;white-space:nowrap}@keyframes fcg{0%,100%{box-shadow:0 0 0 rgba(45,227,165,0)}50%{box-shadow:0 0 22px rgba(45,227,165,.45)}}
 .cz{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4}.cz b{font:800 14px var(--mono);letter-spacing:1px}.cz.hi{background:linear-gradient(90deg,#5c1020,#2a0b14);border:1px solid #ff5f75;color:#ffd5dc;animation:czp 1.6s ease-in-out infinite}.cz.wa{background:linear-gradient(90deg,#4a3a10,#1f1a0b);border:1px solid #c9a227;color:#ffe7a3}.cz-h{font-style:italic;opacity:.9}.cz-d{margin-left:auto;font-weight:600}@keyframes czp{0%,100%{box-shadow:0 0 0 rgba(255,95,117,0)}50%{box-shadow:0 0 22px rgba(255,95,117,.45)}}@media(max-width:600px){.cz-d{margin-left:0}}
 .n50-sum{display:grid;gap:8px;margin-bottom:10px}.n50-mood{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.n50-mood b{font:800 20px var(--mono)}.n50-mood.up b{color:#5ff0b9}.n50-mood.down b{color:#ff8fa3}.n50-mood.side b{color:#9cc2ff}.n50-mood span{color:var(--mut);font-size:13px}
 .n50-br{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#12223f}.n50-br i{display:block;height:100%}.n50-br .u{background:#2de3a5}.n50-br .f{background:#4a5878}.n50-br .d{background:#ff5f75}
@@ -661,10 +661,33 @@ function lgBar(after) {
     `<span class="lg-m"><i style="width:${Math.min(100, loss / lim * 100).toFixed(0)}%"></i></span><span class="fc-r" title="${how} STOP alert at −${f(lim)}, warning at −${f(lim * 0.7)}.">ⓘ</span>`;
   return bar;
 }
+/* Overnight watch (backend/overnight.py): NIFTY's likely open and what the options you carry are worth then, 15:30 to 09:15 */
+let OVD = null;
+function ovBar(after) {
+  let bar = $('ov-bar'); if (!bar) { bar = E('div', 'fc lg'); bar.id = 'ov-bar'; }
+  if (after.nextSibling !== bar) after.parentNode.insertBefore(bar, after.nextSibling);
+  const t = new Date(Date.now() + 330 * 60000), hm = t.toISOString().slice(11, 16), td = t.toISOString().slice(0, 10);
+  const night = hm >= '15:30' || hm < '09:20', O = OVD && OVD.view && OVD.est && OVD.open_day >= td && night ? OVD : null;
+  if (!O) { bar.hidden = true; return bar; }
+  const f = (v) => `<i class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : '−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}</i>`, p = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '%';
+  const E_ = O.est, V = O.view, T = E_.test || {}, A = O.auction, day = new Date(O.open_day + 'T00:00:00Z').toUTCString().slice(0, 11);
+  const sg = Object.entries(V.if_gap || {}).map(([g, v]) => `NIFTY ${g}%: ${v >= 0 ? '+' : '−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`).join(' · ');
+  const legs = (V.legs || []).map((l) => `${l.name} ×${l.qty}: ₹${l.close} → ${l.value_at_open != null ? '₹' + l.value_at_open : '?'} (${l.at_open_rs != null ? (l.at_open_rs >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(l.at_open_rs)) : '?'})`).join('\n');
+  const how = `Gap model ${E_.check}: tested on ${T.days} days (${String(T.from || '').slice(0, 7)} to ${String(T.to || '').slice(0, 7)}), side right ${Math.round(T.direction_hit || 0)} in 100, off by ${(T.mae_pct || 0).toFixed(2)}% on average.` +
+    `\n${sg}${V.stop_gap != null ? `\nA gap of ${p(V.stop_gap)} uses your whole day limit at the open.` : ''}\n\nAt the open (closing price → likely):\n${legs}`;
+  bar.hidden = false; bar.className = 'fc lg' + (V.likely_rs <= -2500 ? ' warn' : '');
+  if (A) {
+    bar.innerHTML = `<b>OPEN · AUCTION</b><span>NIFTY ${p(A.pct)} · your options ${f(A.book_rs)} at the open</span><span class="fc-r" title="${how}">ⓘ</span>`;
+    return bar;
+  }
+  bar.innerHTML = `<b>OVERNIGHT · ${day}</b><span>NIFTY ${E_.edge ? `${p(E_.pct)} likely` : 'too early to call'} (8 in 10 ${p(E_.p10)} to ${p(E_.p90)})` +
+    `${O.gift ? ` · GIFT ${p(O.gift.pct)}` : ''}</span><span>your options ${f(V.likely_rs)} at the open (${f(V.low_rs)} to ${f(V.high_rs)}) · up ${V.chance_up}%</span><span class="fc-r" title="${how}">ⓘ</span>`;
+  return bar;
+}
 async function fcDraw() {
-  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const [f, q, qp, lg] = await Promise.all([get('fast_call'), get('quantum_calls'), get('quantum_preopen'), get('loss_guard')]); if (f) FCD = f; if (q) QCD = q; if (qp) QPD = qp; if (lg) LGD = lg; } catch (e) { } }
+  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const [f, q, qp, lg, ov] = await Promise.all([get('fast_call'), get('quantum_calls'), get('quantum_preopen'), get('loss_guard'), get('overnight')]); if (f) FCD = f; if (q) QCD = q; if (qp) QPD = qp; if (lg) LGD = lg; if (ov) OVD = ov; } catch (e) { } }
   const nav = $('nav'); if (!nav) return;
-  const g = lgBar(nav), b1 = callBar('qc-bar', QCD, 'QUANTUM', g, QPD), b2 = callBar('fc-bar', FCD, 'FAST', b1 || g);       // first under the tabs, above the WATCH banner
+  const g = ovBar(lgBar(nav)), b1 = callBar('qc-bar', QCD, 'QUANTUM', g, QPD), b2 = callBar('fc-bar', FCD, 'FAST', b1 || g);       // first under the tabs, above the WATCH banner
   const stop = LGD && LGD.day === today() && LGD.stopped;
   for (const b of [b1, b2]) if (b && !b.hidden && stop && /\b(up|dn|pre)\b/.test(b.className) && !b.querySelector('.lg-x')) b.insertAdjacentHTML('beforeend', '<span class="fc-n lg-x">STOP is on: paper only, not for you today</span>');
 }

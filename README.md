@@ -1788,6 +1788,45 @@ Example push:
 - It reads INDmoney's own realized and unrealized P&L. If INDmoney is not connected it says so and stays quiet.
 - The limit is ₹5,000 unless the `DAILY_LOSS_LIMIT` setting says otherwise.
 
+## 4w. Overnight watch: your options at the next open (added 17 Dec 2026)
+
+**What it does** (`backend/overnight.py`, once a minute from 15:30 to 09:15, only when you carry NIFTY options overnight):
+- **The gap.** NIFTY's likely opening gap, from how far world markets have moved since NIFTY's 15:30 close: S&P 500 futures, Nikkei, Hang Seng, the rupee, Brent and the dollar index. GIFT Nifty (NSE IX) is shown beside it: its move since 15:30.
+- **Your book at the open.**
+  - Each leg's volatility is read from its closing price.
+  - It is priced at the open: NIFTY moved by the gap, one night's time value gone, and volatility moved the way India VIX moves with NIFTY (about −4% for a 1% rise).
+  - You see the likely P&L against yesterday's close, the 8-in-10 range, the chance the book is up, and what a ±0.5% and ±1% open would do.
+- **Your day limit.** It tells you if a gap would use up your ₹5,000 limit (4v) at the open.
+- **Phone alerts:**
+  - 20:30;
+  - 06:45 (Asia and GIFT Nifty open);
+  - 08:45 (last read before 09:00);
+  - one more if the estimate moves 0.4% or more after 06:45;
+  - 09:08, when NSE's pre-open auction sets the open.
+- **Dashboard:** an OVERNIGHT bar under the tabs from 15:30 to 09:15.
+
+**The test** (`quant/run_overnight_gap.py`):
+- **Data:** two years of hourly world-market prices (Yahoo; that is all it keeps) against NIFTY's real gaps.
+- **Method:** one model per check time, fitted on the first half of the days and tested on the second (2025-10 to 2026-12, 293 days). A guess of "no gap" was off by 0.39% on average.
+
+| Check time | Correlation | Gap's side right | When it said 0.3%+ | Off by (average) | 8 in 10 errors |
+|---|---|---|---|---|---|
+| 18:30 | 0.03 | 49 in 100 | 75 in 100 (8 days) | 0.40% | -0.61% to +0.51% |
+| 21:30 | 0.28 | 59 in 100 | 76 in 100 (37 days) | 0.37% | -0.62% to +0.49% |
+| 00:30 | 0.44 | 67 in 100 | 84 in 100 (56 days) | 0.35% | -0.55% to +0.46% |
+| 06:45 | 0.64 | 64 in 100 | 84 in 100 (92 days) | 0.32% | -0.49% to +0.41% |
+| 08:45 | 0.75 | 71 in 100 | 87 in 100 (95 days) | 0.29% | -0.42% to +0.44% |
+
+**The honest reading:**
+- **Evening:** no better than a coin flip. The alert says "too early to call" and gives your book's range for a typical open.
+- **After the US close, and more so after Asia opens:** a real read. By 08:45 it got the side right 71 in 100 times, 87 in 100 when it said 0.3% or more.
+- **GIFT Nifty** couldn't be tested here (no intraday history). Its record against the real open builds up from the first morning.
+
+**Approximations:**
+- Black-Scholes, with a night counted as 0.68 of a session (NIFTY's gap variance against its open-to-close variance, 2022–2026).
+- Options seldom open exactly at the model price. Read the money as an estimate.
+- Alerts only: nothing trades before 09:15.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
