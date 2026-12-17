@@ -1,6 +1,32 @@
 {
- "intents": {},
+ "intents": {
+  "K261217-185": {
+   "id": "K261217-185",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "INDHOTEL",
+   "label": "INDHOTEL short",
+   "side": "SELL",
+   "qty": 44,
+   "entry": 890.1219,
+   "stop": 893.6,
+   "target": 885.95,
+   "created": "10:39:44",
+   "day": "2026-12-17",
+   "hold_min": 10,
+   "qty_sent": 44,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.39,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "10:39:44",
+   "text": "REJECTED INDHOTEL short: target is less than 1.2 times the risk"
+  },
   {
    "t": "11:26:51",
    "text": "REJECTED CANBK short: target is less than 1.2 times the risk"
@@ -337,7 +363,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-17T05:45:55+05:30",
+ "updated_at": "2026-12-17T11:26:47+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,

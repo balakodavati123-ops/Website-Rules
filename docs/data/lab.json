@@ -1348,35 +1348,35 @@
    "team": "intraday",
    "desk": "FNO",
    "stage": "TESTED",
-   "closed": 17,
+   "closed": 18,
    "open": 0,
-   "net_rs": -1492.41,
-   "win_rate": 35.3,
+   "net_rs": -1772.67,
+   "win_rate": 33.3,
    "since": "2026-11-25",
    "passed": 2,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "17 closed",
+     "value": "18 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-1,492",
+     "value": "\u20b9-1,773",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-2,852",
+     "value": "\u20b9-3,213",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": true,
-     "value": "\u20b92,338 on the latest 6",
+     "value": "\u20b92,787 on the latest 6",
      "need": "the most recent 30% of trades still profitable"
     },
     {
@@ -1388,7 +1388,7 @@
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "3 of 10 days",
+     "value": "3 of 11 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1399,8 +1399,8 @@
     }
    ],
    "lessons": [
-    "15 of 17 trades ended at the EMA9 breach.",
-    "Average win \u20b91,596 against average loss \u20b91,006."
+    "16 of 18 trades ended at the EMA9 breach.",
+    "Average win \u20b91,596 against average loss \u20b9946."
    ]
   },
   {
@@ -1529,7 +1529,7 @@
    "desk": "FNO",
    "stage": "TESTED",
    "closed": 13,
-   "open": 0,
+   "open": 1,
    "net_rs": 6383.0,
    "win_rate": 38.5,
    "since": "2026-11-19",
@@ -1588,47 +1588,47 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "INVESTIGATE",
-   "closed": 51,
+   "closed": 52,
    "open": 0,
-   "net_rs": -3991.17,
-   "win_rate": 9.8,
+   "net_rs": -4055.25,
+   "win_rate": 9.6,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": true,
-     "value": "51 closed",
+     "value": "52 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-3,991",
+     "value": "\u20b9-4,055",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-5,011",
+     "value": "\u20b9-5,095",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-1,159 on the latest 16",
+     "value": "\u20b9-1,251 on the latest 16",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 3 vs 23.4 by chance (z -5.72)",
+     "value": "targets 3 vs 23.8 by chance (z -5.79)",
      "need": "z of 1.0 or more"
     },
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "0 of 12 days",
+     "value": "0 of 13 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1639,8 +1639,8 @@
     }
    ],
    "lessons": [
-    "40 of 51 trades ended at the time.",
-    "Average win \u20b9104 against average loss \u20b998."
+    "41 of 52 trades ended at the time.",
+    "Average win \u20b9104 against average loss \u20b997."
    ]
   },
   {
@@ -1728,7 +1728,7 @@
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "16 Dec 15:50",
+  "last": "17 Dec 10:50",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

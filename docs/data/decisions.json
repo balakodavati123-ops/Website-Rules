@@ -2,9 +2,9 @@
  "calib": {
   "mc_days": 7,
   "mc_inside_10_90": 6,
-  "pm_days": 8,
-  "pm_dir_right": 4,
-  "pm_in_range": 6,
+  "pm_days": 9,
+  "pm_dir_right": 5,
+  "pm_in_range": 7,
   "setups": 2,
   "r_total": -0.03,
   "wins": 1,
@@ -13,11 +13,108 @@
   "streak_loss_rs": 0.0
  },
  "day": "2026-12-17",
- "payloads": [],
+ "payloads": [
+  {
+   "id": "2026-12-17-premarket",
+   "type": "premarket",
+   "agent": "pre-market",
+   "time": "09:00",
+   "directional_bias": "BULLISH",
+   "expected_gap_pts": 72,
+   "expected_gap_pct": 0.28,
+   "first_10min_range": [
+    25470,
+    25760
+   ],
+   "extreme_gap": false,
+   "entry_window": "No early entry: wait for 09:45 and the live call",
+   "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+   "paper_only": true
+  }
+ ],
  "positions": [],
- "mc": null,
- "mc10": null,
- "pm": null,
+ "mc": {
+  "paths": 1000,
+  "p5": 25316.3,
+  "p10": 25368.3,
+  "p25": 25431.0,
+  "p50": 25502.7,
+  "p75": 25584.1,
+  "p90": 25658.8,
+  "p95": 25704.5,
+  "p_break_up": 0.167,
+  "p_break_down": 0.324,
+  "p_inside": 0.509,
+  "exp_range": 157.1,
+  "hist": {
+   "from": 25206.2,
+   "step": 24.87,
+   "counts": [
+    7,
+    3,
+    9,
+    16,
+    16,
+    21,
+    39,
+    55,
+    73,
+    72,
+    87,
+    104,
+    62,
+    85,
+    78,
+    72,
+    42,
+    40,
+    32,
+    27,
+    13,
+    15,
+    6,
+    6
+   ]
+  },
+  "at": "11:26",
+  "spot": 25550.2,
+  "day_high": 25618.5,
+  "day_low": 25455.9,
+  "drift_pts": -39.1,
+  "drift_parts": {
+   "caution": -24.9,
+   "flow": -0.1,
+   "news": -14.1
+  },
+  "minutes_left": 244,
+  "iv": 12.8,
+  "flow": -0.002,
+  "atr15": 55.3
+ },
+ "mc10": {
+  "p10": 25234.9,
+  "p50": 25413.3,
+  "p90": 25602.6,
+  "p_break_up": 0.108,
+  "p_break_down": 0.621,
+  "p_inside": 0.271,
+  "day_high": 25596.2,
+  "day_low": 25455.9
+ },
+ "pm": {
+  "directional_bias": "BULLISH",
+  "expected_gap_pts": 72,
+  "expected_gap_pct": 0.28,
+  "first_10min_range": [
+   25470,
+   25760
+  ],
+  "extreme_gap": false,
+  "entry_window": "No early entry: wait for 09:45 and the live call",
+  "note": "Expected gap from world markets since NIFTY's close; on a typical day they explain about a fifth of NIFTY's move, so the range is wide.",
+  "made_at": "09:00",
+  "prev_close": 25542.6
+ },
  "expiry": {
   "expiry_today": false,
   "monthly": false,
@@ -25,9 +122,52 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin; calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,215 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
+ },
+ "zones": {
+  "prev_close": 25666.7,
+  "day_sigma": 207.0,
+  "resistance": [
+   25832.3,
+   25915.0
+  ],
+  "support": [
+   25418.4,
+   25501.1
+  ],
+  "session_sigma": 166.2,
+  "call_wall": 26000.0,
+  "put_wall": 25500.0
+ },
+ "streak_mc": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71
+ },
+ "risk": {
+  "p_win": 0.35,
+  "streak_p50": 8,
+  "streak_p95": 14,
+  "risk_per_trade_pct": 0.71,
+  "current_losing_streak": 1,
+  "streak_loss_rs": 0,
+  "streak_used_pct": 0.71,
+  "halted": false,
+  "equity_rs": 4184,
+  "capital_source": "INDmoney buying power",
+  "streak_risk_remaining_rs": 389
+ },
+ "pm_scored": {
+  "actual_pts": 16,
+  "in_range": true
+ },
+ "last_skip": {
+  "time": "10:49",
+  "agent": "layered-trend",
+  "why": "a call setup from the layered-trend was dropped: your rule is not saying calls: the option flow is -0.17 (needs -0.20 or less); the future is rising right now (+0.17% in 15 minutes)"
  }
 }

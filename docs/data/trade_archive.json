@@ -15538,5 +15538,179 @@
    "viability": "Needs \u20b97,999 to hold."
   },
   "instrument_key": "NSE_EQ|INE476A01022"
+ },
+ {
+  "id": "F261217-183",
+  "desk": "FNO",
+  "strategy": "ema_vwap_cross",
+  "label": "NIFTY 25,500 PE \u00b7 EMA9/VWAP \u00b7 12-22",
+  "side": "LONG",
+  "entry": -156.1,
+  "last": -3.3,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -280.26,
+  "exit": -3.3,
+  "why": "EMA9 breach: the 10:03 3-minute candle closed at 25,570.0, above EMA9 25,566.4",
+  "day": "2026-12-17",
+  "opened": "09:48:08",
+  "closed": "10:03:00",
+  "ts": 1797481091.5427535,
+  "expiry": "2026-12-22",
+  "lot": 65,
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25500.0,
+    "kind": "PE",
+    "entry": 156.1,
+    "last": 152.8,
+    "key": "NSE_FO|58589"
+   }
+  ],
+  "unit_base": 156.1,
+  "target_u": null,
+  "stop_u": 39.02,
+  "risk_class": "Intraday signal \u00b7 option buying",
+  "max_gain_rs": null,
+  "max_loss_rs": 10146,
+  "margin_rs": 10146,
+  "margin_src": "premium paid (an option buyer posts only the premium)",
+  "thesis": {
+   "horizon": "intraday",
+   "headline": "NIFTY 25,500 PE: EMA9 crossed below VWAP at 09:48",
+   "news": [],
+   "data": [
+    "Near-month NIFTY future (NIFTY FUT 29 DEC 26) 3-minute candle 09:45-09:48: close 25,570.0, EMA9 25,590.2, session VWAP 25,591.8.",
+    "VWAP moved -1.9 over the last 3 candles, the same way as the crossover; no other crossover in the 30 minutes before.",
+    "Bought the at-the-money put (2026-12-22 expiry) at the ask 156.10; bid 156.05. NIFTY 25,503.4, India VIX 14.72.",
+    "Backtest of these exact rules on real 1-minute option prices, Oct 2024 - Oct 2026 (VERIFIED_HISTORICAL): 861 trades, 30.9% won, average Rs -38 a trade after Rs 61 of charges; before charges it made Rs +20,199. It has not made money after costs: this paper book is the test."
+   ],
+   "strategy": "EMA9 / VWAP crossover (the CEO's rules, cleaner signals)",
+   "why": [
+    "A put gains if NIFTY keeps moving down after the crossover; the exits cut it the moment the 3-minute trend breaks."
+   ],
+   "numbers": [
+    [
+     "Premium",
+     "Rs 10,146"
+    ],
+    [
+     "Stop",
+     "-25% (Rs 2,537)"
+    ],
+    [
+     "Target",
+     "none: held while candles close on the right side of EMA9"
+    ],
+    [
+     "Exit",
+     "3-min close beyond EMA9, opposite cross, -25% or 15:20"
+    ]
+   ],
+   "risk": "Most crossovers fail: in the backtest about 7 in 10 lost, a few big moves paid for them. Charges are about Rs 60 a round trip.",
+   "viability": "Paper only, run beside the straddle for comparison."
+  },
+  "book_name": "EMA9/VWAP",
+  "signal": {
+   "candle": "09:48",
+   "close": 25570.0,
+   "ema9": 25590.25,
+   "vwap": 25591.78
+  },
+  "reason": "EMA9 crossed below VWAP on the 09:48 3-minute candle (VWAP sloping the same way); bought the 25,500 PE at 156.10. Exit on a 3-minute close beyond EMA9, an opposite cross, -25%, or 15:20.",
+  "exit_premium": 152.8,
+  "charges_rs": 65.76
+ },
+ {
+  "id": "K261217-185",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "INDHOTEL short",
+  "side": "SHORT",
+  "entry": 890.1219,
+  "last": 890.7281,
+  "qty": 44,
+  "status": "LOSS",
+  "pnl_rs": -64.08,
+  "exit": 890.7281,
+  "why": "time",
+  "day": "2026-12-17",
+  "opened": "10:39:39",
+  "closed": "10:49:46",
+  "ts": 1797484182.899416,
+  "symbol": "INDHOTEL",
+  "stop": 893.6,
+  "target_px": 885.95,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7833,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 10:37: price below VWAP (892.87), averages stacked down, a strong bar on 2.0 times the usual volume. Stop 893.60, target 885.95, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.39%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "INDHOTEL short",
+   "news": [
+    "US markets averaged +1.03% at the 16/12 close.",
+    "Asia averaged +1.11%."
+   ],
+   "data": [
+    "INDHOTEL at 890.12; 1-minute bars: close 890.00, VWAP 892.87, 9-bar average 890.57, 21-bar average 890.83, volume 2.0 times the 20-bar average.",
+    "Size 44 shares = Rs 39,165 of stock on about Rs 7,833 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "890.12",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "893.60",
+     "Costs about \u20b9153"
+    ],
+    [
+     "Target (exit if right)",
+     "885.95",
+     "Earns about \u20b9184"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "45% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,833",
+     "7% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 37",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "4.9 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,833 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE053A01029"
  }
 ]
