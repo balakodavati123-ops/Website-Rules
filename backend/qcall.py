@@ -23,7 +23,10 @@ def _hm(m: int) -> str:
 
 
 def pick(out: dict, rule_side: int) -> dict | None:
-    """The best single call or put to buy now: positive on the similar days and on the days it was not picked from, on your rule's side."""
+    """The best single call or put to buy now: positive on the similar days and on the days it was not picked from, on your rule's side.
+    None while the desk is locked (its BUY lost on real option prices: quantum.lock_why)."""
+    if out.get("locked"):
+        return None
     ok = [p for p in out.get("plans") or [] if p.get("side") in (1, -1) and len(p.get("legs") or []) == 1 and not p.get("dip")
           and (p.get("ev") or 0) > 0 and (p.get("ev_check") or 0) > 0 and (rule_side == 0 or p["side"] == rule_side)
           and (p["legs"][0].get("ask") or 0) >= 2]

@@ -58,3 +58,17 @@ def test_target_time_restore_and_hours():
     assert p[0][0].endswith("· TIME (quantum)")
     assert QC.step({}, at("14:31"), OUT, -1, "DOWN", lambda k: {}, 65, REC)[1] == []
     assert QC.step({}, at("09:19"), OUT, -1, "DOWN", lambda k: {}, 65, REC)[1] == []
+
+
+def test_no_buy_call_while_the_desk_is_locked_by_its_real_price_record():
+    import quantum as Q
+    real = {"period": ["2023-01-02", "2026-07-02"], "prices": "real", "buy_signal": {"n": 38, "avg_rs": -178.4, "win_pct": 23.7}}
+    why = Q.lock_why(real)
+    assert why == "on real option prices 2023-2026 its BUY lost: 38 trades, average -₹178 a lot, 24% won"
+    assert Q.lock_why({"buy_signal": {"n": 38, "avg_rs": 50.0, "win_pct": 40.0}}) is None          # made money on real prices: calls go out
+    assert Q.lock_why({"buy_signal": {"n": 10, "avg_rs": 50.0, "win_pct": 40.0}})                    # too few trades to trust
+    assert Q.lock_why({}) == "not tested on real option prices yet"
+    locked = {**OUT, "locked": why}
+    assert QC.pick(locked, -1) is None
+    st, p = QC.step({}, at("09:20"), locked, -1, "DOWN", lambda k: {}, 65, real)
+    assert not p and not st["calls"]

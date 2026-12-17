@@ -972,10 +972,20 @@ def run() -> None:
                 QM.paper_step(qdesk["paper"], today, hm_, out, spot, quote, int(chain.get("lot") or 65))
                 save("quantum_paper.json", qdesk["paper"])
                 out["paper"] = {"ticket": qdesk["paper"].get("ticket"), "record": QM.paper_summary(qdesk["paper"]), "last": (qdesk["paper"].get("record") or [])[-10:]}
+                if qcalls.get("real") is None:                                  # its record on REAL option prices (quant/run_quantum_real.py)
+                    try:
+                        qcalls["real"] = json.loads((ROOT / "docs/models/quantum_real_record.json").read_text())
+                    except (OSError, ValueError):
+                        qcalls["real"] = {}
+                lk_ = QM.lock_why(qcalls["real"])
+                if lk_ and out.get("ok"):                                       # no BUY call until it has made money on real prices
+                    if out.get("verdict") == "BUY":
+                        out["best"] = f"Model says {out['plans'][0]['name']}, but BUY calls are off: {lk_}."
+                    out.update(locked=lk_, verdict="WAIT")
                 (DOCS / "quantum.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
                 if qcalls["record"] is None:                                    # every Buy Call / Buy Put it finds, on its own paper money
                     try:
-                        qcalls["record"] = json.loads((ROOT / "docs/models/quantum_record.json").read_text())
+                        qcalls["record"] = json.loads((ROOT / "docs/models/quantum_real_record.json").read_text())
                     except (OSError, ValueError):
                         qcalls["record"] = {}
                 rlq_ = rule_now(now)

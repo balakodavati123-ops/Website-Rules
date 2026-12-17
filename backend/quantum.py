@@ -484,6 +484,18 @@ def snapshot(B: dict, day: str, bars: list[list], spot: float, vix_now: float, v
             "move_80": [round(R["close"][0] - spot), round(R["close"][2] - spot)]}
 
 
+def lock_why(rec: dict | None, min_n: int = 30) -> str | None:
+    """Why the desk's BUY calls are off, or None when they may go out: they go out only if its BUY days made money on REAL option prices
+    (docs/models/quantum_real_record.json, quant/run_quantum_real.py) over at least min_n trades."""
+    b = (rec or {}).get("buy_signal") or {}
+    if b.get("n", 0) >= min_n and (b.get("avg_rs") or 0) > 0:
+        return None
+    if not b.get("n"):
+        return "not tested on real option prices yet"
+    return (f"on real option prices {str(rec.get('period', ['?'])[0])[:4]}-{str(rec.get('period', ['', '?'])[1])[:4]} its BUY lost: "
+            f"{b['n']} trades, average {'+' if b['avg_rs'] >= 0 else '-'}₹{abs(b['avg_rs']):,.0f} a lot, {b['win_pct']:.0f}% won")
+
+
 # ----------------------------------------------------------------------------------------------------------------- the paper desk
 def paper_step(book: dict, day: str, m: int, snap: dict | None, spot: float | None, quote, lot: int) -> dict:
     """The quantum desk on paper: at most one trade a day, taken the first time the desk says BUY between 09:30 and 14:00, and run on its own

@@ -1709,6 +1709,37 @@ Example push:
 - **Its best plan every day:** −₹95 a day (−₹107 before).
 - **Verdict:** still no edge, so it mostly says wait.
 
+## 4t. The quantum desk tested on real option prices; its BUY calls are off (added 17 Dec 2026)
+
+**Why:** on 17 Dec it sent two BUY PUT calls (09:25 and 11:22), and both hit their stops. Every earlier test priced the options with the desk's own model. A flaw in the model could not show up in its own score.
+
+**The data:** real one-minute NIFTY option prices, Jan 2023 to Jul 2026, from Hugging Face (`thetrademarkk/india-index-options-1m`, CC BY-NC 4.0, educational use). The raw files are not stored here. Scripts: `quant/run_quantum_real.py` and `quant/run_quantum_learned.py`.
+
+**The test:** 851 days, decision at 10:00, only earlier days used. The entry and the exits are on the option's real prices, with spread and charges.
+
+| | Trades | Won | Average a lot |
+|---|---|---|---|
+| Its BUY days | 38 | 24% | **−₹178** (it expected +₹242) |
+| Its best plan, every day | 448 | 35% | +₹42 (2023 −₹178 · 2024 +₹227 · 2025 −₹61 · 2026 +₹176) |
+
+- **The pricing is fine.** The same plan scored on model prices and on real prices agrees (correlation 0.91).
+- **The forecast is the problem.** What it expected from a plan and what the plan really made are unrelated (correlation 0.07). The past days that look like today at 10:00 do not tell where NIFTY goes next.
+- **It picks puts 4 days in 5** (687 of 851). Past days fall faster than they rise, and its targets are often far (+100%), so a put's rare big win lifts its average.
+- **Real volatility at 10:00:** puts are priced at about 0.74 × India VIX, calls at about 0.89 × (median, weekly options).
+
+**A second try:** learn from real results instead of a model (`run_quantum_learned.py`).
+- **How:** for the past days like today, take every plan's real result and pick the best.
+- **Result:** 731 days, 50 BUY trades, +₹12 average, 38% won. By year it swings from −₹1,209 a trade (2024) to +₹1,518 (2025): no steady edge.
+
+**What changed:**
+- **BUY alerts off.** Quantum BUY CALL / BUY PUT alerts stay off until a version makes money on real prices over 30+ trades (`quantum.lock_why`, reading `docs/models/quantum_real_record.json`). The Charts box says why.
+- **Still on:**
+  - the NIFTY ranges (its 8-in-10 close range held 78%);
+  - the plan for any option you look at;
+  - the HOLD/SELL plan for options you hold;
+  - the paper desk's one paper trade a day, as live evidence.
+- **Also found:** the live alert fired on any plan that looked good in any minute from 09:20 to 14:30. That is far looser than the 10:00 test: the best of many noisy readings almost always looks good.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
