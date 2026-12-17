@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 import urllib.request
 
+HOLD = None     # set by the engine: HOLD(title) -> True to keep a phone alert back (your daily loss STOP holds every BUY alert)
+
 
 def enabled() -> bool:
     """True when phone alerts are configured (the NTFY_TOPIC secret is set)."""
@@ -13,6 +15,12 @@ def enabled() -> bool:
 
 def push(title: str, body: str, priority: int = 3, tags: str = "", links: list[tuple[str, str]] | None = None) -> bool:
     """links: up to three (label, url) buttons on the alert, e.g. Approve / Reject (they open the URL; nothing is approved by the tap alone)."""
+    if HOLD is not None:
+        try:
+            if HOLD(title):
+                return False
+        except Exception:
+            pass
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         return False

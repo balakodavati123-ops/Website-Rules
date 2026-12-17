@@ -1770,6 +1770,24 @@ Example push:
 - **Tuned exits didn't hold up.** The best exit on 2023–24 (+30% target, −50% stop) made +₹107 a trade there and lost ₹118 a trade on unseen 2025–26.
 - **The live record** (2 signals since 11 Dec, both won) is too short to say more.
 
+## 4v. Your daily loss STOP: ₹5,000 a day (added 17 Dec 2026)
+
+**What it does** (`backend/loss_guard.py`, once a minute with the INDmoney read):
+- **Today's P&L** = money booked today − today's estimated charges + how much your open positions moved since yesterday's close. A position carried overnight counts only today's move.
+- **At ₹3,500 down (70%):** one warning on your phone, with what you hold.
+- **At ₹5,000 down, on two reads in a row:** one STOP alert: sell everything you hold and make no new trades today. One bad read never fires it.
+- **After the STOP:**
+  - every BUY alert from the desks (fast call, quantum, your rule, Desk TV, position coach) is kept off your phone for the rest of the day;
+  - SELL, HOLD and exit alerts still come through;
+  - a BUY order that fills in INDmoney after the STOP gets its own alert.
+- **Next day** it starts again from zero.
+- **Dashboard:** a DAILY LIMIT bar under the tabs (today's P&L, what's left, a meter) turns into a red STOP bar; quantum and fast call bars say "paper only" after it.
+
+**Limits:**
+- Alerts only. It never places or cancels an order: you sell.
+- It reads INDmoney's own realized and unrealized P&L. If INDmoney is not connected it says so and stays quiet.
+- The limit is ₹5,000 unless the `DAILY_LOSS_LIMIT` setting says otherwise.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

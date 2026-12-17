@@ -72,6 +72,7 @@ import leg_coach as LC       # noqa: E402
 import fast_call as FCALL    # noqa: E402
 import qcall as QCALL        # noqa: E402
 import preopen_q as PREQ     # noqa: E402
+import loss_guard as LG      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -354,6 +355,29 @@ def run() -> None:
     fcall = {"st": FCALL.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
           "pub": False}                                                     # the fast call (backend/fast_call.py): a break with the heaviest stocks behind it
     lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
+    lg = {"st": load("loss_guard.json", {})}                           # your daily loss STOP (backend/loss_guard.py): ₹5,000 a day
+
+    def hold_alert(title: str) -> bool:
+        """After today's STOP every BUY alert is kept off your phone (and listed on the dashboard)."""
+        td_ = datetime.now(IST).strftime("%Y-%m-%d")
+        if not (LG.stopped(lg["st"], td_) and LG.is_buy(title)):
+            return False
+        lg["st"].setdefault("held", []).append({"at": datetime.now(IST).strftime("%H:%M"), "title": str(title)[:120]})
+        lg["st"]["held"] = lg["st"]["held"][-20:]
+        return True
+    N.HOLD = hold_alert
+
+    def guard_desk(now, bs_: dict) -> None:
+        """Today's P&L in INDmoney against your daily limit: a warning at 70%, one STOP at the limit (alerts only)."""
+        au_ = load("audit_trail.json", {})
+        d0_ = next((d_ for d_ in au_.get("days") or [] if d_.get("day") == now.strftime("%Y-%m-%d")), {})
+        lg["st"], ps_ = LG.step(lg["st"], now, bs_, d0_.get("charges_rs"), float(os.environ.get("DAILY_LOSS_LIMIT") or LG.LIMIT_RS))
+        save("loss_guard.json", lg["st"])
+        for ti_, bo_, pr_, tg_ in ps_:
+            N.push(ti_, bo_, pr_, tg_)
+        g_ = lg["st"]
+        status["desks"]["loss_guard"] = g_.get("note") or (f"today ₹{g_['pnl']:+,.0f} of a ₹{g_['limit']:,.0f} limit" +
+                                                           (f"; STOPPED at {g_['stopped']}, {len(g_.get('held') or [])} BUY alerts held" if g_.get("stopped") else ""))
     gw = GW.Gateway(DOCS / "gateway.json", ind, master, {**os.environ, "EXEC_MODE": os.environ.get("GATEWAY_MODE", "dry")})   # INDmoney route: its own switch; EXEC_MODE is the Upstox order desk
     fc_try = [0.0]
     fc, fc_hist = load("forecast.json", {}), load("forecast_history.json", [])
@@ -1691,6 +1715,10 @@ def run() -> None:
                     audit_desk(now, bs_)
                 except Exception as e:
                     status["desks"]["audit"] = f"error: {str(e)[:100]}"
+                try:
+                    guard_desk(now, bs_)
+                except Exception as e:
+                    status["desks"]["loss_guard"] = f"error: {str(e)[:100]}"
                 status["desks"]["broker"] = ("INDmoney connected, F&O buying power " + str(bs_.get("buying_power"))) if bs_.get("ok") else f"INDmoney not connected: {bs_.get('reason')}"
                 if bs_.get("ok"):
                     try:                                                # exit plans for the options you hold: alerts only
