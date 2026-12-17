@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-17T12:54:50+05:30",
+ "updated_at": "2026-12-17T15:45:53+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,096",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,208",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1096.5,
-   "win_rate": 20.0,
+   "avg_rs": -1208.4,
+   "win_rate": 17.5,
    "dates": [
     "2026-07-23",
     "2026-09-17",
@@ -21,7 +21,7 @@
    "vix_pct": 56.3,
    "rv_iv": 0.7,
    "gap": -0.27,
-   "vix_chg": -2.13,
+   "vix_chg": -3.09,
    "dte": 5,
    "prev_close": 25666.7
   },
@@ -52,7 +52,7 @@
    "win_rate": 15.6,
    "pf": 0.21
   },
-  "at": "12:54",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
@@ -61,24 +61,26 @@
   "steps": 2,
   "basis": "the morning's move from the open (+0.25%)",
   "confidence": "High",
-  "news_support": 0,
+  "news_support": 1,
   "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.80% (high to low): the market is moving",
-   "market-wide news today: 11:11 | US-India trade deal, Oracle results, Bibi's Israel, Trump-Modi meeting and much mo; Oil Prices Rise as Tanker Attacks Overshadow Glut Fears - Crude Oil Prices Today | OilPric"
+   "the first 45 minutes covered 0.87% (high to low): the market is moving",
+   "3 strong news signals in the last hour",
+   "market-wide news today: Gold falls \u20b91,356 per 10 grams, silver tumbles over \u20b93,000 per kg on MCX; Brent may slide towards $80 as supply returns and Iran risk premium fades"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.80% (high to low): the market is moving",
-   "market-wide news today: 11:11 | US-India trade deal, Oracle results, Bibi's Israel, Trump-Modi meeting and much mo; Oil Prices Rise as Tanker Attacks Overshadow Glut Fears - Crude Oil Prices Today | OilPric"
+   "the first 45 minutes covered 0.87% (high to low): the market is moving",
+   "3 strong news signals in the last hour",
+   "market-wide news today: Gold falls \u20b91,356 per 10 grams, silver tumbles over \u20b93,000 per kg on MCX; Brent may slide towards $80 as supply returns and Iran risk premium fades"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 0,
-   "net": 0,
+   "strong": 3,
+   "net": 3,
    "macro": [
-    "11:11 | US-India trade deal, Oracle results, Bibi's Israel, Trump-Modi meeting and much mo",
-    "Oil Prices Rise as Tanker Attacks Overshadow Glut Fears - Crude Oil Prices Today | OilPric",
-    "Stock markets tumble in early trade; Sensex drops 689 points - The Hindu"
+    "Gold falls \u20b91,356 per 10 grams, silver tumbles over \u20b93,000 per kg on MCX",
+    "Brent may slide towards $80 as supply returns and Iran risk premium fades",
+    "Sensex crashes over 800 points, Nifty sheds 215 points as PSU banks, IT stocks drag"
    ],
    "mood": "mixed",
    "fc": -0.03
@@ -209,18 +211,10 @@
   }
  },
  "live": {
-  "n": 13,
+  "n": 14,
   "wins": 5,
-  "total_rs": 6383,
+  "total_rs": 4646,
   "trades": [
-   {
-    "id": "F261120-53",
-    "day": "2026-11-20",
-    "label": "NIFTY long straddle \u00b7 11-23",
-    "status": "WIN",
-    "pnl_rs": 4522.0,
-    "why": "time"
-   },
    {
     "id": "F261123-76",
     "day": "2026-11-23",
@@ -307,6 +301,14 @@
     "label": "NIFTY long straddle \u00b7 12-22",
     "status": "LOSS",
     "pnl_rs": -206.75,
+    "why": "time"
+   },
+   {
+    "id": "F261217-184",
+    "day": "2026-12-17",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -1737.5,
     "why": "time"
    }
   ]
