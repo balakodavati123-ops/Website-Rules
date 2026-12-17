@@ -1,49 +1,88 @@
 {
- "at": "15:30:57",
- "day": "2026-12-16",
+ "at": "11:26:42",
+ "day": "2026-12-17",
  "mode": {
   "code": "MODE_2_VOLATILE",
   "name": "Volatile",
   "plain": "a normal, lively market",
-  "vix": 14.57
+  "vix": 14.49
  },
- "status": "Live read",
- "final": false,
+ "status": "Decided at 10:00 with NIFTY at 25,473",
+ "final": true,
  "prediction": {
-  "direction": "DOWN",
-  "headline": "NIFTY is more likely to fall than rise today",
-  "confidence": "High",
-  "spot": 25652.2,
+  "direction": "SIDEWAYS",
+  "headline": "No clear direction for the rest of today",
+  "confidence": null,
+  "spot": 25550.15,
   "day_range": [
-   25554,
-   26028
+   25363,
+   25830
   ],
-  "close_range": null
+  "close_range": [
+   25362,
+   25738
+  ],
+  "basis": "World markets point one way and NIFTY is moving the other: no edge either way in the tests",
+  "measured": "In tests on 34 days like this (at 11:15), siding with world markets was right 50 times in 100: too few days to rely on.",
+  "hit": 50.0,
+  "source": "all factors",
+  "desk_lean": "DOWN"
  },
  "why": [
-  "NIFTY is at 25,652, down 248 points (-0.96%) from yesterday's close of 25,901.",
-  "This morning it opened 109 points lower than yesterday's close and has fallen 139 points since.",
-  "India VIX, the market's 'fear gauge', is 14.6 (up 2% since yesterday: traders expect bigger moves than before). That points to a normal, lively market: NIFTY could move about 237 points up or down over the whole day.",
+  "NIFTY is at 25,550, down 117 points (-0.45%) from yesterday's close of 25,667.",
+  "Live call, all factors: no clear direction for the rest of today. World markets point one way and NIFTY is moving the other: no edge either way in the tests. In tests on 34 days like this (at 11:15), siding with world markets was right 50 times in 100: too few days to rely on.",
+  "Nikkei 225 is up 2.7% since NIFTY's last close: on past days that has meant about +95 NIFTY points. On the 60 days since 2022 with a move this big, NIFTY fell on 25% of them.",
+  "S&P 500 futures is up 1.0% since NIFTY's last close: on past days that has meant about +41 NIFTY points.",
+  "Brent crude is up 4.9% ($86.43 a barrel) since NIFTY's last close: on past days that has meant about -17 NIFTY points. On the 155 days since 2022 with a move this big, NIFTY fell on 54% of them.",
+  "US dollar index is up 0.3% since NIFTY's last close: on past days that has meant about -12 NIFTY points.",
+  "Inside NIFTY: 14 of the 50 stocks we can see are up and 36 are down.",
+  "This morning it opened 70 points lower than yesterday's close and has fallen 46 points since.",
+  "India VIX, the market's 'fear gauge', is 14.5. That points to a normal, lively market: NIFTY could move about 234 points up or down over the whole day.",
   "In the last hour our news readers found 1 strong headline: 1 good and 0 bad for the market.",
-  "Big news for the whole market today: Stock Market Live Updates: Sensex tumbles over 850 pts, Nifty below 25,700; IT, PSU bank s.",
-  "Also: our forecast team's view is negative and the morning news brief reads the mood as bearish.",
-  "This momentum read follows the move since this morning's open, which is falling, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts."
+  "Big news for the whole market today: Sensex plunges 923 points, Nifty falls below 25,700 as IT, PSU banks lead sell-off - Fortu.",
+  "Also: our forecast team's view is neutral and the morning news brief reads the mood as mixed.",
+  "This momentum read follows the move since this morning's open, which is falling, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts.",
+  "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts toward a fall."
  ],
  "plan": "Your rule leads every desk: an option is bought only on the side it says (calls when most of NIFTY's weight and the option money are bullish, puts when bearish), between 09:45 and 14:45. The desk that bought a call and a put together is off while your rule leads.",
- "trade": null,
+ "trade": {
+  "id": "F261217-184",
+  "label": "NIFTY long straddle \u00b7 12-22",
+  "status": "OPEN",
+  "pnl_rs": -1328.0,
+  "opened": "10:00:00",
+  "closed": "",
+  "why": ""
+ },
  "chart": {
   "levels": [
    {
-    "px": 25900.6,
+    "px": 25666.7,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25791.15,
+    "px": 25596.2,
     "label": "Today's open",
+    "kind": "ref"
+   },
+   {
+    "px": 25473.4,
+    "label": "Momentum read decided here (10:00)",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1797501600,
+    "px": 25738.27,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1797501600,
+    "px": 25362.03,
+    "label": "Likely low by close"
+   }
+  ]
  }
 }
