@@ -127,3 +127,9 @@ def test_the_saved_state_has_no_balances():
     b["buying_power"], b["funds"]["sod_balance"] = 123456, 654321
     st, _ = LG.step(st, at("2030-01-02", "10:00"), b)
     assert st["pnl"] == -500 and "123456" not in str(st) and "654321" not in str(st) and not ({"funds", "buying_power"} & set(st))
+
+
+def test_an_evening_read_is_tomorrows_starting_point():
+    st, _ = LG.step({}, at("2030-01-01", "18:00"), bk(0, -700))
+    st, _ = LG.step(st, at("2030-01-02", "09:20"), bk(0, -900))
+    assert st["base"] == -700 and st["pnl"] == -200

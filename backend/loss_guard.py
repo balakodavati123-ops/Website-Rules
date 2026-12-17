@@ -62,7 +62,7 @@ def step(st: dict, now: datetime, broker: dict, charges_today: float | None = No
     lim = float(st.get("limit") or limit)
     st.update(pnl=pnl, realized=round(real, 2), moved=round(unreal - st["base"], 2), charges=round(ch, 2), at=now.isoformat(timespec="seconds"),
               left=round(lim + pnl, 2), worst=round(min(st.get("worst") or 0.0, pnl), 2))
-    if live:
+    if hm >= OPEN_HM:                                               # the day's last read after the open is tomorrow's starting point
         st["mkt_unreal"], st["mkt_at"] = unreal, now.isoformat(timespec="seconds")
     st.pop("note", None)
     pushes = []
