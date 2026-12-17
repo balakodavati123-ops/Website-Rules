@@ -1740,6 +1740,36 @@ Example push:
   - the paper desk's one paper trade a day, as live evidence.
 - **Also found:** the live alert fired on any plan that looked good in any minute from 09:20 to 14:30. That is far looser than the 10:00 test: the best of many noisy readings almost always looks good.
 
+## 4u. Your rule replayed on 2023–2026 real data (added 17 Dec 2026)
+
+**What was missing:** your breadth-and-flow rule leads every call, but the history of the 50 stocks and of option open interest wasn't stored, so it had never been replayed (4h).
+
+**The data:** public Hugging Face datasets. The raw files are not stored here.
+- **Stocks:** minute prices of the 50 NIFTY stocks (`xxparthparekhxx/indian-stock-market-minute-data`, fetched by `quant/fetch_hf_nifty50_minutes.py`).
+- **Options:** minute prices, volume and open interest of NIFTY options (`thetrademarkk/india-index-options-1m`).
+
+**The replay** (`quant/run_rule_replay.py`):
+- the same checks and thresholds as the live rule, every minute;
+- traded as the live paper track: 09:45–14:45, never on expiry day, one lot at the money, out when it turns or at 15:25;
+- real option prices, half a spread each way, full charges.
+
+**Approximations:**
+- today's weights for the 50 stocks (the index's members changed a little over these years);
+- NIFTY itself instead of the future for the 15-minute check;
+- open interest that updates every few minutes in this data.
+
+| 678 days, Jan 2023 – Jul 2026 | Signals | Made money | NIFTY went its way | Average a lot |
+|---|---|---|---|---|
+| Traded as live | 612 | 39% | 54% | **−₹161** (2023 −₹70 · 2024 −₹115 · 2025 −₹393 · 2026 +₹48) |
+| First signal of the day, held to 15:25 | 565 | 39% | 54% | −₹152 |
+| The opposite option at the same moments | 563 | 33% | | −₹358 |
+
+**The honest reading:**
+- **A real tilt, too small for option buying.** The rule's side beat the opposite side by about ₹200 a trade, and NIFTY went its way 54% of the time (about +7 points). Buying an option on it still lost to time decay, the spread and charges.
+- **It fires on 565 of 678 days**, usually soon after 09:45. The thresholds are easy to meet.
+- **Tuned exits didn't hold up.** The best exit on 2023–24 (+30% target, −50% stop) made +₹107 a trade there and lost ₹118 a trade on unseen 2025–26.
+- **The live record** (2 signals since 11 Dec, both won) is too short to say more.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
