@@ -1,19 +1,19 @@
 {
- "day": "2026-12-16",
- "trades": 5,
- "closed": 5,
+ "day": "2026-12-17",
+ "trades": 10,
+ "closed": 10,
  "open": 0,
- "wins": 0,
- "win_rate": 0,
- "pnl": -673.95,
+ "wins": 2,
+ "win_rate": 20,
+ "pnl": -2614.56,
  "by_desk": {
   "EQUITY": {
-   "trades": 4,
-   "pnl": -467.2
+   "trades": 8,
+   "pnl": -596.8
   },
   "FNO": {
-   "trades": 1,
-   "pnl": -206.75
+   "trades": 2,
+   "pnl": -2017.76
   },
   "COMMODITY": {
    "trades": 0,
@@ -26,24 +26,29 @@
  },
  "by_strategy": [
   {
-   "strategy": "long_straddle",
+   "strategy": "ema_vwap_cross",
    "n": 1,
-   "pnl": -206.75
+   "pnl": -280.26
   },
   {
    "strategy": "scalp_vwap_pullback_v2",
-   "n": 4,
-   "pnl": -467.2
+   "n": 8,
+   "pnl": -596.8
+  },
+  {
+   "strategy": "long_straddle",
+   "n": 1,
+   "pnl": -1737.5
   }
  ],
- "equity": 112758.85,
+ "equity": 110144.29,
  "best": {
-  "label": "SIEMENS long",
-  "pnl": -87.02
+  "label": "HINDALCO short",
+  "pnl": 56.48
  },
  "worst": {
   "label": "NIFTY long straddle \u00b7 12-22",
-  "pnl": -206.75
+  "pnl": -1737.5
  },
  "news": {
   "n": 0,
@@ -54,7 +59,7 @@
   "pnl": 0
  },
  "notes": [
-  "5 trades: 0 won and 5 lost of 5 closed; net -674 rupees.",
+  "10 trades: 2 won and 8 lost of 10 closed; net -2,615 rupees.",
   "Win rate under 40% today: the strategies below the line on the scoreboard are the ones to watch for a pause."
  ]
 }
