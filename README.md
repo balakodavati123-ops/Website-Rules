@@ -1827,6 +1827,46 @@ Example push:
 - Options seldom open exactly at the model price. Read the money as an estimate.
 - Alerts only: nothing trades before 09:15.
 
+## 4x. Same signal, other instruments, stricter versions (added 17 Dec 2026)
+
+**The question:** your rule (4u) gets NIFTY's direction right a bit more often than not, but buying the option on it lost money. Would a different instrument, or a stricter version of the rule, pay?
+
+**1. Same trades, five instruments** (`quant/run_rule_structures.py`):
+- **Trades:** the 612 trades of the live paper track, 2023–2026.
+- **Costs:** real prices, half a spread each way on every leg, full charges.
+- **Spread widths:** chosen on 2023–24, judged on 2025–26.
+
+| Instrument | Average a lot | Made money | 2025–26 (unseen) | Money tied up (typical) |
+|---|---|---|---|---|
+| At-the-money option (live track) | −₹161 | 39% | −₹249 | ₹7,400 |
+| NIFTY future | −₹99 | 50% | −₹204 | ₹1.8 L margin |
+| Debit spread 100–300 wide | −₹296 to −₹304 | 36–40% | −₹322 to −₹325 | ₹2,800–5,800 |
+| Credit spread 100–300 wide | −₹193 to −₹261 | 41–53% | −₹201 to −₹274 | ₹3,800–14,000 |
+
+**Why nothing pays:** the rule's side wins about 6.7 NIFTY points a trade. A round trip costs more than that:
+- **future:** about 8.7 points (STT alone is ₹325 a lot);
+- **option:** more, from time decay and the spread;
+- **spread:** crosses the bid–ask on two legs, twice.
+
+**2. Stricter versions and longer holds** (`quant/run_rule_strength.py`):
+- **Versions:** 240, one trade a day, on the first signal.
+- **Thresholds:** 60–80% of the weight, 6–9 of the 10 heaviest, option flow 0.2–0.5.
+- **Start times:** 09:45, 10:30, 11:30.
+- **Holds:** to 15:25, to the next morning, to the next close.
+
+**What it found:**
+- **Strong option flow (0.5 or more) was the one ingredient that helped in both halves.** All 59 versions with it were positive in points on 2025–26, and 58 of 59 on 2023–24. They were right 58–67% of the time on 2025–26, about +8 to +18 points a trade.
+- **The best version on 2023–24 also held up on 2025–26:** 75% of the weight, 8 of the 10 heaviest, flow 0.5+, from 10:30, to 15:25. On 2025–26 it made 60 trades, was right 62% of the time and averaged +14 points. In a future that is about +₹358 a lot; buying the option still lost ₹143 a lot.
+- **None of it is proven.**
+  - Trades swing about 120–140 points either way, so every version's result is within chance (t below 1.5).
+  - How well a version did on 2023–24 says almost nothing about 2025–26 (correlation −0.14).
+  - Holding overnight did not hold up: the next-close hold reversed on 2025–26.
+- **A future is the wrong size for a ₹5,000 day limit.** One lot moves ₹6,500 for every 100 NIFTY points, and margin is about ₹1.8 L.
+
+**The honest reading:**
+- None of these signals reaches high accuracy after costs. About 55–60% right with a small edge per trade is the most the data shows.
+- The levers that do move the result are fewer trades, smaller size and the daily STOP. Nothing in the live desk was changed by this test.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
