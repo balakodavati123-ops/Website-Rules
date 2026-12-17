@@ -73,7 +73,8 @@ def gift_parse(js: dict) -> dict | None:
         except (KeyError, ValueError):
             return date.max
     r = min(rows, key=exp)
-    return {"px": float(r["LASTPRICE"]), "expiry": exp(r).isoformat() if exp(r) != date.max else None, "at": r.get("TIMESTMP")}
+    return {"px": float(r["LASTPRICE"]), "expiry": exp(r).isoformat() if exp(r) != date.max else None, "at": r.get("TIMESTMP"),
+            "close": float(r["CLOSE"]) if r.get("CLOSE") else None}
 
 
 def gift_read(timeout: float = 10) -> dict | None:

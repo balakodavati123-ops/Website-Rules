@@ -444,6 +444,8 @@ def run() -> None:
                             off_ = lambda h_: abs(int(h_[:2]) * 60 + int(h_[3:5]) - 930)           # minutes from 15:30
                             if OVN.trading_day(now.date(), hol_) and "15:20" <= hm_ <= "15:45" and (r_.get("day") != td_ or off_(hm_) < off_(r_.get("hm") or "15:45")):
                                 st_["gift_ref"] = {"day": td_, "hm": hm_, "px": g_["px"]}       # GIFT at NIFTY's close: the night's moves are measured from it
+                            elif OVN.trading_day(now.date(), hol_) and "15:45" < hm_ <= "23:59" and r_.get("day") != td_ and g_.get("close"):
+                                st_["gift_ref"] = {"day": td_, "hm": "15:40", "px": g_["close"], "via": "GIFT's own 15:40 close"}     # not read at 15:30: its session close
                     except Exception as e:
                         st_["gift_err"] = str(e)[:80]
                 if "09:15" <= hm_ < "15:31":

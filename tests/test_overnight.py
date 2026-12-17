@@ -117,9 +117,9 @@ def test_messages():
 
 def test_gift_nifty_is_the_nearest_future_with_a_price():
     js = {"data": [{"INSTRUMENTTYPE": "FUTIDX", "SYMBOL": "NIFTY", "EXPIRYDATE": "25-Jan-2030", "LASTPRICE": 20150, "TIMESTMP": "x"},
-                   {"INSTRUMENTTYPE": "FUTIDX", "SYMBOL": "NIFTY", "EXPIRYDATE": "28-Dec-2029", "LASTPRICE": 20090, "TIMESTMP": "y"},
+                   {"INSTRUMENTTYPE": "FUTIDX", "SYMBOL": "NIFTY", "EXPIRYDATE": "28-Dec-2029", "LASTPRICE": 20090, "TIMESTMP": "y", "CLOSE": 20070},
                    {"INSTRUMENTTYPE": "OPTIDX", "SYMBOL": "NIFTY", "EXPIRYDATE": "28-Dec-2029", "LASTPRICE": 5, "TIMESTMP": "z"}]}
-    assert O.gift_parse(js) == {"px": 20090.0, "expiry": "2029-12-28", "at": "y"}
+    assert O.gift_parse(js) == {"px": 20090.0, "expiry": "2029-12-28", "at": "y", "close": 20070.0}
     assert O.gift_parse({"data": []}) is None
 
 
