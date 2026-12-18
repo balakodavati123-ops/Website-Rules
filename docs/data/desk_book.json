@@ -7,10 +7,10 @@
    "label": "NIFTY long straddle \u00b7 12-22",
    "side": "LONG",
    "entry": -276.3,
-   "last": -26.3,
+   "last": -29.85,
    "qty": 1,
    "status": "OPEN",
-   "pnl_rs": -1789.5,
+   "pnl_rs": -2020.25,
    "exit": "",
    "why": "",
    "day": "2026-12-18",
@@ -25,7 +25,7 @@
      "strike": 25700.0,
      "kind": "CE",
      "entry": 106.85,
-     "last": 136.7,
+     "last": 153.1,
      "key": "NSE_FO|58664"
     },
     {
@@ -33,7 +33,7 @@
      "strike": 25700.0,
      "kind": "PE",
      "entry": 169.45,
-     "last": 113.3,
+     "last": 93.35,
      "key": "NSE_FO|58665"
     }
    ],
@@ -132,184 +132,6 @@
    },
    "fits_indmoney": false,
    "reason": "NIFTY 25,624 (-0.14% on the close). Debit 276.3 points; target 50% of it, stop 35% of it; out by 15:15"
-  },
-  {
-   "id": "K261218-196",
-   "desk": "EQUITY",
-   "strategy": "scalp_vwap_pullback_v2",
-   "label": "HONASA long",
-   "side": "LONG",
-   "entry": 577.9156,
-   "last": 577.65,
-   "qty": 69,
-   "status": "OPEN",
-   "pnl_rs": -63.95,
-   "exit": "",
-   "why": "",
-   "day": "2026-12-18",
-   "opened": "11:45:30",
-   "closed": "",
-   "ts": 1797574533.3216426,
-   "symbol": "HONASA",
-   "stop": 575.6,
-   "target_px": 580.65,
-   "hold_min": 10,
-   "leverage": 5.0,
-   "margin_rs": 7975,
-   "horizon": "scalp",
-   "risk_class": "Scalp (1-minute bars)",
-   "reason": "long pullback to the 9-bar average on the 1-minute chart at 11:43: price above VWAP (572.79), averages stacked up, a strong bar on 4.7 times the usual volume. Stop 575.60, target 580.65, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.39%) away",
-   "thesis": {
-    "horizon": "scalp",
-    "headline": "HONASA long",
-    "news": [
-     "US markets averaged +3.18% at the 17/12 close.",
-     "Asia averaged +0.98%."
-    ],
-    "data": [
-     "HONASA at 577.92; 1-minute bars: close 577.10, VWAP 572.79, 9-bar average 576.50, 21-bar average 576.42, volume 4.7 times the 20-bar average.",
-     "Size 69 shares = Rs 39,876 of stock on about Rs 7,975 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
-    ],
-    "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
-    "why": [
-     "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
-     "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
-    ],
-    "numbers": [
-     [
-      "Entry",
-      "577.92",
-      "Price when the paper trade was opened"
-     ],
-     [
-      "Stop (exit if wrong)",
-      "575.60",
-      "Costs about \u20b9160"
-     ],
-     [
-      "Target (exit if right)",
-      "580.65",
-      "Earns about \u20b9189"
-     ],
-     [
-      "Reward for the risk",
-      "1.2 to 1",
-      "Target gain divided by stop loss"
-     ],
-     [
-      "Needs to be right",
-      "46% of the time",
-      "The win rate this reward-to-risk must beat to break even, before costs"
-     ],
-     [
-      "Capital tied up",
-      "\u20b97,975",
-      "7% of the account"
-     ],
-     [
-      "Round-trip charges",
-      "about Rs 38",
-      "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
-     ],
-     [
-      "Target against charges",
-      "5.0 times",
-      "The desk needs at least 3 times"
-     ]
-    ],
-    "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
-    "viability": "Needs \u20b97,975 to hold."
-   },
-   "instrument_key": "NSE_EQ|INE0J5401028"
-  },
-  {
-   "id": "K261218-197",
-   "desk": "EQUITY",
-   "strategy": "scalp_vwap_pullback_v2",
-   "label": "LENSKART short",
-   "side": "SHORT",
-   "entry": 730.4539,
-   "last": 731.55,
-   "qty": 54,
-   "status": "OPEN",
-   "pnl_rs": -104.6,
-   "exit": "",
-   "why": "",
-   "day": "2026-12-18",
-   "opened": "11:46:40",
-   "closed": "",
-   "ts": 1797574603.3540952,
-   "symbol": "LENSKART",
-   "stop": 732.55,
-   "target_px": 727.95,
-   "hold_min": 10,
-   "leverage": 5.0,
-   "margin_rs": 7889,
-   "horizon": "scalp",
-   "risk_class": "Scalp (1-minute bars)",
-   "reason": "short pullback to the 9-bar average on the 1-minute chart at 11:44: price below VWAP (732.11), averages stacked down, a strong bar on 2.4 times the usual volume. Stop 732.55, target 727.95, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.20%) away",
-   "thesis": {
-    "horizon": "scalp",
-    "headline": "LENSKART short",
-    "news": [
-     "US markets averaged +3.18% at the 17/12 close.",
-     "Asia averaged +0.98%."
-    ],
-    "data": [
-     "LENSKART at 730.45; 1-minute bars: close 731.40, VWAP 732.11, 9-bar average 731.89, 21-bar average 732.08, volume 2.4 times the 20-bar average.",
-     "Size 54 shares = Rs 39,445 of stock on about Rs 7,889 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
-    ],
-    "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
-    "why": [
-     "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
-     "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
-    ],
-    "numbers": [
-     [
-      "Entry",
-      "730.45",
-      "Price when the paper trade was opened"
-     ],
-     [
-      "Stop (exit if wrong)",
-      "732.55",
-      "Costs about \u20b9113"
-     ],
-     [
-      "Target (exit if right)",
-      "727.95",
-      "Earns about \u20b9135"
-     ],
-     [
-      "Reward for the risk",
-      "1.2 to 1",
-      "Target gain divided by stop loss"
-     ],
-     [
-      "Needs to be right",
-      "46% of the time",
-      "The win rate this reward-to-risk must beat to break even, before costs"
-     ],
-     [
-      "Capital tied up",
-      "\u20b97,889",
-      "7% of the account"
-     ],
-     [
-      "Round-trip charges",
-      "about Rs 37",
-      "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
-     ],
-     [
-      "Target against charges",
-      "3.6 times",
-      "The desk needs at least 3 times"
-     ]
-    ],
-    "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
-    "viability": "Needs \u20b97,889 to hold."
-   },
-   "instrument_key": "NSE_EQ|INE956O01016"
   }
  ],
  "seen": {
@@ -19009,7 +18831,9 @@
   "SHRIRAMFIN": 1797488433.398375,
   "HINDALCO": 1797488753.06086,
   "BHEL": 1797489093.965579,
-  "PATANJALI": 1797573962.442218
+  "PATANJALI": 1797573962.442218,
+  "HONASA": 1797575168.263186,
+  "LENSKART": 1797575207.259981
  },
  "streak": {
   "2026-11-19": 3,
@@ -19030,7 +18854,7 @@
   "2026-12-15": 4,
   "2026-12-16": 4,
   "2026-12-17": 3,
-  "2026-12-18": 2
+  "2026-12-18": 4
  },
  "straddle_sheet": {
   "day": "2026-12-18",
@@ -19161,7 +18985,7 @@
    15470.0,
    "09:15"
   ],
-  "cum": 1292720.0,
+  "cum": 1381380.0,
   "qbars": {
    "09:15": [
     25762.0,
@@ -20289,9 +20113,247 @@
     25748.0,
     25748.0,
     1365.0
+   ],
+   "11:56": [
+    25759.0,
+    25760.0,
+    25747.9,
+    25747.9,
+    12415.0
+   ],
+   "11:57": [
+    25746.9,
+    25746.9,
+    25741.0,
+    25741.8,
+    17810.0
+   ],
+   "11:58": [
+    25749.0,
+    25749.0,
+    25744.5,
+    25744.5,
+    2600.0
+   ],
+   "11:59": [
+    25740.8,
+    25754.9,
+    25740.8,
+    25754.9,
+    1430.0
+   ],
+   "12:00": [
+    25756.9,
+    25760.0,
+    25751.6,
+    25760.0,
+    2340.0
+   ],
+   "12:01": [
+    25763.1,
+    25769.0,
+    25763.1,
+    25769.0,
+    1690.0
+   ],
+   "12:02": [
+    25772.0,
+    25774.8,
+    25770.0,
+    25774.8,
+    3185.0
+   ],
+   "12:03": [
+    25773.6,
+    25773.6,
+    25760.9,
+    25760.9,
+    1365.0
+   ],
+   "12:04": [
+    25755.0,
+    25760.9,
+    25755.0,
+    25755.6,
+    2730.0
+   ],
+   "12:05": [
+    25767.9,
+    25770.0,
+    25762.7,
+    25770.0,
+    1105.0
+   ],
+   "12:06": [
+    25765.0,
+    25770.0,
+    25763.6,
+    25763.6,
+    650.0
+   ],
+   "12:07": [
+    25772.0,
+    25772.0,
+    25766.0,
+    25766.0,
+    2210.0
+   ],
+   "12:08": [
+    25770.0,
+    25770.0,
+    25768.0,
+    25768.0,
+    390.0
+   ],
+   "12:09": [
+    25766.0,
+    25773.0,
+    25766.0,
+    25773.0,
+    2470.0
+   ],
+   "12:10": [
+    25768.0,
+    25768.0,
+    25767.0,
+    25767.0,
+    2730.0
+   ],
+   "12:11": [
+    25767.0,
+    25767.0,
+    25760.0,
+    25762.0,
+    845.0
+   ],
+   "12:12": [
+    25756.0,
+    25765.0,
+    25756.0,
+    25765.0,
+    2535.0
+   ],
+   "12:13": [
+    25765.0,
+    25765.0,
+    25764.7,
+    25764.7,
+    325.0
+   ],
+   "12:14": [
+    25764.0,
+    25764.0,
+    25761.9,
+    25764.0,
+    585.0
+   ],
+   "12:15": [
+    25764.0,
+    25765.0,
+    25758.5,
+    25763.1,
+    2080.0
+   ],
+   "12:16": [
+    25763.1,
+    25770.0,
+    25763.1,
+    25763.8,
+    1950.0
+   ],
+   "12:17": [
+    25764.0,
+    25764.0,
+    25760.0,
+    25760.0,
+    1560.0
+   ],
+   "12:18": [
+    25764.6,
+    25773.0,
+    25762.0,
+    25762.0,
+    1495.0
+   ],
+   "12:19": [
+    25769.9,
+    25769.9,
+    25766.4,
+    25766.4,
+    910.0
+   ],
+   "12:20": [
+    25762.0,
+    25775.0,
+    25762.0,
+    25775.0,
+    1755.0
+   ],
+   "12:21": [
+    25775.0,
+    25775.0,
+    25767.8,
+    25767.8,
+    2925.0
+   ],
+   "12:22": [
+    25774.7,
+    25774.7,
+    25770.0,
+    25770.0,
+    1300.0
+   ],
+   "12:23": [
+    25770.0,
+    25770.0,
+    25762.4,
+    25769.9,
+    1365.0
+   ],
+   "12:24": [
+    25773.7,
+    25779.9,
+    25768.8,
+    25779.9,
+    2405.0
+   ],
+   "12:25": [
+    25784.1,
+    25789.9,
+    25784.1,
+    25785.0,
+    3575.0
+   ],
+   "12:26": [
+    25789.0,
+    25789.9,
+    25788.0,
+    25789.9,
+    2145.0
+   ],
+   "12:27": [
+    25785.0,
+    25785.0,
+    25775.5,
+    25785.0,
+    4745.0
+   ],
+   "12:28": [
+    25785.0,
+    25785.0,
+    25785.0,
+    25785.0,
+    650.0
+   ],
+   "12:29": [
+    25784.0,
+    25784.0,
+    25778.7,
+    25778.7,
+    390.0
    ]
   },
-  "acted": "11:54",
+  "acted": "12:27",
   "rule_skips": [
    {
     "end": "10:03",
