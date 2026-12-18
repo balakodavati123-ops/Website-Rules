@@ -111,6 +111,37 @@ def read(qs: dict, books: dict, bars: dict, nifty15_pct: float | None, upto: str
                    ("no side: " + "; ".join(miss) if miss else "no side")}
 
 
+def read50(rows: list[dict], nifty_prev: float | None = None) -> dict:
+    """All 50 NIFTY stocks' order books, weighted (added 18 Dec 2026; the ten-stock read above stays the rule's input). rows: the
+    engine's snapshot of every NSE stock (symbol, price, chg_pct, vwap, buy_qty, sell_qty, bid5, ask5). book: (buy - sell) / (buy + sell)
+    over the whole book, top5 the same at the best five prices; each weighted by index weight. Recorded every minute so it can be
+    tested once there are enough days: there is no history of order books to test it on before that, so it is context, not a signal."""
+    by = {r.get("symbol"): r for r in rows or []}
+    st = []
+    for s, _, _, w, _ in N50.TABLE:
+        r = by.get(s)
+        if not r or not r.get("price"):
+            continue
+        px, vw = float(r["price"]), float(r.get("vwap") or 0)
+        bk, t5 = _imb(r.get("buy_qty"), r.get("sell_qty")), _imb(r.get("bid5"), r.get("ask5"))
+        ch = float(r.get("chg_pct") or 0)
+        st.append({"sym": s, "w": w, "chg": round(ch, 2), "pts": round(w / 100 * ch / 100 * nifty_prev, 1) if nifty_prev else None,
+                   "book": round(bk, 3) if bk is not None else None, "top5": round(t5, 3) if t5 is not None else None,
+                   "vwap": 1 if vw and px > vw else -1 if vw and px < vw else 0})
+    if len(st) < 40:
+        return {"n": len(st)}
+    W = sum(x["w"] for x in st)
+
+    def wavg(k):
+        xs = [(x["w"], x[k]) for x in st if x[k] is not None]
+        return round(sum(w * v for w, v in xs) / sum(w for w, _ in xs), 3) if xs else None
+    share = lambda f: round(sum(x["w"] for x in st if f(x)) / W, 3)
+    return {"n": len(st), "book": wavg("book"), "top5": wavg("top5"), "buy_w": share(lambda x: (x["book"] or 0) > 0),
+            "up_w": share(lambda x: x["chg"] > 0), "vwap_w": share(lambda x: x["vwap"] > 0),
+            "pts_up": round(sum(x["pts"] or 0 for x in st if (x["pts"] or 0) > 0), 1), "pts_down": round(sum(x["pts"] or 0 for x in st if (x["pts"] or 0) < 0), 1),
+            "stocks": sorted(st, key=lambda x: -x["w"])}
+
+
 def log_row(hm: str, R: dict, nifty: float | None) -> dict:
     return {"t": hm, "nifty": nifty, **{k: R.get(k) for k in ("up_w", "down_w", "vwap_w", "below_w", "press", "book", "top5", "side", "strong")},
             "s": {r["sym"]: [r["chg"], r["book"], r["top5"], r["press"], int(r["above_vwap"])] for r in R.get("stocks", [])}}

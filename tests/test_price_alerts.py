@@ -181,3 +181,13 @@ def test_new_day_clears_fired_and_expired():
     PA.step(st, at("09:20", "2026-12-16"), nq(26100), {})                    # the 15 Dec option has expired
     assert [a["id"] for a in st["levels"]] == ["L3"] and st["log"] == [] and st["track"].get("NIFTY")
     assert "L3: NIFTY at or below 25,000, once" in PA.list_text(st)
+
+
+def test_position_day_high_carries_the_desks_one_instruction():
+    st = PA.new_state()
+    names = {"NSE_FO|7": {"name": "NIFTY 25000 PE 10 Nov", "src": "position", "desk": "SELL", "desk_why": "the plan's stop Rs 60 has traded"}}
+    q = lambda c: {**nq(26100), "NSE_FO|7": {"last": c, "prev": 100.0, "high": c, "low": 90.0}}
+    PA.step(st, at("09:30"), q(150.0), names)
+    o = [x for x in PA.step(st, at("09:40"), q(152.0), names) if "new day" in x[0]]
+    assert o[0][0] == "NIFTY 25000 PE 10 Nov new day high 152 | desk: SELL"
+    assert "Desk for this position: SELL (the plan's stop Rs 60 has traded)." in o[0][1]

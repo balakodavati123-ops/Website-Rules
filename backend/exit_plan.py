@@ -231,6 +231,12 @@ def plan_text(pl: dict) -> str:
     else:
         lines.append(f"Plan: stop {_r(pl['stop'])} (40% below {_r(pl['ref'])}, {pl['basis']}). No fixed target. "
                      f"If still out of the money at 15:15 on {_d(pl['time_stop']['date'])}, sell.")
+    risk = pl["qty"] * max(0.0, pl["avg"] - pl["stop"])
+    if risk > 0:
+        t = f"At the stop you lose Rs {risk:,.0f} on this position ({pl['qty']:.0f} x {_r(pl['avg'])} down to {_r(pl['stop'])})."
+        if pl.get("limit_left") is not None and risk > pl["limit_left"]:
+            t += f" That is more than the Rs {max(0.0, pl['limit_left']):,.0f} left of today's loss limit: a smaller size keeps the stop inside it."
+        lines.append(t)
     od = pl.get("odds")
     if od:
         lines.append(f"Odds from here ({od['n']} tested cases like it, 2024-26):")
@@ -504,6 +510,8 @@ def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dic
         held_on = bool(pv and (pv.get("open", True) or (pv.get("avg") == round(float(p.get("avg") or 0), 2) and pv.get("qty") == float(p["qty"]))))
         was = held_on and bool(pv.get("stopped") or any(str(i).startswith("stop:") for i in s))   # held all along and its stop traded
         pl = make_plan(p, now, float(spot), model, holidays, pv, stopped=was)
+        if (mkt or {}).get("loss_left") is not None:
+            pl["limit_left"] = round(float(mkt["loss_left"]), 2)
         plans.append(pl)
         hush = pl["key"] in (quiet or set())
         for i, ti, bo, pr, tg in alerts(pl, now, s, holidays):

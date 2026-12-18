@@ -400,6 +400,9 @@ def _hl_push(t: dict, side: str, ref: float, ref_at: str | None, cur: float, q: 
     nf = f" NIFTY {_f(n['last'])}{_chg(n)}." if not idx and n.get("last") else ""
     cnt = t["n" + side] + 1
     body = f"{t['name']} {_f(cur)}{_chg(q)}. {prev} {rng}{who}{nf} Day-{word} alert {cnt} of {CAP} today."
+    if meta.get("desk"):                                              # your position: the desk's one instruction for it rides along
+        title += f" | desk: {meta['desk']}"
+        body += f"\nDesk for this position: {meta['desk']}" + (f" ({meta['desk_why']})" if meta.get("desk_why") else "") + "."
     up = side == "h"
     tag = "chart_with_upwards_trend" if up else "chart_with_downwards_trend"
     return title, body, 4 if idx or meta.get("src") == "position" else 3, tag

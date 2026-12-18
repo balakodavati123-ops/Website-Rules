@@ -169,3 +169,17 @@ def test_log_row_is_compact():
     row = OB.log_row("12:31", R, 26010.5)
     assert row["t"] == "12:31" and row["side"] == 1 and row["strong"] and len(row["s"]) == 10
     assert row["s"]["HDFCBANK"] == [1.0, 0.5, round((500 - 200) / 700, 3), 1.0, 1]
+
+
+def test_all_fifty_books_are_weighted_by_index_weight_and_need_forty_stocks():
+    rows = [{"symbol": s, "price": 100.0, "chg_pct": 1.0, "vwap": 99.0, "buy_qty": 600, "sell_qty": 400, "bid5": 30, "ask5": 70}
+            for s, *_ in OB.N50.TABLE]
+    rows[0].update(buy_qty=100, sell_qty=900)                      # the heaviest stock: sellers ahead 80%
+    r = OB.read50(rows, 26000)
+    w0 = OB.N50.TABLE[0][3]
+    tot = sum(t[3] for t in OB.N50.TABLE)
+    assert r["n"] == 50 and r["top5"] == -0.4 and r["up_w"] == 1.0 and r["vwap_w"] == 1.0
+    assert abs(r["book"] - round((0.2 * (tot - w0) - 0.8 * w0) / tot, 3)) < 1e-9
+    assert r["buy_w"] == round((tot - w0) / tot, 3)
+    assert r["stocks"][0]["sym"] == "HDFCBANK" and r["stocks"][0]["pts"] == round(w0 / 100 * 1.0 / 100 * 26000, 1)
+    assert OB.read50(rows[:39], 26000) == {"n": 39}

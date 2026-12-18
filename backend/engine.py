@@ -897,8 +897,10 @@ def run() -> None:
         nb = ob_bars.get("NIFTY") or []
         n15 = (nifty / nb[-15][4] - 1) * 100 if nifty and len(nb) >= 15 and nb[-15][4] else None
         R = OB.read(qs, books, ob_bars, n15)
+        np_ = nifty - nq["net_change"] if nifty and nq.get("net_change") is not None else None
+        A50 = OB.read50(rows_now, np_)                                 # all 50 order books: context, recorded every minute
         if new_min and (not ob_log or ob_log[-1]["t"] != hhmm):
-            ob_log.append({"day": today, **OB.log_row(hhmm, R, nifty)})
+            ob_log.append({"day": today, **OB.log_row(hhmm, R, nifty), **({"b50": A50.get("book"), "t50": A50.get("top5"), "bw50": A50.get("buy_w")} if A50.get("book") is not None else {})})
         chain = load("fno_chain.json", {})
         if chain.get("day") != today:
             chain = {"expiry": chain.get("expiry")}
@@ -925,7 +927,7 @@ def run() -> None:
             ob_lvl[0] = floor["level"]["level"]
         except Exception as e:
             status["desks"]["floor"] = f"error: {str(e)[:100]}"
-        out = {"at": now.strftime("%H:%M:%S"), "day": today, "now": R, "floor": floor, "log": ob_log, "watch": ob_watch, "summary": OB.summary(ob_watch),
+        out = {"at": now.strftime("%H:%M:%S"), "day": today, "now": R, "all50": A50, "floor": floor, "log": ob_log, "watch": ob_watch, "summary": OB.summary(ob_watch),
                "heavyweights": [[s_, w_] for s_, w_ in OB.HEAVY], "status": "LIVE: Upstox full quotes and 1-minute candles",
                "note": "Paper only. The order-book numbers are recorded, not used: whether they add anything is unknown until enough expiry days are logged."}
         (DOCS / "order_books.json").write_text(json.dumps(out, separators=(",", ":")))
@@ -1643,6 +1645,8 @@ def run() -> None:
                 "caution": out_.get("caution"), "lean": (why_.get("brief") or {}).get("lean_day") if why_.get("day") == td_ else None,
                 "setups": [p_ for p_ in dec_.get("payloads") or [] if p_.get("type") in ("setup", "breakout")] if dec_.get("day") == td_ else []}
         spot_ = (ind_.get("nifty") or {}).get("last")
+        if (lg["st"] or {}).get("day") == td_ and lg["st"].get("left") is not None:
+            mkt_["loss_left"] = lg["st"]["left"]                       # what is left of today's loss limit, for each new plan's max loss
         quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" and p_.get("day") == td_ for k_ in (p_["ce"], p_["pe"])}
         qa_ = (qcalls["st"] or {}).get("active")
         if qa_:
@@ -1750,13 +1754,16 @@ def run() -> None:
             return
         st_ = pal[0]
         names_ = {}
+        desk_ = {l_["key"]: l_ for l_ in lc["book"].get("legs") or []} if lc["book"].get("day") == now.strftime("%Y-%m-%d") else {}
         for r_ in load("broker.json", {}).get("open") or []:          # the NIFTY options you hold in INDmoney (security_id is the NSE token)
             try:
                 held_ = float(r_.get("qty") or 0) != 0
             except (TypeError, ValueError):
                 held_ = False
             if r_.get("symbol") == "NIFTY" and r_.get("kind") in ("CE", "PE") and r_.get("security_id") and held_:
-                names_["NSE_FO|" + str(r_["security_id"])] = {"name": PA.opt_name(r_.get("strike") or 0, r_["kind"], r_.get("expiry")), "src": "position", "expiry": r_.get("expiry")}
+                d_ = desk_.get(f"NIFTY|{r_.get('expiry')}|{int(float(r_.get('strike') or 0))}|{r_['kind']}") or {}
+                names_["NSE_FO|" + str(r_["security_id"])] = {"name": PA.opt_name(r_.get("strike") or 0, r_["kind"], r_.get("expiry")), "src": "position", "expiry": r_.get("expiry"),
+                                                              "desk": d_.get("action"), "desk_why": str(d_.get("why") or "")[:90]}
         for w_ in st_["watch"]:
             names_.setdefault(w_["key"], {"name": w_["name"], "src": "watch", "expiry": w_.get("expiry")})
         if st_["settings"].get("atm") and now.strftime("%H:%M") >= "09:20":

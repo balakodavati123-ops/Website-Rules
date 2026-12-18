@@ -46,6 +46,7 @@ const css = `
 .n50-br{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#12223f}.n50-br i{display:block;height:100%}.n50-br .u{background:#2de3a5}.n50-br .f{background:#4a5878}.n50-br .d{background:#ff5f75}
 .n50-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.n50-k div{background:var(--panel2);border-radius:8px;padding:6px 9px}.n50-k small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.n50-k b{font:700 14px var(--mono)}.n50-k span{font-size:11px;color:var(--mut);margin-left:6px}@media(max-width:700px){.n50-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .n50-warn{font-size:12.5px;color:#ffd27a;background:#1f1a0b;border:1px solid #6b561c;border-radius:8px;padding:6px 10px}
+.n50-ob{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--panel2);border-radius:8px;padding:6px 10px;margin-top:8px}.n50-ob small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.n50-ob b{font:700 13px var(--mono)}.n50-ob span{font-size:11.5px;color:var(--mut)}
 .n50-map{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#050c19;border:1px solid #1d2f52}.hb2{position:absolute;margin:1px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);transition:background .6s,box-shadow .3s;line-height:1.15;text-align:center}
 .hb2 b{font:700 12px var(--mono)}.hb2 span{font:600 11.5px var(--mono)}.hb2 em{font-style:normal;font-size:10.5px;opacity:.85}.hb2 .nw{position:absolute;top:3px;right:5px;font-size:8px;color:#ffd27a;font-style:normal}.hb2.sel{box-shadow:inset 0 0 0 2px #fff}.hb2.fu{animation:fu 1.2s}.hb2.fd{animation:fd 1.2s}
 @keyframes fu{0%{box-shadow:inset 0 0 0 3px #7dffcf}100%{box-shadow:inset 0 0 0 0 transparent}}@keyframes fd{0%{box-shadow:inset 0 0 0 3px #ff9fb0}100%{box-shadow:inset 0 0 0 0 transparent}}
@@ -698,8 +699,12 @@ async function fcDraw() {
 setInterval(fcDraw, 3000); setTimeout(fcDraw, 1200);
 
 /* ---------------- NIFTY 50: heatmap of the stocks inside the index ---------------- */
-let N50 = null, N50sel = null; const N50prev = {};
-async function n50Load() { const d = await get('nifty50'); if (d && d.stocks) { N50 = d; n50Draw(); } }
+let N50 = null, N50sel = null, OB50 = null; const N50prev = {};
+async function n50Load() {
+  const [d, ob] = await Promise.all([get('nifty50'), get('order_books').catch(() => null)]);
+  OB50 = ob && ob.day === today() && ob.all50 && ob.all50.stocks ? ob.all50 : null;
+  if (d && d.stocks) { N50 = d; n50Draw(); }
+}
 function hcol(c) { const a = Math.min(1, Math.abs(c) / 3), g = [16, 185, 129], r = [244, 63, 94], b = [27, 36, 56], t = c >= 0 ? g : r, m = (i) => Math.round(b[i] + (t[i] - b[i]) * (0.25 + 0.75 * a)); return Math.abs(c) < 0.05 ? '#2a3550' : `rgb(${m(0)},${m(1)},${m(2)})`; }
 function squarify(items, x, y, w, h) {
   /* items: [{v, ...}] sorted by v desc; returns [{...item, x, y, w, h}] */
@@ -718,6 +723,10 @@ function squarify(items, x, y, w, h) {
   }
   return out;
 }
+function obTip(sym) {
+  const r = OB50 && OB50.stocks.find((y) => y.sym === sym);
+  return r && r.book != null ? ` · order book ${r.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(r.book * 100).toFixed(0)}%` : '';
+}
 function n50Draw() {
   if (!N50 || !$('n50-map') || $('t-n50').hidden) return;
   const D = N50, S_ = D.summary, mapEl = $('n50-map'), W = mapEl.clientWidth || 900, H = Math.max(420, Math.min(W < 600 ? 760 : 620, Math.round(W * (W < 600 ? 2.0 : 0.52))));
@@ -728,7 +737,10 @@ function n50Draw() {
     `<div class="n50-br"><i class="u" style="width:${S_.up / S_.seen * 100}%"></i><i class="f" style="width:${S_.flat / S_.seen * 100}%"></i><i class="d" style="width:${S_.down / S_.seen * 100}%"></i></div>` +
     `<div class="n50-k"><div><small>Weighted move</small><b class="${S_.weighted_chg >= 0 ? 'up' : 'down'}">${pc(S_.weighted_chg)}</b></div><div><small>Stocks add up to</small><b class="${S_.pts >= 0 ? 'up' : 'down'}">${S_.pts >= 0 ? '+' : ''}${fnum(S_.pts)} pts</b>${nf.chg_pts != null ? `<span>NIFTY ${nf.chg_pts >= 0 ? '+' : ''}${fnum(nf.chg_pts)}</span>` : ''}</div>` +
     `<div><small>Lifting NIFTY</small><b class="up">${S_.leaders.slice(0, 3).join(', ')}</b></div><div><small>Dragging NIFTY</small><b class="down">${S_.laggards.slice(0, 3).join(', ')}</b></div></div>` +
-    (S_.narrow ? `<div class="n50-warn">⚠ ${S_.narrow}</div>` : '');
+    (S_.narrow ? `<div class="n50-warn">⚠ ${S_.narrow}</div>` : '') +
+    (OB50 ? `<div class="n50-ob" title="Every stock's whole order book: (buy qty − sell qty) / (buy + sell), weighted by index weight. Recorded every minute from 18 Dec 2026; no history to test it on yet, so it is context, not a signal. Tested on 2023-26 minute prices: the 50 stocks did not tell NIFTY's turns at its day lows and highs.">` +
+      `<small>Order books, all ${OB50.n}</small><b class="${OB50.book >= 0 ? 'up' : 'down'}">${OB50.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(OB50.book * 100).toFixed(0)}%</b>` +
+      `<span>buyers ahead in ${(OB50.buy_w * 100).toFixed(0)}% of the weight · best 5 ${OB50.top5 >= 0 ? '+' : ''}${(OB50.top5 * 100).toFixed(0)}% · above VWAP ${(OB50.vwap_w * 100).toFixed(0)}%</span></div>` : '');
   /* treemap: sectors by weight, stocks by weight inside each */
   const secs = D.sectors.map((x) => ({ v: x.w, sec: x })), rects = squarify(secs, 0, 0, W, H), small = W < 600;
   let html = '';
@@ -736,7 +748,7 @@ function n50Draw() {
     const st = D.stocks.filter((x) => x.sector === r.sec.sector).map((x) => ({ v: x.w, st: x })).sort((a, b) => b.v - a.v);
     squarify(st, r.x + 1, r.y + 15, r.w - 2, r.h - 16).forEach((b) => {
       const x = b.st, prev = N50prev[x.sym], fl = prev != null && Math.abs(prev - x.chg) >= 0.03 ? (x.chg > prev ? ' fu' : ' fd') : '', fs = Math.max(8, Math.min(12, (b.w - 8) / (x.sym.length * 0.64))), big = b.w > 70 && b.h > 48, mid = b.w > 34 && b.h > 30 && fs >= 8.5;
-      html += `<div class="hb2${fl}${N50sel === x.sym ? ' sel' : ''}" data-s="${x.sym}" style="left:${b.x}px;top:${b.y}px;width:${Math.max(0, b.w - 2)}px;height:${Math.max(0, b.h - 2)}px;background:${hcol(x.chg)}" title="${x.name}: ${pc(x.chg)} · ${x.pts >= 0 ? '+' : ''}${x.pts} NIFTY pts · weight ${x.w}%${x.exact ? '' : ' (approx)'}">` +
+      html += `<div class="hb2${fl}${N50sel === x.sym ? ' sel' : ''}" data-s="${x.sym}" style="left:${b.x}px;top:${b.y}px;width:${Math.max(0, b.w - 2)}px;height:${Math.max(0, b.h - 2)}px;background:${hcol(x.chg)}" title="${x.name}: ${pc(x.chg)} · ${x.pts >= 0 ? '+' : ''}${x.pts} NIFTY pts · weight ${x.w}%${x.exact ? '' : ' (approx)'}${obTip(x.sym)}">` +
         (mid ? `<b style="font-size:${fs.toFixed(1)}px">${x.sym}</b>` : '') + (mid ? `<span style="font-size:${Math.min(11.5, fs).toFixed(1)}px">${x.chg >= 0 ? '▲' : '▼'}${Math.abs(x.chg).toFixed(2)}%</span>` : '') + (big ? `<em>${x.pts >= 0 ? '+' : ''}${x.pts} pts</em>` : '') + (x.news.length && mid ? '<i class="nw">●</i>' : '') + `</div>`;
       N50prev[x.sym] = x.chg;
     });

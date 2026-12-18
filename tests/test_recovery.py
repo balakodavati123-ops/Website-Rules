@@ -234,3 +234,13 @@ def test_legacy_pairs_without_a_day_end_at_once_and_carried_legs_are_not_paired_
     q = {CE: (90, 91, 90), PE: (90, 91, 90), "NIFTY|2026-11-10|25100|CE": (80, 81, 80), "NIFTY|2026-11-10|24900|PE": (80, 81, 80)}
     bk, _ = LC.step(_at("2026-11-05T10:00"), b2, q, bk, RULE, {}, None)
     assert [p["name"] for p in bk["pairs"]] == ["25100 CE + 24900 PE"]   # a pair bought today is still run as one trade
+
+
+def test_a_new_plan_says_what_the_stop_costs_and_flags_it_against_the_days_limit():
+    bk, p = XP.step(_at("2026-11-03T09:20"), {"ok": True, "open": [_pos(200.0, 198.0, 100)]}, 25100, MODEL, {}, set(), {"loss_left": 5000.0})
+    body = next(b for t, b, *_ in p if t.startswith("Exit plan"))
+    assert "At the stop you lose Rs 8,000 on this position (100 x Rs 200 down to Rs 120)." in body
+    assert "more than the Rs 5,000 left of today's loss limit" in body
+    bk, p = XP.step(_at("2026-11-03T09:20"), {"ok": True, "open": [_pos(200.0, 198.0, 50, strike=24900)]}, 25100, MODEL, {}, set(), {"loss_left": 5000.0})
+    body = next(b for t, b, *_ in p if t.startswith("Exit plan"))
+    assert "At the stop you lose Rs 4,000" in body and "loss limit" not in body

@@ -1896,6 +1896,33 @@ through the 09:37 low and only went neutral at 09:47, 40 points up.
 
 Tests: `tests/test_recovery.py` (made-up numbers). Dashboard: the DAILY LIMIT bar shows today's best and which recovery alerts went out.
 
+## 4z. Do the 50 stocks turn before NIFTY? All 50 order books, one voice per position (added 18 Dec 2026)
+
+**The test** (`quant/run_turn_signal.py`, real 1-minute prices of all 50 stocks and NIFTY, Dec 2022 - Nov 2026, 975 days; rules
+picked on Dec 2022 - Dec 2024, checked on 2025 - Nov 2026). At every minute NIFTY was within 0.1% of its day low or high (09:30-15:00),
+four reads of the stocks underneath: how much index weight sits at its own day low, how much turned up in the last 5 minutes, whether
+fewer stocks confirmed NIFTY's new low than its last one, and whether the small stocks were moving ahead of the heavy ones.
+
+| | test half (2025-26) |
+|---|---|
+| NIFTY near its day low or high: up over the next 30 minutes | 49.7% (15,282 cases, 462 days) |
+| any of the four reads, best threshold from the first half | none beat the plain base rate in both halves |
+| all four together, logistic regression / boosted trees: direction over 30 minutes | AUC 0.50 / 0.49 (no information) |
+| the same, "a 0.3% turn before 0.15% more": top tenth of scores | 8.4% vs 4.0% base (AUC 0.65), but the 30-minute move after them averaged slightly against the turn |
+
+So near the day's low or high, the 50 stocks underneath do not say which way NIFTY goes next; they only say a bigger move is more likely
+(in either direction). That is why the desk does not try to call the low: the recovery alerts (4y) watch your own P&L instead.
+
+**All 50 order books, live** (`order_books.read50`, `order_books.json` `all50`): every stock's whole book and best five prices,
+weighted by index weight, with points contributed, shown on the NIFTY 50 page and in each stock's tooltip. Recorded every minute in the
+order-book log (`b50`, `t50`, `bw50`) from 18 Dec 2026, because there is no order-book history to test it on before that: context, not
+a signal, until it has been tested.
+
+**One voice per position**: a day-high or day-low alert on an option you hold now carries the desk's one instruction for it
+("| desk: SELL"), from the position coach (the exit plan for single options, the pair rule for a same-day call+put). **Max loss at
+entry**: the first exit-plan alert for a new position says what the stop costs in rupees, and says so plainly when that is more than
+what is left of the day's ₹5,000 loss limit.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
