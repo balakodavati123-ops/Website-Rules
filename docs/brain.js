@@ -644,8 +644,9 @@ let LGD = null;
 function lgBar(after) {
   let bar = $('lg-bar'); if (!bar) { bar = E('div', 'fc lg'); bar.id = 'lg-bar'; }
   if (after.nextSibling !== bar) after.parentNode.insertBefore(bar, after.nextSibling);
-  const G = LGD && LGD.day === today() && LGD.pnl != null ? LGD : null;
+  let G = LGD && LGD.day === today() && LGD.pnl != null ? LGD : null;
   if (!G) { bar.hidden = true; return bar; }
+  if (G.fast && G.fast.at > (G.at || '')) G = Object.assign({}, G, { pnl: G.fast.pnl, at: G.fast.at, left: (G.limit || 5000) + G.fast.pnl });   // live option prices between INDmoney reads
   const lim = G.limit || 5000, loss = Math.max(0, -G.pnl), f = (v) => '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
   const pnl = `<i class="${G.pnl >= 0 ? 'up' : 'down'}">${G.pnl >= 0 ? '+' : '−'}${f(G.pnl)}</i>`;
   const how = `Booked ${G.realized >= 0 ? '+' : '−'}${f(G.realized)}, open positions ${G.moved >= 0 ? '+' : '−'}${f(G.moved)} since yesterday's close, charges about ${f(G.charges || 0)}. Read ${String(G.at || '').slice(11, 16)}.`;
@@ -657,8 +658,11 @@ function lgBar(after) {
     return bar;
   }
   bar.className = 'fc lg' + (G.warned ? ' warn' : '');
-  bar.innerHTML = `<b>DAILY LIMIT</b><span>Today ${pnl} · ${f(Math.max(0, G.left))} left of ${f(lim)}</span>` +
-    `<span class="lg-m"><i style="width:${Math.min(100, loss / lim * 100).toFixed(0)}%"></i></span><span class="fc-r" title="${how} STOP alert at −${f(lim)}, warning at −${f(lim * 0.7)}.">ⓘ</span>`;
+  const best = G.peak >= 500 ? ` · best <i class="up">+${f(G.peak)}</i> ${G.peak_at || ''}` + (G.locked ? ` · LOCK IT sent ${G.locked}` : '') : '';
+  const cost = G.near_cost ? ` · BACK NEAR COST sent ${G.near_cost}` : '';
+  const rec = 'BACK NEAR COST: an alert when your positions were ₹5,000+ under what you paid and get back within ₹1,000. LOCK IT: an alert when today reached +₹2,000 or more and gave back half. Both watch your own P&L, not the market.';
+  bar.innerHTML = `<b>DAILY LIMIT</b><span>Today ${pnl}${best}${cost} · ${f(Math.max(0, G.left))} left of ${f(lim)}</span>` +
+    `<span class="lg-m"><i style="width:${Math.min(100, loss / lim * 100).toFixed(0)}%"></i></span><span class="fc-r" title="${how} STOP alert at −${f(lim)}, warning at −${f(lim * 0.7)}. ${rec}">ⓘ</span>`;
   return bar;
 }
 /* Overnight watch (backend/overnight.py): NIFTY's likely open and what the options you carry are worth then, 15:30 to 09:15 */

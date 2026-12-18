@@ -65,18 +65,19 @@ def legs_from(broker: dict) -> tuple[list[dict], list[dict]]:
     return op, shut
 
 
-def match_pairs(book: dict, op: list[dict], shut: list[dict]) -> list[dict]:
+def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None = None) -> list[dict]:
     """The pairs: ones already followed (kept while a leg is open), new ones from a call and a put on one expiry with the same quantity,
-    and a leg whose partner was sold earlier today (rebuilt from the broker's day rows)."""
+    and a leg whose partner was sold earlier today (rebuilt from the broker's day rows). A leg held from an earlier day (book["carried"])
+    is never paired: the pair rule was tested on same-day pairs, so a carried leg follows its exit plan."""
     keys_open = {l["key"]: l for l in op}
     pairs = [p for p in book.get("pairs") or [] if any(k in keys_open for k in (p["ce"], p["pe"])) and p.get("status") != "DONE"]
-    used = {k for p in pairs for k in (p["ce"], p["pe"])}
+    used = {k for p in pairs for k in (p["ce"], p["pe"])} | set(book.get("carried") or [])   # legs held from an earlier day: exit plan
     free = [l for l in op if l["key"] not in used]
     for ce in sorted((l for l in free if l["kind"] == "CE"), key=lambda l: l["strike"]):
         cands = [l for l in free if l["kind"] == "PE" and l["expiry"] == ce["expiry"] and l["qty"] == ce["qty"] and l["key"] not in used]
         if cands:
             pe = min(cands, key=lambda l: abs(l["strike"] - ce["strike"]))
-            pairs.append(_new_pair(ce, pe))
+            pairs.append(_new_pair(ce, pe, today))
             used |= {ce["key"], pe["key"]}
     for l in op:                                                   # one leg open, its partner sold today: run the second half of the plan
         if l["key"] in used:
@@ -85,7 +86,7 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict]) -> list[dict]:
         if other:
             s = max(other, key=lambda s: s["realized"])
             ce, pe = (l, s) if l["kind"] == "CE" else (s, l)
-            p = _new_pair(ce, pe)
+            p = _new_pair(ce, pe, today)
             p["win"] = s["key"]
             p["sold"] = {s["key"]: {"rs": round(s["realized"], 2), "at": None, "by": "you"}}
             pairs.append(p)
@@ -93,9 +94,9 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict]) -> list[dict]:
     return pairs
 
 
-def _new_pair(ce: dict, pe: dict) -> dict:
+def _new_pair(ce: dict, pe: dict, today: str | None = None) -> dict:
     return {"id": f"{ce['key']}+{pe['key']}", "ce": ce["key"], "pe": pe["key"], "name": f"{ce['name']} + {pe['name']}", "expiry": ce["expiry"],
-            "qty": ce["qty"], "entry": {ce["key"]: ce["avg"], pe["key"]: pe["avg"]}, "peak": {}, "win": None, "sold": {}, "status": "OPEN"}
+            "qty": ce["qty"], "entry": {ce["key"]: ce["avg"], pe["key"]: pe["avg"]}, "peak": {}, "win": None, "sold": {}, "status": "OPEN", "day": today}
 
 
 # ----------------------------------------------------------------------------------------------------------------- the God's-eye view
@@ -256,8 +257,14 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
     """One pass. quotes: {position key: (bid, ask, last)}. singles_advice: {position key: exit_plan advice} for options not in a pair.
     Returns (book, pushes). Pushes only when a leg's instruction changes, when a sell price is near, and SELL reminders."""
     today, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
-    if book.get("day") != today:
-        book = {"day": today, "pairs": [p for p in book.get("pairs") or [] if p.get("status") != "DONE" and p.get("expiry", "") >= today], "sent": {}}
+    if book.get("day") != today:                                     # a new day: the legs you held at yesterday's last read are carried
+        book = {"day": today, "pairs": book.get("pairs") or [], "sent": {}, "carried": sorted({l["key"] for l in book.get("legs") or []}), "ended": []}
+    stale = [p for p in book.get("pairs") or [] if p.get("day") != today]   # a pair is a same-day trade (tested out by 15:15): it ends with its day
+    if stale:
+        live_ = [p for p in stale if p.get("status") != "DONE"]
+        book["carried"] = sorted(set(book.get("carried") or []) | {k for p in live_ for k in (p["ce"], p["pe"])})
+        book["ended"] = (book.get("ended") or []) + [p["name"] for p in live_]
+        book["pairs"] = [p for p in book["pairs"] if p.get("day") == today]
     op, shut = legs_from(broker)
     px = {}
     for l in op:
@@ -266,7 +273,7 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
         if v:
             px[l["key"]] = float(v)
             l["px"] = float(v)
-    pairs = match_pairs(book, op, shut)
+    pairs = match_pairs(book, op, shut, today)
     qh = {h.get("name"): h for h in (quantum or {}).get("held") or []} if (quantum or {}).get("day") == today else {}
     legs = {l["key"]: l for l in op}
     out_legs, pushes = [], []

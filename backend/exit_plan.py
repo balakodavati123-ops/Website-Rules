@@ -27,6 +27,7 @@ from pathlib import Path
 
 STOP, STOP_0DTE, TARGET_0DTE, FRESH = 0.40, 0.30, 0.30, 0.15
 OPEN_HM, CLOSE_HM = "09:15", "15:30"
+OPEN_REMIND_HM = "10:00"                                               # "Still SELL at the open" goes out between 09:15 and this
 BAND_RS, BAND_PCT, FLIP_GAP_MIN, FLIP_CAP = 100.0, 0.005, 10, 6       # green/red: band around zero, minutes between alerts, alerts a day
 CHECKS = ("09:30", "13:00", "14:45")                                  # position checks, each sent within 30 minutes of its time
 ADVICE_GAP_MIN, ADVICE_CAP = 30, 4
@@ -148,12 +149,18 @@ def p_before(row: dict, up: float, down: float) -> float | None:
     return round(_interp([d / 100 for d in ds], by_d, min(max(down, ds[0] / 100), ds[-1] / 100)), 1)
 
 
-def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, prev: dict | None = None) -> dict:
-    """The plan for one position. prev: last plan for the same position (kept while the buy price and quantity are unchanged)."""
+def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, prev: dict | None = None, stopped: bool = False) -> dict:
+    """The plan for one position. prev: last plan for the same position (kept while the buy price and quantity are unchanged).
+    stopped: the plan's stop has already traded. Then buying more (or selling part) keeps the plan and its SELL: a new buy price
+    never resets a stop that has traded (on 18 Dec 2026 averaging down turned a SELL into a fresh HOLD)."""
     ltp, avg, qty = float(p["ltp"]), float(p.get("avg") or 0), float(p["qty"])
     st = state(now, p, spot, holidays)
     ex = date.fromisoformat(p["expiry"])
-    if prev and prev.get("avg") == round(avg, 2) and prev.get("qty") == qty and prev.get("ref"):
+    same = bool(prev and prev.get("ref") and prev.get("avg") == round(avg, 2) and prev.get("qty") == qty)
+    added = bool(prev and prev.get("ref") and stopped and not same)
+    after = ({"at": now.isoformat(timespec="minutes"), "qty_was": prev.get("qty"), "avg_was": prev.get("avg")} if added else
+             (prev or {}).get("after_stop") if same or stopped else None)
+    if same or added:
         ref, basis, mode, made = prev["ref"], prev["basis"], prev["mode"], prev["made"]
     else:
         fresh = avg > 0 and abs(ltp / avg - 1) <= FRESH
@@ -178,7 +185,7 @@ def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, p
             ladder.append({"name": nm, "price": px, "pct": round(up * 100, 1), "touch": p_touch(row, up), "before_stop": p_before(row, up, dn) if dn > 0 else None})
     return {"key": pos_key(p), "name": p.get("name") or pos_key(p), "security_id": p.get("security_id"), "kind": p["kind"], "strike": float(p["strike"]),
             "expiry": p["expiry"], "qty": qty, "avg": round(avg, 2), "ltp": round(ltp, 2), "spot": round(spot, 1), "ref": ref, "basis": basis, "mode": mode,
-            "made": made, "stop": stop, "target": target, "time_stop": {"date": tday.isoformat(), "at": "15:15",
+            "made": made, "after_stop": after, "stop_at": (prev or {}).get("stop_at") if same or added else None, "stop": stop, "target": target, "time_stop": {"date": tday.isoformat(), "at": "15:15",
                                                                          "rule": "sell if still out of the money" if mode == "desk" else "sell whatever it is"},
             "state": st, "odds_note": note, "ladder": ladder, "open": True, "seen": now.isoformat(timespec="minutes"),
             "cost_rs": round(avg * qty, 2), "pnl_rs": round((ltp - avg) * qty, 2), "charges_rs": charges(avg, ltp, qty),
@@ -324,6 +331,11 @@ def advise(pl: dict, mkt: dict | None, now: datetime, ev_model: dict | None = No
     if ltp <= pl["stop"] or pl.get("stopped"):
         action, why = "SELL", (f"the plan's stop {_r(pl['stop'])} has traded (tested rule)" if ltp <= pl["stop"] else
                                f"the plan's stop {_r(pl['stop'])} traded earlier; the tested plan is out of this trade even though the price came back")
+        if pl.get("after_stop"):
+            why += "; buying more after the stop does not reset it"
+        elif pl.get("stopped") and pl.get("stop_earlier") and ltp > pl["stop"]:
+            why = (f"this position's stop traded on {_d(pl['stop_earlier'])}, before you bought more; the tested plan is out of this trade "
+                   "and a new buy price does not reset it")
     elif pl["target"] and ltp >= pl["target"]:
         action, why = "SELL", f"the expiry-day target {_r(pl['target'])} (+30%) has traded (tested rule)"
     elif pl["time_stop"]["date"] == today and hm >= "15:00" and (pl["mode"] == "expiry_day" or not st["itm"]):
@@ -486,16 +498,35 @@ def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dic
     for p in long_options(broker):
         if p["expiry"] < today or (p["expiry"] == today and hm > CLOSE_HM):
             continue                                                  # expired: settled at the close, nothing left to plan
-        pv = prev.get(pos_key(p))
-        pl = make_plan(p, now, float(spot), model, holidays, pv)
+        k = pos_key(p)
+        pv = prev.get(k)
+        s = sent.setdefault(k, [])
+        held_on = bool(pv and (pv.get("open", True) or (pv.get("avg") == round(float(p.get("avg") or 0), 2) and pv.get("qty") == float(p["qty"]))))
+        was = held_on and bool(pv.get("stopped") or any(str(i).startswith("stop:") for i in s))   # held all along and its stop traded
+        pl = make_plan(p, now, float(spot), model, holidays, pv, stopped=was)
         plans.append(pl)
-        s = sent.setdefault(pl["key"], [])
         hush = pl["key"] in (quiet or set())
         for i, ti, bo, pr, tg in alerts(pl, now, s, holidays):
             s.append(i)
             if not hush:
                 pushes.append((ti, bo, pr, tg))
-        pl["stopped"] = f"stop:{pl['made']}" in s
+        pl["stopped"] = f"stop:{pl['made']}" in s or was
+        if was and f"stop:{pl['made']}" not in s and not pl.get("after_stop"):   # the stop traded under an earlier plan for this position
+            pl["stop_earlier"] = max((str(i)[5:15] for i in s if str(i).startswith("stop:")), default=None)
+        if pl["stopped"] and not pl.get("stop_at"):
+            pl["stop_at"] = now.isoformat(timespec="minutes")         # when the desk first saw the stop traded
+        short, ad = _short(pl), pl.get("after_stop")
+        if live and ad and not hush and f"added:{ad['at']}" not in s and pl["qty"] > float(ad.get("qty_was") or 0):   # bought more after the stop
+            s.append(f"added:{ad['at']}")
+            pushes.append((f"Still SELL: {short}, buying more did not reset its stop",
+                           f"The plan's stop {_r(pl['stop'])} had traded before you bought more. Now {pl['qty']:.0f} at an average {_r(pl['avg'])} "
+                           f"(was {float(ad.get('qty_was') or 0):.0f} at {_r(float(ad.get('avg_was') or 0))}).\n{pnl_line(pl)}\n"
+                           "Tested: adding to losers was the costliest choice. Alert only, no order placed.", 5, "rotating_light"))
+        if live and pl["stopped"] and not hush and pl["stop_at"][:10] < today and hm <= OPEN_REMIND_HM and f"open:{today}" not in s:
+            s.append(f"open:{today}")                                 # its stop traded on an earlier day and you still hold it
+            pushes.append((f"Still SELL at the open: {short}",
+                           f"The plan's stop {_r(pl['stop'])} traded on {_d(pl['stop_at'][:10])} and you still hold it. Now {_r(pl['ltp'])}.\n{pnl_line(pl)}\n"
+                           "Alert only, no order placed.", 5, "rotating_light"))
         cp = coach(pl, pv if pv and pv.get("made") == pl["made"] else None, now, mkt, ev_model, live)
         if not hush:
             pushes += cp

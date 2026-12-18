@@ -1867,6 +1867,35 @@ Example push:
 - None of these signals reaches high accuracy after costs. About 55–60% right with a small edge per trade is the most the data shows.
 - The levers that do move the result are fewer trades, smaller size and the daily STOP. Nothing in the live desk was changed by this test.
 
+## 4y. Your recovery, watched, and one SELL that stays a SELL (added 18 Dec 2026)
+
+On 18 Dec the open positions got back to about their cost at NIFTY's low (09:36-09:37) and then gave it all back. The desk did not
+say "sell" there, for three reasons, all fixed:
+
+1. **A call+put pair rule carried into the next day.** The coach (`backend/leg_coach.py`) runs a call and a put bought together as one
+   trade, tested as a same-day trade out by 15:15. A pair still open at the end of its day kept running the next morning and sent
+   "HOLD to 15:15" on a put whose exit-plan stop had already traded; the pair also muted the exit plan's alerts for that leg. Now a pair
+   ends with its day: legs held from an earlier day are never paired again and follow the exit plan (`book["carried"]`).
+2. **Buying more reset a traded stop.** The exit plan (`backend/exit_plan.py`) redid the plan at the new average price, so averaging
+   down turned a SELL into a fresh HOLD with a lower stop. Now, once a position's stop has traded, buying more (or selling part) keeps
+   the plan and its SELL, with an alert "Still SELL: ... buying more did not reset its stop". A position sold out and bought again is a
+   new trade.
+3. **Nothing watched the recovery itself.** `backend/loss_guard.py` now sends two alerts on your own P&L, on live option prices every
+   15 seconds (`fast()`) as well as INDmoney's minute reads, each after two reads in a row:
+   - **BACK NEAR COST**: your positions were ₹5,000 or more under what you paid (yesterday's close counts) and are now within ₹1,000.
+     Two a day at most, the second only after sinking ₹5,000 under again.
+   - **LOCK IT**: today reached +₹2,000 or more and has given back half of its best. Again only after a new best ₹2,000 higher;
+     three a day at most.
+   Also: **Still SELL at the open** (09:15-10:00) for a position whose stop traded on an earlier day.
+
+Replayed on 18 Dec's real 1-minute prices of the two puts: BACK NEAR COST at 09:37 (positions -₹146 vs cost, NIFTY's low minute),
+LOCK IT at 09:49 (best +₹11,740 at 09:36, then +₹4,626). That is one day, chosen after the fact. These alerts watch your own goal; they
+do not forecast the market. On other days the market keeps going your way after you sell, and the exit-plan tests found holding winners
+with the stop did better on average. The heaviest stocks' order books did not turn before the 18 Dec reversal: sellers read "strong"
+through the 09:37 low and only went neutral at 09:47, 40 points up.
+
+Tests: `tests/test_recovery.py` (made-up numbers). Dashboard: the DAILY LIMIT bar shows today's best and which recovery alerts went out.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

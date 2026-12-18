@@ -1219,6 +1219,12 @@ def run() -> None:
         if fa_:
             adv_[f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}"] = {"action": "HOLD", "why": f"fast call: SELL at ₹{fa_['target']:.2f} (target) or ₹{fa_['stop']:.2f} (stop), by {fa_['until']}"}
         book_, pushes_ = LC.step(now, bs_, quotes, lc["book"], lc["rule"], eye_, qj_, adv_)
+        fl_ = [{"key": l_["key"], "name": l_["name"], "qty": l_["qty"], "avg": l_["avg"], "px": (quotes.get(l_["key"]) or (None, None, None))[0] or
+                (quotes.get(l_["key"]) or (None, None, None))[2]} for l_ in op_]
+        lg["st"], lp_ = LG.fast(lg["st"], now, fl_)                    # your recovery on live prices: BACK NEAR COST / LOCK IT
+        if lp_ or lg["st"].get("fast"):
+            save("loss_guard.json", lg["st"])
+        pushes_ += lp_
         ch_ = LC.churn(bs_, now, book_.setdefault("sent", {}))
         if ch_:
             pushes_.append(ch_)
@@ -1637,7 +1643,7 @@ def run() -> None:
                 "caution": out_.get("caution"), "lean": (why_.get("brief") or {}).get("lean_day") if why_.get("day") == td_ else None,
                 "setups": [p_ for p_ in dec_.get("payloads") or [] if p_.get("type") in ("setup", "breakout")] if dec_.get("day") == td_ else []}
         spot_ = (ind_.get("nifty") or {}).get("last")
-        quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" for k_ in (p_["ce"], p_["pe"])}
+        quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" and p_.get("day") == td_ for k_ in (p_["ce"], p_["pe"])}
         qa_ = (qcalls["st"] or {}).get("active")
         if qa_:
             quiet_.add(f"NIFTY|{qa_['expiry']}|{qa_['strike']}|{qa_['kind']}")
