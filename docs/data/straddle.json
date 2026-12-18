@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-18T12:44:59+05:30",
+ "updated_at": "2026-12-18T15:45:54+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,210",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,079",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1209.5,
-   "win_rate": 17.5,
+   "avg_rs": -1079.4,
+   "win_rate": 22.5,
    "dates": [
     "2026-07-02",
+    "2026-09-17",
     "2026-07-16",
-    "2026-09-18",
     "2025-06-16",
-    "2026-07-31"
+    "2025-06-20"
    ]
   },
   "features": {
@@ -21,7 +21,7 @@
    "vix_pct": 51.6,
    "rv_iv": 0.6,
    "gap": 0.19,
-   "vix_chg": -3.46,
+   "vix_chg": -5.23,
    "dte": 4,
    "prev_close": 25660.25
   },
@@ -52,35 +52,38 @@
    "win_rate": 15.6,
    "pf": 0.21
   },
-  "at": "12:44",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
-  "lean": 1,
-  "steps": 2,
-  "basis": "the move since yesterday's close (+0.30%)",
-  "confidence": "High",
-  "news_support": 2,
+  "lean": 0,
+  "steps": 0,
+  "basis": "a flat market: at the money",
+  "confidence": "Normal",
+  "news_support": 0,
   "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.94% (high to low): the market is moving",
-   "market-wide news today: Stock Market Today: Sensex Falls, Nifty 50 Near 25,650; Waaree Energies Tanks 8%, IndiGo 4; Stock Market Today: Sensex Volatile, Nifty 50 Near 25,700; Sun Pharma Rises 4%, Premier En"
+   "the first 45 minutes covered 1.08% (high to low): the market is moving",
+   "market-wide news today: Ueda Speech: BoJ Governor discusses policy outlook after the expected interest rate hike -; Premier, Waaree Energies, Emmvee Photovoltaic tank up to 12%; here's why",
+   "India VIX is falling (-5.2%): option prices are shrinking"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.94% (high to low): the market is moving",
-   "market-wide news today: Stock Market Today: Sensex Falls, Nifty 50 Near 25,650; Waaree Energies Tanks 8%, IndiGo 4; Stock Market Today: Sensex Volatile, Nifty 50 Near 25,700; Sun Pharma Rises 4%, Premier En"
+   "the first 45 minutes covered 1.08% (high to low): the market is moving",
+   "market-wide news today: Ueda Speech: BoJ Governor discusses policy outlook after the expected interest rate hike -; Premier, Waaree Energies, Emmvee Photovoltaic tank up to 12%; here's why"
   ],
-  "skip_signals": [],
+  "skip_signals": [
+   "India VIX is falling (-5.2%): option prices are shrinking"
+  ],
   "news": {
-   "strong": 0,
-   "net": 0,
+   "strong": 2,
+   "net": 2,
    "macro": [
-    "Stock Market Today: Sensex Falls, Nifty 50 Near 25,650; Waaree Energies Tanks 8%, IndiGo 4",
-    "Stock Market Today: Sensex Volatile, Nifty 50 Near 25,700; Sun Pharma Rises 4%, Premier En",
-    "Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+    "Ueda Speech: BoJ Governor discusses policy outlook after the expected interest rate hike -",
+    "Premier, Waaree Energies, Emmvee Photovoltaic tank up to 12%; here's why",
+    "RBI asks banks to strengthen cyber defences, hire specialists amid rising attacks - Moneyc"
    ],
-   "mood": "bullish",
+   "mood": "mixed",
    "fc": 0.28
   }
  },
@@ -207,18 +210,10 @@
   }
  },
  "live": {
-  "n": 14,
+  "n": 15,
   "wins": 5,
-  "total_rs": 4646,
+  "total_rs": 2550,
   "trades": [
-   {
-    "id": "F261123-76",
-    "day": "2026-11-23",
-    "label": "NIFTY long straddle \u00b7 11-23",
-    "status": "WIN",
-    "pnl_rs": 4882.75,
-    "why": "target"
-   },
    {
     "id": "F261125-87",
     "day": "2026-11-25",
@@ -305,6 +300,14 @@
     "label": "NIFTY long straddle \u00b7 12-22",
     "status": "LOSS",
     "pnl_rs": -1737.5,
+    "why": "time"
+   },
+   {
+    "id": "F261218-193",
+    "day": "2026-12-18",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -2095.0,
     "why": "time"
    }
   ]
