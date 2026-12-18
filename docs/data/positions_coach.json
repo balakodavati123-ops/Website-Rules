@@ -1,34 +1,6 @@
 {
  "day": "2026-12-18",
- "pairs": [
-  {
-   "id": "NIFTY|2026-12-22|25550|CE+NIFTY|2026-12-22|25550|PE",
-   "ce": "NIFTY|2026-12-22|25550|CE",
-   "pe": "NIFTY|2026-12-22|25550|PE",
-   "name": "25550 CE + 25550 PE",
-   "expiry": "2026-12-22",
-   "qty": 65.0,
-   "entry": {
-    "NIFTY|2026-12-22|25550|CE": 146.05,
-    "NIFTY|2026-12-22|25550|PE": 189.0
-   },
-   "peak": {
-    "NIFTY|2026-12-22|25550|CE": 215.75,
-    "NIFTY|2026-12-22|25550|PE": 190.4
-   },
-   "win": "NIFTY|2026-12-22|25550|CE",
-   "sold": {
-    "NIFTY|2026-12-22|25550|CE": {
-     "rs": 2925.0,
-     "at": "10:52",
-     "by": "you"
-    }
-   },
-   "status": "OPEN",
-   "floor": 144.0,
-   "target": 189.0
-  }
- ],
+ "pairs": [],
  "sent": {
   "NIFTY|2026-12-22|25550|PE": {
    "last": "HOLD",
@@ -38,28 +10,8 @@
    "sell_n": 0
   }
  },
- "at": "2026-12-18T11:24:06+05:30",
+ "at": "2026-12-18T11:55:00+05:30",
  "legs": [
-  {
-   "key": "NIFTY|2026-12-22|25550|PE",
-   "sid": "58601",
-   "kind": "PE",
-   "strike": 25550.0,
-   "expiry": "2026-12-22",
-   "qty": 130.0,
-   "avg": 124.425,
-   "ltp": 47.2,
-   "realized": 0.0,
-   "name": "25550 PE",
-   "px": 45.25,
-   "pair": "NIFTY|2026-12-22|25550|CE+NIFTY|2026-12-22|25550|PE",
-   "action": "HOLD",
-   "urgent": false,
-   "near": false,
-   "level_up": 189.0,
-   "level_down": null,
-   "why": "HOLD to 15:15 (tested better than selling at cost \u20b9189.00)"
-  },
   {
    "key": "NIFTY|2026-12-22|25600|PE",
    "sid": "58621",
@@ -68,13 +20,30 @@
    "expiry": "2026-12-22",
    "qty": 130.0,
    "avg": 134.05,
-   "ltp": 60.7,
+   "ltp": 67.15,
    "realized": 0.0,
    "name": "25600 PE",
-   "px": 58.25,
+   "px": 71.9,
    "pair": null,
    "action": "SELL",
    "why": "the plan's stop Rs 80.43 has traded (tested rule)",
+   "urgent": true
+  },
+  {
+   "key": "NIFTY|2026-12-22|25550|PE",
+   "sid": "58601",
+   "kind": "PE",
+   "strike": 25550.0,
+   "expiry": "2026-12-22",
+   "qty": 130.0,
+   "avg": 124.425,
+   "ltp": 52.4,
+   "realized": 0.0,
+   "name": "25550 PE",
+   "px": 56.6,
+   "pair": null,
+   "action": "SELL",
+   "why": "this position's stop traded on Thu 17 Dec, before you bought more; the tested plan is out of this trade and a new buy price does not reset it",
    "urgent": true
   }
  ],
@@ -82,12 +51,12 @@
   "tilt": 0,
   "votes": 0,
   "lines": [
-   "Heaviest stocks: nobody in control, order books -0.12",
+   "Heaviest stocks: nobody in control, order books -0.13",
    "Your rule: NO TRADE \u00b7 order books: mixed",
-   "Quantum: NIFTY 25,626-25,879 at the close (8 in 10), middle 25,759",
-   "Options price \u00b1158 pts for the rest of today"
+   "Quantum: NIFTY 25,572-25,821 at the close (8 in 10), middle 25,710",
+   "Options price \u00b1148 pts for the rest of today"
   ],
-  "spot": 25760.05
+  "spot": 25709.55
  },
  "rule": {
   "win": 0.3,
@@ -143,5 +112,12 @@
    }
   }
  },
- "text": "before expiry day: legs: winner at +30%, sold 10% off its best; other leg: hold. On fresh days (360 pairs) Rs -90 a pair, 38% won; holding both to 15:15 Rs -316; +50%/-35% Rs -235. expiry day: legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%. On fresh days (120 pairs) Rs -538 a pair, 13% won; holding both to 15:15 Rs -1285; +50%/-35% Rs -678. Picked on the days before 2025-10-15, scored on the days after."
+ "text": "before expiry day: legs: winner at +30%, sold 10% off its best; other leg: hold. On fresh days (360 pairs) Rs -90 a pair, 38% won; holding both to 15:15 Rs -316; +50%/-35% Rs -235. expiry day: legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%. On fresh days (120 pairs) Rs -538 a pair, 13% won; holding both to 15:15 Rs -1285; +50%/-35% Rs -678. Picked on the days before 2025-10-15, scored on the days after.",
+ "carried": [
+  "NIFTY|2026-12-22|25550|CE",
+  "NIFTY|2026-12-22|25550|PE"
+ ],
+ "ended": [
+  "25550 CE + 25550 PE"
+ ]
 }

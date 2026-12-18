@@ -1,54 +1,76 @@
 {
- "updated_at": "2026-12-18T11:24:06+05:30",
- "scans": 10586,
+ "updated_at": "2026-12-18T11:54:09+05:30",
+ "scans": 10613,
  "feeds": {
   "ET Markets": {
    "ok": true,
    "items": 50,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "ET Stocks": {
    "ok": true,
    "items": 50,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "Moneycontrol": {
    "ok": true,
    "items": 15,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "Mint": {
    "ok": true,
    "items": 35,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "Business Standard": {
    "ok": true,
    "items": 35,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "BusinessLine": {
    "ok": true,
    "items": 60,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "NDTV Profit": {
    "ok": true,
    "items": 20,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "CNBC-TV18": {
    "ok": true,
    "items": 200,
-   "at": "11:24:06"
+   "at": "11:54:09"
   },
   "Google News": {
    "ok": true,
-   "items": 10,
-   "at": "11:24:06"
+   "items": 15,
+   "at": "11:54:09"
   }
  },
  "signals": [
+  {
+   "id": "N115409-23",
+   "t": "11:54:09",
+   "ts": 1797575049.705899,
+   "pub": "11:53",
+   "lag_s": 65,
+   "symbol": "DEN",
+   "tone": "positive",
+   "score": 2.5,
+   "emotion": "Optimism",
+   "why": [
+    "filing: positive"
+   ],
+   "headline": "DEN: Disclosure under SEBI Takeover Regulations",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/team_jfutak_18122026114914_Dis8.pdf",
+   "kind": "filing",
+   "status": "watching: price has not confirmed yet",
+   "px0": 23.63,
+   "px": 23.63,
+   "move_pct": 0.0
+  },
   {
    "id": "N111539-22",
    "t": "11:15:39",
@@ -66,10 +88,14 @@
    "source": "NSE filing",
    "link": "https://nsearchives.nseindia.in/corporate/TVSMOTOR_18122026111448_TVSM_Completion_SD.pdf",
    "kind": "filing",
-   "status": "watching: price has not confirmed yet",
+   "status": "skipped: the AI analyst doubted it",
    "px0": 4342.1,
-   "px": 4340.5,
-   "move_pct": -0.04
+   "px": 4333.4,
+   "move_pct": -0.2,
+   "ai": {
+    "verdict": "doubt",
+    "why": "Acquisition headline gives no size or terms; price flat."
+   }
   },
   {
    "id": "N110911-21",
@@ -88,10 +114,14 @@
    "source": "Business Standard",
    "link": "https://www.business-standard.com/markets/news/ashish-kacholia-portfolio-stock-shaily-engineering-soars-6-here-s-why-126121800214_1.html",
    "kind": "headline",
-   "status": "not taken: no intraday margin left",
+   "status": "skipped: the AI analyst doubted it",
    "px0": 3786.4,
-   "px": 3763.0,
-   "move_pct": -0.62
+   "px": 3782.2,
+   "move_pct": -0.11,
+   "ai": {
+    "verdict": "doubt",
+    "why": "Explainer on a 6% rally already underway; price down 0.2% at flagging."
+   }
   },
   {
    "id": "N110452-20",
@@ -110,10 +140,14 @@
    "source": "CNBC-TV18",
    "link": "https://www.cnbctv18.com/market/banks-auto-components-hotels-next-market-rally-demeter-advisors-crude-oil-prices-us-dollar-pharma-it-companies-emerging-markets-fund-managers-ashwini-agarwal-alpha-article-20056906.htm",
    "kind": "headline",
-   "status": "watching: price has not confirmed yet",
+   "status": "skipped: the AI analyst doubted it",
    "px0": 393.05,
-   "px": 393.85,
-   "move_pct": 0.2
+   "px": 393.0,
+   "move_pct": -0.01,
+   "ai": {
+    "verdict": "doubt",
+    "why": "Sector opinion from an analyst, not company news; price flat."
+   }
   },
   {
    "id": "N110347-19",
@@ -132,10 +166,14 @@
    "source": "NSE filing",
    "link": "https://nsearchives.nseindia.in/corporate/COSECSANOFI_18122026110224_Disclosure_under_Regulation_30_for_Show_Cause_Notice-signed.pdf",
    "kind": "filing",
-   "status": "watching: price has not confirmed yet",
+   "status": "skipped: the AI analyst doubted it",
    "px0": 3288.1,
-   "px": 3299.5,
-   "move_pct": 0.35
+   "px": 3298.7,
+   "move_pct": 0.32,
+   "ai": {
+    "verdict": "doubt",
+    "why": "Regulatory action with no details of what was ordered; price barely moved."
+   }
   },
   {
    "id": "N104952-18",
@@ -156,11 +194,11 @@
    "kind": "filing",
    "status": "skipped: the AI analyst doubted it",
    "px0": 101.55,
-   "px": 101.0,
-   "move_pct": -0.54,
+   "px": 100.7,
+   "move_pct": -0.84,
    "ai": {
     "verdict": "doubt",
-    "why": "Routine post-buyback public announcement with no new information; price flat."
+    "why": "Routine post-buyback announcement with no new information."
    }
   },
   {
@@ -182,11 +220,11 @@
    "kind": "headline",
    "status": "skipped: the AI analyst doubted it",
    "px0": 138.93,
-   "px": 144.0,
-   "move_pct": 3.65,
+   "px": 142.2,
+   "move_pct": 2.35,
    "ai": {
     "verdict": "doubt",
-    "why": "Headline is about KEC International, not this company; price flat."
+    "why": "Headline is about KEC International, not this company."
    }
   },
   {
@@ -208,8 +246,8 @@
    "kind": "filing",
    "status": "skipped: the AI analyst doubted it",
    "px0": 13.78,
-   "px": 13.88,
-   "move_pct": 0.73,
+   "px": 13.82,
+   "move_pct": 0.29,
    "ai": {
     "verdict": "doubt",
     "why": "Acquisition headline gives no size or terms; move only 1.31%."
@@ -234,8 +272,8 @@
    "kind": "headline",
    "status": "skipped: the AI analyst doubted it",
    "px0": 62.09,
-   "px": 61.29,
-   "move_pct": -1.29,
+   "px": 61.35,
+   "move_pct": -1.19,
    "ai": {
     "verdict": "doubt",
     "why": "Headline is about BSE and NSE fee changes, not this company."
@@ -290,8 +328,8 @@
     "why": "Broker target of up to 49% upside is an opinion, not company news."
    },
    "px0": 806.0,
-   "px": 866.55,
-   "move_pct": 7.51
+   "px": 864.6,
+   "move_pct": 7.27
   },
   {
    "id": "N075349-12",
@@ -316,8 +354,8 @@
     "why": "Board nod only for a Rs 10,382 crore plant; long timeline, no price reaction yet."
    },
    "px0": 57.57,
-   "px": 55.46,
-   "move_pct": -3.67
+   "px": 55.13,
+   "move_pct": -4.24
   },
   {
    "id": "N074343-11",
@@ -342,7 +380,7 @@
     "why": "Broker target raise and an uncommissioned ESG rating are not company events."
    },
    "px0": 875.0,
-   "px": 875.45,
+   "px": 875.4,
    "move_pct": 0.05
   },
   {
@@ -387,8 +425,8 @@
    "kind": "headline",
    "status": "watching: price has not confirmed yet",
    "px0": 53.53,
-   "px": 52.86,
-   "move_pct": -1.25
+   "px": 52.69,
+   "move_pct": -1.57
   },
   {
    "id": "N000330-8",
@@ -409,8 +447,8 @@
    "kind": "filing",
    "status": "watching: price has not confirmed yet",
    "px0": 153.69,
-   "px": 150.67,
-   "move_pct": -1.96
+   "px": 150.56,
+   "move_pct": -2.04
   },
   {
    "id": "N000330-7",
@@ -431,8 +469,8 @@
    "kind": "filing",
    "status": "price agrees: hunters checking the entry rule",
    "px0": 153.69,
-   "px": 150.67,
-   "move_pct": -1.96
+   "px": 150.56,
+   "move_pct": -2.04
   },
   {
    "id": "N000330-6",
@@ -453,8 +491,8 @@
    "kind": "filing",
    "status": "watching: price has not confirmed yet",
    "px0": 191.25,
-   "px": 185.48,
-   "move_pct": -3.02
+   "px": 185.16,
+   "move_pct": -3.18
   },
   {
    "id": "N000330-5",
@@ -475,8 +513,8 @@
    "kind": "filing",
    "status": "price agrees: hunters checking the entry rule",
    "px0": 1515.0,
-   "px": 1528.2,
-   "move_pct": 0.87
+   "px": 1522.3,
+   "move_pct": 0.48
   },
   {
    "id": "N000330-4",
@@ -497,8 +535,8 @@
    "kind": "filing",
    "status": "price agrees: hunters checking the entry rule",
    "px0": 245.65,
-   "px": 249.9,
-   "move_pct": 1.73
+   "px": 256.15,
+   "move_pct": 4.27
   },
   {
    "id": "N000330-3",
@@ -519,8 +557,8 @@
    "kind": "filing",
    "status": "price agrees: hunters checking the entry rule",
    "px0": 245.65,
-   "px": 249.9,
-   "move_pct": 1.73
+   "px": 256.15,
+   "move_pct": 4.27
   },
   {
    "id": "N000330-2",
@@ -541,8 +579,8 @@
    "kind": "filing",
    "status": "price agrees: hunters checking the entry rule",
    "px0": 690.0,
-   "px": 684.75,
-   "move_pct": -0.76
+   "px": 685.85,
+   "move_pct": -0.6
   },
   {
    "id": "N000330-1",
@@ -563,16 +601,16 @@
    "kind": "filing",
    "status": "price agrees: hunters checking the entry rule",
    "px0": 690.0,
-   "px": 684.75,
-   "move_pct": -0.76
+   "px": 685.85,
+   "move_pct": -0.6
   }
  ],
  "stats": {
-  "last_hour": 6,
-  "positive": 5,
+  "last_hour": 5,
+  "positive": 4,
   "negative": 1,
-  "today": 22,
-  "median_lag_min": 10.4,
-  "new_this_scan": 0
+  "today": 23,
+  "median_lag_min": 10.3,
+  "new_this_scan": 1
  }
 }

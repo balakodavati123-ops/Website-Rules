@@ -16468,5 +16468,183 @@
    "viability": "Needs \u20b97,853 to hold."
   },
   "instrument_key": "NSE_EQ|INE860A01027"
+ },
+ {
+  "id": "K261218-194",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "PATANJALI short",
+  "side": "SHORT",
+  "entry": 312.0376,
+  "last": 312.9626,
+  "qty": 128,
+  "status": "LOSS",
+  "pnl_rs": -156.09,
+  "exit": 312.9626,
+  "why": "stop",
+  "day": "2026-12-18",
+  "opened": "11:34:30",
+  "closed": "11:36:02",
+  "ts": 1797573873.2108016,
+  "symbol": "PATANJALI",
+  "stop": 312.9,
+  "target_px": 311.05,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7988,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 11:32: price below VWAP (312.93), averages stacked down, a strong bar on 1.8 times the usual volume. Stop 312.90, target 311.05, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.27%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "PATANJALI short",
+   "news": [
+    "US markets averaged +3.18% at the 17/12 close.",
+    "Asia averaged +0.98%."
+   ],
+   "data": [
+    "PATANJALI at 312.04; 1-minute bars: close 312.20, VWAP 312.93, 9-bar average 312.26, 21-bar average 312.42, volume 1.8 times the 20-bar average.",
+    "Size 128 shares = Rs 39,941 of stock on about Rs 7,988 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "312.04",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "312.90",
+     "Costs about \u20b9110"
+    ],
+    [
+     "Target (exit if right)",
+     "311.05",
+     "Earns about \u20b9126"
+    ],
+    [
+     "Reward for the risk",
+     "1.1 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "47% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,988",
+     "7% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 38",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.4 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,988 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE619A01035"
+ },
+ {
+  "id": "K261218-195",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "TATAELXSI short",
+  "side": "SHORT",
+  "entry": 3654.8689,
+  "last": 3658.7316,
+  "qty": 10,
+  "status": "LOSS",
+  "pnl_rs": -75.11,
+  "exit": 3658.7316,
+  "why": "time",
+  "day": "2026-12-18",
+  "opened": "11:35:40",
+  "closed": "11:45:52",
+  "ts": 1797573943.4768631,
+  "symbol": "TATAELXSI",
+  "stop": 3665.15,
+  "target_px": 3642.55,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7310,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 11:33: price below VWAP (3,668.35), averages stacked down, a strong bar on 3.6 times the usual volume. Stop 3,665.15, target 3,642.55, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.28%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "TATAELXSI short",
+   "news": [
+    "US markets averaged +3.18% at the 17/12 close.",
+    "Asia averaged +0.98%."
+   ],
+   "data": [
+    "TATAELXSI at 3,654.87; 1-minute bars: close 3,653.10, VWAP 3,668.35, 9-bar average 3,656.01, 21-bar average 3,656.69, volume 3.6 times the 20-bar average.",
+    "Size 10 shares = Rs 36,549 of stock on about Rs 7,310 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "3,654.87",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "3,665.15",
+     "Costs about \u20b9103"
+    ],
+    [
+     "Target (exit if right)",
+     "3,642.55",
+     "Earns about \u20b9123"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "45% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,310",
+     "7% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 36",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.4 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,310 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE670A01012"
  }
 ]
