@@ -1944,6 +1944,28 @@ There is no order-book history to test this on before 18 Dec 2026, and the 50-st
 day lows and highs. So the swarm is a reading with a public record, not a signal: it sends no phone alerts and places no orders until
 its record shows an edge. It is shown on the NIFTY 50 page, one cell per agent.
 
+## 4ab. The way out: positions held at a loss, followed to the final call (added 18 Dec 2026)
+
+`backend/way_out.py`, run every 15 seconds from the position coach. Once the NIFTY options you hold are ₹5,000 or more under what you paid
+(after estimated round-trip charges), the desk follows them as one book on live sell prices (the bid) until you sell or until the final call
+on the trading day before their expiry. Alerts only; it never places an order.
+
+| Alert | When |
+|---|---|
+| TODAY'S EXIT LEVELS | first read of each day: where NIFTY has to be for no loss, ₹5,000 and ₹10,000 under |
+| SELL NOW: loss down to ... / no loss | the loss shrinks to a step (₹15,000, ₹10,000, ₹5,000 under, then no loss), two reads in a row; a step is ready again after the book sinks ₹5,000 under it (6 a day at most) |
+| SELL NOW: bounce fading | the book won back ₹4,000+ from its low and gave back 40% of it, two reads in a row (2 a day at most) |
+| CLOSE PLAN | 15:20 on days before the final day: what you carry, tomorrow's levels, the chances |
+| FINAL CALL / LAST CALL | the day before expiry at 14:30 and 15:10: out by 15:15 |
+
+Levels: each option's implied volatility is read from its live price and priced forward with Black-Scholes on a trading clock (09:15 to 15:30;
+weekends and holidays count as no time, each night's gap as 75 minutes). Chances: 4,000 simulated NIFTY paths at that volatility, no drift,
+to the final call. They assume volatility stays where it is and say nothing about direction. A check against history: from a NIFTY at
+25,750 on a low-VIX Friday, the model gives about 17% for a touch of 25,450 by Monday's close; 742 real low-VIX days gave 15%.
+
+A replay of 18 Dec 2026 on real 1-minute option prices, for a two-put book carried from the day before: SELL NOW: no loss at 09:17, bounce
+fading at 09:27 and 09:40, before it fell back. Dashboard: the WAY OUT bar under the daily limit. Tests: `tests/test_way_out.py`.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

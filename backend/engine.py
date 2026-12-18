@@ -75,6 +75,7 @@ import preopen_q as PREQ     # noqa: E402
 import loss_guard as LG      # noqa: E402
 import overnight as OVN
 import swarm as SW               # noqa: E402      # noqa: E402
+import way_out as WO             # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -360,6 +361,7 @@ def run() -> None:
     ovn = {"st": load("overnight.json", {}).get("state") or {}, "model": None, "at": 0.0, "gift_at": 0.0, "thread": None}   # overnight watch (backend/overnight.py)
     sw = {"st": load("swarm.json", {}), "rec": load("swarm_record.json", {}), "at": 0.0, "qat": 0.0, "q": {}}   # the swarm (backend/swarm.py)
     lg = {"st": load("loss_guard.json", {})}                           # your daily loss STOP (backend/loss_guard.py): ₹5,000 a day
+    wo = {"st": load("way_out.json", {})}                              # the way out for positions held at a loss (backend/way_out.py)
 
     def hold_alert(title: str) -> bool:
         """After today's STOP every BUY alert is kept off your phone (and listed on the dashboard)."""
@@ -1230,6 +1232,9 @@ def run() -> None:
         if not bs_.get("ok"):
             return
         op_, _ = LC.legs_from(bs_)
+        if not op_ and wo["st"].get("on"):                              # sold: the way-out watch ends
+            wo["st"], _ = WO.step(wo["st"], now, [], None)
+            save("way_out.json", wo["st"])
         if not op_ and not any(p_.get("status") != "DONE" for p_ in lc["book"].get("pairs") or []):
             return
         if lc["rule"] is None:
@@ -1254,6 +1259,17 @@ def run() -> None:
         fl_ = [{"key": l_["key"], "name": l_["name"], "qty": l_["qty"], "avg": l_["avg"], "px": (quotes.get(l_["key"]) or (None, None, None))[0] or
                 (quotes.get(l_["key"]) or (None, None, None))[2]} for l_ in op_]
         lg["st"], lp_ = LG.fast(lg["st"], now, fl_)                    # your recovery on live prices: BACK NEAR COST / LOCK IT
+        try:                                                            # the way out for positions held at a loss (backend/way_out.py)
+            wl_ = [{"key": l_["key"], "name": l_["name"], "qty": l_["qty"], "avg": l_["avg"], "bid": (quotes.get(l_["key"]) or (None,) * 3)[0],
+                    "ask": (quotes.get(l_["key"]) or (None,) * 3)[1], "ltp": (quotes.get(l_["key"]) or (None,) * 3)[2]} for l_ in op_]
+            wo["st"], wp_ = WO.step(wo["st"], now, wl_, (q_idx.get(IDX["nifty"]) or {}).get("last_price"), {d_ for d_, c_ in XH.items() if c_})
+            save("way_out.json", wo["st"])
+            lp_ = lp_ + wp_
+            w_ = wo["st"]
+            status["desks"]["way_out"] = (f"watching {len(w_.get('legs') or [])} legs, ₹{w_['pnl']:+,.0f} after charges, final call {w_.get('final_day')} 14:30"
+                                          if w_.get("on") else f"off (book ₹{w_.get('pnl') or 0:+,.0f}; starts at -₹{WO.DEEP_RS:,.0f})")
+        except Exception as e_:
+            status["desks"]["way_out"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
         if lp_ or lg["st"].get("fast"):
             save("loss_guard.json", lg["st"])
         pushes_ += lp_

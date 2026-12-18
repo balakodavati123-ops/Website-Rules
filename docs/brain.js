@@ -669,6 +669,26 @@ function lgBar(after) {
     `<span class="lg-m"><i style="width:${Math.min(100, loss / lim * 100).toFixed(0)}%"></i></span><span class="fc-r" title="${how} STOP alert at −${f(lim)}, warning at −${f(lim * 0.7)}. ${rec}">ⓘ</span>`;
   return bar;
 }
+/* The way out (backend/way_out.py): options held at a loss, the NIFTY levels for each exit step and the final call before expiry */
+let WOD = null;
+function woBar(after) {
+  let bar = $('wo-bar'); if (!bar) { bar = E('div', 'fc lg'); bar.id = 'wo-bar'; }
+  if (after.nextSibling !== bar) after.parentNode.insertBefore(bar, after.nextSibling);
+  const W = WOD && WOD.on && WOD.pnl != null ? WOD : null;
+  if (!W) { bar.hidden = true; return bar; }
+  const rs = (v) => `<i class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : '−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}</i>`;
+  const n = (v) => v ? Math.round(v).toLocaleString('en-IN') : '—', st = (s) => s === 0 ? 'no loss' : `−₹${s / 1000}k`;
+  const L = (W.levels || {}).rows || [], S = (W.levels || {}).steps || [], O = W.odds || {}, i0 = S.indexOf(0);
+  const fin = L[L.length - 1], names = (W.legs || []).map((l) => l.name).join(' + ');
+  const tbl = L.map((r) => `${r.at}: ` + S.map((s, i) => `${st(s)} ≤ ${n(r.nifty[i])}`).join(' · ')).join('\n');
+  const ch = O.touch ? `\n\nChance by ${O.until} (option prices' own volatility, ${O.iv}%, no direction): ` + S.map((s, i) => `${st(s)} ${Math.round(O.touch[i])}%`).join(' · ') : '';
+  const how = `NIFTY at or under these levels for each exit (volatility unchanged):\n${tbl}${ch}\n\nAlerts: SELL NOW as the loss shrinks to each step, SELL NOW when a bounce of ₹4,000+ gives back 40%, today's levels at the first read, a close plan at 15:20, FINAL CALL ${W.final_day} 14:30 and LAST CALL 15:10. Alerts only.`;
+  bar.hidden = false; bar.className = 'fc lg warn';
+  bar.innerHTML = `<b>WAY OUT</b><span>${names} · now ${rs(W.pnl)} after charges · worst ${rs(W.worst)} ${W.worst_at || ''}</span>` +
+    (L.length && i0 >= 0 ? `<span>no loss at NIFTY <b>${n(L[0].nifty[i0])}</b> now${fin && fin !== L[0] ? `, <b>${n(fin.nifty[i0])}</b> ${fin.at}` : ''}${O.touch ? ` · chance ${Math.round(O.touch[i0])}%` : ''}</span>` : '') +
+    `<span class="fc-n">final call ${W.final_day ? new Date(W.final_day + 'T00:00:00Z').toUTCString().slice(0, 11) : ''} 14:30</span><span class="fc-r" title="${how}">ⓘ</span>`;
+  return bar;
+}
 /* Overnight watch (backend/overnight.py): NIFTY's likely open and what the options you carry are worth then, 15:30 to 09:15 */
 let OVD = null;
 function ovBar(after) {
@@ -693,9 +713,9 @@ function ovBar(after) {
   return bar;
 }
 async function fcDraw() {
-  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const [f, q, qp, lg, ov] = await Promise.all([get('fast_call'), get('quantum_calls'), get('quantum_preopen'), get('loss_guard'), get('overnight')]); if (f) FCD = f; if (q) QCD = q; if (qp) QPD = qp; if (lg) LGD = lg; if (ov) OVD = ov; } catch (e) { } }
+  if (Date.now() - FCat >= 10000) { FCat = Date.now(); try { const [f, q, qp, lg, ov, wo] = await Promise.all([get('fast_call'), get('quantum_calls'), get('quantum_preopen'), get('loss_guard'), get('overnight'), get('way_out')]); if (f) FCD = f; if (q) QCD = q; if (qp) QPD = qp; if (lg) LGD = lg; if (ov) OVD = ov; if (wo) WOD = wo; } catch (e) { } }
   const nav = $('nav'); if (!nav) return;
-  const g = ovBar(lgBar(nav)), b1 = callBar('qc-bar', QCD, 'QUANTUM', g, QPD), b2 = callBar('fc-bar', FCD, 'FAST', b1 || g);       // first under the tabs, above the WATCH banner
+  const g = ovBar(woBar(lgBar(nav))), b1 = callBar('qc-bar', QCD, 'QUANTUM', g, QPD), b2 = callBar('fc-bar', FCD, 'FAST', b1 || g);       // first under the tabs, above the WATCH banner
   const stop = LGD && LGD.day === today() && LGD.stopped;
   for (const b of [b1, b2]) if (b && !b.hidden && stop && /\b(up|dn|pre)\b/.test(b.className) && !b.querySelector('.lg-x')) b.insertAdjacentHTML('beforeend', '<span class="fc-n lg-x">STOP is on: paper only, not for you today</span>');
 }
