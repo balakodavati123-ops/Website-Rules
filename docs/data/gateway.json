@@ -1,6 +1,107 @@
 {
- "intents": {},
+ "intents": {
+  "K261218-194": {
+   "id": "K261218-194",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "PATANJALI",
+   "label": "PATANJALI short",
+   "side": "SELL",
+   "qty": 128,
+   "entry": 312.0376,
+   "stop": 312.9,
+   "target": 311.05,
+   "created": "11:34:35",
+   "day": "2026-12-18",
+   "hold_min": 10,
+   "qty_sent": 128,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.67,
+   "status": "REJECTED"
+  },
+  "K261218-195": {
+   "id": "K261218-195",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "TATAELXSI",
+   "label": "TATAELXSI short",
+   "side": "SELL",
+   "qty": 10,
+   "entry": 3654.8689,
+   "stop": 3665.15,
+   "target": 3642.55,
+   "created": "11:35:45",
+   "day": "2026-12-18",
+   "hold_min": 10,
+   "qty_sent": 10,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.47,
+   "status": "REJECTED"
+  },
+  "K261218-196": {
+   "id": "K261218-196",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "HONASA",
+   "label": "HONASA long",
+   "side": "BUY",
+   "qty": 69,
+   "entry": 577.9156,
+   "stop": 575.6,
+   "target": 580.65,
+   "created": "11:45:35",
+   "day": "2026-12-18",
+   "hold_min": 10,
+   "qty_sent": 69,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.71,
+   "status": "REJECTED"
+  },
+  "K261218-197": {
+   "id": "K261218-197",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "LENSKART",
+   "label": "LENSKART short",
+   "side": "SELL",
+   "qty": 54,
+   "entry": 730.4539,
+   "stop": 732.55,
+   "target": 727.95,
+   "created": "11:46:45",
+   "day": "2026-12-18",
+   "hold_min": 10,
+   "qty_sent": 54,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.49,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "11:46:45",
+   "text": "REJECTED LENSKART short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "11:45:35",
+   "text": "REJECTED HONASA long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "11:35:45",
+   "text": "REJECTED TATAELXSI short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "11:34:35",
+   "text": "REJECTED PATANJALI short: target is less than 1.2 times the risk"
+  },
   {
    "t": "12:05:47",
    "text": "REJECTED HCLTECH long: target is less than 1.2 times the risk"
@@ -369,7 +470,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-18T11:24:19+05:30",
+ "updated_at": "2026-12-18T11:55:07+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,
