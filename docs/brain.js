@@ -46,6 +46,9 @@ const css = `
 .n50-br{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#12223f}.n50-br i{display:block;height:100%}.n50-br .u{background:#2de3a5}.n50-br .f{background:#4a5878}.n50-br .d{background:#ff5f75}
 .n50-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.n50-k div{background:var(--panel2);border-radius:8px;padding:6px 9px}.n50-k small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.n50-k b{font:700 14px var(--mono)}.n50-k span{font-size:11px;color:var(--mut);margin-left:6px}@media(max-width:700px){.n50-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .n50-warn{font-size:12.5px;color:#ffd27a;background:#1f1a0b;border:1px solid #6b561c;border-radius:8px;padding:6px 10px}
+.sw{background:var(--panel2);border-radius:8px;padding:8px 10px;margin-top:8px}.sw-h{display:flex;align-items:baseline;gap:10px}.sw-h small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.sw-h b{font:700 14px var(--mono)}.sw-h span{margin-left:auto;color:var(--mut);cursor:help}
+.sw-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:6px 0}.sw-g{display:grid;grid-template-columns:90px 1fr 46px;align-items:center;gap:6px;font-size:11px}.sw-g small{color:var(--mut)}.sw-g .bar{position:relative;height:6px;background:#1b2130;border-radius:3px}.sw-g .bar i{position:absolute;top:0;height:6px;border-radius:3px}.sw-g b{font:700 11.5px var(--mono);text-align:right}.sw-g span{grid-column:2/4;color:var(--mut);font-size:10.5px;margin-top:-3px}
+.sw-cells{display:flex;flex-wrap:wrap;gap:2px}.sw-cells i{width:11px;height:11px;border-radius:2px;display:block}.sw-r{font-size:11.5px;color:var(--mut);margin:6px 0 0}@media(max-width:600px){.sw-gs{grid-template-columns:1fr}}
 .n50-ob{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--panel2);border-radius:8px;padding:6px 10px;margin-top:8px}.n50-ob small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.n50-ob b{font:700 13px var(--mono)}.n50-ob span{font-size:11.5px;color:var(--mut)}
 .n50-map{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#050c19;border:1px solid #1d2f52}.hb2{position:absolute;margin:1px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);transition:background .6s,box-shadow .3s;line-height:1.15;text-align:center}
 .hb2 b{font:700 12px var(--mono)}.hb2 span{font:600 11.5px var(--mono)}.hb2 em{font-style:normal;font-size:10.5px;opacity:.85}.hb2 .nw{position:absolute;top:3px;right:5px;font-size:8px;color:#ffd27a;font-style:normal}.hb2.sel{box-shadow:inset 0 0 0 2px #fff}.hb2.fu{animation:fu 1.2s}.hb2.fd{animation:fd 1.2s}
@@ -699,10 +702,11 @@ async function fcDraw() {
 setInterval(fcDraw, 3000); setTimeout(fcDraw, 1200);
 
 /* ---------------- NIFTY 50: heatmap of the stocks inside the index ---------------- */
-let N50 = null, N50sel = null, OB50 = null; const N50prev = {};
+let N50 = null, N50sel = null, OB50 = null, SWD = null; const N50prev = {};
 async function n50Load() {
-  const [d, ob] = await Promise.all([get('nifty50'), get('order_books').catch(() => null)]);
+  const [d, ob, sw] = await Promise.all([get('nifty50'), get('order_books').catch(() => null), get('swarm').catch(() => null)]);
   OB50 = ob && ob.day === today() && ob.all50 && ob.all50.stocks ? ob.all50 : null;
+  SWD = sw && sw.day === today() && sw.agents ? sw : null;
   if (d && d.stocks) { N50 = d; n50Draw(); }
 }
 function hcol(c) { const a = Math.min(1, Math.abs(c) / 3), g = [16, 185, 129], r = [244, 63, 94], b = [27, 36, 56], t = c >= 0 ? g : r, m = (i) => Math.round(b[i] + (t[i] - b[i]) * (0.25 + 0.75 * a)); return Math.abs(c) < 0.05 ? '#2a3550' : `rgb(${m(0)},${m(1)},${m(2)})`; }
@@ -723,6 +727,23 @@ function squarify(items, x, y, w, h) {
   }
   return out;
 }
+/* The swarm (backend/swarm.py): one agent per order book, a weighted vote on NIFTY, every vote scored 15 minutes later */
+function swHtml() {
+  const D = SWD; if (!D) return '';
+  const C = D.card || {}, A = C.swarm || {}, sideC = D.side === 'UP' ? 'up' : D.side === 'DOWN' ? 'down' : '';
+  const col = (v) => v == null ? '#2a3140' : v >= 0 ? `rgba(45,227,165,${(0.18 + Math.min(1, v) * 0.82).toFixed(2)})` : `rgba(255,95,117,${(0.18 + Math.min(1, -v) * 0.82).toFixed(2)})`;
+  const GN = { stocks: '50 stocks', future: 'Future', calls: 'Calls', puts: 'Puts' };
+  const grp = Object.entries(D.groups || {}).map(([g, x]) => `<div class="sw-g"><small>${GN[g] || g} · ${Math.round((D.weights || {})[g] * 100)}%</small>` +
+    `<div class="bar"><i style="${x.vote >= 0 ? 'left:50%' : `left:${50 - Math.abs(x.vote) * 50}%`};width:${Math.abs(x.vote) * 50}%;background:${x.vote >= 0 ? '#2de3a5' : '#ff5f75'}"></i></div>` +
+    `<b class="${x.vote >= 0 ? 'up' : 'down'}">${x.vote >= 0 ? '+' : ''}${x.vote.toFixed(2)}</b><span>${x.up}▲ ${x.down}▼ of ${x.n}</span></div>`).join('');
+  const cells = (D.agents || []).map((a) => `<i style="background:${col(a.v)}" title="${a.id} (${a.g}): vote ${a.v >= 0 ? '+' : ''}${a.v}${a.b != null ? ` · order book ${a.b >= 0 ? '+' : ''}${a.b}` : ''}"></i>`).join('');
+  const days = Object.keys(C.days || {}).length;
+  const rec = A.calls ? `Scored since ${C.since}: ${A.calls} calls, ${A.hit_pct}% right, ${A.pts >= 0 ? '+' : ''}${fnum(A.pts)} NIFTY pts in the calls' direction over ${days} day${days === 1 ? '' : 's'}.` +
+    (C.best && C.best.length ? ` Best agents so far: ${C.best.map((x) => `${x.id} ${x.hit_pct}%`).join(', ')}.` : '') : `Scoring started ${C.since || 'today'}: the first calls are checked 15 minutes after they are made.`;
+  return `<div class="sw"><div class="sw-h"><small>Swarm · ${D.n_agents} agents · every order book</small><b class="${sideC}">${D.side || '–'} ${D.consensus != null ? (D.consensus >= 0 ? '+' : '') + D.consensus.toFixed(2) : ''}</b>` +
+    `<span title="Each agent votes from its own order book and its price over the last 5 minutes. Groups: ${D.weights_note}.">ⓘ</span></div>` +
+    `<div class="sw-gs">${grp}</div><div class="sw-cells">${cells}</div><p class="sw-r">${rec} Not proven yet: no phone alerts from the swarm until its record says so.</p></div>`;
+}
 function obTip(sym) {
   const r = OB50 && OB50.stocks.find((y) => y.sym === sym);
   return r && r.book != null ? ` · order book ${r.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(r.book * 100).toFixed(0)}%` : '';
@@ -740,7 +761,7 @@ function n50Draw() {
     (S_.narrow ? `<div class="n50-warn">⚠ ${S_.narrow}</div>` : '') +
     (OB50 ? `<div class="n50-ob" title="Every stock's whole order book: (buy qty − sell qty) / (buy + sell), weighted by index weight. Recorded every minute from 18 Dec 2026; no history to test it on yet, so it is context, not a signal. Tested on 2023-26 minute prices: the 50 stocks did not tell NIFTY's turns at its day lows and highs.">` +
       `<small>Order books, all ${OB50.n}</small><b class="${OB50.book >= 0 ? 'up' : 'down'}">${OB50.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(OB50.book * 100).toFixed(0)}%</b>` +
-      `<span>buyers ahead in ${(OB50.buy_w * 100).toFixed(0)}% of the weight · best 5 ${OB50.top5 >= 0 ? '+' : ''}${(OB50.top5 * 100).toFixed(0)}% · above VWAP ${(OB50.vwap_w * 100).toFixed(0)}%</span></div>` : '');
+      `<span>buyers ahead in ${(OB50.buy_w * 100).toFixed(0)}% of the weight · best 5 ${OB50.top5 >= 0 ? '+' : ''}${(OB50.top5 * 100).toFixed(0)}% · above VWAP ${(OB50.vwap_w * 100).toFixed(0)}%</span></div>` : '') + swHtml();
   /* treemap: sectors by weight, stocks by weight inside each */
   const secs = D.sectors.map((x) => ({ v: x.w, sec: x })), rects = squarify(secs, 0, 0, W, H), small = W < 600;
   let html = '';

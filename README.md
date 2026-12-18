@@ -1923,6 +1923,27 @@ a signal, until it has been tested.
 entry**: the first exit-plan alert for a new position says what the stop costs in rupees, and says so plainly when that is more than
 what is left of the day's ₹5,000 loss limit.
 
+## 4aa. The swarm: every order book votes, every vote is scored (added 18 Dec 2026)
+
+`backend/swarm.py`, run by the engine every 15 seconds in market hours (`swarm_tick`):
+
+- **93 agents, one per order book the desk can read**:
+  - 50 NIFTY stocks (whole book, weighted by index weight);
+  - the near-month NIFTY future;
+  - 21 strikes around the money, call and put, five levels deep (nearer the money weighs more).
+- **Each agent's vote**, from -1 to +1 toward NIFTY: half its order book (buy against sell quantity), half its price over the last 5
+  minutes. A put whose buyers pile in votes DOWN.
+- **The coordinator** averages each group and weighs the groups: stocks 40%, future 20%, calls 20%, puts 20%. It reads UP or DOWN at
+  0.2 or more either way, otherwise NO SIDE.
+- **Scorecard** (`swarm_record.json`, kept across days): every minute, the swarm's, each group's and each agent's vote is checked
+  against NIFTY 15 minutes later. Moves under 1 point count as neither. It records hit rates and the points made in each call's
+  direction, by day, by group and by agent.
+- **Group weights** stay fixed until each group has 300 scored calls; then each group weighs by how far its live hit rate is above 45%.
+
+There is no order-book history to test this on before 18 Dec 2026, and the 50-stock test on prices (4z) found no direction at NIFTY's
+day lows and highs. So the swarm is a reading with a public record, not a signal: it sends no phone alerts and places no orders until
+its record shows an edge. It is shown on the NIFTY 50 page, one cell per agent.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

@@ -73,7 +73,8 @@ import fast_call as FCALL    # noqa: E402
 import qcall as QCALL        # noqa: E402
 import preopen_q as PREQ     # noqa: E402
 import loss_guard as LG      # noqa: E402
-import overnight as OVN      # noqa: E402
+import overnight as OVN
+import swarm as SW               # noqa: E402      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = Path(os.environ.get("DESK_DOCS") or ROOT / "docs" / "data")
@@ -357,6 +358,7 @@ def run() -> None:
           "pub": False}                                                     # the fast call (backend/fast_call.py): a break with the heaviest stocks behind it
     lc = {"at": 0.0, "book": load("positions_coach.json", {}), "rule": None}     # the position coach (backend/leg_coach.py): BUY / SELL / HOLD per leg
     ovn = {"st": load("overnight.json", {}).get("state") or {}, "model": None, "at": 0.0, "gift_at": 0.0, "thread": None}   # overnight watch (backend/overnight.py)
+    sw = {"st": load("swarm.json", {}), "rec": load("swarm_record.json", {}), "at": 0.0, "qat": 0.0, "q": {}}   # the swarm (backend/swarm.py)
     lg = {"st": load("loss_guard.json", {})}                           # your daily loss STOP (backend/loss_guard.py): ₹5,000 a day
 
     def hold_alert(title: str) -> bool:
@@ -862,6 +864,34 @@ def run() -> None:
     def ai_checks(today: str) -> dict:
         c = ai_files[0].get("signal_checks") or {}
         return c.get("checks") or {} if c.get("day") == today else {}
+
+    def swarm_tick(now, hhmm: str, today: str, rows_now: list, q_idx: dict) -> None:
+        """About 93 agents, one per order book (50 stocks, the NIFTY future, 21 strikes x call and put), vote on NIFTY's next move every
+        15 seconds; one row a minute is scored against NIFTY 15 minutes later (backend/swarm.py). A reading only: no alerts, no orders."""
+        if not ("09:15" <= hhmm <= "15:30") or time.time() - sw["at"] < 15:
+            return
+        sw["at"] = time.time()
+        if not fut_key[0]:
+            futs_ = [x for x in U.instruments("NSE") if x.get("segment") == "NSE_FO" and x.get("instrument_type") == "FUT" and x.get("name") == "NIFTY" and x.get("expiry", 0) / 1000 > time.time()]
+            fut_key[0] = min(futs_, key=lambda x: x["expiry"])["instrument_key"] if futs_ else None
+        ch_ = load("fno_chain.json", {})
+        crow_ = ch_.get("rows") or [] if ch_.get("day") == today else []
+        keys_ = [o_["key"] for r_ in crow_ for o_ in (r_.get("ce") or {}, r_.get("pe") or {}) if o_.get("key")] + ([fut_key[0]] if fut_key[0] else [])
+        if keys_ and time.time() - sw["qat"] >= 30:                      # one call for the future and every option's five-level book
+            sw["qat"] = time.time()
+            try:
+                sw["q"] = U.quotes(keys_, token)
+            except Exception as e:
+                status["desks"]["swarm"] = f"option books not read: {str(e)[:60]}"
+        nifty_ = (q_idx.get(IDX["nifty"]) or {}).get("last_price")
+        ag_ = SW.agents_from(rows_now, sw["q"].get(fut_key[0]) if fut_key[0] else None, crow_, sw["q"], nifty_)
+        sw["st"], sw["rec"] = SW.step(sw["st"], sw["rec"], now, ag_, nifty_)
+        sw["st"]["card"] = SW.card(sw["rec"])
+        save("swarm.json", sw["st"])
+        save("swarm_record.json", sw["rec"])
+        c_ = sw["st"]["card"]["swarm"]
+        status["desks"]["swarm"] = (f"{sw['st'].get('n_agents', 0)} agents: {sw['st'].get('side') or '-'} ({sw['st'].get('consensus')}); "
+                                    f"scored {c_['calls']} calls since {sw['st']['card'].get('since')}" + (f", {c_['hit_pct']}% right" if c_["hit_pct"] is not None else ""))
 
     def order_books_tick(now, hhmm: str, today: str, rows_now: list, q_idx: dict) -> None:
         """The ten heaviest NIFTY stocks: their order books and trades, read once a minute; on expiry day the paper gamma watch (backend/order_books.py)."""
@@ -1923,6 +1953,11 @@ def run() -> None:
                 order_books_tick(now, hhmm, today, rows_now, q_idx)
             except Exception as e:                                       # never stops the desks
                 info["order_books"] = f"error: {str(e)[:100]}"
+        if token and ses["equity"] and rows_now:                         # the swarm: every order book votes, every vote is scored 15 minutes later
+            try:
+                swarm_tick(now, hhmm, today, rows_now, q_idx)
+            except Exception as e:                                       # never stops the desks
+                status["desks"]["swarm"] = f"error: {str(e)[:100]}"
         T["equity"] = round(time.time() - it0, 1)
         if token and ses["equity"] and rows_now:                         # the scalping desk: 1-minute bars for the most liquid names, fetched once a minute off the price loop
             try:
