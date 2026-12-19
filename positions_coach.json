@@ -1,0 +1,122 @@
+{
+ "day": "2026-12-18",
+ "pairs": [],
+ "sent": {
+  "NIFTY|2026-12-22|25550|PE": {
+   "last": "HOLD",
+   "at": "09:15",
+   "n": 1,
+   "near": null,
+   "sell_n": 0
+  }
+ },
+ "at": "2026-12-18T15:31:52+05:30",
+ "legs": [
+  {
+   "key": "NIFTY|2026-12-22|25600|PE",
+   "sid": "58621",
+   "kind": "PE",
+   "strike": 25600.0,
+   "expiry": "2026-12-22",
+   "qty": 130.0,
+   "avg": 134.05,
+   "ltp": 35.35,
+   "realized": 0.0,
+   "name": "25600 PE",
+   "px": 37.8,
+   "pair": null,
+   "action": "SELL",
+   "why": "the plan's stop Rs 80.43 has traded (tested rule)",
+   "urgent": true
+  },
+  {
+   "key": "NIFTY|2026-12-22|25550|PE",
+   "sid": "58601",
+   "kind": "PE",
+   "strike": 25550.0,
+   "expiry": "2026-12-22",
+   "qty": 130.0,
+   "avg": 124.425,
+   "ltp": 26.75,
+   "realized": 0.0,
+   "name": "25550 PE",
+   "px": 28.65,
+   "pair": null,
+   "action": "SELL",
+   "why": "the plan's stop Rs 35.73 has traded (tested rule)",
+   "urgent": true
+  }
+ ],
+ "eye": {
+  "tilt": 1,
+  "votes": 2,
+  "lines": [
+   "Heaviest stocks: buyers in control, order books -0.20",
+   "Your rule: BUY CALLS \u00b7 the order books agree",
+   "Options price \u00b10 pts for the rest of today"
+  ],
+  "spot": 25808.05
+ },
+ "rule": {
+  "win": 0.3,
+  "trail": 0.1,
+  "loser": "hold",
+  "stop": null
+ },
+ "record": {
+  "before expiry day": {
+   "coach": {
+    "n": 360,
+    "avg_rs": -89.9,
+    "total_rs": -32354,
+    "win_pct": 37.5,
+    "worst_rs": -7928
+   },
+   "hold": {
+    "n": 360,
+    "avg_rs": -315.6,
+    "total_rs": -113634,
+    "win_pct": 30.8,
+    "worst_rs": -4365
+   },
+   "fixed": {
+    "n": 360,
+    "avg_rs": -234.9,
+    "total_rs": -84572,
+    "win_pct": 31.4,
+    "worst_rs": -4365
+   }
+  },
+  "expiry day": {
+   "coach": {
+    "n": 120,
+    "avg_rs": -537.5,
+    "total_rs": -64497,
+    "win_pct": 13.3,
+    "worst_rs": -3482
+   },
+   "hold": {
+    "n": 120,
+    "avg_rs": -1284.9,
+    "total_rs": -154191,
+    "win_pct": 27.5,
+    "worst_rs": -11682
+   },
+   "fixed": {
+    "n": 120,
+    "avg_rs": -678.1,
+    "total_rs": -81377,
+    "win_pct": 29.2,
+    "worst_rs": -5422
+   }
+  }
+ },
+ "text": "before expiry day: legs: winner at +30%, sold 10% off its best; other leg: hold. On fresh days (360 pairs) Rs -90 a pair, 38% won; holding both to 15:15 Rs -316; +50%/-35% Rs -235. expiry day: legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%. On fresh days (120 pairs) Rs -538 a pair, 13% won; holding both to 15:15 Rs -1285; +50%/-35% Rs -678. Picked on the days before 2025-10-15, scored on the days after.",
+ "carried": [
+  "NIFTY|2026-12-22|25550|CE",
+  "NIFTY|2026-12-22|25550|PE"
+ ],
+ "ended": [
+  "25550 CE + 25550 PE"
+ ]
+}
