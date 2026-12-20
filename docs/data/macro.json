@@ -1,5 +1,5 @@
 {
- "at": "03:11:55",
+ "at": "08:53:00",
  "day": "2026-12-20",
  "session": "closed",
  "ref": {
@@ -55,7 +55,6 @@
     92.283,
     92.283,
     92.283,
-    92.283,
     92.28,
     92.188,
     92.188,
@@ -97,6 +96,7 @@
     92.295,
     92.295,
     92.295,
+    92.31,
     92.31
    ],
    "ref": 92.31
@@ -1108,12 +1108,22 @@
   }
  ],
  "news_tone": {
-  "headlines": 3,
-  "bad": 2,
-  "good": 1
+  "headlines": 13,
+  "bad": 8,
+  "good": 5
  },
  "caution": {
-  "level": null
+  "level": "WATCH",
+  "side": "DOWN",
+  "moves": [],
+  "headlines": [
+   "Global markets face fresh risks in 2027 as investors underestimate Fed\u2019s hawkish stance",
+   "India bonds sink further on oil spike, supply glut",
+   "IndiGo shares fall 6% in two days on oil spike, Adani's airline foray buzz",
+   "Cyber attack on Bank of Maharashtra, Rs 92.5 crores siphoned-off, OTP system hacked - The Indian Express"
+  ],
+  "n_headlines": 9,
+  "text": "WATCH: 9 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
  },
  "big_moves": [
   {
@@ -1141,37 +1151,61 @@
   {
    "key": "rates",
    "label": "RBI, rates and inflation",
-   "count": 2,
-   "neg": 1,
-   "pos": 1,
+   "count": 9,
+   "neg": 3,
+   "pos": 6,
    "latest": {
-    "headline": "RBI Deputy Governor stresses KYC update and fraud awareness - www.newsage.in",
-    "source": "GoogleNews",
-    "time": "20 Dec 00:54"
-   }
-  },
-  {
-   "key": "crude",
-   "label": "crude oil",
-   "count": 1,
-   "neg": 1,
-   "pos": 0,
-   "latest": {
-    "headline": "Iran's Escalation Threatens to Send Oil Prices Even Higher - Crude Oil Prices Today | OilPrice.com",
-    "source": "GoogleNews-Business",
-    "time": "20 Dec 00:18"
+    "headline": "India bonds sink further on oil spike, supply glut",
+    "source": "ET",
+    "time": "20 Dec 08:37"
    }
   },
   {
    "key": "geo",
    "label": "war, attacks, shipping, sanctions and tariffs",
-   "count": 1,
-   "neg": 1,
+   "count": 4,
+   "neg": 4,
    "pos": 0,
    "latest": {
-    "headline": "Iran's Escalation Threatens to Send Oil Prices Even Higher - Crude Oil Prices Today | OilPrice.com",
+    "headline": "Cyber attack on Bank of Maharashtra, Rs 92.5 crores siphoned-off, OTP system hacked - The Indian Express",
     "source": "GoogleNews-Business",
-    "time": "20 Dec 00:18"
+    "time": "20 Dec 08:06"
+   }
+  },
+  {
+   "key": "crude",
+   "label": "crude oil",
+   "count": 2,
+   "neg": 2,
+   "pos": 0,
+   "latest": {
+    "headline": "Crude oil price today: Futures fall despite attacks on tankers",
+    "source": "BusinessLine",
+    "time": "20 Dec 04:03"
+   }
+  },
+  {
+   "key": "us",
+   "label": "the US markets and the Fed",
+   "count": 2,
+   "neg": 2,
+   "pos": 0,
+   "latest": {
+    "headline": "Global markets face fresh risks in 2027 as investors underestimate Fed\u2019s hawkish stance",
+    "source": "BusinessLine",
+    "time": "20 Dec 08:42"
+   }
+  },
+  {
+   "key": "rupee",
+   "label": "the rupee and the dollar",
+   "count": 1,
+   "neg": 0,
+   "pos": 1,
+   "latest": {
+    "headline": "Rupee rises 12 paise to 92.15 against US dollar in early trade",
+    "source": "ET",
+    "time": "20 Dec 07:00"
    }
   }
  ],
@@ -1181,7 +1215,7 @@
   "US dollar index is up 0.3% since NIFTY's last close: on past days that has meant about -13 NIFTY points.",
   "Nasdaq futures is up 2.2% since NIFTY's last close. On the 55 days since 2022 when it rose 2% or more, NIFTY fell on 36% of them (average move +0.39%).",
   "US fear index (VIX) is down 16.7% since NIFTY's last close. On the 39 days since 2022 when it fell 10% or more, NIFTY fell on 26% of them (average move +0.41%).",
-  "Today's headlines: 2 on RBI, rates and inflation, 1 on crude oil, 1 on war, attacks, shipping, sanctions and tariffs. Latest on RBI, rates and inflation: \"RBI Deputy Governor stresses KYC update and fraud awareness - www.newsage.in\"."
+  "Today's headlines: 9 on RBI, rates and inflation, 4 on war, attacks, shipping, sanctions and tariffs, 2 on crude oil, 2 on the US markets and the Fed. Latest on RBI, rates and inflation: \"India bonds sink further on oil spike, supply glut\"."
  ],
  "model": {
   "r2": 0.201,
@@ -1189,8 +1223,14 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "02:57:34",
+ "world_at": "08:45:42",
  "alerts": [
+  {
+   "key": "2026-12-20:caution:WATCH",
+   "at": "07:06",
+   "title": "WATCH: shock against Indian shares",
+   "body": "WATCH: 3 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens. Latest: AI stock selloff drives investors to China, India, and overlooked Asian sectors"
+  },
   {
    "key": "2026-12-20:es:+1",
    "at": "00:00",
