@@ -3,45 +3,45 @@
  "direction": "SIDEWAYS",
  "prob_up": 0.5,
  "open": {
-  "pts": 0.0,
-  "why": "World points are flat and US chip stocks fell, so no clear gap signal; I expect a roughly flat open."
+  "pts": 50.0,
+  "why": "Pre-open model says +0.47% (about +120), but GIFT Nifty headlines conflict, so I shrink the gap to about +50."
  },
  "close": {
-  "p50": 25720.0,
-  "low": 25500.0,
-  "high": 25945.0
+  "p50": 25790.0,
+  "low": 25530.0,
+  "high": 26030.0
  },
  "path": [
   {
    "t": "09:45",
-   "px": 25728.0
+   "px": 25780.0
   },
   {
    "t": "11:00",
-   "px": 25722.0
+   "px": 25785.0
   },
   {
    "t": "12:30",
-   "px": 25720.0
+   "px": 25790.0
   },
   {
    "t": "14:00",
-   "px": 25720.0
+   "px": 25790.0
   },
   {
    "t": "15:30",
-   "px": 25720.0
+   "px": 25790.0
   }
  ],
- "why": "Nifty closed at 25,728.6, just above the 25,700 put wall and below the 26,000 call wall. The desk model gives p_up 0.50 with a 25,719 median close and similar days split evenly. US chip weakness is a small drag, and Tuesday's expiry can pin Nifty near the strikes. I expect a range-bound session with a wide band and no trade.",
+ "why": "The US rally and the pre-open model lean up, but GIFT Nifty is mixed and the desk model gives no edge (p_up 0.49). Gap direction has been right about 71% of days, while the first 30 minutes tend to fade the gap and the rest of the day follows them only about 53%. Tuesday's expiry and the 25,700 put wall and 26,000 call wall suggest a range, so I expect a small gap up and then a range.",
  "trade": "none",
  "watch": [
+  "GIFT Nifty vs actual open",
   "25,700 put wall",
   "26,000 call wall",
-  "US chip stocks",
-  "Weekly expiry on Tuesday"
+  "US chip stocks"
  ],
- "time": "18 Dec 15:51",
- "at": 1797589265.477949,
+ "time": "21 Dec 08:51",
+ "at": 1797823263.690787,
  "model": "Claude (your plan, scheduled)"
 }
