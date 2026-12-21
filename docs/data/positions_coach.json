@@ -1,63 +1,6 @@
 {
  "day": "2026-12-21",
- "pairs": [
-  {
-   "id": "NIFTY|2026-12-22|25700|CE+NIFTY|2026-12-22|25700|PE",
-   "ce": "NIFTY|2026-12-22|25700|CE",
-   "pe": "NIFTY|2026-12-22|25700|PE",
-   "name": "25700 CE + 25700 PE",
-   "expiry": "2026-12-22",
-   "qty": 65.0,
-   "entry": {
-    "NIFTY|2026-12-22|25700|CE": 54.25,
-    "NIFTY|2026-12-22|25700|PE": 131.75
-   },
-   "peak": {
-    "NIFTY|2026-12-22|25700|CE": 59.65,
-    "NIFTY|2026-12-22|25700|PE": 172.05
-   },
-   "win": "NIFTY|2026-12-22|25700|PE",
-   "sold": {
-    "NIFTY|2026-12-22|25700|PE": {
-     "rs": 2005.25,
-     "at": "10:20",
-     "by": "you"
-    }
-   },
-   "status": "OPEN",
-   "day": "2026-12-21",
-   "armed_at": "10:15",
-   "floor": 23.4,
-   "target": 54.25
-  },
-  {
-   "id": "NIFTY|2026-12-22|25550|CE+NIFTY|2026-12-22|25700|PE",
-   "ce": "NIFTY|2026-12-22|25550|CE",
-   "pe": "NIFTY|2026-12-22|25700|PE",
-   "name": "25550 CE + 25700 PE",
-   "expiry": "2026-12-22",
-   "qty": 65.0,
-   "entry": {
-    "NIFTY|2026-12-22|25550|CE": 93.4,
-    "NIFTY|2026-12-22|25700|PE": 162.6
-   },
-   "peak": {
-    "NIFTY|2026-12-22|25550|CE": 108.35
-   },
-   "win": "NIFTY|2026-12-22|25700|PE",
-   "sold": {
-    "NIFTY|2026-12-22|25700|PE": {
-     "rs": 2005.25,
-     "at": null,
-     "by": "you"
-    }
-   },
-   "status": "OPEN",
-   "day": "2026-12-21",
-   "floor": 62.55,
-   "target": 93.4
-  }
- ],
+ "pairs": [],
  "sent": {
   "NIFTY|2026-12-22|25700|CE": {
    "last": "HOLD",
@@ -86,93 +29,35 @@
   "NIFTY|2026-12-22|25600|PE"
  ],
  "ended": [],
- "at": "2026-12-21T13:17:42+05:30",
+ "at": "2026-12-21T15:31:40+05:30",
  "legs": [
-  {
-   "key": "NIFTY|2026-12-22|25700|CE",
-   "sid": "58664",
-   "kind": "CE",
-   "strike": 25700.0,
-   "expiry": "2026-12-22",
-   "qty": 65.0,
-   "avg": 54.25,
-   "ltp": 38.4,
-   "realized": 0.0,
-   "name": "25700 CE",
-   "px": 38.95,
-   "pair": "NIFTY|2026-12-22|25700|CE+NIFTY|2026-12-22|25700|PE",
-   "action": "HOLD",
-   "urgent": false,
-   "near": false,
-   "level_up": 54.25,
-   "level_down": null,
-   "why": "HOLD to 15:15 (tested better than selling at cost \u20b954.25)"
-  },
-  {
-   "key": "NIFTY|2026-12-22|25550|CE",
-   "sid": "58598",
-   "kind": "CE",
-   "strike": 25550.0,
-   "expiry": "2026-12-22",
-   "qty": 65.0,
-   "avg": 93.4,
-   "ltp": 101.6,
-   "realized": 0.0,
-   "name": "25550 CE",
-   "px": 103.65,
-   "pair": "NIFTY|2026-12-22|25550|CE+NIFTY|2026-12-22|25700|PE",
-   "action": "HOLD",
-   "urgent": false,
-   "near": false,
-   "level_up": 93.4,
-   "level_down": null,
-   "why": "HOLD to 15:15 (tested better than selling at cost \u20b993.40)"
-  },
-  {
-   "key": "NIFTY|2026-12-22|25600|PE",
-   "sid": "58621",
-   "kind": "PE",
-   "strike": 25600.0,
-   "expiry": "2026-12-22",
-   "qty": 65.0,
-   "avg": 85.9,
-   "ltp": 80.0,
-   "realized": 724.75,
-   "name": "25600 PE",
-   "px": 77.1,
-   "pair": null,
-   "action": "SELL",
-   "why": "this position's stop traded on Thu 17 Dec, before you bought more; the tested plan is out of this trade and a new buy price does not reset it",
-   "urgent": true
-  },
   {
    "key": "NIFTY|2026-12-22|25550|PE",
    "sid": "58601",
    "kind": "PE",
    "strike": 25550.0,
    "expiry": "2026-12-22",
-   "qty": 130.0,
-   "avg": 70.475,
-   "ltp": 57.1,
-   "realized": -8186.75,
+   "qty": 65.0,
+   "avg": 65.0,
+   "ltp": 65.0,
+   "realized": -10309.0,
    "name": "25550 PE",
-   "px": 54.7,
+   "px": 62.75,
    "pair": null,
    "action": "SELL",
-   "why": "the plan's stop Rs 43.2 traded earlier; the tested plan is out of this trade even though the price came back; buying more after the stop does not reset it",
+   "why": "this position's stop traded on Fri 18 Dec, before you bought more; the tested plan is out of this trade and a new buy price does not reset it",
    "urgent": true
   }
  ],
  "eye": {
-  "tilt": 0,
-  "votes": 0,
+  "tilt": -1,
+  "votes": -2,
   "lines": [
-   "Heaviest stocks: nobody in control, order books -0.14",
-   "Your rule: NO TRADE \u00b7 order books: mixed",
-   "Quantum: NIFTY 25,480-25,678 at the close (8 in 10), middle 25,582",
-   "Options price \u00b199 pts for the rest of today"
+   "Heaviest stocks: sellers in control, order books -0.25",
+   "Your rule: BUY PUTS \u00b7 the order books agree",
+   "Options price \u00b10 pts for the rest of today"
   ],
-  "spot": 25583.2
+  "spot": 25553.7
  },
  "rule": {
   "win": 0.3,

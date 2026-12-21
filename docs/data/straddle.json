@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-21T13:17:42+05:30",
+ "updated_at": "2026-12-21T15:45:58+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,169",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,321",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1168.8,
-   "win_rate": 17.5,
+   "avg_rs": -1320.7,
+   "win_rate": 15.0,
    "dates": [
-    "2024-10-17",
-    "2025-11-11",
+    "2025-11-10",
+    "2024-10-16",
     "2025-11-04",
-    "2026-01-20",
-    "2025-11-10"
+    "2024-10-17",
+    "2025-03-26"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 42.1,
    "rv_iv": 0.47,
    "gap": 0.01,
-   "vix_chg": 2.91,
+   "vix_chg": 1.94,
    "dte": 1,
    "prev_close": 25728.55
   },
-  "strike": 25600,
+  "strike": 25550,
   "expiry": "2026-12-22",
   "entry": "10:00",
   "target": 0.4,
@@ -52,35 +52,35 @@
    "win_rate": 15.4,
    "pf": 0.21
   },
-  "at": "13:17",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.57%)",
+  "basis": "the morning's move from the open (-0.65%)",
   "confidence": "High",
   "news_support": 1,
   "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.86% (high to low): the market is moving",
-   "NIFTY is -0.57% from its open by 10:00",
-   "market-wide news today: kalind - 5 penny stocks plunge up to 66% in the last 1 year - The Economic Times; Bank of Maharashtra shares fall 6% after cyber attack,  \u20b992.54 crore fraud; should you buy"
+   "the first 45 minutes covered 0.89% (high to low): the market is moving",
+   "NIFTY is -0.65% from its open by 10:00",
+   "market-wide news today: Trade Setup For Dec 21: Nifty Stuck In Tight Tug-Of-War Range; Can Bulls Hit 26,100? - NDT; Sensex ends nearly 500 points lower, Nifty below 25,600; PSU bank stocks tumble - India To"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.86% (high to low): the market is moving",
-   "NIFTY is -0.57% from its open by 10:00",
-   "market-wide news today: kalind - 5 penny stocks plunge up to 66% in the last 1 year - The Economic Times; Bank of Maharashtra shares fall 6% after cyber attack,  \u20b992.54 crore fraud; should you buy"
+   "the first 45 minutes covered 0.89% (high to low): the market is moving",
+   "NIFTY is -0.65% from its open by 10:00",
+   "market-wide news today: Trade Setup For Dec 21: Nifty Stuck In Tight Tug-Of-War Range; Can Bulls Hit 26,100? - NDT; Sensex ends nearly 500 points lower, Nifty below 25,600; PSU bank stocks tumble - India To"
   ],
   "skip_signals": [],
   "news": {
    "strong": 0,
    "net": 0,
    "macro": [
-    "kalind - 5 penny stocks plunge up to 66% in the last 1 year - The Economic Times",
-    "Bank of Maharashtra shares fall 6% after cyber attack,  \u20b992.54 crore fraud; should you buy",
-    "Caught On Camera: Karnataka Doctor Attacked By Patient's Family, He Hits Back"
+    "Trade Setup For Dec 21: Nifty Stuck In Tight Tug-Of-War Range; Can Bulls Hit 26,100? - NDT",
+    "Sensex ends nearly 500 points lower, Nifty below 25,600; PSU bank stocks tumble - India To",
+    "The AI stock selloff is here and the market is just fine: Nir Kaissar"
    ],
    "mood": "bearish",
    "fc": 0.15
@@ -213,18 +213,10 @@
   }
  },
  "live": {
-  "n": 15,
-  "wins": 5,
-  "total_rs": 2550,
+  "n": 16,
+  "wins": 6,
+  "total_rs": 2926,
   "trades": [
-   {
-    "id": "F261125-87",
-    "day": "2026-11-25",
-    "label": "NIFTY long straddle \u00b7 12-01",
-    "status": "LOSS",
-    "pnl_rs": -1211.0,
-    "why": "time"
-   },
    {
     "id": "F261126-95",
     "day": "2026-11-26",
@@ -311,6 +303,14 @@
     "label": "NIFTY long straddle \u00b7 12-22",
     "status": "LOSS",
     "pnl_rs": -2095.0,
+    "why": "time"
+   },
+   {
+    "id": "F261221-199",
+    "day": "2026-12-21",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "WIN",
+    "pnl_rs": 375.0,
     "why": "time"
    }
   ]
