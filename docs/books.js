@@ -119,9 +119,11 @@
     const box = document.getElementById('tv-books'); if (!box) return;
     const D = B.d;
     if (!D || !D.now) { box.replaceChildren(el('div', 'tv-k gold', 'The ten heaviest stocks · buyers or sellers in control?'), el('div', 'ob-t', 'Starts with the engine\'s first minute on a market day: the order books of the ten heaviest NIFTY stocks are read and recorded every minute.')); return; }
-    const R = D.now, n = ist(), live = D.day === n.day && n.wd >= 1 && n.wd <= 5 && n.hm >= '09:15' && n.hm <= '15:31';
+    const n = ist(), live = D.day === n.day && n.wd >= 1 && n.wd <= 5 && n.hm >= '09:15' && n.hm <= '15:31', R = liveRows(D.now);
     const top = el('div', 'ob-top');
-    top.append(el('span', 'tv-k gold', 'Agent floor · the ten heaviest NIFTY stocks · buyers or sellers in control?'), el('span', 'ob-at', live ? `read at ${D.at} IST, every minute` : `market closed · the last read, ${dmy(D.day)} at ${D.at} IST`));
+    const at = el('span', 'ob-at', R.live ? '' : live ? `read at ${D.at} IST, every minute` : `market closed · the last read, ${dmy(D.day)} at ${D.at} IST`);
+    if (R.live && window.liveBadge) at.innerHTML = liveBadge(D.at) + ' <span>day move, VWAP, book and best 5 from live ticks; the verdict and last hour from the engine\'s minute read</span>';
+    top.append(el('span', 'tv-k gold', 'Agent floor · the ten heaviest NIFTY stocks · buyers or sellers in control?'), at);
     const h = el('div', 'ob-h'), side = R.side || 0;
     h.append(el('span', 'ob-b ' + (side > 0 ? 'up' : side < 0 ? 'down' : '') + (live ? '' : ' old'), (R.verdict || '—') + (R.strong ? ' · STRONG' : '')),
       el('div', 'ob-why', `${R.why || ''}${R.book_says ? ` · the order books: ${R.book_says} (${sg(R.book)} whole book, ${sg(R.top5)} best five)` : ''}.`));
@@ -147,6 +149,20 @@
     const foot = el('div', 'ob-foot', 'Tested on 114 NIFTY expiry days (Oct 2024–Dec 2026) from the ten stocks\' 1-minute trades and real expired option prices (README 4k). When this rule saw buyers or sellers in control at 12:30–13:00, NIFTY ran 100+ points that way about 4 times in 10, against about 2 in 10 on an average expiry afternoon. The cheap ₹10 option on that signal still roughly broke even at best: it reaches 10–15× only on fast 150+ point days, and the 15:00–15:30 settlement averaging caps late moves. The at-the-money option sold at 2× did better in the past, but that window was picked after looking, so it is a lead the paper watch must confirm. Paper only: nothing is ordered for you. Not investment advice.');
     box.replaceChildren(top, ...floor(D.floor), h, g, foot);
   }
+  function liveRows(R) {                                                       /* the ten stocks' day move, VWAP side and books from the device's live feed (docs/live.js) */
+    const N = window.B50 && window.B50.N50;
+    if (!R || !window.liveOn || !window.liveOn() || !window.bookOf || !N) return R;
+    const key = Object.fromEntries((N.stocks || []).map((s) => [s.sym, s.key]));
+    let n = 0;
+    const st = (R.stocks || []).map((s) => { const b = bookOf(key[s.sym]); if (!b) return s; n++;
+      return { ...s, chg: b.chg != null ? b.chg : s.chg, above_vwap: b.vwap > 0, below_vwap: b.vwap < 0, book: b.book != null ? b.book : s.book, top5: b.top5 != null ? b.top5 : s.top5 }; });
+    if (!n) return R;
+    const wt = Object.fromEntries((B.d && B.d.heavyweights) || []), W = (f) => st.reduce((a, s) => a + (f(s) ? +wt[s.sym] || 0 : 0), 0), all = W(() => true) || 1;
+    const up = W((s) => s.chg > 0) / all, dn = W((s) => s.chg < 0) / all, av = W((s) => s.above_vwap) / all, bv = W((s) => s.below_vwap) / all;
+    return { ...R, stocks: st, live: n, up_w: up, down_w: dn, vwap_w: av, below_w: bv,
+      why: `live: ${pct(up)} of the ten's weight up and ${pct(dn)} down on the day, ${pct(av)} above VWAP · the verdict is the engine's minute read` };
+  }
+  window.BOOKS_DRAW = () => draw();
   async function tick() {
     const tv = document.getElementById('t-co'); if (!tv || tv.hidden) return;
     let d = null; try { d = typeof get === 'function' ? await get('order_books') : null; } catch (e) { d = null; }

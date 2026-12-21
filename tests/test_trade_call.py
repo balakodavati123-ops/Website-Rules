@@ -90,7 +90,7 @@ def test_no_edge_still_names_the_one_trade_if_you_trade_anyway():
 
 def test_gates_say_exactly_which_checks_block_a_buy():
     g = {x["id"]: x for x in TC.plan(cs("UP", 0.58), chain(), broker(), {}, LIVE, "live")["gates"]}
-    assert all(x["ok"] for x in g.values()) and set(g) == {"edge", "time", "expiry", "money", "side"}
+    assert all(x["ok"] for x in g.values()) and set(g) == {"edge", "time", "expiry", "money", "side", "rebuy"}
     p = TC.plan(cs("UP", 0.535), chain(), broker(bp=3000, held=[("CE", 25700, 150.0, "9")]), {}, LIVE, "live")
     blocked = {x["id"] for x in p["gates"] if x["ok"] is False}
     assert blocked == {"edge", "money", "side"} and p["action"] == "HOLD"
@@ -191,3 +191,34 @@ def test_strategist_call_is_checked_before_it_is_published(tmp_path, monkeypatch
     f.write_text(json.dumps({"strategist": {"direction": "UP", "prob_up": 0.6, "day": "2026-12-11"}}))
     assert AB.publish(str(f), now, push=False) == ["strategist.json"]
     assert json.loads((tmp_path / "strategist.json").read_text())["day"] == "2026-12-11"
+
+
+# ------------------------------------------------------------------ 21 Dec 2026: "switch 25,700 PE to 25,700 PE, cheaper" never again
+def _stop_ex(at="2026-12-10T10:50+05:30", kind="PE", k=25700):
+    return {"positions": [{"security_id": "7", "key": f"NIFTY|2026-12-15|{k}|{kind}", "kind": kind, "stop": 150, "ltp": 120, "stop_at": at,
+                           "advice": {"action": "SELL", "why": "the plan's stop has traded"}}]}
+
+
+def test_a_stopped_option_is_sold_not_switched_into_itself():
+    p = TC.plan(cs("DOWN", 0.40), chain(), broker(held=[("PE", 25700, 120.0, "7")]), _stop_ex(), LIVE, "live")
+    assert p["action"] == "EXIT"
+    assert [s["do"] for s in p["steps"]] == ["SELL"]
+    rb = next(g for g in p["gates"] if g["id"] == "rebuy")
+    assert rb["ok"] is False and "same option back" in rb["now"]
+    assert p["if_you_trade"] is None
+
+
+def test_no_new_put_while_a_put_stop_is_selling_or_just_sold():
+    p = TC.plan(cs("DOWN", 0.40), chain(atm=25650), broker(held=[("PE", 25700, 120.0, "7")]), _stop_ex(), LIVE, "live")
+    assert p["action"] == "EXIT" and not any(s["do"] == "BUY" for s in p["steps"])
+    p = TC.plan(cs("DOWN", 0.40), chain(), broker(), _stop_ex(at="2026-12-10T10:45+05:30"), LIVE, "live")       # sold 15 min ago
+    assert p["action"] == "WAIT" and any("no new one for 30 minutes" in w for w in p["why"])
+    p = TC.plan(cs("DOWN", 0.40), chain(), broker(), _stop_ex(at="2026-12-10T10:20+05:30"), LIVE, "live")       # 40 min ago: free again
+    assert p["action"] == "BUY"
+    p = TC.plan(cs("UP", 0.60), chain(), broker(), _stop_ex(at="2026-12-10T10:50+05:30"), LIVE, "live")         # the other side is not blocked
+    assert p["action"] == "BUY" and "CE" in p["steps"][-1]["name"]
+
+
+def test_holding_the_same_option_is_never_bought_again():
+    p = TC.plan(cs("DOWN", 0.40), chain(), broker(held=[("PE", 25700, 140.0, "7")]), {}, LIVE, "live")
+    assert p["action"] == "HOLD" and not any(s["do"] == "BUY" for s in p["steps"])

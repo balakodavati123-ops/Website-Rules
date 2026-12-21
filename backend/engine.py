@@ -1418,6 +1418,9 @@ def run() -> None:
                 n50_ = N50.build(now, ind_.get("qs") or {}, (ind_.get("nifty") or {}).get("prev"), load("news_wire.json", []) + load("news_feed.json", []),
                                  out.get("factors") or [], out.get("themes") or [], ev_.get("bars") if ev_.get("day") == now.strftime("%Y-%m-%d") else None, mac["prof"])
                 if n50_.get("stocks"):
+                    for x_ in n50_["stocks"]:                                # keys for the dashboard's own live feed (docs/live.js): every stock ticks
+                        x_["key"], x_["w0"] = key_of.get(x_["sym"]), N50.WEIGHT.get(x_["sym"])
+                    n50_["nifty_prev"], n50_["fut_key"] = (ind_.get("nifty") or {}).get("prev"), fut_key[0]
                     save("nifty50.json", n50_)
             except Exception as e:
                 status["desks"]["nifty50"] = f"error: {str(e)[:100]}"

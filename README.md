@@ -1966,6 +1966,25 @@ to the final call. They assume volatility stays where it is and say nothing abou
 A replay of 18 Dec 2026 on real 1-minute option prices, for a two-put book carried from the day before: SELL NOW: no loss at 09:17, bounce
 fading at 09:27 and 09:40, before it fell back. Dashboard: the WAY OUT bar under the daily limit. Tests: `tests/test_way_out.py`.
 
+## 4ac. No rebuy of the same option, every tick on screen, the Agents map (added 21 Dec 2026)
+
+**SWITCH fix** (`backend/trade_call.py`). The one trade could tell you to sell an option on its stop and buy the same option back cheaper,
+because the stop and the new buy were read separately. Now the buy has one more gate, "not a rebuy right after a stop": no buy of an
+option you hold, no new option of the same kind (put after a put) while a put is being sold on its stop, and none for 30 minutes after a
+same-kind stop. The stop still says SELL. Tests: `tests/test_trade_call.py`.
+
+**Every tick** (`docs/live.js`). With ⚡ Live prices on this device on (your Upstox token stays in that browser), the device subscribes to all
+50 stocks and the NIFTY future in full mode (price, 5-level book, VWAP, day high and low) and redraws every second: the NIFTY 50 map,
+sectors, leaders and laggards, the all-50 order books row, the swarm's votes, the option writers' map and the Desk TV ten heaviest. A
+green "LIVE ticks" badge shows the age of the last tick; without it each card shows when the engine published, about a minute behind
+(GitHub serves the data files with a cache). The verdicts that need minute bars (breadth & flow, last hour) stay the engine's.
+
+**Agents tab** (`docs/agents.js`). One map of the desk: NIFTY and the desk's call in the middle; nine analysts around it; four gold
+gatekeepers that guard what you hold (coach, exit plan, way out, daily limit); the four swarm groups; and on the outer ring the 93 market
+agents (50 stocks by sector, the future, 21 calls and 21 puts by strike), coloured by their vote. Dots run along the lines as data flows in,
+and a white ring marks an agent that just changed its mind. Tap any dot to see what it watches, what it sees now, what it concludes, how
+it decides and its scored record. The feed lists the changes of mind as they happen.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

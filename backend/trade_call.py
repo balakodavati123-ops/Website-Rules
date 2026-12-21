@@ -32,6 +32,7 @@ GRID = [559 + 5 * k for k in range(75)]          # 5-minute marks: the closes of
 EDGE, LEAN = 0.05, 0.03                          # a measured 55% (or 45%) is an edge worth a trade; 53% is a lean
 MAX_LOTS = 2
 ENTRY_FROM, ENTRY_TO = "09:45", "14:45"         # the first 30 minutes reverse the gap 56% of the time; no fresh buys late in the day
+COOL_MIN = 30                                    # after a stop on calls (or puts), no new call (or put) for 30 minutes: no buying the same bet straight back
 STUDY_PATH = Path(__file__).resolve().parents[1] / "quant" / "results" / "open_close.json"
 
 
@@ -182,7 +183,8 @@ def candidate(chain: dict, direction: str, horizon: str) -> dict | None:
             "target": e.get("target"), "stop": e.get("stop"), "gain_rs": e.get("gain_rs"), "loss_rs": e.get("loss_rs"), "horizon": horizon}
 
 
-def buy_gates(cs: dict, cand: dict | None, capital: float | None, hm: str, session: str, expiry_today: bool, same_side: bool) -> list[dict]:
+def buy_gates(cs: dict, cand: dict | None, capital: float | None, hm: str, session: str, expiry_today: bool, same_side: bool,
+              rebuy: str | None = None) -> list[dict]:
     """The five checks a BUY must pass, each with where it stands now, so the card can say exactly why there is no BUY.
     ok is True (passes), False (blocks) or None (unknown, e.g. INDmoney not connected)."""
     need = round(50 + 100 * EDGE)
@@ -198,7 +200,25 @@ def buy_gates(cs: dict, cand: dict | None, capital: float | None, hm: str, sessi
         g.append({"id": "money", "label": "Money for 1 lot", "ok": None if capital is None else capital >= needed,
                   "now": "INDmoney not connected" if capital is None else f"Rs {_f(capital)} of Rs {_f(needed)} needed", "needed_rs": needed})
         g.append({"id": "side", "label": "Not already holding that side", "ok": not same_side, "now": f"you hold a {cand['kind']}" if same_side else "ok"})
+        g.append({"id": "rebuy", "label": "Not a rebuy right after a stop", "ok": not rebuy, "now": rebuy or "ok"})
     return g
+
+
+def _stopped_side(exitb: dict, kind: str, now: datetime) -> str | None:
+    """When a position of this kind had its stop trade in the last COOL_MIN minutes (today), the time it traded."""
+    last = None
+    for p in exitb.get("positions") or []:
+        if p.get("kind") != kind or not p.get("stop_at"):
+            continue
+        try:
+            t = datetime.fromisoformat(str(p["stop_at"]))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=IST)
+        if t.date() == now.date() and timedelta(0) <= now - t < timedelta(minutes=COOL_MIN) and (last is None or t > last):
+            last = t
+    return last.strftime("%H:%M") if last else None
 
 
 def rule_view(rule: dict, cs: dict) -> dict:
@@ -230,9 +250,10 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         against = (p["kind"] == "CE" and d == "DOWN") or (p["kind"] == "PE" and d == "UP")
         name = f"NIFTY {_f(float(p.get('strike') or 0))} {p['kind']} {str(p.get('expiry') or '')[5:]}"
         base = {"name": name, "qty": int(qty), "lots": int(qty // lot) if lot else None, "px": ltp, "value_rs": round(val), "pnl_rs": p.get("pnl"),
-                "stop": a.get("stop"), "target": a.get("target"), "security_id": p.get("security_id")}
+                "stop": a.get("stop"), "target": a.get("target"), "security_id": p.get("security_id"),
+                "kind": p["kind"], "strike": float(p.get("strike") or 0), "expiry": str(p.get("expiry") or "")}
         if ad.get("action") == "SELL":
-            steps.append({**base, "do": "SELL", "why": "exit plan: " + str(ad.get("why") or "")})
+            steps.append({**base, "do": "SELL", "on_stop": True, "why": "exit plan: " + str(ad.get("why") or "")})
             freed += val
         elif against and strength == "edge":
             steps.append({**base, "do": "SELL", "why": (f"it bets against your rule: the 50 stocks and the option flow say {'calls' if d == 'UP' else 'puts'}" if R else
@@ -251,8 +272,22 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         cand["max_loss_rs"] = round((cand["px"] - cand["stop"]) * lot * (cand["lots"] or 1)) if cand.get("stop") else None
     expiry_today = chain.get("expiry") == today
     window = session == "live" and ENTRY_FROM <= hm <= ENTRY_TO
-    same_side = any(s["do"] == "HOLD" and cand and s["name"].split()[2] == cand["kind"] for s in steps) if cand else False
-    take = bool(cand and strength == "edge" and d == side and window and not expiry_today and (cand["lots"] or 0) >= 1 and not same_side)
+    same_side = any(s["do"] == "HOLD" and cand and s.get("kind") == cand["kind"] for s in steps) if cand else False
+    # never sell an option and buy the same one back (the 21 Dec glitch: "switch 25,700 PE to 25,700 PE, cheaper"), and no new option on a
+    # side whose stop just traded: buying it back lower is averaging down, which the exit plan rules out
+    same = next((s for s in steps if cand and s.get("kind") == cand["kind"] and abs((s.get("strike") or 0) - cand["strike"]) < 0.01
+                 and s.get("expiry") == str(cand.get("expiry") or "")), None) if cand else None
+    stop_now = next((s for s in steps if cand and s["do"] == "SELL" and s.get("on_stop") and s.get("kind") == cand["kind"]), None) if cand else None
+    cool = _stopped_side(exitb, cand["kind"], now) if cand else None
+    rebuy = None
+    if same and same["do"] == "SELL":
+        rebuy = f"{same['name']} is being sold on its stop: the desk does not buy the same option back cheaper"
+    elif stop_now:
+        rebuy = f"{stop_now['name']} is being sold on its stop: no new {'call' if cand['kind'] == 'CE' else 'put'} in the same move"
+    elif cool:
+        rebuy = f"a {'call' if cand['kind'] == 'CE' else 'put'} stop traded at {cool}: no new one for {COOL_MIN} minutes"
+    take = bool(cand and strength == "edge" and d == side and window and not expiry_today and (cand["lots"] or 0) >= 1 and not same_side
+                and not same and not rebuy)
     if take:
         steps.append({"do": "BUY", "name": f"NIFTY {_f(cand['strike'])} {cand['kind']} {str(cand['expiry'])[5:]}", "qty": cand["lots"] * lot, "lots": cand["lots"],
                       "px": cand["px"], "value_rs": round(cand["lots"] * cand["px"] * lot), "stop": cand.get("stop"), "target": cand.get("target"),
@@ -279,11 +314,15 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         why.append("This week's options expire today: the desk never buys options that expire the same day.")
     if same_side:
         why.append("You already hold this side: no doubling up.")
+    elif same and same["do"] == "HOLD":
+        why.append("You already hold this option.")
+    if rebuy:
+        why.append(f"No rebuy: {rebuy}.")
     if cand and cand["lots"] == 0:
         why.append(f"One lot costs Rs {_f(cand['cost_per_lot'])}, more than 90% of the money available (Rs {_f(capital)}).")
     head = {"SWITCH": "Switch to the better side", "EXIT": "Sell what the plan says to sell", "BUY": "Buy now",
             "HOLD": "Hold what you have", "WAIT": "Wait: no trade now"}[action]
-    gates = buy_gates(cs, cand, capital if bp is not None else None, hm, session, expiry_today, same_side)
+    gates = buy_gates(cs, cand, capital if bp is not None else None, hm, session, expiry_today, same_side, rebuy)
     if R:
         b, f = R.get("breadth") or {}, R.get("flow") or {}
         stats = f"{b.get('w_up', 0):.0f}% of weight up, {b.get('top10_up', 0)}/10 heavy up, flow {f.get('score', 0):+.2f}" if b and f else ""
@@ -296,7 +335,7 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         else:
             now_ = f"no trade: {(R.get('missing') or ['waiting'])[0]} · {stats}"
         gates[0] = {"id": "edge", "label": "Your rule: the 50 stocks and the option flow agree", "ok": bool(R.get("fire")), "now": now_}
-    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take or (R and not R.get("fire")) else cand, "why": why, "gates": gates,
+    return {"action": action, "headline": head, "steps": steps, "candidate": cand, "if_you_trade": None if take or rebuy or same or (R and not R.get("fire")) else cand, "why": why, "gates": gates,
             "capital": {"buying_power": bp, "freed_by_sells": round(freed), "available": round(capital) if bp is not None else None, "lot": lot, "max_lots": MAX_LOTS},
             "entry_window": f"{ENTRY_FROM}-{ENTRY_TO}"}
 

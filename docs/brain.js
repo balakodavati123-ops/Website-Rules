@@ -401,7 +401,7 @@ function tcLine() {
   const what = ['BUY', 'SWITCH', 'EXIT'].includes(P.action) ? P.steps.filter((s) => s.do !== 'HOLD').map((s) => `${s.do} ${s.name}`).join(' · ') : P.headline;
   const a = E('a', '', 'Open Desk TV →'); a.href = '#'; a.onclick = (e) => { e.preventDefault(); setTab('co'); window.scrollTo(0, 0); };
   const rv = RV(), ruled = !!T.flow;
-  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? (ruled ? 'your rule is not firing' : 'no edge') : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'time' ? 'outside 09:45–14:45' : 'expiry day');
+  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? (ruled ? 'your rule is not firing' : 'no edge') : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'rebuy' ? 'no rebuy right after a stop' : x.id === 'time' ? 'outside 09:45–14:45' : 'expiry day');
   const who = ruled ? `your rule: ${rv ? rv.short : 'waiting'}` : `the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}`;
   d.append(b, E('span', '', `${what} · ${who}${bl.length ? ' · no BUY because: ' + bl.join(', ') : ''}${!ruled && c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
   return d;
@@ -749,7 +749,7 @@ function squarify(items, x, y, w, h) {
 }
 /* The swarm (backend/swarm.py): one agent per order book, a weighted vote on NIFTY, every vote scored 15 minutes later */
 function swHtml() {
-  const D = SWD; if (!D) return '';
+  const D = window.swarmLive ? swarmLive(SWD) : SWD; if (!D) return '';
   const C = D.card || {}, A = C.swarm || {}, sideC = D.side === 'UP' ? 'up' : D.side === 'DOWN' ? 'down' : '';
   const col = (v) => v == null ? '#2a3140' : v >= 0 ? `rgba(45,227,165,${(0.18 + Math.min(1, v) * 0.82).toFixed(2)})` : `rgba(255,95,117,${(0.18 + Math.min(1, -v) * 0.82).toFixed(2)})`;
   const GN = { stocks: '50 stocks', future: 'Future', calls: 'Calls', puts: 'Puts' };
@@ -760,28 +760,30 @@ function swHtml() {
   const days = Object.keys(C.days || {}).length;
   const rec = A.calls ? `Scored since ${C.since}: ${A.calls} calls, ${A.hit_pct}% right, ${A.pts >= 0 ? '+' : ''}${fnum(A.pts)} NIFTY pts in the calls' direction over ${days} day${days === 1 ? '' : 's'}.` +
     (C.best && C.best.length ? ` Best agents so far: ${C.best.map((x) => `${x.id} ${x.hit_pct}%`).join(', ')}.` : '') : `Scoring started ${C.since || 'today'}: the first calls are checked 15 minutes after they are made.`;
-  return `<div class="sw"><div class="sw-h"><small>Swarm · ${D.n_agents} agents · every order book</small><b class="${sideC}">${D.side || '–'} ${D.consensus != null ? (D.consensus >= 0 ? '+' : '') + D.consensus.toFixed(2) : ''}</b>` +
+  return `<div class="sw"><div class="sw-h"><small>Swarm · ${D.n_agents} agents · every order book${D.live ? ' · votes from live ticks' : ''}</small><b class="${sideC}">${D.side || '–'} ${D.consensus != null ? (D.consensus >= 0 ? '+' : '') + D.consensus.toFixed(2) : ''}</b>` +
     `<span title="Each agent votes from its own order book and its price over the last 5 minutes. Groups: ${D.weights_note}.">ⓘ</span></div>` +
     `<div class="sw-gs">${grp}</div><div class="sw-cells">${cells}</div><p class="sw-r">${rec} Not proven yet: no phone alerts from the swarm until its record says so.</p></div>`;
 }
+let OBNOW = null;
 function obTip(sym) {
-  const r = OB50 && OB50.stocks.find((y) => y.sym === sym);
+  const O = OBNOW || OB50, r = O && O.stocks.find((y) => y.sym === sym);
   return r && r.book != null ? ` · order book ${r.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(r.book * 100).toFixed(0)}%` : '';
 }
 function n50Draw() {
   if (!N50 || !$('n50-map') || $('t-n50').hidden) return;
-  const D = N50, S_ = D.summary, mapEl = $('n50-map'), W = mapEl.clientWidth || 900, H = Math.max(420, Math.min(W < 600 ? 760 : 620, Math.round(W * (W < 600 ? 2.0 : 0.52))));
+  const D = window.n50Live ? n50Live(N50) : N50, S_ = D.summary, mapEl = $('n50-map'), OBL = window.ob50Live ? ob50Live(OB50, D) : OB50, W = mapEl.clientWidth || 900, H = Math.max(420, Math.min(W < 600 ? 760 : 620, Math.round(W * (W < 600 ? 2.0 : 0.52))));
   const nf = (S.macro || {}).nifty || {};
-  $('n50-note').textContent = `updated ${D.at} IST · ${D.weights_note}`;
+  OBNOW = OBL; N50D = D;
+  $('n50-note').innerHTML = (window.liveBadge ? liveBadge(N50.at) : `updated ${D.at} IST`) + (D.live ? ` <span class="mut">${D.live} of 50 stocks ticking</span>` : '');
   const bias = S_.up >= 30 ? 'up' : S_.down >= 30 ? 'down' : 'side', arrow = { up: '▲', down: '▼', side: '◆' }[bias];
   $('n50-sum').innerHTML = `<div class="n50-mood ${bias}"><b>${arrow} ${S_.mood}</b><span>${S_.up} up · ${S_.down} down · ${S_.flat} flat</span></div>` +
     `<div class="n50-br"><i class="u" style="width:${S_.up / S_.seen * 100}%"></i><i class="f" style="width:${S_.flat / S_.seen * 100}%"></i><i class="d" style="width:${S_.down / S_.seen * 100}%"></i></div>` +
     `<div class="n50-k"><div><small>Weighted move</small><b class="${S_.weighted_chg >= 0 ? 'up' : 'down'}">${pc(S_.weighted_chg)}</b></div><div><small>Stocks add up to</small><b class="${S_.pts >= 0 ? 'up' : 'down'}">${S_.pts >= 0 ? '+' : ''}${fnum(S_.pts)} pts</b>${nf.chg_pts != null ? `<span>NIFTY ${nf.chg_pts >= 0 ? '+' : ''}${fnum(nf.chg_pts)}</span>` : ''}</div>` +
     `<div><small>Lifting NIFTY</small><b class="up">${S_.leaders.slice(0, 3).join(', ')}</b></div><div><small>Dragging NIFTY</small><b class="down">${S_.laggards.slice(0, 3).join(', ')}</b></div></div>` +
     (S_.narrow ? `<div class="n50-warn">⚠ ${S_.narrow}</div>` : '') +
-    (OB50 ? `<div class="n50-ob" title="Every stock's whole order book: (buy qty − sell qty) / (buy + sell), weighted by index weight. Recorded every minute from 18 Dec 2026; no history to test it on yet, so it is context, not a signal. Tested on 2023-26 minute prices: the 50 stocks did not tell NIFTY's turns at its day lows and highs.">` +
-      `<small>Order books, all ${OB50.n}</small><b class="${OB50.book >= 0 ? 'up' : 'down'}">${OB50.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(OB50.book * 100).toFixed(0)}%</b>` +
-      `<span>buyers ahead in ${(OB50.buy_w * 100).toFixed(0)}% of the weight · best 5 ${OB50.top5 >= 0 ? '+' : ''}${(OB50.top5 * 100).toFixed(0)}% · above VWAP ${(OB50.vwap_w * 100).toFixed(0)}%</span></div>` : '') + swHtml();
+    (OBL && OBL.n ? `<div class="n50-ob" title=""Every stock's whole order book: (buy qty − sell qty) / (buy + sell), weighted by index weight. Recorded every minute from 18 Dec 2026; no history to test it on yet, so it is context, not a signal. Tested on 2023-26 minute prices: the 50 stocks did not tell NIFTY's turns at its day lows and highs.">` +
+      `<small>Order books, all ${OBL.n}${OBL.live ? ' · live' : ''}</small><b class="${OBL.book >= 0 ? 'up' : 'down'}">${OBL.book >= 0 ? 'buyers' : 'sellers'} ahead ${Math.abs(OBL.book * 100).toFixed(0)}%</b>` +
+      `<span>buyers ahead in ${(OBL.buy_w * 100).toFixed(0)}% of the weight · best 5 ${OBL.top5 >= 0 ? '+' : ''}${(OBL.top5 * 100).toFixed(0)}% · above VWAP ${(OBL.vwap_w * 100).toFixed(0)}%</span></div>` : '') + swHtml();
   /* treemap: sectors by weight, stocks by weight inside each */
   const secs = D.sectors.map((x) => ({ v: x.w, sec: x })), rects = squarify(secs, 0, 0, W, H), small = W < 600;
   let html = '';
@@ -811,17 +813,28 @@ function n50Draw() {
       `<polyline fill="none" stroke="#9cc2ff" stroke-width=".5" points="${se.map((x, i) => `${i * w + w / 2},${(25 - (x[1] - pl) / Math.max(1, ph - pl) * 23).toFixed(2)}`).join(' ')}"/></svg><div class="bm-ax"><span>${se[0][0]}</span><span>line: NIFTY future · bars: volume (green up, red down)</span><span>${se[n - 1][0]}</span></div><p class="n50-vt">${V.text}</p>`;
   } else $('n50-vol').innerHTML = '<div class="empty">The futures volume read starts once the market opens</div>';
 }
+let N50D = null;
 function n50Det() {
-  const x = N50 && N50.stocks.find((s) => s.sym === N50sel), box = $('n50-det'); if (!box) return;
+  const x = (N50D || N50) && (N50D || N50).stocks.find((s) => s.sym === N50sel), box = $('n50-det'); if (!box) return;
   if (!x) { box.innerHTML = '<div class="mut" style="font-size:12px">Tap any box to see that stock\'s headlines, drivers and day range.</div>'; return; }
   const pos = x.hi > x.lo ? (x.px - x.lo) / (x.hi - x.lo) * 100 : 50;
   box.innerHTML = `<div class="d-h"><b>${x.name}</b><span class="${x.chg >= 0 ? 'up' : 'down'}">${fnum(x.px, 2)} · ${x.chg >= 0 ? '▲' : '▼'} ${Math.abs(x.chg).toFixed(2)}% · ${x.pts >= 0 ? '+' : ''}${x.pts} NIFTY pts</span><span class="mut">${x.sector} · weight ${x.w}%${x.exact ? '' : ' (approx)'} · turnover ₹${fnum(x.turnover_cr)} cr</span></div>` +
     `<div class="d-r"><span>low ${fnum(x.lo, 1)}</span><div><i style="left:${pos}%"></i></div><span>high ${fnum(x.hi, 1)}</span></div>` +
     (x.drivers.length ? `<div class="d-d">${x.drivers.map((d) => `<span class="${d.effect === 'hurts' ? 'down' : 'up'}">${d.driver.replace('_', ' ')} ${d.effect} it</span>`).join('')}</div>` : '') +
-    (x.news.length ? `<ul class="d-n">${x.news.map((n) => `<li><span class="mut">${n.time || ''} · ${n.source || ''}</span> ${n.headline}</li>`).join('')}</ul>` : '<div class="mut" style="font-size:12px">No headline on it today.</div>');
+    (x.news.length ? `<ul class="d-n">${x.news.map((n) => `<li><span class="mut">${n.time || ''} · ${n.source || ''}</span> ${n.headline}</li>`).join('')}</ul>` : '<div class="mut" style="font-size:12px">No headline on it today.</div>') + n50Depth(x);
+}
+function n50Depth(x) {                                    /* the stock's own order book from the live feed: five best bids and offers, every tick */
+  const b = window.bookOf && bookOf(x.key); if (!b || !(b.bids.length || b.asks.length)) return x.key ? '<div class="mut" style="font-size:11.5px;margin-top:6px">Its live order book shows here when ⚡ Live prices on this device is on.</div>' : '';
+  const q = (v) => (v >= 1e5 ? (v / 1e5).toFixed(1) + 'L' : v.toLocaleString('en-IN')), rows = (a, c) => a.map(([qq, p]) => `<tr><td class="${c}">${q(qq)}</td><td>${fnum(p, 2)}</td></tr>`).join('');
+  const tot = b.tbq + b.tsq, bw = tot ? b.tbq / tot * 100 : 50;
+  return `<div class="n50-dp"><small>Order book · live · whole book: ${q(b.tbq)} to buy, ${q(b.tsq)} to sell${b.atp ? ` · VWAP ${fnum(b.atp, 2)} (${b.vwap > 0 ? 'above' : b.vwap < 0 ? 'below' : 'at'})` : ''}</small>` +
+    `<div class="bar"><i style="width:${bw.toFixed(1)}%"></i></div><table><tr><td class="mut">bids</td><td class="mut">price</td></tr>${rows(b.bids, 'bq')}</table><table><tr><td class="mut">offers</td><td class="mut">price</td></tr>${rows(b.asks, 'aq')}</table></div>`;
 }
 setInterval(() => { if (!$('t-n50').hidden || !$('t-fno').hidden || !$('t-co').hidden) n50Load(); }, 20000);
 window.addEventListener('resize', () => { if (!$('t-n50').hidden) n50Draw(); });
+/* for docs/live.js and docs/agents.js: the 50 stocks, the order books, the swarm and their drawing, read live */
+window.B50 = { get N50() { return N50; }, get OB50() { return OB50; }, get SWD() { return SWD; } };
+Object.assign(window, { n50Load, n50Draw, wmCalc, wmDraw });
 
 /* ---------------- Expiry day (0DTE): the study (quant/results/zero_dte.json) and today's rules ---------------- */
 let XD = null, XDd = 150;
@@ -1026,9 +1039,9 @@ function wmCalc(C) {
   return { R, S, cw, pw, ncw, npw, pain, pcr: co ? po / co : null, cd, pd };
 }
 function wmDraw() {
-  const box = $('wm'); if (!box || $('t-oc').hidden) return; const W = wmCalc(OC);
+  const box = $('wm'); if (!box || $('t-oc').hidden) return; const W = wmCalc(window.ocLiveChain ? ocLiveChain(OC) : OC);
   if (!W) { box.innerHTML = '<div class="empty">Waiting for the option chain</div>'; return; }
-  $('wm-note').textContent = `expiry ${OC.expiry} · ${OC.day === today() ? 'live' : 'last session'}`;
+  $('wm-note').innerHTML = `expiry ${OC.expiry} · ${OC.day === today() ? '' : 'last session '}` + (window.liveBadge ? liveBadge(String(OC.at || '').slice(0, 8)) : '');
   const mx = Math.max(...W.R.map((r) => Math.max(r.ce.oi, r.pe.oi))), rows = W.R.slice().sort((a, b) => b.k - a.k); let spotDone = false;
   const tag = (r) => [r.k === W.cw ? '<em class="wmc">call wall</em>' : '', r.k === W.pw ? '<em class="wmp">put wall</em>' : '', r.k === W.pain ? '<em class="wmn">max pain</em>' : '', r.k === W.ncw && r.k !== W.cw ? '<em class="wmc">new call writing</em>' : '', r.k === W.npw && r.k !== W.pw ? '<em class="wmp">new put writing</em>' : ''].join('');
   let html = '<div class="wm-h"><span>PUT writers (support) ◀</span><span>strike</span><span>▶ CALL writers (resistance)</span></div>';
@@ -1040,7 +1053,7 @@ function wmDraw() {
   });
   const lean = W.pd > 0 && W.cd <= 0 ? 'Put writers are adding and call writers are leaving: writers lean UP.' : W.cd > 0 && W.pd <= 0 ? 'Call writers are adding and put writers are leaving: writers lean DOWN.' : W.pd > W.cd ? 'More fresh put writing than call writing: a mild lean up.' : W.cd > W.pd ? 'More fresh call writing than put writing: a mild lean down.' : 'Writers are balanced.';
   const Rz = (OIRES && OIRES.results) || {}, ex = OC.expiry === today(), key = (t) => `${t} ${ex ? 'expiry days' : 'other days'}`, nowT = IST().toTimeString().slice(0, 5), t0 = nowT < '11:30' ? '10:30' : nowT < '13:30' ? '12:30' : '14:30', T = Rz[key(t0)];
-  const RG = Rz && OIRES.range && OIRES.range[key(t0)], ww = W.cw - W.pw, near = W.R.filter((r) => Math.abs(r.k - W.S) <= 200).reduce((a, r) => a + r.ce.oi + r.pe.oi, 0), all_ = W.R.reduce((a, r) => a + r.ce.oi + r.pe.oi, 0), conc = all_ ? near / all_ : null;
+  const RG = OIRES && OIRES.range && OIRES.range[key(t0)], ww = W.cw - W.pw, near = W.R.filter((r) => Math.abs(r.k - W.S) <= 200).reduce((a, r) => a + r.ce.oi + r.pe.oi, 0), all_ = W.R.reduce((a, r) => a + r.ce.oi + r.pe.oi, 0), conc = all_ ? near / all_ : null;
   let rng = '';
   if (RG && RG.wall_w && RG.wall_w.cut) { const b = (v, c) => (v <= c[0] ? 'low' : v <= c[1] ? 'middle' : 'high'), bw = b(ww, RG.wall_w.cut), bc = conc != null && RG.concentration ? b(conc, RG.concentration.cut) : null, big = bw === 'high' || bc === 'low', small = bw === 'low' && bc === 'high';
     rng = `<p class="wm-t"><b>Range read (measured):</b> walls ${fnum(ww)} points apart (${bw === 'low' ? 'narrow' : bw === 'high' ? 'wide' : 'typical'}: NIFTY then travelled ${RG.wall_w[bw].avg_range_after_pct}% on average for the rest of the day)${bc ? `; ${Math.round(conc * 100)}% of the OI sits within 200 points (${bc === 'high' ? 'packed near the money' : bc === 'low' ? 'spread out' : 'typical'}: ${RG.concentration[bc].avg_range_after_pct}%)` : ''}. ${big ? '<b>Writers expect room to move: a bigger day is more likely.</b>' : small ? '<b>Writers have NIFTY boxed in: a small day is more likely; option buyers need a catalyst.</b>' : 'A typical day is the base case.'} OI tells how far, not which way.</p>`; }
@@ -1549,7 +1562,7 @@ function drawAT() {
 }
 
 /* ---------------- tabs ---------------- */
-const NEW = ['pro', 'n50', 'oc', 'world', 'masters', 'live'], _setTab = setTab;
+const NEW = ['pro', 'n50', 'eye', 'oc', 'world', 'masters', 'live'], _setTab = setTab;
 window.setTab = setTab = function (t) {
   _setTab(t);
   NEW.forEach((k) => { const el = $('t-' + k); if (el) el.hidden = k !== t; });
@@ -1559,6 +1572,7 @@ window.setTab = setTab = function (t) {
   if (t === 'fno') { xdLoad(); wyLoad(); setTimeout(xpDraw, 1500); gwDraw(); bmLoad(); n50Load(); mcDraw(); setTimeout(() => proDraw(true), 80); }
   if (t === 'oc') { Promise.resolve(fnoLoad(true)).then(() => { ivDraw(); wmDraw(); }); ivLoad(); oiLoad(); }
   if (t === 'n50') { n50Load(); setTimeout(n50Draw, 50); }
+  if (t === 'eye') { if (window.EYE) EYE.show(); }
   if (t === 'world') { drawWorld(); }
   if (t === 'masters') { msLoad(); }
   if (t === 'bt') { xdLoad(); setTimeout(() => { labStart(); slDraw(); }, 300); const dm = $('bt-more'); if (dm && !dm._w) { dm._w = 1; dm.addEventListener('toggle', () => { if (dm.open) labStart(); }); } }
@@ -1567,7 +1581,7 @@ window.setTab = setTab = function (t) {
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
 };
 document.querySelectorAll('#nav button').forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
-const TABS = ['co', 'pro', 'over', 'fno', 'n50', 'oc', 'world', 'bt', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
+const TABS = ['co', 'pro', 'over', 'fno', 'n50', 'eye', 'oc', 'world', 'bt', 'audit', 'live'], route = () => { const h = (location.hash || '').slice(1); setTab(TABS.includes(h) ? h : 'co'); };
 route(); window.addEventListener('hashchange', route);
 const _mv = typeof mvLoad === 'function' ? mvLoad : null;
 setInterval(() => { if (!$('t-world').hidden) drawWorld(); if (!$('t-fno').hidden) gwDraw(); if (!$('t-over').hidden) drawMoves(); }, 10000);
