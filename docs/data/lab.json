@@ -1469,7 +1469,7 @@
    "desk": "FNO",
    "stage": "TESTED",
    "closed": 15,
-   "open": 0,
+   "open": 1,
    "net_rs": 2550.5,
    "win_rate": 33.3,
    "since": "2026-11-19",
@@ -1588,47 +1588,47 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "INVESTIGATE",
-   "closed": 63,
+   "closed": 71,
    "open": 0,
-   "net_rs": -4976.17,
-   "win_rate": 11.1,
+   "net_rs": -5738.68,
+   "win_rate": 11.3,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": true,
-     "value": "63 closed",
+     "value": "71 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-4,976",
+     "value": "\u20b9-5,739",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-6,236",
+     "value": "\u20b9-7,159",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-1,622 on the latest 19",
+     "value": "\u20b9-1,951 on the latest 22",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 3 vs 28.8 by chance (z -6.53)",
+     "value": "targets 3 vs 32.5 by chance (z -7.02)",
      "need": "z of 1.0 or more"
     },
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "0 of 14 days",
+     "value": "0 of 15 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1639,8 +1639,8 @@
     }
    ],
    "lessons": [
-    "49 of 63 trades ended at the time.",
-    "Average win \u20b987 against average loss \u20b9100."
+    "56 of 71 trades ended at the time.",
+    "Average win \u20b976 against average loss \u20b9101."
    ]
   },
   {
@@ -1728,7 +1728,7 @@
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "18 Dec 15:51",
+  "last": "21 Dec 12:50",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"
