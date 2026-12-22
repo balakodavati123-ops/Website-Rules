@@ -1468,35 +1468,35 @@
    "team": "intraday",
    "desk": "FNO",
    "stage": "TESTED",
-   "closed": 16,
-   "open": 1,
-   "net_rs": 2925.5,
-   "win_rate": 37.5,
+   "closed": 17,
+   "open": 0,
+   "net_rs": 349.5,
+   "win_rate": 35.3,
    "since": "2026-11-19",
-   "passed": 3,
+   "passed": 2,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "16 closed",
+     "value": "17 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": true,
-     "value": "\u20b92,926",
+     "value": "\u20b9350",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
-     "ok": true,
-     "value": "\u20b91,646",
+     "ok": false,
+     "value": "\u20b9-1,010",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-4,277 on the latest 5",
+     "value": "\u20b9-6,853 on the latest 6",
      "need": "the most recent 30% of trades still profitable"
     },
     {
@@ -1508,7 +1508,7 @@
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "6 of 16 days",
+     "value": "6 of 17 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1519,8 +1519,8 @@
     }
    ],
    "lessons": [
-    "15 of 16 trades ended at the time.",
-    "Average win \u20b93,762 against average loss \u20b91,965."
+    "16 of 17 trades ended at the time.",
+    "Average win \u20b93,762 against average loss \u20b92,020."
    ]
   },
   {
@@ -1720,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-21",
-  "time": "21 Dec 15:50",
-  "text": "What worked: My DOWN calls held. Nifty closed at 25,562.6, down about 166 points from Friday and below the roughly 25,617 level at 09:45, as PSU banks fell about 4% and Nifty Bank lost over 1,000 points. The Tuesday long straddle made Rs 375.00.\nWhat did not: My pre-open call of a +50 gap was wrong in direction, as the day opened weak. The company lost Rs 387.51 (Scalping -762.51 plus Intraday +375.00, which matches). Scalping won 1 of 8, for Rs 1.22. COO notes say scalping targets hit 5 times against 44.6 expected by chance (z -7.94), so no edge so far, and the Nifty forecast was right on direction only 43% of 23 days. Paper results are not proof of an edge, and the lab's long_breakout +12,003.75 rests on only 5 closed trades.\nWhat I am changing tomorrow: Give less weight to GIFT Nifty and US-close signals when headlines conflict, and lean to flat gap calls.\nWatch tomorrow: Weekly expiry, the 25,500 put wall and 26,000 call wall, PSU banks, crude.",
+  "day": "2026-12-22",
+  "time": "22 Dec 15:51",
+  "text": "What worked: Calls on direction early in the day. Nifty closed at 25,465.2, down about 97 points from yesterday, after a drop under 25,300 and a late recovery.\nWhat did not: My pre-open +35 gap call was wrong in direction, the second wrong gap call in a row. The company lost Rs 3,509.36 (Scalping -933.36 plus Intraday -2,576.00, which matches). The 29 December long straddle lost 2,576.00 and scalping won 2 of 12. My later DOWN leans may have been too strong as Nifty bounced into the close, though I could not verify the 09:45 reference level. COO notes say scalping targets hit 5 times against 50.1 expected by chance (z -8.55), so no edge so far, and the Nifty forecast was right on direction only 42% of 24 days. Paper results are not proof of an edge, and the lab's long_breakout +12,003.75 rests on only 5 closed trades.\nWhat I am changing tomorrow: Stop leaning on small gap calls, and shrink prob_up toward 0.50 unless world markets and Nifty agree.\nWatch tomorrow: Chip export-curb fallout, 25,400 and 25,450 strikes, gold-loan stress, crude.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "22 Dec 13:50",
+  "last": "22 Dec 15:51",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

@@ -17804,6 +17804,139 @@
   "instrument_key": "NSE_EQ|INE591G01025"
  },
  {
+  "id": "F261222-207",
+  "desk": "FNO",
+  "strategy": "long_straddle",
+  "label": "NIFTY long straddle \u00b7 12-29",
+  "side": "LONG",
+  "entry": -338.55,
+  "last": -38.4,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -2576.0,
+  "exit": -38.4,
+  "why": "time",
+  "day": "2026-12-22",
+  "opened": "10:00:00",
+  "closed": "15:15:00",
+  "ts": 1797913806.333684,
+  "expiry": "2026-12-29",
+  "lot": 65,
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25550.0,
+    "kind": "CE",
+    "entry": 136.55,
+    "last": 125.8,
+    "key": "NSE_FO|64037"
+   },
+   {
+    "side": "B",
+    "strike": 25550.0,
+    "kind": "PE",
+    "entry": 202.0,
+    "last": 174.35,
+    "key": "NSE_FO|64038"
+   }
+  ],
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "unit_base": 338.55,
+  "target_u": 169.28,
+  "stop_u": 118.49,
+  "risk_class": "High return \u00b7 high loss",
+  "max_gain_rs": null,
+  "max_loss_rs": 22006,
+  "margin_rs": 21918,
+  "margin_src": "Upstox margin calculator",
+  "thesis": {
+   "horizon": "daily",
+   "headline": "Buy 25,550 CE, Buy 25,550 PE \u00b7 NIFTY 2026-12-29",
+   "news": [
+    "US markets averaged +0.48% at the last close.",
+    "Asia averaged +0.26%.",
+    "Brent crude 88.38 (-1.82%).",
+    "Vedanta Aluminium share buyback: Anil Agarwal's company to announce first-ever repurchase after demerger today (Mint)",
+    "Bank of Maharashtra cyber fraud: \u20b99 crore traced-frozen, \u20b92.5 crore back into original accounts - The Hindu (GoogleNews-Business)",
+    "US markets today: Why did Anthropic stock plunge 4% while Nvidia, Broadcom and other AI stocks rallied? Explained (Mint)",
+    "6 companies filed results or hold board meetings today."
+   ],
+   "data": [
+    "NIFTY 25,429, -0.52% on the previous close. India VIX 13.6.",
+    "Implied volatility at the money 19.7% a year. Over 7 days to 2026-12-29 that prices a one-standard-deviation move of about \u00b1693 points (\u00b12.7%), so the market gives roughly a 68% chance of finishing between 24,736 and 26,121.",
+    "Option positioning: put-to-call ratio 0.5, largest call open interest at 25,600 (a ceiling), largest put open interest at 25,400 (a floor), max pain 25,800.",
+    "Foreign institutions hold net -100,089 index futures, net +293,966 puts and -222,334 calls (NSE participant data, 2026-12-21).",
+    "Our forecast for today: Sideways (score -0.09); likely range 25,339 to 25,774.",
+    "Conditions at 10:00 (High confidence): the first 45 minutes covered 0.74% (high to low): the market is moving; NIFTY is -0.56% from its open by 10:00; market-wide news today: Gold hits near three-week low as US rate hike bets weigh; IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i.",
+    "Strike leans 2 strikes down with the morning's move from the open (-0.56%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. The news or the forecast agrees (1).",
+    "The quant chose strike 25,550 from 5 strikes: cost 338.55 points, 0.8x the move the market expects; it pays beyond 25,889 up (1.81%) or 25,211 down (0.85%); calls and puts together delta -0.1; spreads up to 0.3%.",
+    "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+    "Today's range the options price: 25,292 to 25,561. The straddle pays beyond 25,889 up or 25,211 down: both are outside the range, so it needs a bigger move than the options expect today.",
+    "On your INDmoney account it would need Rs 21,918; you have Rs 21,471 free (90% of your F&O buying power): it would not fit today. Paper only.",
+    "The historical backtest disagrees with trading this every day: replayed on 919 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1249.4 a day (total Rs -1148159); the desk's live record decides from here.",
+    "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+    "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+    "Days like today (None most similar): None% won, average Rs None. ."
+   ],
+   "strategy": "Buy the at-the-money call and put.",
+   "why": [
+    "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+   ],
+   "numbers": [
+    [
+     "Net debit",
+     "338.6 points = \u20b922,006 per lot",
+     "What you receive (or pay) up front"
+    ],
+    [
+     "Most you can make",
+     "\u20b9481,745",
+     "At expiry, if everything goes right"
+    ],
+    [
+     "Most you can lose",
+     "\u20b921,636",
+     "At expiry, if everything goes wrong (fixed by the bought options)"
+    ],
+    [
+     "Break-even at expiry",
+     "25,211 and 25,889",
+     "Where the structure stops losing money"
+    ],
+    [
+     "Chance of profit at expiry",
+     "63%",
+     "From the options market's own implied volatility; not our edge, the market's odds"
+    ],
+    [
+     "Expected move to expiry",
+     "\u00b1693 points",
+     "7 days at 19.7% implied volatility"
+    ],
+    [
+     "Reward for the risk",
+     "22.27 to 1",
+     "Best case divided by worst case"
+    ],
+    [
+     "Margin the broker asks",
+     "\u20b921,918",
+     "20% of the account (Upstox margin calculator)"
+    ],
+    [
+     "Our exit levels",
+     "Take profit at \u20b911,003, cut at \u20b97,702",
+     "Rupees on one lot, before the exit rule below"
+    ]
+   ],
+   "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+   "viability": "One lot of 65 needs \u20b921,918 of margin, checked with the broker's calculator when the trade was booked."
+  },
+  "fits_indmoney": false,
+  "reason": "NIFTY 25,429 (-0.52% on the close). Debit 338.6 points; target 50% of it, stop 35% of it; out by 15:15"
+ },
+ {
   "id": "K261222-208",
   "desk": "EQUITY",
   "strategy": "scalp_vwap_pullback_v2",

@@ -1,22 +1,22 @@
 {
  "ok": true,
  "broker": "INDmoney",
- "at": "2026-12-22T14:22:26+05:30",
- "buying_power": 18858.13128,
+ "at": "2026-12-22T20:02:51+05:30",
+ "buying_power": 21229.26377,
  "funds": {
   "start_of_day": 14345.04,
-  "withdrawable": 3031.43,
-  "option_buy": 18858.13128,
-  "option_sell": 14548.631280000001,
-  "future": 14548.631280000001,
-  "eq_intraday": 14548.631280000001,
-  "eq_delivery": 3031.430000000002,
-  "realized_pnl": -3594.5,
-  "unrealized_pnl": -672.7499999999999,
+  "withdrawable": 2962.86,
+  "option_buy": 21229.26377,
+  "option_sell": 14566.763770000001,
+  "future": 14566.763770000001,
+  "eq_intraday": 14566.763770000001,
+  "eq_delivery": 2962.8600000000006,
+  "realized_pnl": -3123.25,
+  "unrealized_pnl": -432.25,
   "fno_charges": 0,
   "brokerage": 0
  },
- "pnl_today": -4267.25,
+ "pnl_today": -3555.5,
  "positions": [
   {
    "symbol": "NIFTY",
@@ -26,14 +26,14 @@
    "kind": "CE",
    "strike": 25350,
    "expiry": "2026-12-22",
-   "qty": 65.0,
-   "avg": 35.65,
-   "realized": 0.0,
+   "qty": 0.0,
+   "avg": 74.2,
+   "realized": 471.25,
    "buy_qty": 65,
-   "sell_qty": 0,
+   "sell_qty": 65,
    "name": "NIFTY 2026-12-22 25350 CE",
-   "ltp": 22.8,
-   "pnl": -835.25
+   "ltp": null,
+   "pnl": null
   },
   {
    "symbol": "NIFTY",
@@ -128,14 +128,14 @@
    "kind": "PE",
    "strike": 25400,
    "expiry": "2026-12-22",
-   "qty": 0.0,
-   "avg": 86.5,
+   "qty": 65.0,
+   "avg": 6.7,
    "realized": 2707.25,
    "buy_qty": 65,
-   "sell_qty": 65,
+   "sell_qty": 0,
    "name": "NIFTY 2026-12-22 25400 PE",
-   "ltp": null,
-   "pnl": null
+   "ltp": 0.05,
+   "pnl": 2275.0
   }
  ],
  "open": [
@@ -143,21 +143,73 @@
    "symbol": "NIFTY",
    "segment": "DERIVATIVE",
    "product": "MARGIN",
-   "security_id": "58556",
-   "kind": "CE",
-   "strike": 25350,
+   "security_id": "58563",
+   "kind": "PE",
+   "strike": 25400,
    "expiry": "2026-12-22",
    "qty": 65.0,
-   "avg": 35.65,
-   "realized": 0.0,
+   "avg": 6.7,
+   "realized": 2707.25,
    "buy_qty": 65,
    "sell_qty": 0,
-   "name": "NIFTY 2026-12-22 25350 CE",
-   "ltp": 22.8,
-   "pnl": -835.25
+   "name": "NIFTY 2026-12-22 25400 PE",
+   "ltp": 0.05,
+   "pnl": 2275.0
   }
  ],
  "orders": [
+  {
+   "id": "DRV-127887291",
+   "time": "14:53:49",
+   "name": "NIFTY 22 DEC 25350 CE",
+   "side": "SELL",
+   "type": "MARKET",
+   "qty": 65,
+   "filled": 65,
+   "price": "74.20",
+   "status": "SUCCESS",
+   "segment": "DERIVATIVE",
+   "security_id": "58556"
+  },
+  {
+   "id": "DRV-127861878",
+   "time": "14:41:11",
+   "name": "NIFTY 22 DEC 25350 CE",
+   "side": "BUY",
+   "type": "MARKET",
+   "qty": 65,
+   "filled": 65,
+   "price": "103.30",
+   "status": "SUCCESS",
+   "segment": "DERIVATIVE",
+   "security_id": "58556"
+  },
+  {
+   "id": "DRV-127856098",
+   "time": "14:39:18",
+   "name": "NIFTY 22 DEC 25400 PE",
+   "side": "BUY",
+   "type": "MARKET",
+   "qty": 65,
+   "filled": 65,
+   "price": "6.70",
+   "status": "SUCCESS",
+   "segment": "DERIVATIVE",
+   "security_id": "58563"
+  },
+  {
+   "id": "DRV-127849183",
+   "time": "14:36:19",
+   "name": "NIFTY 22 DEC 25350 CE",
+   "side": "SELL",
+   "type": "MARKET",
+   "qty": 65,
+   "filled": 65,
+   "price": "72.00",
+   "status": "SUCCESS",
+   "segment": "DERIVATIVE",
+   "security_id": "58556"
+  },
   {
    "id": "DRV-127758312",
    "time": "13:52:05",
@@ -408,5 +460,5 @@
  ],
  "positions_ok": true,
  "orders_ok": true,
- "token_status": "token generated at 08:42 from your authenticator secret"
+ "token_status": "token generated at 14:23 from your authenticator secret"
 }

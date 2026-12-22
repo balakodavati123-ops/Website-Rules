@@ -1,7 +1,7 @@
 {
  "calib": {
-  "mc_days": 10,
-  "mc_inside_10_90": 7,
+  "mc_days": 11,
+  "mc_inside_10_90": 8,
   "pm_days": 12,
   "pm_dir_right": 6,
   "pm_in_range": 8,
@@ -35,62 +35,60 @@
  "positions": [],
  "mc": {
   "paths": 1000,
-  "p5": 25287.7,
-  "p10": 25298.1,
-  "p25": 25315.5,
-  "p50": 25333.2,
-  "p75": 25353.9,
-  "p90": 25374.2,
-  "p95": 25387.4,
+  "p5": 25411.0,
+  "p10": 25419.7,
+  "p25": 25430.4,
+  "p50": 25442.6,
+  "p75": 25454.4,
+  "p90": 25466.0,
+  "p95": 25471.6,
   "p_break_up": 0.0,
-  "p_break_down": 0.001,
-  "p_inside": 0.999,
-  "exp_range": 39.6,
+  "p_break_down": 0.0,
+  "p_inside": 1.0,
+  "exp_range": 12.5,
   "hist": {
-   "from": 25265.0,
-   "step": 6.13,
+   "from": 25399.8,
+   "step": 3.57,
    "counts": [
+    8,
     9,
-    8,
+    23,
     11,
-    17,
-    32,
-    40,
-    43,
-    61,
-    75,
-    99,
-    84,
-    97,
-    64,
-    67,
-    71,
-    50,
-    41,
-    26,
     25,
-    21,
-    18,
+    35,
+    42,
+    58,
+    70,
+    56,
+    69,
+    84,
+    85,
+    76,
+    71,
+    63,
+    47,
+    42,
+    33,
+    29,
+    16,
+    12,
     8,
-    8,
-    5
+    8
    ]
   },
-  "at": "14:22",
-  "spot": 25356.0,
+  "at": "15:30",
+  "spot": 25446.3,
   "day_high": 25609.5,
   "day_low": 25247.8,
-  "drift_pts": -20.7,
+  "drift_pts": -4.4,
   "drift_parts": {
-   "call": -6.5,
-   "caution": -6.4,
-   "flow": -2.8,
-   "news": -5.0
+   "flow": -1.8,
+   "news": -2.6
   },
-  "minutes_left": 68,
-  "iv": 6.3,
-  "flow": -0.327,
-  "atr15": 46.7
+  "minutes_left": 5,
+  "iv": 14.0,
+  "flow": -0.346,
+  "atr15": 47.7
  },
  "mc10": {
   "p10": 25280.4,
@@ -123,25 +121,25 @@
   "last_entry": "14:30",
   "rules": [
    "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
-   "Every option sold today needs an extra 2% margin (about Rs 32,963 a lot now); calendar spreads get no margin relief today.",
+   "Every option sold today needs an extra 2% margin (about Rs 33,105 a lot now); calendar spreads get no margin relief today.",
    "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
    "Desk: one trade at most today, nothing new after 14:30, no bets on options 150+ points from the money after 12:30."
   ]
  },
  "zones": {
   "prev_close": 25562.5,
-  "day_sigma": 101.4,
+  "day_sigma": 225.4,
   "resistance": [
-   25643.7,
-   25684.3
+   25742.9,
+   25833.1
   ],
   "support": [
-   25440.8,
-   25481.4
+   25292.0,
+   25382.2
   ],
-  "session_sigma": 42.9,
-  "call_wall": 25400.0,
-  "put_wall": 25300.0
+  "session_sigma": 25.9,
+  "call_wall": 25450.0,
+  "put_wall": 25400.0
  },
  "streak_mc": {
   "p_win": 0.35,
@@ -158,9 +156,9 @@
   "streak_loss_rs": 0,
   "streak_used_pct": 0.71,
   "halted": false,
-  "equity_rs": 18858,
+  "equity_rs": 21239,
   "capital_source": "INDmoney buying power",
-  "streak_risk_remaining_rs": 1752
+  "streak_risk_remaining_rs": 1973
  },
  "pm_scored": {
   "actual_pts": 17,
@@ -170,5 +168,9 @@
   "time": "13:26",
   "agent": "layered-trend",
   "why": "a put setup from the layered-trend was dropped: expiry day: your rule's desks buy nothing that expires today"
+ },
+ "mc_scored": {
+  "close": 25439.3,
+  "inside_10_90": true
  }
 }

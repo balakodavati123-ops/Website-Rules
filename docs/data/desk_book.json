@@ -1,139 +1,5 @@
 {
- "trades": [
-  {
-   "id": "F261222-207",
-   "desk": "FNO",
-   "strategy": "long_straddle",
-   "label": "NIFTY long straddle \u00b7 12-29",
-   "side": "LONG",
-   "entry": -338.55,
-   "last": -11.7,
-   "qty": 1,
-   "status": "OPEN",
-   "pnl_rs": -840.5,
-   "exit": "",
-   "why": "",
-   "day": "2026-12-22",
-   "opened": "10:00:00",
-   "closed": "",
-   "ts": 1797913806.333684,
-   "expiry": "2026-12-29",
-   "lot": 65,
-   "legs": [
-    {
-     "side": "B",
-     "strike": 25550.0,
-     "kind": "CE",
-     "entry": 136.55,
-     "last": 98.65,
-     "key": "NSE_FO|64037"
-    },
-    {
-     "side": "B",
-     "strike": 25550.0,
-     "kind": "PE",
-     "entry": 202.0,
-     "last": 228.2,
-     "key": "NSE_FO|64038"
-    }
-   ],
-   "horizon": "daily",
-   "underlying": "NIFTY",
-   "unit_base": 338.55,
-   "target_u": 169.28,
-   "stop_u": 118.49,
-   "risk_class": "High return \u00b7 high loss",
-   "max_gain_rs": null,
-   "max_loss_rs": 22006,
-   "margin_rs": 21918,
-   "margin_src": "Upstox margin calculator",
-   "thesis": {
-    "horizon": "daily",
-    "headline": "Buy 25,550 CE, Buy 25,550 PE \u00b7 NIFTY 2026-12-29",
-    "news": [
-     "US markets averaged +0.48% at the last close.",
-     "Asia averaged +0.26%.",
-     "Brent crude 88.38 (-1.82%).",
-     "Vedanta Aluminium share buyback: Anil Agarwal's company to announce first-ever repurchase after demerger today (Mint)",
-     "Bank of Maharashtra cyber fraud: \u20b99 crore traced-frozen, \u20b92.5 crore back into original accounts - The Hindu (GoogleNews-Business)",
-     "US markets today: Why did Anthropic stock plunge 4% while Nvidia, Broadcom and other AI stocks rallied? Explained (Mint)",
-     "6 companies filed results or hold board meetings today."
-    ],
-    "data": [
-     "NIFTY 25,429, -0.52% on the previous close. India VIX 13.6.",
-     "Implied volatility at the money 19.7% a year. Over 7 days to 2026-12-29 that prices a one-standard-deviation move of about \u00b1693 points (\u00b12.7%), so the market gives roughly a 68% chance of finishing between 24,736 and 26,121.",
-     "Option positioning: put-to-call ratio 0.5, largest call open interest at 25,600 (a ceiling), largest put open interest at 25,400 (a floor), max pain 25,800.",
-     "Foreign institutions hold net -100,089 index futures, net +293,966 puts and -222,334 calls (NSE participant data, 2026-12-21).",
-     "Our forecast for today: Sideways (score -0.09); likely range 25,339 to 25,774.",
-     "Conditions at 10:00 (High confidence): the first 45 minutes covered 0.74% (high to low): the market is moving; NIFTY is -0.56% from its open by 10:00; market-wide news today: Gold hits near three-week low as US rate hike bets weigh; IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i.",
-     "Strike leans 2 strikes down with the morning's move from the open (-0.56%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. The news or the forecast agrees (1).",
-     "The quant chose strike 25,550 from 5 strikes: cost 338.55 points, 0.8x the move the market expects; it pays beyond 25,889 up (1.81%) or 25,211 down (0.85%); calls and puts together delta -0.1; spreads up to 0.3%.",
-     "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
-     "Today's range the options price: 25,292 to 25,561. The straddle pays beyond 25,889 up or 25,211 down: both are outside the range, so it needs a bigger move than the options expect today.",
-     "On your INDmoney account it would need Rs 21,918; you have Rs 21,471 free (90% of your F&O buying power): it would not fit today. Paper only.",
-     "The historical backtest disagrees with trading this every day: replayed on 919 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1249.4 a day (total Rs -1148159); the desk's live record decides from here.",
-     "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
-     "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
-     "Days like today (None most similar): None% won, average Rs None. ."
-    ],
-    "strategy": "Buy the at-the-money call and put.",
-    "why": [
-     "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
-    ],
-    "numbers": [
-     [
-      "Net debit",
-      "338.6 points = \u20b922,006 per lot",
-      "What you receive (or pay) up front"
-     ],
-     [
-      "Most you can make",
-      "\u20b9481,745",
-      "At expiry, if everything goes right"
-     ],
-     [
-      "Most you can lose",
-      "\u20b921,636",
-      "At expiry, if everything goes wrong (fixed by the bought options)"
-     ],
-     [
-      "Break-even at expiry",
-      "25,211 and 25,889",
-      "Where the structure stops losing money"
-     ],
-     [
-      "Chance of profit at expiry",
-      "63%",
-      "From the options market's own implied volatility; not our edge, the market's odds"
-     ],
-     [
-      "Expected move to expiry",
-      "\u00b1693 points",
-      "7 days at 19.7% implied volatility"
-     ],
-     [
-      "Reward for the risk",
-      "22.27 to 1",
-      "Best case divided by worst case"
-     ],
-     [
-      "Margin the broker asks",
-      "\u20b921,918",
-      "20% of the account (Upstox margin calculator)"
-     ],
-     [
-      "Our exit levels",
-      "Take profit at \u20b911,003, cut at \u20b97,702",
-      "Rupees on one lot, before the exit rule below"
-     ]
-    ],
-    "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
-    "viability": "One lot of 65 needs \u20b921,918 of margin, checked with the broker's calculator when the trade was booked."
-   },
-   "fits_indmoney": false,
-   "reason": "NIFTY 25,429 (-0.52% on the close). Debit 338.6 points; target 50% of it, stop 35% of it; out by 15:15"
-  }
- ],
+ "trades": [],
  "seen": {
   "2026-11-17|SOL": "crypto_breakout",
   "2026-11-17|CRUDEOILM FUT 19 NOV 26": "SHORT",
@@ -22083,7 +21949,7 @@
    7995.0,
    "09:15"
   ],
-  "cum": 2279615.0,
+  "cum": 2797340.0,
   "qbars": {
    "09:15": [
     25577.0,
@@ -24240,14 +24106,489 @@
     25412.5,
     25420.0,
     7085.0
+   ],
+   "14:23": [
+    25415.0,
+    25415.0,
+    25413.0,
+    25413.0,
+    2405.0
+   ],
+   "14:24": [
+    25415.0,
+    25415.5,
+    25407.5,
+    25407.5,
+    3965.0
+   ],
+   "14:25": [
+    25411.0,
+    25424.0,
+    25411.0,
+    25424.0,
+    14430.0
+   ],
+   "14:26": [
+    25430.0,
+    25438.0,
+    25430.0,
+    25436.0,
+    4615.0
+   ],
+   "14:27": [
+    25435.4,
+    25440.0,
+    25431.5,
+    25439.0,
+    2015.0
+   ],
+   "14:28": [
+    25435.7,
+    25440.0,
+    25430.0,
+    25440.0,
+    3835.0
+   ],
+   "14:29": [
+    25438.2,
+    25449.0,
+    25438.2,
+    25449.0,
+    3640.0
+   ],
+   "14:30": [
+    25450.0,
+    25455.0,
+    25450.0,
+    25455.0,
+    3640.0
+   ],
+   "14:31": [
+    25470.0,
+    25475.0,
+    25464.3,
+    25475.0,
+    20085.0
+   ],
+   "14:32": [
+    25478.0,
+    25478.0,
+    25469.0,
+    25474.0,
+    9230.0
+   ],
+   "14:33": [
+    25464.1,
+    25473.6,
+    25462.6,
+    25473.0,
+    7605.0
+   ],
+   "14:34": [
+    25464.1,
+    25473.0,
+    25464.1,
+    25473.0,
+    2795.0
+   ],
+   "14:35": [
+    25467.0,
+    25499.4,
+    25467.0,
+    25499.4,
+    42510.0
+   ],
+   "14:36": [
+    25499.3,
+    25499.3,
+    25483.2,
+    25492.1,
+    19435.0
+   ],
+   "14:37": [
+    25498.0,
+    25500.0,
+    25493.0,
+    25499.9,
+    14430.0
+   ],
+   "14:38": [
+    25491.1,
+    25495.1,
+    25490.1,
+    25495.1,
+    10205.0
+   ],
+   "14:39": [
+    25490.0,
+    25495.0,
+    25485.0,
+    25493.2,
+    6175.0
+   ],
+   "14:40": [
+    25494.5,
+    25514.0,
+    25494.5,
+    25511.0,
+    26845.0
+   ],
+   "14:41": [
+    25511.0,
+    25519.0,
+    25508.3,
+    25519.0,
+    15470.0
+   ],
+   "14:42": [
+    25515.0,
+    25515.0,
+    25507.3,
+    25507.3,
+    16445.0
+   ],
+   "14:43": [
+    25507.1,
+    25508.0,
+    25500.9,
+    25500.9,
+    8320.0
+   ],
+   "14:44": [
+    25505.0,
+    25507.1,
+    25498.0,
+    25507.1,
+    8255.0
+   ],
+   "14:45": [
+    25508.8,
+    25510.0,
+    25508.8,
+    25509.7,
+    6110.0
+   ],
+   "14:46": [
+    25505.0,
+    25509.0,
+    25492.8,
+    25500.0,
+    6565.0
+   ],
+   "14:47": [
+    25490.2,
+    25502.0,
+    25490.2,
+    25495.2,
+    3835.0
+   ],
+   "14:48": [
+    25503.0,
+    25505.0,
+    25500.0,
+    25500.0,
+    2860.0
+   ],
+   "14:49": [
+    25495.1,
+    25495.1,
+    25490.0,
+    25492.6,
+    3055.0
+   ],
+   "14:50": [
+    25495.1,
+    25505.3,
+    25495.1,
+    25505.3,
+    10400.0
+   ],
+   "14:51": [
+    25508.6,
+    25508.6,
+    25502.0,
+    25503.0,
+    2470.0
+   ],
+   "14:52": [
+    25504.2,
+    25504.2,
+    25491.0,
+    25491.0,
+    2405.0
+   ],
+   "14:53": [
+    25491.0,
+    25491.0,
+    25486.3,
+    25486.6,
+    6825.0
+   ],
+   "14:54": [
+    25486.6,
+    25500.0,
+    25486.6,
+    25500.0,
+    2990.0
+   ],
+   "14:55": [
+    25491.1,
+    25491.1,
+    25481.0,
+    25481.0,
+    5330.0
+   ],
+   "14:56": [
+    25485.7,
+    25486.0,
+    25481.0,
+    25486.0,
+    1690.0
+   ],
+   "14:57": [
+    25488.4,
+    25488.4,
+    25484.0,
+    25488.4,
+    4810.0
+   ],
+   "14:58": [
+    25482.0,
+    25494.9,
+    25482.0,
+    25494.9,
+    3185.0
+   ],
+   "14:59": [
+    25487.1,
+    25489.9,
+    25486.1,
+    25488.1,
+    1625.0
+   ],
+   "15:00": [
+    25490.0,
+    25494.9,
+    25487.5,
+    25492.2,
+    2925.0
+   ],
+   "15:01": [
+    25493.0,
+    25493.0,
+    25483.2,
+    25483.2,
+    4615.0
+   ],
+   "15:02": [
+    25480.7,
+    25487.9,
+    25480.0,
+    25484.9,
+    2600.0
+   ],
+   "15:03": [
+    25481.7,
+    25481.7,
+    25468.7,
+    25468.7,
+    7540.0
+   ],
+   "15:04": [
+    25474.3,
+    25485.0,
+    25474.3,
+    25485.0,
+    6565.0
+   ],
+   "15:05": [
+    25475.0,
+    25485.0,
+    25475.0,
+    25485.0,
+    3770.0
+   ],
+   "15:06": [
+    25484.9,
+    25494.0,
+    25484.9,
+    25494.0,
+    5200.0
+   ],
+   "15:07": [
+    25485.0,
+    25490.0,
+    25480.0,
+    25489.2,
+    845.0
+   ],
+   "15:08": [
+    25495.0,
+    25495.0,
+    25482.1,
+    25485.0,
+    3250.0
+   ],
+   "15:09": [
+    25483.1,
+    25497.3,
+    25483.1,
+    25497.3,
+    2210.0
+   ],
+   "15:10": [
+    25496.0,
+    25496.0,
+    25479.7,
+    25479.7,
+    19435.0
+   ],
+   "15:11": [
+    25479.7,
+    25484.8,
+    25479.0,
+    25480.0,
+    1040.0
+   ],
+   "15:12": [
+    25485.0,
+    25502.0,
+    25485.0,
+    25502.0,
+    8645.0
+   ],
+   "15:13": [
+    25505.0,
+    25507.7,
+    25501.0,
+    25507.7,
+    3510.0
+   ],
+   "15:14": [
+    25502.0,
+    25505.0,
+    25501.0,
+    25501.7,
+    4745.0
+   ],
+   "15:15": [
+    25505.0,
+    25507.9,
+    25503.0,
+    25503.0,
+    5330.0
+   ],
+   "15:16": [
+    25504.0,
+    25511.9,
+    25504.0,
+    25510.0,
+    11115.0
+   ],
+   "15:17": [
+    25511.8,
+    25511.8,
+    25510.0,
+    25510.0,
+    6110.0
+   ],
+   "15:18": [
+    25509.9,
+    25511.7,
+    25509.9,
+    25511.7,
+    7215.0
+   ],
+   "15:19": [
+    25511.7,
+    25511.9,
+    25508.3,
+    25508.3,
+    15210.0
+   ],
+   "15:20": [
+    25503.0,
+    25503.0,
+    25499.0,
+    25499.0,
+    11115.0
+   ],
+   "15:21": [
+    25501.9,
+    25503.0,
+    25501.9,
+    25502.4,
+    5265.0
+   ],
+   "15:22": [
+    25501.5,
+    25501.5,
+    25497.0,
+    25498.0,
+    8775.0
+   ],
+   "15:23": [
+    25492.1,
+    25499.9,
+    25492.0,
+    25499.9,
+    10465.0
+   ],
+   "15:24": [
+    25500.0,
+    25500.0,
+    25495.0,
+    25498.0,
+    10400.0
+   ],
+   "15:25": [
+    25492.6,
+    25500.0,
+    25492.6,
+    25495.3,
+    8060.0
+   ],
+   "15:26": [
+    25496.0,
+    25505.0,
+    25496.0,
+    25505.0,
+    17875.0
+   ],
+   "15:27": [
+    25500.1,
+    25505.0,
+    25497.4,
+    25497.4,
+    6435.0
+   ],
+   "15:28": [
+    25500.8,
+    25501.0,
+    25499.8,
+    25500.0,
+    3380.0
+   ],
+   "15:29": [
+    25501.0,
+    25501.0,
+    25497.0,
+    25500.0,
+    3575.0
    ]
   },
-  "acted": "14:21",
+  "acted": "15:30",
   "rule_skips": [
    {
     "end": "09:21",
     "dir": "up",
     "spot": 25493.9,
+    "why": "expiry day: your rule's desks buy nothing that expires today"
+   },
+   {
+    "end": "14:36",
+    "dir": "up",
+    "spot": 25426.5,
     "why": "expiry day: your rule's desks buy nothing that expires today"
    }
   ]

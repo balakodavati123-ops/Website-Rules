@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-22T14:22:39+05:30",
+ "updated_at": "2026-12-22T15:45:56+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,211",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,326",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1211.0,
-   "win_rate": 17.5,
+   "avg_rs": -1325.5,
+   "win_rate": 15.0,
    "dates": [
     "2024-07-26",
-    "2024-08-23",
     "2025-11-19",
     "2025-11-26",
-    "2026-12-09"
+    "2023-09-01",
+    "2024-08-23"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 46.0,
    "rv_iv": 0.5,
    "gap": 0.03,
-   "vix_chg": -1.32,
+   "vix_chg": -2.06,
    "dte": 7,
    "prev_close": 25562.55
   },
-  "strike": 25350,
+  "strike": 25450,
   "expiry": "2026-12-29",
   "entry": "10:00",
   "target": 0.4,
@@ -52,37 +52,37 @@
    "win_rate": 15.4,
    "pf": 0.21
   },
-  "at": "14:22",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.84%)",
+  "basis": "the morning's move from the open (-0.41%)",
   "confidence": "High",
-  "news_support": 1,
+  "news_support": 0,
   "news_against": 0,
   "reasons": [
    "the first 45 minutes covered 1.41% (high to low): the market is moving",
-   "NIFTY is -0.84% from its open by 10:00",
-   "market-wide news today: Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N; Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+   "NIFTY is -0.41% from its open by 10:00",
+   "market-wide news today: Brent crude remains above $90 a barrel amidst persistent Hormuz attacks, Eisenkot-Trump me; Gold seems vulnerable below $3,600, three-week low as Fed bets and Iran risks boost USD - "
   ],
   "go_signals": [
    "the first 45 minutes covered 1.41% (high to low): the market is moving",
-   "NIFTY is -0.84% from its open by 10:00",
-   "market-wide news today: Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N; Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+   "NIFTY is -0.41% from its open by 10:00",
+   "market-wide news today: Brent crude remains above $90 a barrel amidst persistent Hormuz attacks, Eisenkot-Trump me; Gold seems vulnerable below $3,600, three-week low as Fed bets and Iran risks boost USD - "
   ],
   "skip_signals": [],
   "news": {
-   "strong": 1,
-   "net": 1,
+   "strong": 0,
+   "net": 0,
    "macro": [
-    "Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N",
-    "Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff",
-    "Stock Market Crash LIVE: Sensex pares loss, but down 700 pts, Nifty below 25,400; Brent to"
+    "Brent crude remains above $90 a barrel amidst persistent Hormuz attacks, Eisenkot-Trump me",
+    "Gold seems vulnerable below $3,600, three-week low as Fed bets and Iran risks boost USD - ",
+    "Low oil prices and US-Iran relations hold key to sustaining market rally: Ashi Anand"
    ],
-   "mood": "bearish",
+   "mood": "mixed",
    "fc": -0.09
   }
  },
@@ -211,18 +211,10 @@
   }
  },
  "live": {
-  "n": 16,
+  "n": 17,
   "wins": 6,
-  "total_rs": 2926,
+  "total_rs": 350,
   "trades": [
-   {
-    "id": "F261126-95",
-    "day": "2026-11-26",
-    "label": "NIFTY long straddle \u00b7 12-01",
-    "status": "LOSS",
-    "pnl_rs": -4695.0,
-    "why": "time"
-   },
    {
     "id": "F261127-112",
     "day": "2026-11-27",
@@ -309,6 +301,14 @@
     "label": "NIFTY long straddle \u00b7 12-22",
     "status": "WIN",
     "pnl_rs": 375.0,
+    "why": "time"
+   },
+   {
+    "id": "F261222-207",
+    "day": "2026-12-22",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -2576.0,
     "why": "time"
    }
   ]

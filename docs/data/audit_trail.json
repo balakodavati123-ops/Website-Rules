@@ -1,7 +1,7 @@
 {
- "at": "2026-12-22T14:22:26+05:30",
+ "at": "2026-12-22T20:02:51+05:30",
  "since": "2026-12-11",
- "orders": 150,
+ "orders": 154,
  "days": [
   {
    "day": "2026-12-22",
@@ -310,15 +310,91 @@
      "against": [],
      "type": "MARKET",
      "note": ""
+    },
+    {
+     "id": "DRV-127849183",
+     "time": "14:36:19",
+     "name": "NIFTY 25,350 CE \u00b7 22 Dec",
+     "sid": "58556",
+     "side": "SELL",
+     "qty": 65,
+     "price": 72.0,
+     "value_rs": 4680,
+     "charges_rs": 30.22,
+     "pnl_rs": 2362.75,
+     "against": [
+      "65 @ 35.65"
+     ],
+     "type": "MARKET",
+     "note": ""
+    },
+    {
+     "id": "DRV-127856098",
+     "time": "14:39:18",
+     "name": "NIFTY 25,400 PE \u00b7 22 Dec",
+     "sid": "58563",
+     "side": "BUY",
+     "qty": 65,
+     "price": 6.7,
+     "value_rs": 436,
+     "charges_rs": 23.79,
+     "pnl_rs": null,
+     "against": [],
+     "type": "MARKET",
+     "note": ""
+    },
+    {
+     "id": "DRV-127861878",
+     "time": "14:41:11",
+     "name": "NIFTY 25,350 CE \u00b7 22 Dec",
+     "sid": "58556",
+     "side": "BUY",
+     "qty": 65,
+     "price": 103.3,
+     "value_rs": 6714,
+     "charges_rs": 26.58,
+     "pnl_rs": null,
+     "against": [],
+     "type": "MARKET",
+     "note": ""
+    },
+    {
+     "id": "DRV-127887291",
+     "time": "14:53:49",
+     "name": "NIFTY 25,350 CE \u00b7 22 Dec",
+     "sid": "58556",
+     "side": "SELL",
+     "qty": 65,
+     "price": 74.2,
+     "value_rs": 4823,
+     "charges_rs": 30.42,
+     "pnl_rs": -1891.5,
+     "against": [
+      "65 @ 103.3"
+     ],
+     "type": "MARKET",
+     "note": ""
     }
    ],
-   "settled": [],
-   "gross_rs": -3594.5,
-   "charges_rs": 518.54,
-   "net_rs": -4113.04,
-   "closed": 10,
-   "won": 4,
-   "lost": 6
+   "settled": [
+    {
+     "name": "NIFTY 25,400 PE \u00b7 22 Dec",
+     "sid": "58563",
+     "qty": 65,
+     "avg": 6.7,
+     "settle_px": 0.0,
+     "pnl_rs": -435.5,
+     "charges_rs": 0.0,
+     "nifty_close": 25465.2,
+     "note": "expired worthless: NIFTY closed 25,465.20, above the 25,400 strike"
+    }
+   ],
+   "gross_rs": -3558.75,
+   "charges_rs": 629.55,
+   "net_rs": -4188.3,
+   "closed": 13,
+   "won": 5,
+   "lost": 8
   },
   {
    "day": "2026-12-21",
@@ -2568,24 +2644,6 @@
  ],
  "contracts": [
   {
-   "sid": "58556",
-   "name": "NIFTY 25,350 CE \u00b7 22 Dec",
-   "expiry": "2026-12-22",
-   "strike": 25350,
-   "kind": "CE",
-   "bought": 65,
-   "sold": 0,
-   "pnl_rs": 0.0,
-   "charges_rs": 24.63,
-   "orders": 1,
-   "status": "OPEN",
-   "open_qty": 65,
-   "open_pnl_rs": -835.25,
-   "net_rs": -24.63,
-   "avg_buy": 35.65,
-   "avg_sell": null
-  },
-  {
    "sid": "42752",
    "name": "NIFTY 25,750 CE \u00b7 8 Dec",
    "expiry": "2026-12-08",
@@ -2906,6 +2964,22 @@
    "avg_sell": 9.93
   },
   {
+   "sid": "58556",
+   "name": "NIFTY 25,350 CE \u00b7 22 Dec",
+   "expiry": "2026-12-22",
+   "strike": 25350.0,
+   "kind": "CE",
+   "bought": 130,
+   "sold": 130,
+   "pnl_rs": 471.25,
+   "charges_rs": 111.85,
+   "orders": 4,
+   "status": "CLOSED",
+   "net_rs": 359.4,
+   "avg_buy": 69.47,
+   "avg_sell": 73.1
+  },
+  {
    "sid": "58557",
    "name": "NIFTY 25,350 PE \u00b7 22 Dec",
    "expiry": "2026-12-22",
@@ -2925,16 +2999,16 @@
    "sid": "58563",
    "name": "NIFTY 25,400 PE \u00b7 22 Dec",
    "expiry": "2026-12-22",
-   "strike": 25400.0,
+   "strike": 25400,
    "kind": "PE",
-   "bought": 65,
+   "bought": 130,
    "sold": 65,
-   "pnl_rs": 2707.25,
-   "charges_rs": 56.45,
-   "orders": 2,
-   "status": "CLOSED",
-   "net_rs": 2650.8,
-   "avg_buy": 44.85,
+   "pnl_rs": 2271.75,
+   "charges_rs": 80.24,
+   "orders": 3,
+   "status": "EXPIRED",
+   "net_rs": 2191.51,
+   "avg_buy": 25.77,
    "avg_sell": 86.5
   },
   {
@@ -3098,31 +3172,20 @@
    "avg_sell": 212.15
   }
  ],
- "open": [
-  {
-   "name": "NIFTY 25,350 CE \u00b7 22 Dec",
-   "sid": "58556",
-   "qty": 65,
-   "avg": 35.65,
-   "ltp": 22.8,
-   "open_pnl_rs": -835.25,
-   "in_broker": true,
-   "expiry": "2026-12-22"
-  }
- ],
+ "open": [],
  "totals": {
-  "gross_rs": -29871.4,
-  "charges_rs": 4612.91,
-  "net_rs": -34484.31,
-  "open_pnl_rs": -835.25,
+  "gross_rs": -29835.65,
+  "charges_rs": 4723.92,
+  "net_rs": -34559.57,
+  "open_pnl_rs": 0,
   "days": 11,
   "green_days": 4,
   "red_days": 7
  },
  "broker_today": {
   "day": "2026-12-22",
-  "realized_rs": -3594.5,
-  "unrealized_rs": -672.7499999999999,
+  "realized_rs": -3123.25,
+  "unrealized_rs": -432.25,
   "charges_rs": 0
  },
  "notes": [
