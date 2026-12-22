@@ -86,7 +86,7 @@ ${R.map((r) => `<circle cx="${X(r[0]).toFixed(1)}" cy="${Y(r[1]).toFixed(1)}" r=
   async function tick() {
     const tv = document.getElementById('t-co'); if (!tv || tv.hidden) return;
     try { const q = typeof get === 'function' ? await get('quantum_calls') : null; if (q) D = q; } catch (e) { }
-    if (!MR && !(D && D.model && D.model.buy)) { try { const r = await fetch('models/trend_call.json'); if (r.ok) MR = await r.json(); } catch (e) { } }
+    if (!MR && !(D && D.model && D.model.buy)) { try { const r = await fetch((typeof RAWB !== 'undefined' ? RAWB.replace('/docs/data/', '/docs/models/') : 'models/') + 'trend_call.json'); if (r.ok) MR = await r.json(); } catch (e) { } }
     draw();
   }
   setInterval(tick, 10000); setTimeout(tick, 1000);
