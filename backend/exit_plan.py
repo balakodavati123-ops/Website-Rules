@@ -195,10 +195,10 @@ def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, p
 
 
 def charges(avg: float, ltp: float, qty: float) -> float:
-    """Round-trip charges if sold at ltp: Rs 20 an order, STT 0.1% of the sale, exchange and SEBI fees, stamp duty, GST."""
+    """Round-trip charges if sold at ltp: Rs 20 an order, STT 0.15% of the sale, exchange and SEBI fees, stamp duty, GST."""
     b, s_ = avg * qty, ltp * qty
     brok, txn, sebi = 40.0, 0.0003503 * (b + s_), 0.000001 * (b + s_)
-    return round(brok + txn + sebi + 0.001 * s_ + 0.00003 * b + 0.18 * (brok + txn + sebi), 2)
+    return round(brok + txn + sebi + 0.0015 * s_ + 0.00003 * b + 0.18 * (brok + txn + sebi), 2)
 
 
 def p_touch_down(row: dict, down: float) -> float | None:

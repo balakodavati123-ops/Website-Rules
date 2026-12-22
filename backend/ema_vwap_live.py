@@ -41,10 +41,10 @@ def _mins(t: str) -> int:
 
 
 def charges(buy_value: float, sell_value: float, orders: int = 2) -> float:
-    """NSE index options, as in the backtest: Rs 20 an order, STT 0.1% of the sell premium, exchange 0.03503%, SEBI 0.0001%, stamp 0.003% on
+    """NSE index options, Rs 20 an order, STT 0.15% of the sell premium, exchange 0.03503%, SEBI 0.0001%, stamp 0.003% on
     the buy, GST 18% on brokerage + exchange + SEBI."""
     brk, txn, sebi = 20.0 * orders, 0.0003503 * (buy_value + sell_value), 0.000001 * (buy_value + sell_value)
-    return round(brk + 0.001 * sell_value + txn + sebi + 0.00003 * buy_value + 0.18 * (brk + txn + sebi), 2)
+    return round(brk + 0.0015 * sell_value + txn + sebi + 0.00003 * buy_value + 0.18 * (brk + txn + sebi), 2)
 
 
 def three_minute(day_bars: dict, upto: str = "15:30") -> list[tuple]:

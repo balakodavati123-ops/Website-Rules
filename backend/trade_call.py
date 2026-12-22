@@ -32,6 +32,7 @@ GRID = [559 + 5 * k for k in range(75)]          # 5-minute marks: the closes of
 EDGE, LEAN = 0.05, 0.03                          # a measured 55% (or 45%) is an edge worth a trade; 53% is a lean
 MAX_LOTS = 2
 ENTRY_FROM, ENTRY_TO = "09:45", "14:45"         # the first 30 minutes reverse the gap 56% of the time; no fresh buys late in the day
+CARRY_FROM = "15:00"                             # from here an option held against the day's direction is a SELL, not an overnight hold
 COOL_MIN = 30                                    # after a stop on calls (or puts), no new call (or put) for 30 minutes: no buying the same bet straight back
 STUDY_PATH = Path(__file__).resolve().parents[1] / "quant" / "results" / "open_close.json"
 
@@ -183,9 +184,30 @@ def candidate(chain: dict, direction: str, horizon: str) -> dict | None:
             "target": e.get("target"), "stop": e.get("stop"), "gain_rs": e.get("gain_rs"), "loss_rs": e.get("loss_rs"), "horizon": horizon}
 
 
+def trend_gates(trend: dict, side: int, hm: str, session: str, days_left: int | None) -> list[dict]:
+    """The 2-hour call (backend/trend_call.py) as checks on a BUY: since 23 Dec 2026 your rule and that call must agree at the moment it
+    fires. Your rule alone, bought at 09:45-11:45, lost on 2023-2026 option prices; the two together made money."""
+    a, b = trend.get("window") or ("11:46", "13:59")
+    sc, word = trend.get("score"), {1: "up", -1: "down"}
+    if trend.get("buy") and trend.get("side") == side and hm > trend.get("late", "99:99"):
+        now, ok = f"{word[side]} since {trend['at']}: too late to chase, wait for the next one", False
+    elif trend.get("buy") and trend.get("side") == side:
+        now, ok = f"{word[side]} since {trend['at']}, to {trend['until']}", True
+    elif trend.get("side"):
+        now, ok = f"{word[trend['side']]} since {trend['at']}" + (f", paper only: {trend['why_paper']}" if trend.get("why_paper") else ""), False
+    elif trend.get("fired"):
+        now, ok = f"today's call ({trend.get('at')}) is over", False
+    else:
+        now, ok = ("not read yet" if sc is None else f"reads {sc:+.2f}, fires at ±0.50") + (f", from {a}" if session == "live" and hm < a else ""), False
+    g = [{"id": "trend", "label": f"The 2-hour call fires the same way ({a}–{b})", "ok": ok, "now": now}]
+    if days_left is not None:
+        g.append({"id": "days", "label": "3 or more days to expiry", "ok": days_left >= 3, "now": f"{days_left} left"})
+    return g
+
+
 def buy_gates(cs: dict, cand: dict | None, capital: float | None, hm: str, session: str, expiry_today: bool, same_side: bool,
               rebuy: str | None = None) -> list[dict]:
-    """The five checks a BUY must pass, each with where it stands now, so the card can say exactly why there is no BUY.
+    """The checks a BUY must pass, each with where it stands now, so the card can say exactly why there is no BUY.
     ok is True (passes), False (blocks) or None (unknown, e.g. INDmoney not connected)."""
     need = round(50 + 100 * EDGE)
     side = "up" if cs["p_up"] >= 0.5 else "down"
@@ -228,7 +250,19 @@ def rule_view(rule: dict, cs: dict) -> dict:
             "p_up": 0.6 if lean == "UP" else 0.4 if lean == "DOWN" else 0.5, "rule": rule}
 
 
-def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, now: datetime, session: str, rule: dict | None = None) -> dict:
+def carry_why(kind: str, spot: float | None, day_open: float | None, hm: str, session: str) -> str | None:
+    """From 15:00: why an option you hold should not be carried overnight, or None. An at-the-money option held to the next morning against
+    the day's direction lost Rs 506 a lot on average (964 nights since 2023, quant/run_trend_call.py); with the day's direction +Rs 184."""
+    if session != "live" or hm < CARRY_FROM or not spot or not day_open or spot == day_open:
+        return None
+    if (spot > day_open) == (kind == "CE"):
+        return None
+    return (f"do not carry it: NIFTY is {'up' if spot > day_open else 'down'} {abs(spot - day_open):,.0f} points from the open, and options held overnight against the day "
+            "lost ₹506 a lot on average by the next morning")
+
+
+def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, now: datetime, session: str, rule: dict | None = None,
+         trend: dict | None = None, spot: float | None = None, day_open: float | None = None, quiet: set | None = None) -> dict:
     if rule is not None:
         cs = rule_view(rule, cs)
     R = cs.get("rule")
@@ -241,6 +275,7 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         advice[str(p.get("security_id"))] = advice[str(p.get("key"))] = p
     held = [p for p in broker.get("open") or [] if str(p.get("symbol", "NIFTY")).upper().startswith("NIFTY") and p.get("kind") in ("CE", "PE") and float(p.get("qty") or 0) > 0]
     steps, freed, why = [], 0.0, []
+    tside = (trend or {}).get("side") or 0
     d, strength = cs["direction"], cs["strength"]
     for p in held:
         a = advice.get(str(p.get("security_id"))) or advice.get(f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}") or {}
@@ -255,22 +290,35 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         if ad.get("action") == "SELL":
             steps.append({**base, "do": "SELL", "on_stop": True, "why": "exit plan: " + str(ad.get("why") or "")})
             freed += val
+        elif tside and (p["kind"] == "CE") != (tside > 0):
+            steps.append({**base, "do": "SELL", "on_trend": True, "why": f"it bets against the 2-hour call ({'up' if tside > 0 else 'down'} since {trend['at']}, to {trend['until']}): "
+                          "an option on the wrong side of it lost ₹416 a lot on average in the next two hours"})
+            freed += val
         elif against and strength == "edge":
             steps.append({**base, "do": "SELL", "why": (f"it bets against your rule: the 50 stocks and the option flow say {'calls' if d == 'UP' else 'puts'}" if R else
                                                         f"it bets against the desk's call ({cs['right_in_100']} in 100 that NIFTY goes {d.lower()})") + "; its money buys the better side"})
+            freed += val
+        elif f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}" not in (quiet or set()) and carry_why(p["kind"], spot, day_open, hm, session):
+            steps.append({**base, "do": "SELL", "on_carry": True, "why": carry_why(p["kind"], spot, day_open, hm, session)})
             freed += val
         else:
             steps.append({**base, "do": "HOLD", "why": ("exit plan: " + str(ad.get("why") or "keep it with its stop")) + (" · note: it is against the desk's lean" if against and strength == "lean" else "")})
     horizon = "today" if hm < "14:00" and session == "live" else "session"
     side = d if d in ("UP", "DOWN") else "UP" if cs["p_up"] > 0.5 else "DOWN" if cs["p_up"] < 0.5 else None    # the lean side, however small
     cand = candidate(chain, side, horizon) if side else None
+    te = (trend or {}).get("entry")
+    if te and tside == (1 if side == "UP" else -1):                       # the 2-hour call names the option: the same one here
+        same_x = str(chain.get("expiry")) == str(te["expiry"])
+        o = ((_row(chain, float(te["strike"])) or {}).get(te["kind"].lower()) or {}) if same_x else {}
+        cand = {"strike": float(te["strike"]), "kind": te["kind"], "expiry": te["expiry"], "px": round(float(o.get("ask") or te["entry"]), 2), "key": te.get("key"),
+                "target": te.get("target"), "stop": te.get("stop"), "until": te.get("until"), "gain_rs": None, "loss_rs": None, "horizon": horizon}
     capital = (bp or 0) + freed
     if cand:
         per_lot = cand["px"] * lot
         cand["lot"], cand["cost_per_lot"] = lot, round(per_lot)
         cand["lots"] = int(max(0, min(MAX_LOTS, math.floor(0.9 * capital / per_lot)))) if bp is not None and per_lot > 0 else None
         cand["max_loss_rs"] = round((cand["px"] - cand["stop"]) * lot * (cand["lots"] or 1)) if cand.get("stop") else None
-    expiry_today = chain.get("expiry") == today
+    expiry_today = (cand or chain).get("expiry") == today
     window = session == "live" and ENTRY_FROM <= hm <= ENTRY_TO
     same_side = any(s["do"] == "HOLD" and cand and s.get("kind") == cand["kind"] for s in steps) if cand else False
     # never sell an option and buy the same one back (the 21 Dec glitch: "switch 25,700 PE to 25,700 PE, cheaper"), and no new option on a
@@ -286,8 +334,12 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         rebuy = f"{stop_now['name']} is being sold on its stop: no new {'call' if cand['kind'] == 'CE' else 'put'} in the same move"
     elif cool:
         rebuy = f"a {'call' if cand['kind'] == 'CE' else 'put'} stop traded at {cool}: no new one for {COOL_MIN} minutes"
+    tg = []
+    if trend is not None and session == "live":
+        left = (datetime.fromisoformat(str(cand["expiry"])).date() - now.date()).days if cand and cand.get("expiry") else None
+        tg = trend_gates(trend, 1 if side == "UP" else -1, hm, session, left) if side else trend_gates(trend, 0, hm, session, left)
     take = bool(cand and strength == "edge" and d == side and window and not expiry_today and (cand["lots"] or 0) >= 1 and not same_side
-                and not same and not rebuy)
+                and not same and not rebuy and all(g["ok"] for g in tg))
     if take:
         steps.append({"do": "BUY", "name": f"NIFTY {_f(cand['strike'])} {cand['kind']} {str(cand['expiry'])[5:]}", "qty": cand["lots"] * lot, "lots": cand["lots"],
                       "px": cand["px"], "value_rs": round(cand["lots"] * cand["px"] * lot), "stop": cand.get("stop"), "target": cand.get("target"),
@@ -303,6 +355,8 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
                    + (f" If you trade anyway, the lean {'from the open ' if session != 'live' else ''}is {'up: a call' if side == 'UP' else 'down: a put'}." if side else ""))
     elif strength == "lean" and not R:
         why.append(f"A lean, not an edge: {cs['right_in_100']} in 100 that NIFTY goes {d.lower()}. The desk trades at 55 or better.")
+    if trend is not None and session == "live" and strength == "edge" and not take and tg and not tg[0]["ok"]:
+        why.append(f"Your rule says {'calls' if d == 'UP' else 'puts'}, but no buy yet: the 2-hour call {tg[0]['now']}. Your rule alone before 11:45 lost on 2023–2026 prices; with the 2-hour call it made ₹518 a lot on average.")
     if session != "live":
         why.append("Market closed: this is the plan for the next session. No buying in the first 30 minutes: they reverse the opening gap "
                    f"{(STUDY.get('rest_of_day') or {}).get('first30_fades_gap_pct', 56)}% of the time.")
@@ -323,6 +377,7 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
     head = {"SWITCH": "Switch to the better side", "EXIT": "Sell what the plan says to sell", "BUY": "Buy now",
             "HOLD": "Hold what you have", "WAIT": "Wait: no trade now"}[action]
     gates = buy_gates(cs, cand, capital if bp is not None else None, hm, session, expiry_today, same_side, rebuy)
+    gates[1:1] = tg
     if R:
         b, f = R.get("breadth") or {}, R.get("flow") or {}
         stats = f"{b.get('w_up', 0):.0f}% of weight up, {b.get('top10_up', 0)}/10 heavy up, flow {f.get('score', 0):+.2f}" if b and f else ""
@@ -490,7 +545,8 @@ def agents_vs_rule(rule: dict, voters: list[dict], macro: dict | None, ema: dict
 
 
 def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: dict | None, forecast: dict | None, ai: dict | None, chain: dict | None,
-          broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict, flow: dict | None = None, ema: dict | None = None) -> dict:
+          broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict, flow: dict | None = None, ema: dict | None = None,
+          trend: dict | None = None, day_open: float | None = None, quiet: set | None = None) -> dict:
     macro, fv, ai = macro or {}, (fno_view or {}), ai or {}
     day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     nifty = macro.get("nifty") or {}
@@ -535,7 +591,7 @@ def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: d
             vs.append(voter("Similar past days (40 most alike since 2022)", "UP" if path["up_share"] > 0.5 else "DOWN" if path["up_share"] < 0.5 else "SIDEWAYS",
                             ar.get("right_pct"), ar.get("days"), f"{round(path['up_share'] * 100)}% of them rose from here; tested right {ar.get('right_pct')}% of {ar.get('days')} days"))
     cs = consensus(vs)
-    pl = plan(cs, chain, broker, exitb, now, session, rule=flow)
+    pl = plan(cs, chain, broker, exitb, now, session, rule=flow, trend=trend, spot=spot, day_open=day_open, quiet=quiet)
     if flow is not None:
         flow_track(st, now, flow, chain, session)
     gapst = STUDY.get("gap") or {}
@@ -555,6 +611,8 @@ def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: d
                      "rest_follows_first30_pct": (STUDY.get("rest_of_day") or {}).get("rest_follows_first30_pct"),
                      "gap_right_pct": gapst.get("direction_right_pct"), "gap_big_right_pct": gapst.get("big_expected_right_pct")},
            "ai": {k: ai.get(k) for k in ("day", "time", "direction", "prob_up", "open", "close", "path", "why", "trade", "watch")} if ai.get("direction") and str(ai.get("day") or "") >= day else None}
+    if trend is not None:
+        out["trend"] = trend
     if flow is not None:
         ok_, why_ = FA.allows(flow, FA.side_of(flow.get("direction")), now, (chain or {}).get("expiry"))
         out["flow"] = {**flow, "record": flow_summary(st), "buy_ok": ok_ and session == "live", "buy_why": why_}
@@ -570,7 +628,14 @@ def alert(prev: dict | None, cur: dict) -> tuple | None:
     by the exit desk."""
     a, b = (prev or {}).get("plan", {}).get("action"), cur["plan"]["action"]
     R = cur.get("flow") or {}
-    if b in ("BUY", "SWITCH") and a != b:
+    mem = cur["state"] = cur.get("state") or {}
+    for flag, head in (("on_trend", "against the 2-hour call"), ("on_carry", "do not carry it overnight")):          # once per option per day
+        new = [s for s in cur["plan"]["steps"] if s.get(flag) and f"{cur.get('day')}|{flag}|{s['name']}" not in (mem.get("told") or [])]
+        if new:
+            mem["told"] = ((mem.get("told") or []) + [f"{cur.get('day')}|{flag}|{s['name']}" for s in new])[-20:]
+            return (f"SELL {' + '.join(s['name'] for s in new)} · {head}", "\n".join(f"{s['name']} at ₹{s['px']:.2f}: {s['why']}." for s in new) + "\nA suggestion: you place it on INDmoney.",
+                    5, "warning")
+    if (b == "SWITCH" or b == "BUY" and not (cur.get("trend") or {}).get("buy")) and a != b:            # a plain BUY of the 2-hour call: the Quantum desk has sent it
         steps = "; ".join(f"{s['do']} {s['name']} x{s.get('lots') or ''} @ {s.get('px')}" for s in cur["plan"]["steps"] if s["do"] in ("BUY", "SELL"))
         c = cur["plan"].get("candidate") or {}
         basis = R.get("why") if R.get("fire") else f"{cur['view']['right_in_100']} in 100 by the desk's tested agents."
@@ -587,6 +652,10 @@ def alert(prev: dict | None, cur: dict) -> tuple | None:
             blocked = [g["label"].lower() + ": " + str(g["now"]) for g in cur["plan"].get("gates") or [] if g.get("ok") is False and g.get("id") != "edge"]
             c = cur["plan"].get("candidate") or {}
             what = f"NIFTY {_f(c.get('strike'))} {c.get('kind')} near {c.get('px')}" if c else ("calls" if R["direction"] == "UP" else "puts")
+            wait = next((g for g in cur["plan"].get("gates") or [] if g.get("id") in ("trend", "days") and g.get("ok") is False), None)
+            if wait:                                                    # your rule alone is a lean, not a buy: the 2-hour call decides when
+                return (f"Your rule leans {'CALLS' if R['direction'] == 'UP' else 'PUTS'} · no BUY yet", f"{str(R.get('why')).replace('BUY CALLS: ', '').replace('BUY PUTS: ', '')} "
+                        f"The BUY comes when the 2-hour call fires the same way (now: {wait['now']}).", 3, "eyes")
             return (f"Your rule: BUY {'CALLS' if R['direction'] == 'UP' else 'PUTS'}", f"{R.get('why')} The one option: {what}."
                     + (f" Not a BUY for your account yet: {'; '.join(blocked)}." if blocked else "") + " A suggestion: you place it on INDmoney.", 4, "rotating_light")
     return None

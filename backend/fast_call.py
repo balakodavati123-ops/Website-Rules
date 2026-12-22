@@ -213,10 +213,18 @@ def restore(pub: dict, today: str) -> dict:
             "pending": [0, 0], "seen": pub.get("seen")}
 
 
+def lock_why(params: dict, expiry_today: bool, min_n: int = 10) -> str | None:
+    """Why its alerts stay off the phone, or None when they may go out: only if this kind of call made money on real option prices."""
+    r = (params.get("record") or {}).get("expiry day" if expiry_today else "not expiry day") or {}
+    if r.get("n", 0) >= min_n and (r.get("avg_rs") or 0) > 0:
+        return None
+    return f"it lost on real option prices: {r['n']} calls, average -₹{abs(r['avg_rs']):,.0f} a lot, {r['win_pct']:.0f}% won" if r.get("n") else "not tested on real option prices yet"
+
+
 def public(st: dict, params: dict, expiry_today: bool) -> dict:
     """What the page shows (fast_call.json): the open call, today's calls, the last break seen, the record."""
     calls = [{k: v for k, v in c.items() if k != "params"} for c in st.get("calls") or []]
     done = [c for c in calls if c.get("status") == "CLOSED"]
     return {"day": st.get("day"), "active": next((c for c in calls if c["status"] == "OPEN"), None), "calls": calls, "seen": st.get("seen"),
-            "today_rs": round(sum(c["rs"] for c in done), 2), "params": params["expiry_day" if expiry_today else "live"],
+            "today_rs": round(sum(c["rs"] for c in done), 2), "locked": lock_why(params, expiry_today), "params": params["expiry_day" if expiry_today else "live"],
             "record": params.get("record"), "record_line": record_line((params.get("record") or {}).get("expiry day" if expiry_today else "not expiry day"))}

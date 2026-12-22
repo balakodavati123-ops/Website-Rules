@@ -107,7 +107,7 @@ const CHX = (() => {
     const v = iv * Math.sqrt(T), d1 = (Math.log(S / K) + v * v / 2) / v, d2 = d1 - v;
     return kind === 'CE' ? S * N(d1) - K * N(d2) : K * N(-d2) - S * N(-d1);
   }
-  const costPerUnit = (paid, lot = 65) => (40 * 1.18 + 0.001 * paid * lot + 0.0005 * paid * lot) / lot;   /* brokerage + GST, STT, the rest: about Rs 0.8 a unit */
+  const costPerUnit = (paid, lot = 65) => (40 * 1.18 + 0.0015 * paid * lot + 0.0005 * paid * lot) / lot;   /* brokerage + GST, STT, the rest: about Rs 0.8 a unit */
   function breakeven(o) {
     /* o: {kind, K, paid, iv (fraction), minsToExpiry, minsLeftToday, lot}; NIFTY levels where the option is worth what was paid plus charges */
     const need = o.paid + costPerUnit(o.paid, o.lot), sgn = o.kind === 'CE' ? 1 : -1;

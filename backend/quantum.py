@@ -144,7 +144,7 @@ def charges(buy_value: float, sell_value):
     brok = 40.0
     txn = 0.0003503 * (buy_value + sell_value)
     sebi = 0.000001 * (buy_value + sell_value)
-    return brok + txn + sebi + 0.001 * sell_value + 0.00003 * buy_value + 0.18 * (brok + txn + sebi)
+    return brok + txn + sebi + 0.0015 * sell_value + 0.00003 * buy_value + 0.18 * (brok + txn + sebi)
 
 
 # ----------------------------------------------------------------------------------------------------------------- the plans

@@ -119,13 +119,16 @@ if (typeof document !== 'undefined') (() => {
     const sd = R.direction === 'UP' ? 1 : R.direction === 'DOWN' ? -1 : 0, side = R.fire ? (sd > 0 ? 'calls' : 'puts') : null;
     let ok, why;
     if (fresh && eng.buy_ok != null) { ok = !!eng.buy_ok; why = eng.buy_why || ''; } else { [ok, why] = FLW.allows(R, sd, now, (ch || {}).expiry); ok = ok && R.state === 'live'; }
+    const T2 = tc.trend, hm2 = now.hm;                               /* since 23 Dec a BUY also needs the 2-hour call the same way (backend/trend_call.py) */
+    const wait2 = !!(fresh && T2 && R.fire && ok && !(T2.buy && T2.side === sd && hm2 <= (T2.late || '99:99')));
+    if (wait2) { ok = false; why = T2.side === sd && T2.buy ? `the 2-hour call bought at ${T2.at}: too late to chase` : T2.fired ? 'today\'s 2-hour call is not a BUY with it' : `the 2-hour call has not fired with it${T2.score != null ? ` (reads ${T2.score >= 0 ? '+' : '−'}${Math.abs(T2.score).toFixed(2)}, needs ${sd > 0 ? '+' : '−'}0.50)` : ''}`; }
     let word, cls, short;
     const L = R.last;
     if (R.state === 'closed') { word = 'MARKET CLOSED'; cls = ''; short = 'market closed' + (L ? ` · last read ${FLW.dmy(L.day)} ${L.at} said ${L.said}` : '') + ' · reads again from 09:15'; }
     else if (R.state === 'waiting') { word = 'NO DATA YET'; cls = ''; short = 'no live data for today yet: no trade'; }
     else if (R.fire && ok) { word = 'BUY ' + side.toUpperCase(); cls = sd > 0 ? 'up' : 'down'; short = `BUY ${side.toUpperCase()}`; }
     else if (R.fire) {
-      const tag = /hours/.test(why) ? (now.hm < '09:45' ? 'FROM 09:45' : 'NO NEW BUYS') : /expiry/.test(why) ? 'EXPIRY DAY' : 'NOT NOW';
+      const tag = wait2 ? 'WAIT' : /hours/.test(why) ? (now.hm < '09:45' ? 'FROM 09:45' : 'NO NEW BUYS') : /expiry/.test(why) ? 'EXPIRY DAY' : 'NOT NOW';
       word = `${side.toUpperCase()} · ${tag}`; cls = 'lean-' + (sd > 0 ? 'up' : 'down'); short = `says ${side}, but ${why}`;
     } else { word = 'NO TRADE'; cls = ''; short = 'no trade: ' + ((R.missing || [])[0] || 'waiting'); }
     return { R, fresh, ok, why, word, cls, short, side, live: R.state === 'live' };
@@ -162,7 +165,7 @@ if (typeof document !== 'undefined') (() => {
     h.append(E('span', 'fl-b ' + V.cls, V.word));
     const atm = ch && ch.rows ? ch.rows.find((r) => +r.k === +ch.atm) : null, sk = V.side === 'calls' ? 'ce' : V.side === 'puts' ? 'pe' : null, o = atm && sk ? atm[sk] : null;
     const one = o ? ` The one option: NIFTY ${f0(ch.atm)} ${sk.toUpperCase()} near ${(+(o.ask || o.ltp)).toFixed(2)} (1 lot ≈ ${inr(Math.round((o.ask || o.ltp) * (ch.lot || 65)))}), expiry ${FLW.dmy(ch.expiry)}.` : '';
-    h.append(E('div', 'fl-why', V.live && R.fire && V.ok ? `${R.why.replace(/^BUY (CALLS|PUTS): /, '')}${one}` : V.live && R.fire ? `Your rule says ${V.side}, but ${V.why}: nothing is bought until it is inside its buying hours (09:45–14:45, never on expiry day). ${R.why.replace(/^BUY (CALLS|PUTS): /, '')}` : R.why));
+    h.append(E('div', 'fl-why', V.live && R.fire && V.ok ? `${R.why.replace(/^BUY (CALLS|PUTS): /, '')}${one}` : V.live && R.fire ? `Your rule says ${V.side}, but ${V.why}: nothing is bought yet. ${R.why.replace(/^BUY (CALLS|PUTS): /, '')}` : R.why));
     els.push(h);
     const P = ((typeof S !== 'undefined' && S.tc) || {}).plan;
     if (P && P.headline) {

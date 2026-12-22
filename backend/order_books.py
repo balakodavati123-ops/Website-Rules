@@ -151,7 +151,7 @@ def log_row(hm: str, R: dict, nifty: float | None) -> dict:
 def _charges(buy_value: float, sell_value: float) -> float:
     """Rs 20 a side brokerage, exchange, SEBI, STT on the sale, stamp, GST (as quant/src/backtest/costs.py, two orders)."""
     brok, txn, sebi = 40.0, 0.0003503 * (buy_value + sell_value), 0.000001 * (buy_value + sell_value)
-    return round(brok + txn + sebi + 0.001 * sell_value + 0.00003 * buy_value + 0.18 * (brok + txn + sebi), 2)
+    return round(brok + txn + sebi + 0.0015 * sell_value + 0.00003 * buy_value + 0.18 * (brok + txn + sebi), 2)
 
 
 def pick(chain: dict, side: int, cap: float = CAP) -> dict | None:

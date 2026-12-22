@@ -46,7 +46,7 @@ def test_in_the_money_settlement_pays_exercise_stt_and_unknown_close_is_flagged(
     T = [o(1, "2026-12-08", "10:00:00", "NIFTY 8 DEC 25800 CE", "BUY", 65, 50.0, "A"), o(2, "2026-12-01", "10:00:00", "NIFTY 2 DEC 25800 PE", "BUY", 65, 40.0, "B")]
     out = AT.build(T, None, None, {"2026-12-08": 25931.2}, NOW)
     s = next(d for d in out["days"] if d["day"] == "2026-12-08")["settled"][0]
-    assert s["settle_px"] == 131.2 and s["pnl_rs"] == round((131.2 - 50) * 65, 2) and s["charges_rs"] == round(0.00125 * 131.2 * 65, 2)
+    assert s["settle_px"] == 131.2 and s["pnl_rs"] == round((131.2 - 50) * 65, 2) and s["charges_rs"] == round(0.0015 * 131.2 * 65, 2)
     u = next(d for d in out["days"] if d["day"] == "2026-12-02")["settled"][0]
     assert u["pnl_rs"] is None and "not in the database" in u["note"]
 

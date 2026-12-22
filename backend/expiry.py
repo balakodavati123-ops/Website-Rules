@@ -8,7 +8,7 @@ Rules:
   - Lot 65. Option premium is paid in full upfront.
   - Every SHORT option expiring today carries an extra 2% extreme-loss margin (ELM) on its notional, and calendar spreads lose their
     margin benefit on expiry day, so a credit trade needs far more margin than its maximum loss on that day.
-  - STT: 0.1% on option sales; 0.125% of intrinsic value on a bought option that expires in the money (sell it before 15:30 instead).
+  - STT: 0.15% on option sales; 0.15% of intrinsic value on a bought option that expires in the money (sell it before 15:30 instead).
 Nothing here places an order.
 """
 from __future__ import annotations
@@ -78,7 +78,7 @@ def day_card(d: date, spot: float | None, research: dict | None, holidays: set |
            "last_entry": LAST_ENTRY, "rules": [
                "Contracts expiring today stop at 15:30 and settle at NIFTY's closing price (average of the last 30 minutes).",
                "Every option sold today needs an extra 2% margin" + (f" (about Rs {extra_elm_rs(spot, 1):,} a lot now)" if spot else "") + "; calendar spreads get no margin relief today.",
-               "Premium is paid in full; a bought option left in the money pays 0.125% STT on its value - sell it before 15:30.",
+               "Premium is paid in full; a bought option left in the money pays 0.15% STT on its value - sell it before 15:30.",
                "Desk: one trade at most today, nothing new after " + LAST_ENTRY + ", no bets on options 150+ points from the money after 12:30."]}
     pb = (research or {}).get("playbook")
     if pb:

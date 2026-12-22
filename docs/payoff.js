@@ -19,10 +19,10 @@ const PFM = (() => {
     const v = sig * Math.sqrt(T), d1 = (Math.log(S / K) + v * v / 2) / v, d2 = d1 - v;
     return kind === 'CE' ? S * ncdf(d1) - K * ncdf(d2) : K * ncdf(-d2) - S * ncdf(-d1);
   }
-  /* one order's charges: Rs 20, exchange 0.03503%, SEBI, STT 0.1% on a sale, stamp 0.003% on a buy, GST 18% (backend/audit_trail.py) */
+  /* one order's charges: Rs 20, exchange 0.03503%, SEBI, STT 0.15% on a sale, stamp 0.003% on a buy, GST 18% (backend/audit_trail.py) */
   function charges(side, value) {
     const brok = 20, txn = 0.0003503 * value, sebi = 0.000001 * value;
-    return brok + txn + sebi + (side === 'SELL' ? 0.001 * value : 0.00003 * value) + 0.18 * (brok + txn + sebi);
+    return brok + txn + sebi + (side === 'SELL' ? 0.0015 * value : 0.00003 * value) + 0.18 * (brok + txn + sebi);
   }
   /* a leg's value at NIFTY X, `ahead` trading minutes from now; basis = future minus spot; adj = market minus model now, fading to expiry */
   function val(l, X, ahead, basis) {

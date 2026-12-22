@@ -401,7 +401,7 @@ function tcLine() {
   const what = ['BUY', 'SWITCH', 'EXIT'].includes(P.action) ? P.steps.filter((s) => s.do !== 'HOLD').map((s) => `${s.do} ${s.name}`).join(' · ') : P.headline;
   const a = E('a', '', 'Open Desk TV →'); a.href = '#'; a.onclick = (e) => { e.preventDefault(); setTab('co'); window.scrollTo(0, 0); };
   const rv = RV(), ruled = !!T.flow;
-  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? (ruled ? 'your rule is not firing' : 'no edge') : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'rebuy' ? 'no rebuy right after a stop' : x.id === 'time' ? 'outside 09:45–14:45' : 'expiry day');
+  const bl = ['BUY', 'SWITCH'].includes(P.action) ? [] : (P.gates || []).filter((x) => x.ok === false).map((x) => x.id === 'edge' ? (ruled ? 'your rule is not firing' : 'no edge') : x.id === 'money' ? 'not enough money for 1 lot' : x.id === 'side' ? 'you already hold that side' : x.id === 'rebuy' ? 'no rebuy right after a stop' : x.id === 'time' ? 'outside 09:45–14:45' : x.id === 'trend' ? 'the 2-hour call has not fired with it' : x.id === 'days' ? 'under 3 days to expiry' : 'expiry day');
   const who = ruled ? `your rule: ${rv ? rv.short : 'waiting'}` : `the agents: ${V.right_in_100} in 100 ${V.p_up >= 0.5 ? 'up' : 'down'}`;
   d.append(b, E('span', '', `${what} · ${who}${bl.length ? ' · no BUY because: ' + bl.join(', ') : ''}${!ruled && c && P.action === 'WAIT' ? ` · if you trade anyway: NIFTY ${fnum(c.strike)} ${c.kind}` : ''} · `), a);
   return d;
@@ -481,7 +481,7 @@ function ttDraw() {
   /* the agents and how much each counts */
   const dt = E('details', 'tt-ag'); dt.append(E('summary', '', T.flow ? `The ${(T.voters || []).length} forecasting agents and their records (opinions: your rule alone decides)` : `How the ${(T.voters || []).length} agents voted, and how much each counts`));
   (T.voters || []).forEach((v) => { const r = E('div', 'tt-vr'); r.append(E('span', 'n', v.name), E('span', 'd ' + (v.direction === 'UP' ? 'up' : v.direction === 'DOWN' ? 'down' : ''), v.direction), E('span', 'h', v.days ? `${v.hit != null ? v.hit + '% right' : '—'} of ${fnum(v.days)} days` : 'no record yet'), E('span', 'w', v.weight ? 'counts ' + v.weight : 'shown, not counted: ' + v.unweighted)); if (v.note) r.append(E('small', '', v.note)); dt.append(r); });
-  dt.append(E('p', 'tt-sub', T.flow ? 'Since 13 Dec your rule alone decides: the one trade, the EMA9/VWAP desk and the setup engine buy only the side it says, between 09:45 and 14:45, never on options that expire today, at most 2 lots. The straddle desk buys one paper straddle every trading day (both sides, so not a direction call). These agents are kept as opinions, each with its measured record, and the panel above shows which of them agree with your rule right now.' : 'Each agent counts by its measured record: the square root of its tested days (up to 500) when it is right more often than a coin. They share most of their inputs, so their edges are averaged, not added. The desk buys only on 55 in 100 or better, between 09:45 and 14:45, never on options that expire today, at most 2 lots.'));
+  dt.append(E('p', 'tt-sub', T.flow ? 'Your rule decides the side. Since 23 Dec the one trade buys only when the 2-hour call fires the same way (11:46–13:59, 3 or more days to expiry), because your rule alone, bought in the morning, lost in the tests. The EMA9/VWAP desk and the setup engine still follow your rule from 09:45 to 14:45. At most 2 lots. The straddle desk buys one paper straddle every trading day (both sides, so not a direction call). These agents are kept as opinions, each with its measured record, and the panel above shows which of them agree with your rule right now.' : 'Each agent counts by its measured record: the square root of its tested days (up to 500) when it is right more often than a coin. They share most of their inputs, so their edges are averaged, not added. The desk buys only on 55 in 100 or better, between 09:45 and 14:45, never on options that expire today, at most 2 lots.'));
   els.push(dt, E('div', 'tt-foot', 'A suggestion only: nothing is ordered for you; you place it on INDmoney. Not investment advice.'));
   box.replaceChildren(...els);
 }
@@ -597,8 +597,14 @@ function callBar(id, F, tag, after, pre) {
   const nav = $('nav'); if (!nav) return;
   let bar = $(id); if (!bar) { bar = E('div', 'fc'); bar.id = id; }
   if (after.nextSibling !== bar) after.parentNode.insertBefore(bar, after.nextSibling);
-  F = F && F.day === today() ? F : null; const a = F && F.active;
-  const last = F && !a ? (F.calls || []).filter((c) => c.status === 'CLOSED').slice(-1)[0] : null;
+  F = F && F.day === today() && !F.locked ? F : null; const a = F && F.active;                 /* locked: a call that lost in its test is followed on paper, off this bar */
+  if (a && a.paper) {
+    const dn = a.side === 'PUT';
+    bar.hidden = false; bar.className = 'fc pre';
+    bar.innerHTML = `<b>${tag} · NIFTY likely ${dn ? '▼ DOWN' : '▲ UP'} to ${a.until}</b><span>No BUY: ${a.why_paper}</span><span class="fc-n">${a.name} on paper${a.now != null ? ` ₹${a.entry.toFixed(2)} → ₹${a.now.toFixed(2)}` : ''}</span><span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
+    return bar;
+  }
+  const last = F && !a ? (F.calls || []).filter((c) => c.status === 'CLOSED' && !c.paper).slice(-1)[0] : null;
   const t = new Date(Date.now() + 330 * 60000), nowM = t.getUTCHours() * 60 + t.getUTCMinutes(), mm = (hm) => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
   const rs = (v) => `<i class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : '−'}₹${Math.abs(v).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</i>`;
   if (a) {
@@ -879,7 +885,7 @@ function xdDraw() {
   const RL = { weekly_expiry: 'Weekly expiry', monthly_expiry: 'Monthly expiry', close: 'Last trade', settlement: 'Settlement', lot: 'Lot size', premium: 'Premium',
     extra_elm_short_expiry_day: 'Extra margin on options sold', calendar_spread: 'Calendar spreads', stt: 'STT' };
   h += `<div class="xd-h">NSE / SEBI rules applied</div><ul class="xd-l">${Object.keys(RL).filter((k) => R[k]).map((k) => `<li><b>${RL[k]}:</b> ${R[k]}</li>`).join('')}</ul>` +
-    `<div class="xd-h">What the desk does on expiry day</div><ul class="xd-l"><li><b>One trade</b> at most (other days: three).</li><li><b>No far-OTM lottery buys after 12:30</b>: a structure betting on an option 150+ points from the money is rejected (insurance legs of a hedged pair are allowed). Those options expired at zero ${la.expired_worthless_pct ?? '—'}% of the time.</li><li>No new entry after 14:30; an option bought and left in the money is sold before 15:30 to avoid 0.125% STT on its value.</li><li>Selling spreads stays <b>off</b>: live allows hedged debit structures only, and every option sold on expiry day needs an extra 2% margin (more than a ₹25–30k account has). Turning it on is your decision.</li></ul>`;
+    `<div class="xd-h">What the desk does on expiry day</div><ul class="xd-l"><li><b>One trade</b> at most (other days: three).</li><li><b>No far-OTM lottery buys after 12:30</b>: a structure betting on an option 150+ points from the money is rejected (insurance legs of a hedged pair are allowed). Those options expired at zero ${la.expired_worthless_pct ?? '—'}% of the time.</li><li>No new entry after 14:30; an option bought and left in the money is sold before 15:30 to avoid 0.15% STT on its value.</li><li>Selling spreads stays <b>off</b>: live allows hedged debit structures only, and every option sold on expiry day needs an extra 2% margin (more than a ₹25–30k account has). Turning it on is your decision.</li></ul>`;
   box.innerHTML = h;
   box.querySelectorAll('.xd-ctl button').forEach((b) => b.onclick = () => { XDd = +b.dataset.d; xdDraw(); });
 }
@@ -891,7 +897,7 @@ function xpDraw() {
   $('xp-note').textContent = R.monthly_expiry && XD ? `${XD.expiry_days} past expiry days measured` : '';
   $('xp').innerHTML = `<ul class="xd-l"><li>NIFTY options expiring today trade until <b>15:30</b> and settle in cash at NIFTY's <b>closing price</b> (average of the last 30 minutes).</li>` +
     `<li>Every option <b>sold</b> today needs an extra <b>2% margin</b>${elm ? ` — about <b>${inr(elm)}</b> a lot at ${fnum(S0)}` : ''}. Calendar spreads get no margin relief today.</li>` +
-    `<li>A bought option left in the money pays <b>0.125% STT</b> on its value at settlement — sell it before 15:30.</li>` +
+    `<li>A bought option left in the money pays <b>0.15% STT</b> on its value at settlement — sell it before 15:30.</li>` +
     `<li>Desk today: <b>one trade</b> at most, nothing new after 14:30, and <b>no lottery tickets after 12:30</b>${la.expired_worthless_pct != null ? ` (options 150+ points out bought after 12:30 expired at zero on ${la.expired_worthless_pct}% of ${fnum(la.trades)} tries)` : ''}.</li></ul>`;
 }
 setInterval(() => { if (!$('t-fno').hidden) xpDraw(); }, 10000);

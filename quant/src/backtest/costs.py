@@ -1,6 +1,6 @@
-"""NSE index-option charges for one straddle round trip (2 legs bought, 2 legs sold = 4 orders), October 2024 schedule.
+"""NSE index-option charges for one straddle round trip (2 legs bought, 2 legs sold = 4 orders), at today's rates (STT since 1 Apr 2026).
 
-Brokerage Rs 20 an executed order; STT 0.1% of the sell-side premium; NSE transaction charge 0.03503% of premium turnover; SEBI fee Rs 10 a
+Brokerage Rs 20 an executed order; STT 0.15% of the sell-side premium (0.1% from Oct 2024 to Mar 2026); NSE transaction charge 0.03503% of premium turnover; SEBI fee Rs 10 a
 crore (0.0001%); stamp duty 0.003% of the buy-side premium; GST 18% on brokerage, transaction and SEBI charges. Slippage is separate and
 applied to the prices themselves (see straddle_engine.Config.slip).
 """
@@ -11,7 +11,7 @@ def charges(buy_value: float, sell_value: float, orders: int = 4, brokerage: flo
     brok = brokerage * orders
     txn = 0.0003503 * (buy_value + sell_value)
     sebi = 0.000001 * (buy_value + sell_value)
-    stt = 0.001 * sell_value
+    stt = 0.0015 * sell_value
     stamp = 0.00003 * buy_value
     gst = 0.18 * (brok + txn + sebi)
     total = brok + txn + sebi + stt + stamp + gst

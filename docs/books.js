@@ -90,9 +90,10 @@
     });
     const Q = B.q;
     if (Q && Q.day === (B.d || {}).day) {                                     /* the quantum desk: the best entry and exit plan across the past days most like today */
-      const buy = Q.ok && Q.verdict === 'BUY', t = el('div', 'af-a' + (buy ? ' up' : '')), c = Q.circuit;
-      t.title = Q.ok ? Q.best + (c ? ` · quantum circuit ${Math.round(c.p * 100)}% chance of profit` : '') : (Q.why || '');
-      t.append(el('small', '', 'Quantum'), el('b', '', Q.ok ? Q.verdict : '—'), el('div', 'ob-note', t.title));
+      const T2 = window.TREND && window.TREND.data(), a = T2 && T2.day === Q.day && T2.active, r = T2 && T2.day === Q.day && T2.reading;   /* its BUY is the 2-hour call (docs/trend.js) */
+      const t = el('div', 'af-a' + (a ? (a.side === 'PUT' ? ' down' : ' up') : ''));
+      t.title = a ? (a.paper ? `NIFTY likely ${a.side === 'PUT' ? 'down' : 'up'} to ${a.until}, on paper: ${a.why_paper}` : `${a.name} bought ₹${a.entry} at ${a.at}, out by ${a.until}`) : r ? `the 2-hour call reads ${r.score >= 0 ? '+' : '−'}${Math.abs(r.score).toFixed(2)}, fires at ±0.50 from 11:46 to 13:59` : (Q.why || 'the 2-hour call reads from 09:45');
+      t.append(el('small', '', 'Quantum'), el('b', '', a ? (a.paper ? 'LEAN' : 'BUY') : 'WAIT'), el('div', 'ob-note', t.title));
       t.style.cursor = 'pointer'; t.onclick = () => { if (window.CHXopen) { const b = document.querySelector('[data-t="pro"]'); if (b) b.click(); } };
       bar.append(t);
     }

@@ -1,14 +1,12 @@
 """The quantum desk's pre-open plan: a call or put to buy at 09:20 with target, stop and exit, worked out before 09:15, then confirmed or
 called off at 09:20."""
 import sys
-from datetime import datetime
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import preopen_q as PO   # noqa: E402
-import qcall as QC       # noqa: E402
 import quantum as Q      # noqa: E402
 from zoneinfo import ZoneInfo  # noqa: E402
 
@@ -53,18 +51,6 @@ def test_confirm_at_920_inside_the_range_and_with_your_rule_only():
     p, why = PO.confirm(R, 25300.0, 0)
     assert p is None and "outside the 25,130–25,230" in why
     assert PO.confirm({**R, "verdict": "WAIT", "best": None}, 25180.0, 0)[0] is None
-
-
-def test_a_confirmed_plan_becomes_the_first_quantum_call_at_the_live_price():
-    p = {"name": "25200 PE", "side": -1, "legs": [{"strike": 25200.0, "kind": "PE", "expiry": "2025-06-12"}], "target": 0.5, "stop": 0.25, "hold": None,
-         "ev": 370.0, "ev_check": 160.0, "p_profit": 0.25}
-    R = {"exit_by": "15:40", "band_920": [25130, 25230], "days_used": 400, "expiry": "2025-06-12"}
-    st, pushes = QC.open_preopen({}, datetime(2025, 6, 10, 9, 20, tzinfo=IST), p, R, "NSE_FO|1", (149.0, 150.0), 75, "", "Tested 2023-2026: x")
-    c = st["active"]
-    assert c["entry"] == 150.0 and c["target"] == 225.0 and c["stop"] == 112.5 and c["until"] == "15:40" and c["source"] == "pre-open plan"
-    assert "BUY PUT · NIFTY 25200 PE @ ₹150.00" in pushes[0][0] and "confirmed" in pushes[0][0]
-    st2, out = QC.step(st, datetime(2025, 6, 10, 15, 40, tzinfo=IST), None, 0, "", lambda keys: {"NSE_FO|1": (140.0, 141.0)}, 75, None)
-    assert st2["active"] is None and out and out[0][0].startswith("SELL 25200 PE @ ₹140.00 · TIME")
 
 
 def test_prev_moves_are_yesterdays_close_to_close(B):

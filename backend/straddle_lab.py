@@ -74,9 +74,9 @@ def straddle(S: float, K: float, T: float, sig: float) -> float:
 
 
 def charges(buy: float, sell: float) -> float:
-    """Rupees for one lot round trip, both legs: Rs 20 brokerage an order, STT 0.1% on the sale, exchange fees, GST, stamp duty."""
+    """Rupees for one lot round trip, both legs: Rs 20 brokerage an order, STT 0.15% on the sale, exchange fees, GST, stamp duty."""
     brok, exch = 80.0, 0.0003503 * (buy + sell)
-    return brok + exch + 0.001 * sell + 0.18 * (brok + exch) + 0.00003 * buy
+    return brok + exch + 0.0015 * sell + 0.18 * (brok + exch) + 0.00003 * buy
 
 
 # ------------------------------------------------------------------ data

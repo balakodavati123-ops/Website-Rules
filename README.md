@@ -793,7 +793,7 @@ Your question after the 8 Dec expiry: can the desk see a move coming, explain ev
 - Contracts trade until 15:30 and settle at the closing price.
 - Lot 65; premium is paid in full.
 - **Every option sold on expiry day needs an extra 2% margin**: about ₹33,700 a lot at 25,900, on top of the normal margin. Calendar spreads get no margin relief that day.
-- STT is 0.125% of intrinsic value on a bought option left in the money, so sell it before 15:30.
+- STT is 0.15% of intrinsic value (since 1 Apr 2026) on a bought option left in the money, so sell it before 15:30.
 
 **What the desk does on expiry day** (when the live chain expires today):
 - **At most one new trade** (three on other days).
@@ -1086,7 +1086,7 @@ weekdays (it was :20 from 09:20 to 16:20). The 08:50 round calls the open before
 - **Every order is matched to the buy it closes,** first in first out, by contract (INDmoney names the same contract three different
   ways, so the match uses the contract id).
 - **Options held to expiry settle at NIFTY's closing price that day:** at zero when out of the money, or at their value when in the money,
-  with 0.125% STT.
+  with 0.125% STT (0.15% since 1 Apr 2026).
 - **A day's P&L** is what that day's sales booked, plus options that expired that day, less that day's estimated charges (₹20 an order,
   STT, exchange and SEBI fees, stamp duty, GST).
 - **For today, the trail checks its booked P&L against INDmoney's own figure** and says whether they match.
@@ -1642,7 +1642,9 @@ Example push:
 
 ## 4q. Quantum calls: BUY CALL / BUY PUT on your phone, on the quantum desk's own paper money (added 15 Dec 2026)
 
-**What it does** (`backend/qcall.py`, `quantum_calls.json`, a QUANTUM bar at the top of every page):
+**Replaced on 22 Dec 2026 by the 2-hour call (4ad)**: these calls lost on real option prices, so the code was removed. The text below is kept for the record.
+
+**What it did** (`quantum_calls.json`, a QUANTUM bar at the top of every page):
 - From 09:20 to 14:30, every time the quantum desk (4n) finds a single-option plan that passes **both** halves of its honest check and points the same way as your rule (4i), the phone gets **"BUY PUT · NIFTY 26050 PE @ ₹70.00 (quantum)"** with the stop, the target if any, the exit time (15:15 at the latest), the chance of profit, the 8-in-10 close range and the desk's tested record.
 - It then watches that option at the live bid. When the stop, the target or the time is hit, the phone gets **"SELL 26050 PE @ ₹… · STOP / TARGET / TIME (quantum)"**.
 - At most 4 calls a day, 15 minutes apart, one open at a time. Each is paper-tracked at the live ask in and the live bid out, less ₹60 charges a lot. It does not read or need the INDmoney wallet. Nothing is ordered.
@@ -1984,6 +1986,51 @@ gatekeepers that guard what you hold (coach, exit plan, way out, daily limit); t
 agents (50 stocks by sector, the future, 21 calls and 21 puts by strike), coloured by their vote. Dots run along the lines as data flows in,
 and a white ring marks an agent that just changed its mind. Tap any dot to see what it watches, what it sees now, what it concludes, how
 it decides and its scored record. The feed lists the changes of mind as they happen.
+
+## 4ad. The 2-hour call: the Quantum desk trades again, on a call that made money in the tests (added 22 Dec 2026)
+
+**Why Quantum went quiet:** its BUY alerts were locked on 17 Dec. On real option prices, its 38 BUY days averaged −₹178 a lot with 24% won. It looked for past days that resembled the morning and bought between 09:20 and 10:30, which the new tests show is the worst time to buy.
+
+**What NIFTY really does:** from late morning it tends to keep going the day's way for another 2–3 hours. That held in all 12 years, 2015 to 2026. Before about 11:00 it is a coin flip.
+
+**The call** (`backend/trend_call.py`, the panel at the top of Desk TV, `quantum_calls.json`): two scores from −1 to +1, read every minute.
+- **Price:** NIFTY against yesterday's close, today's open and today's average, its place in the day's range, and whether it has left its first 15 minutes.
+- **Option money:** put writers against call writers, call volume against put volume, and how dear put protection is against the last 20 days and against 09:31.
+- It looks every 10 minutes from 11:46 and fires once a day, the first time the average is 0.50 or more with both scores on the same side (0.20 or more each).
+
+**When it is a BUY on your phone:** only when your breadth-and-flow rule fires the same way at that moment **and** the option has 3 or more days left. Otherwise the phone says "NIFTY likely UP/DOWN for 2 hours · no BUY" with the reason, and the call is followed on paper.
+
+**The exit that stops the give-back:** −30% stop, +50% target, two hours at most. Once the option is 15% up, it is sold when half of its best gain is gone. Without that rule, 61% of trades got to +15%, and 29% of those still ended in a loss.
+
+**Tested on real one-minute option prices** (`quant/run_trend_call.py`, which runs the live code itself; one lot, after the real spread and charges):
+
+| | Trades | Won | Average a lot | Profit factor |
+|---|---|---|---|---|
+| All calls, 2021–Dec 2026 | 828 | 61% | +₹189 | 1.32 |
+| All calls, Jul 2025–Dec 2026, opened once after the rule was written down | 219 | 60% | +₹100 | 1.15 |
+| **BUY calls** (your rule agrees, 3+ days left), Dec 2022–Nov 2026 | 192 | 67% | **+₹518** | 2.06 |
+| **BUY calls**, Jul 2025–Nov 2026 only | 86 | 63% | **+₹358** | 1.70 |
+| Your rule silent, 3+ days left, Jul 2025–Dec 2026 | 77 | 56% | −₹76 | 0.91 |
+| Under 3 days left | 322 | 55% | −₹89 | 0.86 |
+| The wrong-side option at the same moments | 828 | 43% | −₹416 | 0.56 |
+
+- About one BUY a week. The worst single trade was −₹4,835 a lot, and the worst losing stretch was ₹13,516 a lot.
+- **What it does not prove:** the two BUY filters were chosen after all the years had been seen, so expect less than the BUY rows show. The fair number is the second row. Jul–Dec 2025 as a whole lost a little (−₹52 a lot).
+- The 50 stocks' history ends in mid-November 2026, so your rule could not be replayed after that.
+- Spreads (debit and credit) and futures were tested on the same signal and lost to their costs.
+- The live loop was replayed on every day from July to December 2026: all 72 calls came at the same minute, on the same side and with the same grade as in the backtest.
+
+**The switch desk** (`backend/trade_call.py`):
+- **SELL what is on the wrong side:** when the 2-hour call fires, an option you hold against it is a SELL (−₹416 a lot on average over the next two hours).
+- **BUY only when both agree:** your rule still decides the side, but the one trade buys only when the 2-hour call fires with it, and only in the first 10 minutes. Your rule alone, bought between 09:45 and 10:45 with these exits, lost ₹252 a lot. Its morning alert now reads "leans CALLS/PUTS · no BUY yet".
+- **From 15:00, do not carry against the day:** an at-the-money option held overnight against the day's direction lost ₹506 a lot by 09:20 the next morning (964 nights since 2023). With the day's direction it made ₹184, which is not enough to call an edge. One phone alert per option.
+- Both desks now name the same option, stop and target.
+
+**The fast call (4p) is off the phone:** its tested record is a loss (21 calls, −₹117 a lot; −₹366 on expiry days), so it runs on paper only, under the same lock the Quantum desk had.
+
+**Costs corrected everywhere:** the tax on selling an option rose from 0.10% to 0.15% on 1 April 2026, and on exercise from 0.125% to 0.15%. The desk still used the old rates. The half spread measured on 21 live chain snapshots is 0.12% + ₹0.10, less than the 0.4% + ₹0.25 the older tests charged.
+
+**Unchanged:** the daily paper straddle, your daily ₹5,000 STOP (it still holds back every BUY alert) and the position coach.
 
 ## 5. Strategies traders teach, where they fail, and the fix
 

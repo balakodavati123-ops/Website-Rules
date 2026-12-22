@@ -21,10 +21,10 @@ NAME_RE = re.compile(r"(\d{1,2})\s*([A-Za-z]{3})\w*\s+₹?\s*([\d,]+(?:\.\d+)?)\
 
 
 def order_charges(side: str, value: float) -> float:
-    """One order's charges, the same formula as the exit plan's round trip: Rs 20, exchange 0.03503%, SEBI, STT 0.1% on a sale,
+    """One order's charges, the same formula as the exit plan's round trip: Rs 20, exchange 0.03503%, SEBI, STT 0.15% on a sale (since 1 Apr 2026),
     stamp 0.003% on a buy, GST 18% on brokerage and fees."""
     brok, txn, sebi = 20.0, 0.0003503 * value, 0.000001 * value
-    return round(brok + txn + sebi + (0.001 * value if side == "SELL" else 0.00003 * value) + 0.18 * (brok + txn + sebi), 2)
+    return round(brok + txn + sebi + (0.0015 * value if side == "SELL" else 0.00003 * value) + 0.18 * (brok + txn + sebi), 2)
 
 
 def parse_name(name: str, day: str) -> dict:
@@ -146,13 +146,13 @@ def build(trades: list, broker: dict | None, exitb: dict | None, closes: dict, n
                 continue
             iv = max(0.0, close - K) if kind == "CE" else max(0.0, K - close)
             pnl = sum((iv - x[1]) * x[0] for x in book)
-            stt = round(0.00125 * iv * abs(q), 2) if iv > 0 and q > 0 else 0.0     # STT on an option exercised in the money
+            stt = round(0.0015 * iv * abs(q), 2) if iv > 0 and q > 0 else 0.0     # STT on an option exercised in the money
             c["pnl_rs"] += pnl
             c["charges_rs"] += stt
             days[exp]["settled"].append({"name": c["name"], "sid": sid, "qty": int(q), "avg": round(sum(abs(x[0]) * x[1] for x in book) / abs(q), 2),
                                          "settle_px": round(iv, 2), "pnl_rs": round(pnl, 2), "charges_rs": stt, "nifty_close": float(close),
                                          "note": (f"expired worthless: NIFTY closed {close:,.2f}, " + ("below" if kind == "CE" else "above") + f" the {int(K):,} strike")
-                                         if iv == 0 else f"settled in the money at {iv:,.2f} (NIFTY closed {close:,.2f}); STT 0.125% on exercise"})
+                                         if iv == 0 else f"settled in the money at {iv:,.2f} (NIFTY closed {close:,.2f}); STT 0.15% on exercise"})
             c["status"] = "EXPIRED"
         else:
             lp = live.get(sid, {})
