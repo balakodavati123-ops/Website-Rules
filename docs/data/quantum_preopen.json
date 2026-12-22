@@ -1,119 +1,39 @@
 {
  "day": "2026-12-22",
- "stage": "early",
- "source": "world markets",
- "mode": "no_gap",
- "at": "08:40",
+ "stage": "auction",
+ "source": "NSE pre-open auction",
+ "mode": "auction",
+ "at": "09:09",
  "plan": {
   "ok": true,
   "day": "2026-12-22",
   "prev_close": 25562.55,
-  "open_est": 25613.68,
-  "gap_pts": 51.1,
+  "open_est": 25560.9,
+  "gap_pts": -1.6,
   "vix_prev": 13.62,
   "expiry": "2026-12-29",
   "lot": 65,
   "exit_by": "15:40",
   "entry_at": "09:20",
   "band_920": [
-   25550,
-   25665
+   25496,
+   25615
   ],
   "close": [
-   25386.3,
-   25594.4,
-   25800.1
+   25338.9,
+   25544.9,
+   25749.7
   ],
   "days_used": 400,
   "nearest": [
-   "2026-07-15",
-   "2025-01-06",
-   "2025-11-24",
-   "2024-10-22",
-   "2023-05-17"
+   "2024-03-18",
+   "2026-10-08",
+   "2024-03-12",
+   "2022-12-05",
+   "2022-12-19"
   ],
-  "check": -164.4,
+  "check": -112.1,
   "plans": [
-   {
-    "name": "25550 PE",
-    "side": -1,
-    "legs": [
-     {
-      "strike": 25550.0,
-      "kind": "PE",
-      "expiry": "2026-12-29",
-      "key": "NSE_FO|64038"
-     }
-    ],
-    "iv": 0.1253,
-    "hs": 0.0055,
-    "pay": 171.98,
-    "target": 1.0,
-    "stop": 0.15,
-    "hold": null,
-    "ev": 94.9,
-    "p_profit": 0.28,
-    "p_target": 0.065,
-    "p_trade": 1.0,
-    "worst5": -2243.0,
-    "avg_hold": 175.6,
-    "ev_check": -139.4,
-    "ticket": {
-     "entry": {
-      "how": "at",
-      "at": "09:20",
-      "pay": 171.98
-     },
-     "target": {
-      "px": 343.96
-     },
-     "stop": {
-      "px": 146.18
-     },
-     "exit_by": "15:40",
-     "hold_min": null
-    }
-   },
-   {
-    "name": "25600 PE",
-    "side": -1,
-    "legs": [
-     {
-      "strike": 25600.0,
-      "kind": "PE",
-      "expiry": "2026-12-29",
-      "key": "NSE_FO|64057"
-     }
-    ],
-    "iv": 0.1253,
-    "hs": 0.0053,
-    "pay": 196.0,
-    "target": 1.0,
-    "stop": 0.15,
-    "hold": null,
-    "ev": 93.5,
-    "p_profit": 0.292,
-    "p_target": 0.057,
-    "p_trade": 1.0,
-    "worst5": -2547.8,
-    "avg_hold": 182.6,
-    "ev_check": -186.3,
-    "ticket": {
-     "entry": {
-      "how": "at",
-      "at": "09:20",
-      "pay": 196.0
-     },
-     "target": {
-      "px": 392.0
-     },
-     "stop": {
-      "px": 166.6
-     },
-     "exit_by": "15:40",
-     "hold_min": null
-    }
-   },
    {
     "name": "25500 PE",
     "side": -1,
@@ -126,72 +46,112 @@
      }
     ],
     "iv": 0.1253,
-    "hs": 0.0057,
-    "pay": 149.96,
+    "hs": 0.0055,
+    "pay": 171.47,
     "target": 0.2,
-    "stop": 0.5,
+    "stop": 0.35,
     "hold": 30,
-    "ev": 54.1,
-    "p_profit": 0.512,
-    "p_target": 0.199,
+    "ev": 55.3,
+    "p_profit": 0.509,
+    "p_target": 0.193,
     "p_trade": 1.0,
-    "worst5": -2336.1,
-    "avg_hold": 27.7,
-    "ev_check": -176.8,
+    "worst5": -2617.6,
+    "avg_hold": 27.8,
+    "ev_check": -123.0,
     "ticket": {
      "entry": {
       "how": "at",
       "at": "09:20",
-      "pay": 149.96
+      "pay": 171.47
      },
      "target": {
-      "px": 179.95
+      "px": 205.76
      },
      "stop": {
-      "px": 74.98
+      "px": 111.46
      },
      "exit_by": "09:50",
      "hold_min": 30
     }
    },
    {
-    "name": "25700 CE",
-    "side": 1,
+    "name": "25450 PE",
+    "side": -1,
     "legs": [
      {
-      "strike": 25700.0,
-      "kind": "CE",
+      "strike": 25450.0,
+      "kind": "PE",
       "expiry": "2026-12-29",
-      "key": "NSE_FO|64062"
+      "key": "NSE_FO|64036"
      }
     ],
     "iv": 0.1253,
-    "hs": 0.0056,
-    "pay": 156.21,
-    "target": 0.3,
-    "stop": 0.35,
-    "hold": 15,
-    "ev": -234.6,
-    "p_profit": 0.419,
-    "p_target": 0.006,
+    "hs": 0.0057,
+    "pay": 149.48,
+    "target": 0.2,
+    "stop": 0.5,
+    "hold": 30,
+    "ev": 47.3,
+    "p_profit": 0.513,
+    "p_target": 0.214,
     "p_trade": 1.0,
-    "worst5": -2009.7,
-    "avg_hold": 15.0,
-    "ev_check": -338.9,
+    "worst5": -2388.1,
+    "avg_hold": 27.5,
+    "ev_check": -156.7,
     "ticket": {
      "entry": {
       "how": "at",
       "at": "09:20",
-      "pay": 156.21
+      "pay": 149.48
      },
      "target": {
-      "px": 203.07
+      "px": 179.38
      },
      "stop": {
-      "px": 101.54
+      "px": 74.74
      },
-     "exit_by": "09:35",
-     "hold_min": 15
+     "exit_by": "09:50",
+     "hold_min": 30
+    }
+   },
+   {
+    "name": "25550 PE",
+    "side": -1,
+    "legs": [
+     {
+      "strike": 25550.0,
+      "kind": "PE",
+      "expiry": "2026-12-29",
+      "key": "NSE_FO|64038"
+     }
+    ],
+    "iv": 0.1253,
+    "hs": 0.0053,
+    "pay": 195.47,
+    "target": 0.2,
+    "stop": 0.5,
+    "hold": 30,
+    "ev": 44.6,
+    "p_profit": 0.504,
+    "p_target": 0.167,
+    "p_trade": 1.0,
+    "worst5": -2850.7,
+    "avg_hold": 28.1,
+    "ev_check": -113.3,
+    "ticket": {
+     "entry": {
+      "how": "at",
+      "at": "09:20",
+      "pay": 195.47
+     },
+     "target": {
+      "px": 234.56
+     },
+     "stop": {
+      "px": 97.73
+     },
+     "exit_by": "09:50",
+     "hold_min": 30
     }
    },
    {
@@ -206,32 +166,32 @@
      }
     ],
     "iv": 0.1253,
-    "hs": 0.0054,
-    "pay": 178.37,
+    "hs": 0.0056,
+    "pay": 156.15,
     "target": 0.2,
     "stop": 0.35,
-    "hold": 15,
-    "ev": -254.3,
-    "p_profit": 0.425,
-    "p_target": 0.051,
+    "hold": 60,
+    "ev": -242.7,
+    "p_profit": 0.463,
+    "p_target": 0.257,
     "p_trade": 1.0,
-    "worst5": -2208.7,
-    "avg_hold": 14.8,
-    "ev_check": -369.9,
+    "worst5": -3544.8,
+    "avg_hold": 51.3,
+    "ev_check": -316.9,
     "ticket": {
      "entry": {
       "how": "at",
       "at": "09:20",
-      "pay": 178.37
+      "pay": 156.15
      },
      "target": {
-      "px": 214.04
+      "px": 187.38
      },
      "stop": {
-      "px": 115.94
+      "px": 101.5
      },
-     "exit_by": "09:35",
-     "hold_min": 15
+     "exit_by": "10:20",
+     "hold_min": 60
     }
    },
    {
@@ -246,75 +206,115 @@
      }
     ],
     "iv": 0.1253,
-    "hs": 0.0052,
-    "pay": 202.53,
+    "hs": 0.0054,
+    "pay": 178.33,
     "target": 0.2,
     "stop": 0.35,
     "hold": 15,
-    "ev": -276.3,
-    "p_profit": 0.425,
-    "p_target": 0.04,
+    "ev": -283.4,
+    "p_profit": 0.413,
+    "p_target": 0.057,
     "p_trade": 1.0,
-    "worst5": -2414.4,
+    "worst5": -2284.0,
     "avg_hold": 14.8,
-    "ev_check": -370.4,
+    "ev_check": -351.6,
     "ticket": {
      "entry": {
       "how": "at",
       "at": "09:20",
-      "pay": 202.53
+      "pay": 178.33
      },
      "target": {
-      "px": 243.04
+      "px": 214.0
      },
      "stop": {
-      "px": 131.64
+      "px": 115.91
      },
      "exit_by": "09:35",
      "hold_min": 15
     }
    },
    {
-    "name": "25600 straddle",
-    "side": 0,
+    "name": "25550 CE",
+    "side": 1,
     "legs": [
      {
-      "strike": 25600.0,
+      "strike": 25550.0,
       "kind": "CE",
       "expiry": "2026-12-29",
-      "key": "NSE_FO|64040"
-     },
-     {
-      "strike": 25600.0,
-      "kind": "PE",
-      "expiry": "2026-12-29",
-      "key": "NSE_FO|64057"
+      "key": "NSE_FO|64037"
      }
     ],
     "iv": 0.1253,
-    "hs": 0.0053,
-    "pay": 398.53,
+    "hs": 0.0052,
+    "pay": 202.51,
     "target": 0.2,
-    "stop": 0.15,
+    "stop": 0.35,
     "hold": 15,
-    "ev": -386.0,
-    "p_profit": 0.084,
-    "p_target": 0.0,
+    "ev": -309.2,
+    "p_profit": 0.413,
+    "p_target": 0.047,
     "p_trade": 1.0,
-    "worst5": -664.4,
-    "avg_hold": 15.0,
-    "ev_check": -386.0,
+    "worst5": -2482.3,
+    "avg_hold": 14.8,
+    "ev_check": -523.6,
     "ticket": {
      "entry": {
       "how": "at",
       "at": "09:20",
-      "pay": 398.53
+      "pay": 202.51
      },
      "target": {
-      "px": 478.24
+      "px": 243.01
      },
      "stop": {
-      "px": 338.75
+      "px": 131.63
+     },
+     "exit_by": "09:35",
+     "hold_min": 15
+    }
+   },
+   {
+    "name": "25550 straddle",
+    "side": 0,
+    "legs": [
+     {
+      "strike": 25550.0,
+      "kind": "CE",
+      "expiry": "2026-12-29",
+      "key": "NSE_FO|64037"
+     },
+     {
+      "strike": 25550.0,
+      "kind": "PE",
+      "expiry": "2026-12-29",
+      "key": "NSE_FO|64038"
+     }
+    ],
+    "iv": 0.1253,
+    "hs": 0.0053,
+    "pay": 397.98,
+    "target": 0.2,
+    "stop": 0.15,
+    "hold": 15,
+    "ev": -383.2,
+    "p_profit": 0.093,
+    "p_target": 0.0,
+    "p_trade": 1.0,
+    "worst5": -696.2,
+    "avg_hold": 15.0,
+    "ev_check": -383.2,
+    "ticket": {
+     "entry": {
+      "how": "at",
+      "at": "09:20",
+      "pay": 397.98
+     },
+     "target": {
+      "px": 477.58
+     },
+     "stop": {
+      "px": 338.28
      },
      "exit_by": "09:35",
      "hold_min": 15
@@ -323,8 +323,9 @@
   ],
   "verdict": "WAIT",
   "best": null,
-  "top": "25550 PE"
+  "top": "25500 PE"
  },
- "confirm": null,
- "record": "Tested 2023-2026 (open not known): its BUY days -\u20b9452 a day, 34% won (62 days)"
+ "confirm": "no pre-open plan",
+ "record": "Tested 2023-2026 (open known): its BUY days -\u20b9221 a day, 26% won (114 days)",
+ "confirm_at": "09:20"
 }

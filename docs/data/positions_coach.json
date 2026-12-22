@@ -1,63 +1,108 @@
 {
- "day": "2026-12-21",
- "pairs": [],
+ "day": "2026-12-22",
+ "pairs": [
+  {
+   "id": "NIFTY|2026-12-22|25350|CE+NIFTY|2026-12-22|25350|PE",
+   "ce": "NIFTY|2026-12-22|25350|CE",
+   "pe": "NIFTY|2026-12-22|25350|PE",
+   "name": "25350 CE + 25350 PE",
+   "expiry": "2026-12-22",
+   "qty": 65.0,
+   "entry": {
+    "NIFTY|2026-12-22|25350|CE": 35.65,
+    "NIFTY|2026-12-22|25350|PE": 77.5
+   },
+   "peak": {
+    "NIFTY|2026-12-22|25350|CE": 53.0
+   },
+   "win": "NIFTY|2026-12-22|25350|PE",
+   "sold": {
+    "NIFTY|2026-12-22|25350|PE": {
+     "rs": 3402.75,
+     "at": null,
+     "by": "you"
+    }
+   },
+   "status": "OPEN",
+   "day": "2026-12-22",
+   "floor": -16.7,
+   "target": 35.65
+  }
+ ],
  "sent": {
-  "NIFTY|2026-12-22|25700|CE": {
-   "last": "HOLD",
-   "at": "10:02",
-   "n": 1,
-   "near": null,
-   "sell_n": 0
-  },
-  "NIFTY|2026-12-22|25700|PE": {
-   "last": "HOLD",
-   "at": "10:02",
-   "n": 1,
-   "near": null,
-   "sell_n": 0
-  },
   "NIFTY|2026-12-22|25550|CE": {
-   "last": "HOLD",
-   "at": "12:47",
+   "last": "SELL",
+   "at": "09:29",
+   "n": 3,
+   "near": null,
+   "sell_n": 3
+  },
+  "NIFTY|2026-12-22|25550|PE": {
+   "last": "HOLD|94.08",
+   "at": "10:04",
+   "n": 4,
+   "near": null,
+   "sell_n": 0
+  },
+  "NIFTY|2026-12-22|25300|CE": {
+   "last": "SELL",
+   "at": "13:38",
+   "n": 3,
+   "near": null,
+   "sell_n": 3
+  },
+  "NIFTY|2026-12-22|25300|PE": {
+   "last": "SELL",
+   "at": "13:32",
+   "n": 3,
+   "near": null,
+   "sell_n": 3
+  },
+  "NIFTY|2026-12-22|25350|CE": {
+   "last": "HOLD|-16.7",
+   "at": "13:52",
    "n": 1,
    "near": null,
    "sell_n": 0
   }
  },
  "carried": [
-  "NIFTY|2026-12-22|25550|PE",
-  "NIFTY|2026-12-22|25600|PE"
+  "NIFTY|2026-12-22|25550|PE"
  ],
  "ended": [],
- "at": "2026-12-21T15:31:40+05:30",
+ "at": "2026-12-22T14:22:39+05:30",
  "legs": [
   {
-   "key": "NIFTY|2026-12-22|25550|PE",
-   "sid": "58601",
-   "kind": "PE",
-   "strike": 25550.0,
+   "key": "NIFTY|2026-12-22|25350|CE",
+   "sid": "58556",
+   "kind": "CE",
+   "strike": 25350.0,
    "expiry": "2026-12-22",
    "qty": 65.0,
-   "avg": 65.0,
-   "ltp": 65.0,
-   "realized": -10309.0,
-   "name": "25550 PE",
-   "px": 62.75,
-   "pair": null,
-   "action": "SELL",
-   "why": "this position's stop traded on Fri 18 Dec, before you bought more; the tested plan is out of this trade and a new buy price does not reset it",
-   "urgent": true
+   "avg": 35.65,
+   "ltp": 22.8,
+   "realized": 0.0,
+   "name": "25350 CE",
+   "px": 24.25,
+   "pair": "NIFTY|2026-12-22|25350|CE+NIFTY|2026-12-22|25350|PE",
+   "action": "HOLD",
+   "urgent": false,
+   "near": false,
+   "level_up": 35.65,
+   "level_down": -16.7,
+   "why": "hold or at \u20b9-16.70 (pair at zero), out by 15:15"
   }
  ],
  "eye": {
-  "tilt": -1,
-  "votes": -2,
+  "tilt": 0,
+  "votes": 0,
   "lines": [
-   "Heaviest stocks: sellers in control, order books -0.25",
-   "Your rule: BUY PUTS \u00b7 the order books agree",
-   "Options price \u00b10 pts for the rest of today"
+   "Heaviest stocks: nobody in control, order books -0.09",
+   "Your rule: NO TRADE \u00b7 order books: mixed",
+   "Quantum: NIFTY 25,274-25,433 at the close (8 in 10), middle 25,354",
+   "Options price \u00b144 pts for the rest of today"
   ],
-  "spot": 25553.7
+  "spot": 25356.3
  },
  "rule": {
   "win": 0.3,

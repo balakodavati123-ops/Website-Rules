@@ -1,6 +1,318 @@
 {
- "updated_at": "2026-12-22T03:01:45+05:30",
- "today": {},
+ "updated_at": "2026-12-22T14:22:39+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,211",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1211.0,
+   "win_rate": 17.5,
+   "dates": [
+    "2024-07-26",
+    "2024-08-23",
+    "2025-11-19",
+    "2025-11-26",
+    "2026-12-09"
+   ]
+  },
+  "features": {
+   "vix": 13.62,
+   "vix_pct": 46.0,
+   "rv_iv": 0.5,
+   "gap": 0.03,
+   "vix_chg": -1.32,
+   "dte": 7,
+   "prev_close": 25562.55
+  },
+  "strike": 25350,
+  "expiry": "2026-12-29",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 486,
+   "avg_rs": -1675.8,
+   "win_rate": 15.4,
+   "pf": 0.21
+  },
+  "at": "14:22",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": -1,
+  "steps": 2,
+  "basis": "the morning's move from the open (-0.84%)",
+  "confidence": "High",
+  "news_support": 1,
+  "news_against": 0,
+  "reasons": [
+   "the first 45 minutes covered 1.41% (high to low): the market is moving",
+   "NIFTY is -0.84% from its open by 10:00",
+   "market-wide news today: Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N; Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 1.41% (high to low): the market is moving",
+   "NIFTY is -0.84% from its open by 10:00",
+   "market-wide news today: Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N; Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 1,
+   "net": 1,
+   "macro": [
+    "Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N",
+    "Why India\u2019s Nifty 50 Is Holding Steady Despite Asian Market Selloff",
+    "Stock Market Crash LIVE: Sensex pares loss, but down 700 pts, Nifty below 25,400; Brent to"
+   ],
+   "mood": "bearish",
+   "fc": -0.09
+  }
+ },
+ "sheet": {
+  "day": "2026-12-22",
+  "at": "10:00",
+  "expiry": "2026-12-29",
+  "spot": 25428.55,
+  "sheet": [
+   {
+    "strike": 25350.0,
+    "cost": 355.75,
+    "call": 245.65,
+    "put": 110.1,
+    "be_up": 25706,
+    "be_dn": 24994,
+    "need_up_pct": 1.09,
+    "need_dn_pct": 1.71,
+    "net_delta": 0.28,
+    "spread_pct": 0.3,
+    "oi": 140530,
+    "pop_expiry": 40.7,
+    "cost_vs_move": 0.84,
+    "score": 1.92,
+    "chosen": false
+   },
+   {
+    "strike": 25400.0,
+    "cost": 345.4,
+    "call": 215.25,
+    "put": 130.15,
+    "be_up": 25745,
+    "be_dn": 25055,
+    "need_up_pct": 1.25,
+    "need_dn_pct": 1.47,
+    "net_delta": 0.18,
+    "spread_pct": 0.3,
+    "oi": 1332370,
+    "pop_expiry": 41.3,
+    "cost_vs_move": 0.82,
+    "score": 1.854,
+    "chosen": false
+   },
+   {
+    "strike": 25450.0,
+    "cost": 338.65,
+    "call": 186.8,
+    "put": 151.85,
+    "be_up": 25789,
+    "be_dn": 25111,
+    "need_up_pct": 1.42,
+    "need_dn_pct": 1.25,
+    "net_delta": 0.09,
+    "spread_pct": 0.3,
+    "oi": 695175,
+    "pop_expiry": 42.2,
+    "cost_vs_move": 0.8,
+    "score": 1.833,
+    "chosen": false
+   },
+   {
+    "strike": 25500.0,
+    "cost": 336.55,
+    "call": 159.9,
+    "put": 176.65,
+    "be_up": 25837,
+    "be_dn": 25163,
+    "need_up_pct": 1.6,
+    "need_dn_pct": 1.04,
+    "net_delta": -0.0,
+    "spread_pct": 0.3,
+    "oi": 7488390,
+    "pop_expiry": 43.1,
+    "cost_vs_move": 0.8,
+    "score": 1.872,
+    "chosen": false
+   },
+   {
+    "strike": 25550.0,
+    "cost": 338.55,
+    "call": 136.55,
+    "put": 202.0,
+    "be_up": 25889,
+    "be_dn": 25211,
+    "need_up_pct": 1.81,
+    "need_dn_pct": 0.85,
+    "net_delta": -0.1,
+    "spread_pct": 0.3,
+    "oi": 1498380,
+    "pop_expiry": 44.1,
+    "cost_vs_move": 0.8,
+    "score": 0.921,
+    "chosen": true
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": -1,
+   "steps": 2,
+   "basis": "the morning's move from the open (-0.56%)",
+   "confidence": "High",
+   "news_support": 1,
+   "news_against": 0,
+   "reasons": [
+    "the first 45 minutes covered 0.74% (high to low): the market is moving",
+    "NIFTY is -0.56% from its open by 10:00",
+    "market-wide news today: Gold hits near three-week low as US rate hike bets weigh; IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.74% (high to low): the market is moving",
+    "NIFTY is -0.56% from its open by 10:00",
+    "market-wide news today: Gold hits near three-week low as US rate hike bets weigh; IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 0,
+    "net": 0,
+    "macro": [
+     "Gold hits near three-week low as US rate hike bets weigh",
+     "IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i",
+     "How the Hormuz Crisis Is Redrawing India's Energy Map - Crude Oil Prices Today | OilPrice."
+    ],
+    "mood": "bearish",
+    "fc": -0.09
+   }
+  }
+ },
+ "live": {
+  "n": 16,
+  "wins": 6,
+  "total_rs": 2926,
+  "trades": [
+   {
+    "id": "F261126-95",
+    "day": "2026-11-26",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "LOSS",
+    "pnl_rs": -4695.0,
+    "why": "time"
+   },
+   {
+    "id": "F261127-112",
+    "day": "2026-11-27",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 2988.0,
+    "why": "time"
+   },
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   },
+   {
+    "id": "F261216-178",
+    "day": "2026-12-16",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -206.75,
+    "why": "time"
+   },
+   {
+    "id": "F261217-184",
+    "day": "2026-12-17",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -1737.5,
+    "why": "time"
+   },
+   {
+    "id": "F261218-193",
+    "day": "2026-12-18",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -2095.0,
+    "why": "time"
+   },
+   {
+    "id": "F261221-199",
+    "day": "2026-12-21",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "WIN",
+    "pnl_rs": 375.0,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-19 15:47",
   "data": {

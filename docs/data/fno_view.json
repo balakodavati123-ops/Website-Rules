@@ -1,48 +1,93 @@
 {
- "at": "15:45:58",
- "day": "2026-12-21",
+ "at": "14:22:39",
+ "day": "2026-12-22",
  "mode": {
   "code": "MODE_2_VOLATILE",
   "name": "Volatile",
   "plain": "a normal, lively market",
-  "vix": 13.65
+  "vix": 13.44
  },
- "status": "Live read",
- "final": false,
+ "status": "Decided at 10:00 with NIFTY at 25,429",
+ "final": true,
  "prediction": {
   "direction": "DOWN",
-  "headline": "NIFTY is more likely to fall than rise today",
-  "confidence": "High",
-  "spot": 25562.55,
+  "headline": "More likely to fall than rise for the rest of today",
+  "confidence": "low",
+  "spot": 25356.3,
   "day_range": [
-   25509,
-   25951
+   25354,
+   25787
   ],
-  "close_range": null
+  "close_range": [
+   25265,
+   25448
+  ],
+  "basis": "World markets and NIFTY's own move point the same way",
+  "measured": "In tests on 159 similar days (at 13:15), this was right 56 times in 100.",
+  "hit": 56.0,
+  "source": "all factors",
+  "desk_lean": "DOWN"
  },
  "why": [
-  "NIFTY is at 25,563, down 166 points (-0.65%) from yesterday's close of 25,729.",
-  "This morning it opened almost where it closed yesterday and has fallen 168 points since.",
-  "India VIX, the market's 'fear gauge', is 13.7. That points to a normal, lively market: NIFTY could move about 221 points up or down over the whole day.",
-  "Big news for the whole market today: Trade Setup For Dec 21: Nifty Stuck In Tight Tug-Of-War Range; Can Bulls Hit 26,100? - NDT.",
+  "NIFTY is at 25,356, down 206 points (-0.81%) from yesterday's close of 25,563.",
+  "Live call, all factors: more likely to fall than rise for the rest of today. World markets and NIFTY's own move point the same way. In tests on 159 similar days (at 13:15), this was right 56 times in 100.",
+  "The rupee is 0.33% weaker (92.66 per dollar) since NIFTY's last close: on past days that has meant about -29 NIFTY points.",
+  "Nikkei 225 is down 0.6% since NIFTY's last close: on past days that has meant about -22 NIFTY points.",
+  "Brent crude is up 2.0% ($89.26 a barrel) since NIFTY's last close: on past days that has meant about -7 NIFTY points. On the 155 days since 2022 with a move this big, NIFTY fell on 54% of them.",
+  "US dollar index is down 0.1% since NIFTY's last close: on past days that has meant about +4 NIFTY points.",
+  "Inside NIFTY: 6 of the 50 stocks we can see are up and 42 are down.",
+  "This morning it opened almost where it closed yesterday and has fallen 215 points since.",
+  "India VIX, the market's 'fear gauge', is 13.4. That points to a normal, lively market: NIFTY could move about 216 points up or down over the whole day.",
+  "In the last hour our news readers found 1 strong headline: 1 good and 0 bad for the market.",
+  "Big news for the whole market today: Stock Market Crash Today, December 22, 2026: Why Did Sensex Fall Nearly 1,000 Points And N.",
   "Also: our forecast team's view is neutral and the morning news brief reads the mood as bearish.",
-  "This momentum read follows the move since this morning's open, which is falling, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts."
+  "This momentum read follows the move since this morning's open, which is falling, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts.",
+  "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts toward a fall."
  ],
  "plan": "Your rule leads every desk: an option is bought only on the side it says (calls when most of NIFTY's weight and the option money are bullish, puts when bearish), between 09:45 and 14:45. The desk that bought a call and a put together is off while your rule leads.",
- "trade": null,
+ "trade": {
+  "id": "F261222-207",
+  "label": "NIFTY long straddle \u00b7 12-29",
+  "status": "OPEN",
+  "pnl_rs": -840.5,
+  "opened": "10:00:00",
+  "closed": "",
+  "why": ""
+ },
  "chart": {
   "levels": [
    {
-    "px": 25728.55,
+    "px": 25562.55,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25730.15,
+    "px": 25570.9,
     "label": "Today's open",
+    "kind": "ref"
+   },
+   {
+    "px": 25428.55,
+    "label": "Momentum read decided here (10:00)",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1797933600,
+    "px": 25447.72,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1797933600,
+    "px": 25264.88,
+    "label": "Likely low by close"
+   },
+   {
+    "t": 1797932700,
+    "px": 25310.59,
+    "label": "Momentum read: down (context)"
+   }
+  ]
  }
 }
