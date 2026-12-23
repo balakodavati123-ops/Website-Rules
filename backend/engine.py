@@ -62,7 +62,9 @@ import indmoney as IM       # noqa: E402
 import macro as MAC         # noqa: E402
 import events as EVT        # noqa: E402
 import market_why as MW      # noqa: E402
+import day_exit as DX        # noqa: E402
 import exit_plan as EXT      # noqa: E402
+import swing_desk as SWD     # noqa: E402
 import order_books as OB     # noqa: E402
 import option_charts as OCH  # noqa: E402
 import agent_floor as AF     # noqa: E402
@@ -1075,6 +1077,44 @@ def run() -> None:
         if N.enabled():
             N.push(ti_, bo_, (5 if stage == "auction" else 4) if buy_ else 3, "atom_symbol")
 
+    dx = {"st": load("day_exit.json", {})}                              # the day exit: options you bought today (backend/day_exit.py)
+    swd = {"st": load("swing_state.json", {})}                          # the swing desk, on paper (backend/swing_desk.py)
+    dx_model = DX.load_model(ROOT / "docs/models/day_exit.json")
+
+    def turn_now(today: str) -> float | None:
+        """How far NIFTY has to come back for a turn today, in points."""
+        cl_ = [r_[1] for r_ in sdl.get("closes") or [] if r_[0] < today]
+        return DX.turn_points(TDC.day_vol(cl_), cl_[-1]) if cl_ else None
+
+    def day_exit_pass(now, today: str, legs_: list, spot) -> None:
+        """The options you bought today, on the prices just read: STOP / LOCK / TURN / TIME. Pairs, carried options and the open calls of the desks
+        that send their own SELL are left to their own plans."""
+        skip_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" for k_ in (p_["ce"], p_["pe"])}
+        if lc["book"].get("day") == today:
+            skip_ |= set(lc["book"].get("carried") or [])
+        else:                                                           # the coach has not read today yet: what it last saw is carried
+            skip_ |= {l_["key"] for l_ in lc["book"].get("legs") or []}
+        for c_, on_ in ((qcalls["st"].get("active"), lambda c: not c.get("paper")), ((fcall["st"] or {}).get("active"), lambda c: not FCALL.lock_why(fcall["params"], c.get("expiry") == today))):
+            if c_ and on_(c_):
+                skip_.add(f"NIFTY|{c_['expiry']}|{c_['strike']}|{c_['kind']}")
+        was_ = dx["st"].get("day"), len(dx["st"].get("pos") or {})
+        dx["st"], ps_ = DX.step(dx["st"], now, legs_, spot, turn_now(today), skip_)
+        for ti_, bo_, pr_, tg_ in ps_:
+            N.push(ti_, bo_, pr_, tg_)
+        op_ = [p_ for p_ in dx["st"]["pos"].values() if p_.get("open")]
+        if op_ or ps_ or was_ != (dx["st"].get("day"), len(dx["st"]["pos"])):
+            save("day_exit.json", dx["st"])
+        status["desks"]["day_exit"] = "; ".join(f"{p_['name']} {'SELL ' + p_['sell']['why'] if p_['sell'] else 'hold, sells at ₹' + str(p_['level'])}" for p_ in op_) or \
+            f"nothing bought today is open; a turn is {dx['st'].get('turn')} NIFTY points"
+
+    def swing_tick(now, today: str, mb_: list, L_: dict, ex_: str | None, quote) -> None:
+        swd["st"] = SWD.step(SWD.restore(swd["st"], today), now, mb_, turn_now(today), L_, ex_, quote, (lot_of("NIFTY", ex_) if ex_ else 0) or 65, QM.charges)
+        save("swing_state.json", swd["st"])
+        save("swing_desk.json", SWD.public(swd["st"], dx_model, dx["st"]))
+        n_ = swd["st"].get("now") or {}
+        status["desks"]["swing"] = (f"{'UP' if n_.get('side') == 1 else 'DOWN' if n_.get('side') == -1 else 'no swing yet'}" + (f" from {n_['from']}, turns at {n_['flip']}" if n_.get("side") else "") +
+                                    f"; {len(swd['st']['trades'])} paper trades closed today" + (f", {swd['st']['active']['name']} open" if swd['st'].get('active') else "") if n_ else "waiting for NIFTY's minutes")
+
     def trend_tick(now, today: str, bars: list, prev: float | None, rule_: dict, quote) -> None:
         """Once a minute, in the quantum thread: the 2-hour call (backend/trend_call.py), read from NIFTY's minutes and the nearest option chain
         that does not expire today. BUY and SELL alerts for the tested kind, the rest on paper. Never an order."""
@@ -1094,6 +1134,11 @@ def run() -> None:
         save("quantum_calls.json", TDC.public(qcalls["st"], qmodel))
         if ps_:
             fcall["pub"] = True
+        if fresh_:
+            try:
+                swing_tick(now, today, mb_, L_, ex_, quote)
+            except Exception as e:
+                status["desks"]["swing"] = f"error: {type(e).__name__}: {str(e)[:100]}"
         a_, f_ = qcalls["st"].get("active"), qcalls["st"].get("fired") or {}
         status["desks"]["two_hour_call"] = ((f"{'paper ' if a_['paper'] else ''}{a_['side']} {a_['name']} from {a_['at']}, bought ₹{a_['entry']}, now ₹{a_.get('now')}" if a_ else
                                              f"fired {f_['at']}, closed" if f_ else f"reading {rd_['score']:+.2f} (fires at ±{TDC.FIRE:.2f}, {TDC.WINDOW[0]}-{TDC.WINDOW[1]})" if rd_ else "waiting for data") +
@@ -1242,6 +1287,8 @@ def run() -> None:
         if not op_ and wo["st"].get("on"):                              # sold: the way-out watch ends
             wo["st"], _ = WO.step(wo["st"], now, [], None)
             save("way_out.json", wo["st"])
+        if not op_ and any(p_.get("open") for p_ in (dx["st"].get("pos") or {}).values()):
+            day_exit_pass(now, today, [], None)                         # all sold: the day exit closes its book
         if not op_ and not any(p_.get("status") != "DONE" for p_ in lc["book"].get("pairs") or []):
             return
         if lc["rule"] is None:
@@ -1255,7 +1302,12 @@ def run() -> None:
             quotes[l_["key"]] = ((d_.get("buy") or [{}])[0].get("price"), (d_.get("sell") or [{}])[0].get("price"), v_.get("last_price"))
         qj_ = load("quantum.json", {})
         eye_ = LC.eye(load("order_books.json", {}), qj_, load("fno_chain.json", {}), (q_idx.get(IDX["nifty"]) or {}).get("last_price"), today)
-        adv_ = {p_["key"]: p_.get("advice") for p_ in load("exit_plan.json", {}).get("positions") or []}
+        try:
+            day_exit_pass(now, today, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg")}, "px": quotes[l_["key"]][0] or quotes[l_["key"]][2]} for l_ in op_],
+                          (q_idx.get(IDX["nifty"]) or {}).get("last_price"))
+        except Exception as e_:
+            status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
+        adv_ = {p_["key"]: p_.get("advice") for p_ in DX.overlay(load("exit_plan.json", {}), dx["st"], today).get("positions") or []}
         qa_ = (qcalls["st"] or {}).get("active")
         if qa_ and not qa_.get("paper"):                                # a paper-only call sends no SELL: your own plan speaks
             adv_[f"NIFTY|{qa_['expiry']}|{qa_['strike']}|{qa_['kind']}"] = {"action": "HOLD", "why": "quantum call: " + (f"SELL at ₹{qa_['target']:.2f} (target) or " if qa_.get("target") else "SELL ") + (f"₹{qa_['stop']:.2f} (stop), " if qa_.get("stop") else "") + f"by {qa_['until']}"}
@@ -1710,7 +1762,12 @@ def run() -> None:
         fa_ = (fcall["st"] or {}).get("active")
         if fa_ and not FCALL.lock_why(fcall["params"], fa_.get("expiry") == now.strftime("%Y-%m-%d")):
             quiet_.add(f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}")
-        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_}, mkt_, mac["event_study"], quiet_)
+        try:                                                            # NIFTY as read on the last pass of this loop, seconds ago
+            day_exit_pass(now, td_, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg")}, "px": l_["ltp"]} for l_ in LC.legs_from(bs_)[0]],
+                          spot_ if ind_.get("day") == td_ else None)
+        except Exception as e_:                                          # the exit plan still runs
+            status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
+        book_, pushes_ = EXT.step(now, bs_, spot_, mac["exit_model"], book_, {k_ for k_, v_ in XH.items() if v_}, mkt_, mac["event_study"], quiet_, dx["st"])
         save("exit_plan.json", book_)
         for ti_, bo_, pr_, tg_ in pushes_:
             N.push(ti_, bo_, pr_, tg_)
@@ -1746,7 +1803,7 @@ def run() -> None:
         _RULE[0] = 0.0                                      # your rule: the 50 stocks and the option flow (backend/flow_agent.py), read fresh for the one trade
         fl_ = rule_now(now)
         out_ = TC.build(now, mo_, load("fno_view.json", {}), load("decisions.json", {}), load("forecast.json", {}), ai_files[0].get("strategist"),
-                        ch_, load("broker.json", {}), load("exit_plan.json", {}), px_, tc_hist[0] or None, st_, flow=fl_, ema=load("ema_vwap.json", {}),
+                        ch_, load("broker.json", {}), DX.overlay(load("exit_plan.json", {}), dx["st"], td_), px_, tc_hist[0] or None, st_, flow=fl_, ema=load("ema_vwap.json", {}),
                         trend=TDC.view(qcalls["st"], now), day_open=op_ or (mac["india"].get("nifty") or {}).get("open"),
                         quiet={l_.get("key") for l_ in wo["st"].get("legs") or []} if wo["st"].get("on") else set())
         nf_ = (mo_ or {}).get("nifty") or {}

@@ -91,7 +91,7 @@
     out.push({ id: 'exit', gk: 1, name: 'Exit plan', watches: 'stops and targets', tone: xp.some((p) => (p.advice || {}).action === 'SELL') ? -1 : 0,
       verdict: xp.length ? xp.map((p) => `${(p.advice || {}).action || 'HOLD'} ${String(p.name || '').replace(/^NIFTY \S+ /, '')}`).join(' · ') : 'nothing held',
       text: xp.map((p) => `${String(p.name || '').replace(/^NIFTY \S+ /, '')}: stop ₹${p.stop != null ? p.stop : '—'}${p.target ? ', target ₹' + p.target : ''}`).join(' | '),
-      how: 'The tested stop and target for each position, set at entry. Once a stop trades, buying more does not reset it.', rec: '' });
+      how: 'For an option you bought today: sell 30% below your price, when half of its best gain is gone, when NIFTY turns against it, or by 15:15. For one carried overnight: its tested stop and time stop. A SELL stays a SELL until it is sold; buying more does not reset it.', rec: '' });
     const wo = E.d.wo || {};
     out.push({ id: 'wayout', gk: 1, name: 'Way out', watches: 'positions held at a loss', tone: wo.on ? -1 : 0, verdict: wo.on ? `${inr(wo.pnl)} after charges` : 'off',
       text: wo.on ? `final call ${wo.final_day} 14:30 · worst ${inr(wo.worst)} ${wo.worst_at || ''}` : 'Starts when your options are ₹5,000 under what you paid.',

@@ -2032,6 +2032,47 @@ it decides and its scored record. The feed lists the changes of mind as they hap
 
 **Unchanged:** the daily paper straddle, your daily ₹5,000 STOP (it still holds back every BUY alert) and the position coach.
 
+## 4ae. The day exit and the swing desk (added 23 Dec 2026)
+
+**Why nothing fired on 23 Dec:** NIFTY fell 130 points in the morning, then rose 134. The 2-hour call needs a one-way day, and a day that turns around gives it no signal. So we looked for a way to trade the turns themselves.
+
+**Entries on turns: tested, none is good enough for the phone** (`quant/run_day_exit.py` for the swing desk; the rest was research on the same prices, 2021–Dec 2026, one lot, after spread and charges):
+
+| Idea | Result |
+|---|---|
+| Trade every NIFTY turn, 12 years of index minutes, 59,176 turns | a coin flip: −0.4 points over the next hour |
+| 1,791 turn rules on real option prices | 12% made money before Jul 2025; the best 50 of those then lost ₹145 a lot |
+| A learner on 75 readings (price, volume, option money, volatility), retrained every quarter | loses at every trade frequency in 2025 and 2026 |
+| Straddles at chosen times | −₹120 to −₹440 a lot |
+| The 2-hour call earlier (10:25–11:35), later (after 14:00), or twice a day | about zero, −₹200 to −₹460, and −₹9 |
+| Deeper in-the-money strikes for the 2-hour call | more rupees per lot and more risk in the same proportion: nothing gained |
+
+**The day exit** (`backend/day_exit.py`, `day_exit.json`): what did pass is a better way out. For every NIFTY option you buy, your phone says SELL at the first of:
+- **Stop:** 30% below your price.
+- **Lock:** once it has been up 15%, half of its best gain is gone. The phone also says "MOVE STOP to ₹…" as the gain grows.
+- **Turn:** NIFTY has come back 0.4 of a normal day's move from its best level for you since you bought.
+- **Time:** 15:12, so it is out by 15:15 and not carried overnight.
+
+| At-the-money options bought every 15 minutes, no entry skill | Trades | Average a lot | Won | Worst 5% of trades | Were up 15%, ended in a loss |
+|---|---|---|---|---|---|
+| Held to 15:15 | 51,546 | −₹175 | 41% | −₹4,672 | 33% |
+| **The day exit** | 51,546 | **−₹129** | 49% | **−₹2,629** | **1%** |
+| Since Jul 2025: held | 13,356 | −₹180 | 40% | −₹5,004 | 31% |
+| Since Jul 2025: the day exit | 13,356 | −₹158 | 48% | −₹2,970 | 1% |
+| Expiry day: held | 11,552 | −₹293 | 31% | −₹4,201 | 57% |
+| Expiry day: the day exit | 11,552 | −₹108 | 49% | −₹1,547 | 12% |
+
+- **What it does not do:** it does not turn a bad entry into a profit. The average is still a loss without an edge at the entry. It makes the bad trades smaller and keeps gains you already had.
+- The turn size (0.4) was picked after seeing 0.15 to 0.5 on all the years; they differ by about ₹30 a lot. The stop and the lock come from the 2-hour call.
+- **It speaks for every desk:** the exit plan, the position coach, the trade call and Desk TV all show its SELL at the same moment, and it stays a SELL even if you carry the option overnight.
+- **It leaves alone:** options held from an earlier day, a call and a put bought as a pair, and the 2-hour call's own BUY. Those keep their own tested plans. The daily paper straddle is unchanged.
+
+**The swing desk** (`backend/swing_desk.py`, `swing_desk.json`, the panel under the 2-hour call): which way NIFTY is swinging, from what level, and **the level where it turns**, every minute. At each turn it buys one lot on paper, exits by the day exit, and keeps score in the open.
+- Tested on 3,628 turns since 2021: 50% won, **−₹37 a lot** on average, −₹90 since Jul 2025. When a turn is confirmed, most of the move is over.
+- So it never sends a BUY. Use its level to get out, not to get in.
+
+**Noticed on the way:** the "price of protection" reading in the 2-hour call uses the nearest 50-point strike, so it jumps when NIFTY moves from one strike to the next. A smoother version was tested and the call earned less (+₹125 a lot against +₹189), so the call stays as it was tested.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

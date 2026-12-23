@@ -11,6 +11,9 @@ The plan price is your buy price when the option is within 15% of it; otherwise 
 The odds come from the study's table for the option's state now (sessions left, morning or afternoon, how far in or out of the money):
 the chance it trades at a price before the stop, the chance it expires worthless, what holding to expiry returned.
 
+A position bought today follows the day exit instead (backend/day_exit.py, added 23 Dec 2026): its stop and its SELL replace the 40% stop here, and
+a SELL it gave stays a SELL if you carry the position.
+
 Position coach (added 9 Dec 2026): the P&L after charges with a green/red alert when it crosses over (a small band and a 10-minute
 gap stop it from flickering; at most 6 a day for each position), a HOLD / HOLD, CAUTION / SELL recommendation, and position checks at
 09:30, 13:00 and 14:45. SELL comes only from the tested plan (stop, time stop, expiry-day rules). The live market signs (NIFTY's move,
@@ -24,6 +27,8 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
+
+import day_exit as DX
 
 STOP, STOP_0DTE, TARGET_0DTE, FRESH = 0.40, 0.30, 0.30, 0.15
 OPEN_HM, CLOSE_HM = "09:15", "15:30"
@@ -149,10 +154,11 @@ def p_before(row: dict, up: float, down: float) -> float | None:
     return round(_interp([d / 100 for d in ds], by_d, min(max(down, ds[0] / 100), ds[-1] / 100)), 1)
 
 
-def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, prev: dict | None = None, stopped: bool = False) -> dict:
+def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, prev: dict | None = None, stopped: bool = False,
+              day: dict | None = None) -> dict:
     """The plan for one position. prev: last plan for the same position (kept while the buy price and quantity are unchanged).
     stopped: the plan's stop has already traded. Then buying more (or selling part) keeps the plan and its SELL: a new buy price
-    never resets a stop that has traded (on 18 Dec 2026 averaging down turned a SELL into a fresh HOLD)."""
+    never resets a stop that has traded (on 18 Dec 2026 averaging down turned a SELL into a fresh HOLD). day: its day exit, if it was bought today."""
     ltp, avg, qty = float(p["ltp"]), float(p.get("avg") or 0), float(p["qty"])
     st = state(now, p, spot, holidays)
     ex = date.fromisoformat(p["expiry"])
@@ -169,6 +175,7 @@ def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, p
         mode = "expiry_day" if st["expiry_day"] else "desk"
         made = now.isoformat(timespec="minutes")
     stop = round(ref * (1 - (STOP_0DTE if mode == "expiry_day" else STOP)), 2)
+    stop = day["level"] if day else stop
     target = round(ref * (1 + TARGET_0DTE), 2) if mode == "expiry_day" else None
     tday = now.date() if mode == "expiry_day" else session_before(ex, holidays)
     row, note = odds_row(model, st)
@@ -187,7 +194,7 @@ def make_plan(p: dict, now: datetime, spot: float, model: dict, holidays: set, p
             "expiry": p["expiry"], "qty": qty, "avg": round(avg, 2), "ltp": round(ltp, 2), "spot": round(spot, 1), "ref": ref, "basis": basis, "mode": mode,
             "made": made, "after_stop": after, "stop_at": (prev or {}).get("stop_at") if same or added else None, "stop": stop, "target": target, "time_stop": {"date": tday.isoformat(), "at": "15:15",
                                                                          "rule": "sell if still out of the money" if mode == "desk" else "sell whatever it is"},
-            "state": st, "odds_note": note, "ladder": ladder, "open": True, "seen": now.isoformat(timespec="minutes"),
+            "state": st, "odds_note": note, "ladder": ladder, "open": True, "day_exit": day, "seen": now.isoformat(timespec="minutes"),
             "cost_rs": round(avg * qty, 2), "pnl_rs": round((ltp - avg) * qty, 2), "charges_rs": charges(avg, ltp, qty),
             "pnl_net_rs": round((ltp - avg) * qty - charges(avg, ltp, qty), 2),
             "odds": {k: row.get(k) for k in ("n", "expires_worthless_pct", "settles_above_now_pct", "hold_avg_pct", "hold_median_pct", "median_best_pct",
@@ -226,7 +233,12 @@ def plan_text(pl: dict) -> str:
     st, lines = pl["state"], []
     pos = f"{abs(st['otm'])} pts {'in' if st['itm'] else 'out of'} the money"
     lines.append(f"Now {_r(pl['ltp'])} (you paid {_r(pl['avg'])}). {st['left']} session{'s' if st['left'] != 1 else ''} left, {pos}.")
-    if pl["mode"] == "expiry_day":
+    dx = pl.get("day_exit")
+    if dx:
+        turn = f", or when NIFTY {'falls' if pl['kind'] == 'CE' else 'rises'} to {dx['turn_at']:,.0f}" if dx.get("turn_at") else ""
+        lines.append(f"Plan for today: sell at {_r(dx['level'])} (30% below your price; once up 15%, half the best gain is kept){turn}" +
+                     (f", or at {_r(pl['target'])} (+30%, expiry day)" if pl["target"] else "") + ". Out by 15:15, not overnight.")
+    elif pl["mode"] == "expiry_day":
         lines.append(f"Plan (expiry day): stop {_r(pl['stop'])}, sell at {_r(pl['target'])}, out by 15:15 whatever it is.")
     else:
         lines.append(f"Plan: stop {_r(pl['stop'])} (40% below {_r(pl['ref'])}, {pl['basis']}). No fixed target. "
@@ -337,6 +349,8 @@ def advise(pl: dict, mkt: dict | None, now: datetime, ev_model: dict | None = No
     if ltp <= pl["stop"] or pl.get("stopped"):
         action, why = "SELL", (f"the plan's stop {_r(pl['stop'])} has traded (tested rule)" if ltp <= pl["stop"] else
                                f"the plan's stop {_r(pl['stop'])} traded earlier; the tested plan is out of this trade even though the price came back")
+        if pl.get("day_sold"):
+            why = f"the day exit said SELL ({pl['day_sold']}); carrying it does not undo that"
         if pl.get("after_stop"):
             why += "; buying more after the stop does not reset it"
         elif pl.get("stopped") and pl.get("stop_earlier") and ltp > pl["stop"]:
@@ -414,6 +428,8 @@ def coach(pl: dict, prev: dict | None, now: datetime, mkt: dict | None, ev_model
     today, hm, out = now.date().isoformat(), now.strftime("%H:%M"), []
     short = _short(pl)
     adv = advise(pl, mkt, now, ev_model)
+    if pl.get("day_exit"):
+        adv = DX.advice(pl["day_exit"], adv)
     pl["advice"] = adv
     fl = dict((prev or {}).get("flip") or {})
     state, band = colour(pl, fl.get("state"))
@@ -490,10 +506,11 @@ def alerts(pl: dict, now: datetime, sent: list[str], holidays: set) -> list[tupl
 
 
 def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dict, holidays: set,
-         mkt: dict | None = None, ev_model: dict | None = None, quiet: set | None = None) -> tuple[dict, list]:
+         mkt: dict | None = None, ev_model: dict | None = None, quiet: set | None = None, day: dict | None = None) -> tuple[dict, list]:
     """One pass: plans for every open long NIFTY option, the alerts to push. book: the last exit_plan.json; mkt: live market signs
     (nifty, vix, call, lean, events, caution, setups); ev_model: docs/models/event_study.json. quiet: position keys the position coach runs
-    as one leg of a pair (backend/leg_coach.py): planned here, but their alerts come from the coach only, so the phone hears one voice."""
+    as one leg of a pair (backend/leg_coach.py): planned here, but their alerts come from the coach only, so the phone hears one voice.
+    day: the day exit's state (backend/day_exit.py); it sends the SELL for the positions it follows."""
     if not spot or not broker.get("ok"):
         return book, []
     prev = {p["key"]: p for p in book.get("positions") or []}
@@ -509,15 +526,19 @@ def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dic
         s = sent.setdefault(k, [])
         held_on = bool(pv and (pv.get("open", True) or (pv.get("avg") == round(float(p.get("avg") or 0), 2) and pv.get("qty") == float(p["qty"]))))
         was = held_on and bool(pv.get("stopped") or any(str(i).startswith("stop:") for i in s))   # held all along and its stop traded
-        pl = make_plan(p, now, float(spot), model, holidays, pv, stopped=was)
+        dx = DX.plan_of(day, k, today)
+        pl = make_plan(p, now, float(spot), model, holidays, pv, stopped=was, day=dx)
+        pl["day_sold"] = dx["sell"]["text"] if dx and dx.get("sell") else pv.get("day_sold") if was else None
         if (mkt or {}).get("loss_left") is not None:
             pl["limit_left"] = round(float(mkt["loss_left"]), 2)
         plans.append(pl)
         hush = pl["key"] in (quiet or set())
         for i, ti, bo, pr, tg in alerts(pl, now, s, holidays):
             s.append(i)
-            if not hush:
+            if not hush and not (dx and i.startswith(("stop:", "time:"))):
                 pushes.append((ti, bo, pr, tg))
+        if pl["day_sold"] and f"stop:{pl['made']}" not in s:
+            s.append(f"stop:{pl['made']}")
         pl["stopped"] = f"stop:{pl['made']}" in s or was
         if was and f"stop:{pl['made']}" not in s and not pl.get("after_stop"):   # the stop traded under an earlier plan for this position
             pl["stop_earlier"] = max((str(i)[5:15] for i in s if str(i).startswith("stop:")), default=None)
@@ -533,7 +554,7 @@ def step(now: datetime, broker: dict, spot: float | None, model: dict, book: dic
         if live and pl["stopped"] and not hush and pl["stop_at"][:10] < today and hm <= OPEN_REMIND_HM and f"open:{today}" not in s:
             s.append(f"open:{today}")                                 # its stop traded on an earlier day and you still hold it
             pushes.append((f"Still SELL at the open: {short}",
-                           f"The plan's stop {_r(pl['stop'])} traded on {_d(pl['stop_at'][:10])} and you still hold it. Now {_r(pl['ltp'])}.\n{pnl_line(pl)}\n"
+                           f"{'The day exit said SELL' if pl.get('day_sold') else 'The plan' + chr(39) + 's stop ' + _r(pl['stop']) + ' traded'} on {_d(pl['stop_at'][:10])} and you still hold it. Now {_r(pl['ltp'])}.\n{pnl_line(pl)}\n"
                            "Alert only, no order placed.", 5, "rotating_light"))
         cp = coach(pl, pv if pv and pv.get("made") == pl["made"] else None, now, mkt, ev_model, live)
         if not hush:
