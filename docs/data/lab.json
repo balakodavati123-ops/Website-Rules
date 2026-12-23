@@ -1404,6 +1404,66 @@
    ]
   },
   {
+   "strategy": "long_straddle",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "TESTED",
+   "closed": 18,
+   "open": 0,
+   "net_rs": -855.0,
+   "win_rate": 33.3,
+   "since": "2026-11-19",
+   "passed": 1,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "18 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": false,
+     "value": "\u20b9-855",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-2,295",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-7,445 on the latest 6",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "6 of 18 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 8",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "17 of 18 trades ended at the time.",
+    "Average win \u20b93,762 against average loss \u20b91,952."
+   ]
+  },
+  {
    "strategy": "gap-and-go",
    "team": "intraday",
    "desk": "EQUITY",
@@ -1461,66 +1521,6 @@
    "lessons": [
     "6 of 17 trades ended at the breakeven stop.",
     "Average win \u20b9157 against average loss \u20b9111."
-   ]
-  },
-  {
-   "strategy": "long_straddle",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "TESTED",
-   "closed": 17,
-   "open": 1,
-   "net_rs": 349.5,
-   "win_rate": 35.3,
-   "since": "2026-11-19",
-   "passed": 2,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "17 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": true,
-     "value": "\u20b9350",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-1,010",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": false,
-     "value": "\u20b9-6,853 on the latest 6",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": false,
-     "value": "6 of 17 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 8",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": [
-    "16 of 17 trades ended at the time.",
-    "Average win \u20b93,762 against average loss \u20b92,020."
    ]
   },
   {
@@ -1720,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-22",
-  "time": "22 Dec 15:51",
-  "text": "What worked: Calls on direction early in the day. Nifty closed at 25,465.2, down about 97 points from yesterday, after a drop under 25,300 and a late recovery.\nWhat did not: My pre-open +35 gap call was wrong in direction, the second wrong gap call in a row. The company lost Rs 3,509.36 (Scalping -933.36 plus Intraday -2,576.00, which matches). The 29 December long straddle lost 2,576.00 and scalping won 2 of 12. My later DOWN leans may have been too strong as Nifty bounced into the close, though I could not verify the 09:45 reference level. COO notes say scalping targets hit 5 times against 50.1 expected by chance (z -8.55), so no edge so far, and the Nifty forecast was right on direction only 42% of 24 days. Paper results are not proof of an edge, and the lab's long_breakout +12,003.75 rests on only 5 closed trades.\nWhat I am changing tomorrow: Stop leaning on small gap calls, and shrink prob_up toward 0.50 unless world markets and Nifty agree.\nWatch tomorrow: Chip export-curb fallout, 25,400 and 25,450 strikes, gold-loan stress, crude.",
+  "day": "2026-12-23",
+  "time": "23 Dec 15:50",
+  "text": "What worked: The early flat-open call (-15) was close, as Nifty opened about 18 points lower. Nifty closed at 25,526.0, up about 61 points from yesterday and about 80 above the roughly 25,447 level at 09:45. The later sideways calls at prob_up 0.50 were fair.\nWhat did not: My DOWN leans at 0.42 in the morning were wrong as Nifty recovered into the close. The company lost Rs 1,276.68 (Scalping -72.18 plus Intraday -1,204.50, which matches). The 29 December long straddle lost 1,204.50 and scalping won 3 of 8. COO notes say scalping targets hit 7 times against 53.7 expected by chance (z -8.56), so no edge so far, and the Nifty forecast was right on direction only 40% of 25 days. Paper results are not proof of an edge, and the lab's long_breakout +12,003.75 rests on only 5 closed trades.\nWhat I am changing tomorrow: Keep prob_up near 0.50 unless world markets and Nifty clearly agree, and avoid leaning on the early drop.\nWatch tomorrow: PCE inflation reaction, the 25,500 put wall and 26,000 call wall, rupee, crude.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "23 Dec 13:50",
+  "last": "23 Dec 15:50",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

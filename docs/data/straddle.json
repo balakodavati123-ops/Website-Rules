@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-23T14:12:21+05:30",
+ "updated_at": "2026-12-23T15:45:53+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -983",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,051",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -983.0,
+   "avg_rs": -1051.2,
    "win_rate": 17.5,
    "dates": [
-    "2025-11-26",
     "2024-07-26",
-    "2024-07-05",
+    "2025-11-26",
+    "2023-09-01",
     "2025-11-19",
     "2025-11-06"
    ]
@@ -21,11 +21,11 @@
    "vix_pct": 40.9,
    "rv_iv": 0.5,
    "gap": -0.22,
-   "vix_chg": -1.79,
+   "vix_chg": -2.69,
    "dte": 6,
    "prev_close": 25465.2
   },
-  "strike": 25450,
+  "strike": 25550,
   "expiry": "2026-12-29",
   "entry": "10:00",
   "target": 0.4,
@@ -52,33 +52,35 @@
    "win_rate": 15.4,
    "pf": 0.21
   },
-  "at": "14:12",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
-  "lean": 0,
-  "steps": 0,
-  "basis": "a flat market: at the money",
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.46%)",
   "confidence": "High",
   "news_support": 0,
-  "news_against": 0,
+  "news_against": 1,
   "reasons": [
-   "the first 45 minutes covered 0.63% (high to low): the market is moving",
-   "market-wide news today: AI-powered ARTEX attacks target US chipmakers, federal agencies - BleepingComputer; Bank of Maharashtra shares recover 6% after cyber-attack scare. Can the PSU bank stock ext"
+   "the first 45 minutes covered 0.84% (high to low): the market is moving",
+   "NIFTY is +0.46% from its open by 10:00",
+   "market-wide news today: Small-cap stock AGI Infra hits 20% lower circuit today, crashes 40% in two days | What's b; Are we in the middle of the next crypto war? - TechCrunch"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.63% (high to low): the market is moving",
-   "market-wide news today: AI-powered ARTEX attacks target US chipmakers, federal agencies - BleepingComputer; Bank of Maharashtra shares recover 6% after cyber-attack scare. Can the PSU bank stock ext"
+   "the first 45 minutes covered 0.84% (high to low): the market is moving",
+   "NIFTY is +0.46% from its open by 10:00",
+   "market-wide news today: Small-cap stock AGI Infra hits 20% lower circuit today, crashes 40% in two days | What's b; Are we in the middle of the next crypto war? - TechCrunch"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 0,
-   "net": 0,
+   "strong": 1,
+   "net": -1,
    "macro": [
-    "AI-powered ARTEX attacks target US chipmakers, federal agencies - BleepingComputer",
-    "Bank of Maharashtra shares recover 6% after cyber-attack scare. Can the PSU bank stock ext",
-    "AI stock selloff drives investors to China, India, and overlooked Asian sectors"
+    "Small-cap stock AGI Infra hits 20% lower circuit today, crashes 40% in two days | What's b",
+    "Are we in the middle of the next crypto war? - TechCrunch",
+    "Keep cash! Central bankers ring the warning bell as attacks rise - The Economic Times"
    ],
    "mood": "mixed",
    "fc": -0.25
@@ -205,18 +207,10 @@
   }
  },
  "live": {
-  "n": 17,
+  "n": 18,
   "wins": 6,
-  "total_rs": 350,
+  "total_rs": -855,
   "trades": [
-   {
-    "id": "F261127-112",
-    "day": "2026-11-27",
-    "label": "NIFTY long straddle \u00b7 12-01",
-    "status": "WIN",
-    "pnl_rs": 2988.0,
-    "why": "time"
-   },
    {
     "id": "F261130-119",
     "day": "2026-11-30",
@@ -303,6 +297,14 @@
     "label": "NIFTY long straddle \u00b7 12-29",
     "status": "LOSS",
     "pnl_rs": -2576.0,
+    "why": "time"
+   },
+   {
+    "id": "F261223-220",
+    "day": "2026-12-23",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -1204.5,
     "why": "time"
    }
   ]
