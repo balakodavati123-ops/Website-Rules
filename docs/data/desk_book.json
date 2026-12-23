@@ -1,5 +1,138 @@
 {
- "trades": [],
+ "trades": [
+  {
+   "id": "F261223-220",
+   "desk": "FNO",
+   "strategy": "long_straddle",
+   "label": "NIFTY long straddle \u00b7 12-29",
+   "side": "LONG",
+   "entry": -296.7,
+   "last": -23.5,
+   "qty": 1,
+   "status": "OPEN",
+   "pnl_rs": -1607.5,
+   "exit": "",
+   "why": "",
+   "day": "2026-12-23",
+   "opened": "10:00:01",
+   "closed": "",
+   "ts": 1798000205.1957035,
+   "expiry": "2026-12-29",
+   "lot": 65,
+   "legs": [
+    {
+     "side": "B",
+     "strike": 25400.0,
+     "kind": "CE",
+     "entry": 176.6,
+     "last": 167.5,
+     "key": "NSE_FO|64019"
+    },
+    {
+     "side": "B",
+     "strike": 25400.0,
+     "kind": "PE",
+     "entry": 120.1,
+     "last": 105.7,
+     "key": "NSE_FO|64020"
+    }
+   ],
+   "horizon": "daily",
+   "underlying": "NIFTY",
+   "unit_base": 296.7,
+   "target_u": 148.35,
+   "stop_u": 103.84,
+   "risk_class": "High return \u00b7 high loss",
+   "max_gain_rs": null,
+   "max_loss_rs": 19286,
+   "margin_rs": 19373,
+   "margin_src": "Upstox margin calculator",
+   "thesis": {
+    "horizon": "daily",
+    "headline": "Buy 25,400 CE, Buy 25,400 PE \u00b7 NIFTY 2026-12-29",
+    "news": [
+     "US markets averaged -0.51% at the 22/12 close.",
+     "Asia averaged +0.24%.",
+     "Brent crude 90.79 (+0.20%).",
+     "Stock Crash: Four out of six names which fell 20% on Tuesday, fall another 20%, extend losses (CNBC-TV18)",
+     "Marsons, shares of which fell 20% on Tuesday, sees volatile moves after clarifying on ED raid (CNBC-TV18)",
+     "City Union Bank Shares Crash 10% As RBI Tightens Gold Loan Rules, Triggering Biggest Fall In Over Three Years - Kotak Neo (GoogleNews)",
+     "6 companies filed results or hold board meetings today."
+    ],
+    "data": [
+     "NIFTY 25,413, -0.20% on the previous close. India VIX 13.4.",
+     "Implied volatility at the money 11.0% a year. Over 6 days to 2026-12-29 that prices a one-standard-deviation move of about \u00b1359 points (\u00b11.4%), so the market gives roughly a 68% chance of finishing between 25,054 and 25,773.",
+     "Option positioning: put-to-call ratio 0.83, largest call open interest at 26,000 (a ceiling), largest put open interest at 25,400 (a floor), max pain 25,650.",
+     "Foreign institutions hold net -104,670 index futures, net +332,307 puts and -166,500 calls (NSE participant data, 2026-12-22).",
+     "Our forecast for today: Bearish (score -0.25); likely range 25,233 to 25,665.",
+     "Conditions at 10:00 (Normal confidence): market-wide news today: Sensex tumbles 1,000 points: Why is stock market down today? - India Today; Australia's securities regulator suspends online registers and portals until January 4 ami.",
+     "The quant chose strike 25,400 from 5 strikes: cost 296.7 points, 0.81x the move the market expects; it pays beyond 25,697 up (1.12%) or 25,103 down (1.22%); calls and puts together delta 0.14; spreads up to 0.3%.",
+     "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+     "Today's range the options price: 25,250 to 25,580. The straddle pays beyond 25,697 up or 25,103 down: both are outside the range, so it needs a bigger move than the options expect today.",
+     "On your INDmoney account it would need Rs 19,373; you have Rs 19,109 free (90% of your F&O buying power): it would not fit today. Paper only.",
+     "The historical backtest disagrees with trading this every day: replayed on 919 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1249.4 a day (total Rs -1148159); the desk's live record decides from here.",
+     "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+     "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+     "Days like today (None most similar): None% won, average Rs None. ."
+    ],
+    "strategy": "Buy the at-the-money call and put.",
+    "why": [
+     "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+    ],
+    "numbers": [
+     [
+      "Net debit",
+      "296.7 points = \u20b919,286 per lot",
+      "What you receive (or pay) up front"
+     ],
+     [
+      "Most you can make",
+      "\u20b9477,138",
+      "At expiry, if everything goes right"
+     ],
+     [
+      "Most you can lose",
+      "\u20b919,247",
+      "At expiry, if everything goes wrong (fixed by the bought options)"
+     ],
+     [
+      "Break-even at expiry",
+      "25,103 and 25,697",
+      "Where the structure stops losing money"
+     ],
+     [
+      "Chance of profit at expiry",
+      "42%",
+      "From the options market's own implied volatility; not our edge, the market's odds"
+     ],
+     [
+      "Expected move to expiry",
+      "\u00b1359 points",
+      "6 days at 11.0% implied volatility"
+     ],
+     [
+      "Reward for the risk",
+      "24.79 to 1",
+      "Best case divided by worst case"
+     ],
+     [
+      "Margin the broker asks",
+      "\u20b919,373",
+      "19% of the account (Upstox margin calculator)"
+     ],
+     [
+      "Our exit levels",
+      "Take profit at \u20b99,643, cut at \u20b96,750",
+      "Rupees on one lot, before the exit rule below"
+     ]
+    ],
+    "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+    "viability": "One lot of 65 needs \u20b919,373 of margin, checked with the broker's calculator when the trade was booked."
+   },
+   "fits_indmoney": false,
+   "reason": "NIFTY 25,413 (-0.20% on the close). Debit 296.7 points; target 50% of it, stop 35% of it; out by 15:15"
+  }
+ ],
  "seen": {
   "2026-11-17|SOL": "crypto_breakout",
   "2026-11-17|CRUDEOILM FUT 19 NOV 26": "SHORT",
@@ -21712,9 +21845,1743 @@
   "scalp|IVALUE|12:37": 1,
   "scalp|FORCEMOT|12:37": 1,
   "scalp|GOLDBEES|12:37": 1,
-  "scalp|MARUTI|12:37": 1
+  "scalp|MARUTI|12:37": 1,
+  "scalp|SHALPAINTS|09:39": 1,
+  "scalp|SCI|09:39": 1,
+  "scalp|TONBO|09:39": 1,
+  "scalp|BELRISE|09:40": 1,
+  "scalp|SHALPAINTS|09:40": 1,
+  "scalp|SCI|09:40": 1,
+  "scalp|SHALPAINTS|09:42": 1,
+  "scalp|SHALPAINTS|09:43": 1,
+  "scalp|SHALPAINTS|09:44": 1,
+  "scalp|SCI|09:44": 1,
+  "scalp|SHALPAINTS|09:45": 1,
+  "scalp|SCI|09:45": 1,
+  "scalp|PHOENIXLTD|09:45": 1,
+  "scalp|SHALPAINTS|09:46": 1,
+  "scalp|SCI|09:46": 1,
+  "scalp|SHALPAINTS|09:47": 1,
+  "scalp|SCI|09:47": 1,
+  "scalp|TONBO|09:47": 1,
+  "scalp|PFC|09:47": 1,
+  "scalp|SHALPAINTS|09:50": 1,
+  "scalp|SCI|09:50": 1,
+  "scalp|PFC|09:50": 1,
+  "scalp|ACUTAAS|09:50": 1,
+  "scalp|SHALPAINTS|09:51": 1,
+  "scalp|SCI|09:51": 1,
+  "scalp|PFC|09:51": 1,
+  "scalp|ACUTAAS|09:51": 1,
+  "scalp|WAAREEENER|09:52": 1,
+  "scalp|SHALPAINTS|09:52": 1,
+  "scalp|SCI|09:52": 1,
+  "scalp|PHOENIXLTD|09:52": 1,
+  "scalp|PFC|09:52": 1,
+  "scalp|ACUTAAS|09:52": 1,
+  "scalp|HARSHA|09:52": 1,
+  "scalp|SHALPAINTS|09:53": 1,
+  "scalp|SCI|09:53": 1,
+  "scalp|PFC|09:53": 1,
+  "scalp|ACUTAAS|09:53": 1,
+  "scalp|HARSHA|09:53": 1,
+  "scalp|NATCOPHARM|09:53": 1,
+  "scalp|SHALPAINTS|09:54": 1,
+  "scalp|SCI|09:54": 1,
+  "scalp|PFC|09:54": 1,
+  "scalp|ACUTAAS|09:54": 1,
+  "scalp|HARSHA|09:54": 1,
+  "scalp|SHALPAINTS|09:55": 1,
+  "scalp|SCI|09:55": 1,
+  "scalp|TONBO|09:55": 1,
+  "scalp|PHOENIXLTD|09:55": 1,
+  "scalp|PFC|09:55": 1,
+  "scalp|ACUTAAS|09:55": 1,
+  "scalp|HARSHA|09:55": 1,
+  "scalp|SHALPAINTS|09:56": 1,
+  "scalp|SCI|09:56": 1,
+  "scalp|TONBO|09:56": 1,
+  "scalp|PFC|09:56": 1,
+  "scalp|ACUTAAS|09:56": 1,
+  "scalp|HARSHA|09:56": 1,
+  "scalp|SHALPAINTS|09:57": 1,
+  "scalp|SCI|09:57": 1,
+  "scalp|PFC|09:57": 1,
+  "scalp|ACUTAAS|09:57": 1,
+  "scalp|HARSHA|09:57": 1,
+  "2026-12-23|long_straddle": "booked",
+  "scalp|SHALPAINTS|09:59": 1,
+  "scalp|SCI|09:59": 1,
+  "scalp|PFC|09:59": 1,
+  "scalp|ACUTAAS|09:58": 1,
+  "scalp|HARSHA|09:58": 1,
+  "scalp|VAML|10:00": 1,
+  "scalp|SHALPAINTS|10:00": 1,
+  "scalp|SCI|10:00": 1,
+  "scalp|PFC|10:00": 1,
+  "scalp|ACUTAAS|09:59": 1,
+  "scalp|HARSHA|09:59": 1,
+  "scalp|SHALPAINTS|10:01": 1,
+  "scalp|SCI|10:01": 1,
+  "scalp|PFC|10:01": 1,
+  "scalp|ACUTAAS|10:00": 1,
+  "scalp|HARSHA|10:00": 1,
+  "scalp|SHALPAINTS|10:02": 1,
+  "scalp|SCI|10:02": 1,
+  "scalp|TONBO|10:02": 1,
+  "scalp|PFC|10:02": 1,
+  "scalp|ACUTAAS|10:02": 1,
+  "scalp|HARSHA|10:02": 1,
+  "scalp|SHALPAINTS|10:03": 1,
+  "scalp|SCI|10:03": 1,
+  "scalp|SVATANTRA|10:03": 1,
+  "scalp|PFC|10:03": 1,
+  "scalp|ACUTAAS|10:03": 1,
+  "scalp|WAAREEENER|10:04": 1,
+  "scalp|SHALPAINTS|10:04": 1,
+  "scalp|SCI|10:04": 1,
+  "scalp|SVATANTRA|10:04": 1,
+  "scalp|PFC|10:04": 1,
+  "scalp|ACUTAAS|10:04": 1,
+  "scalp|JIOFIN|10:04": 1,
+  "scalp|SHALPAINTS|10:05": 1,
+  "scalp|SVATANTRA|10:05": 1,
+  "scalp|PFC|10:05": 1,
+  "scalp|SHALPAINTS|10:06": 1,
+  "scalp|SVATANTRA|10:06": 1,
+  "scalp|PHOENIXLTD|10:06": 1,
+  "scalp|PFC|10:06": 1,
+  "scalp|ACUTAAS|10:06": 1,
+  "scalp|SHALPAINTS|10:07": 1,
+  "scalp|SVATANTRA|10:07": 1,
+  "scalp|PFC|10:07": 1,
+  "scalp|SHALPAINTS|10:08": 1,
+  "scalp|SVATANTRA|10:08": 1,
+  "scalp|PFC|10:08": 1,
+  "scalp|NATCOPHARM|10:08": 1,
+  "scalp|SHALPAINTS|10:09": 1,
+  "scalp|SVATANTRA|10:09": 1,
+  "scalp|PFC|10:09": 1,
+  "scalp|SHALPAINTS|10:10": 1,
+  "scalp|SVATANTRA|10:10": 1,
+  "scalp|PFC|10:10": 1,
+  "scalp|SVATANTRA|10:11": 1,
+  "scalp|PFC|10:11": 1,
+  "scalp|HARSHA|10:11": 1,
+  "scalp|SVATANTRA|10:12": 1,
+  "scalp|PFC|10:12": 1,
+  "scalp|HARSHA|10:12": 1,
+  "scalp|SHALPAINTS|10:14": 1,
+  "scalp|SVATANTRA|10:14": 1,
+  "scalp|PFC|10:14": 1,
+  "scalp|SHALPAINTS|10:15": 1,
+  "scalp|SVATANTRA|10:15": 1,
+  "scalp|ACUTAAS|10:14": 1,
+  "scalp|SHALPAINTS|10:16": 1,
+  "scalp|SVATANTRA|10:16": 1,
+  "scalp|PFC|10:16": 1,
+  "scalp|ACUTAAS|10:16": 1,
+  "scalp|HARSHA|10:16": 1,
+  "scalp|SHALPAINTS|10:17": 1,
+  "scalp|SVATANTRA|10:17": 1,
+  "scalp|PFC|10:17": 1,
+  "scalp|ACUTAAS|10:17": 1,
+  "scalp|HARSHA|10:17": 1,
+  "scalp|SHALPAINTS|10:20": 1,
+  "scalp|SVATANTRA|10:20": 1,
+  "scalp|PFC|10:20": 1,
+  "scalp|ACUTAAS|10:20": 1,
+  "scalp|HARSHA|10:20": 1,
+  "scalp|SHALPAINTS|10:21": 1,
+  "scalp|TONBO|10:21": 1,
+  "scalp|SVATANTRA|10:21": 1,
+  "scalp|PFC|10:21": 1,
+  "scalp|ACUTAAS|10:21": 1,
+  "scalp|HARSHA|10:21": 1,
+  "scalp|SHALPAINTS|10:22": 1,
+  "scalp|SVATANTRA|10:22": 1,
+  "scalp|PFC|10:22": 1,
+  "scalp|ACUTAAS|10:22": 1,
+  "scalp|HARSHA|10:22": 1,
+  "scalp|SHALPAINTS|10:23": 1,
+  "scalp|SVATANTRA|10:23": 1,
+  "scalp|PFC|10:23": 1,
+  "scalp|HARSHA|10:23": 1,
+  "scalp|SHALPAINTS|10:24": 1,
+  "scalp|SVATANTRA|10:24": 1,
+  "scalp|PFC|10:24": 1,
+  "scalp|HARSHA|10:24": 1,
+  "scalp|JIOFIN|10:24": 1,
+  "scalp|SHALPAINTS|10:25": 1,
+  "scalp|TONBO|10:25": 1,
+  "scalp|SVATANTRA|10:25": 1,
+  "scalp|PFC|10:25": 1,
+  "scalp|SHALPAINTS|10:26": 1,
+  "scalp|TONBO|10:26": 1,
+  "scalp|SVATANTRA|10:26": 1,
+  "scalp|PFC|10:26": 1,
+  "scalp|HARSHA|10:26": 1,
+  "scalp|SHALPAINTS|10:27": 1,
+  "scalp|SVATANTRA|10:27": 1,
+  "scalp|PFC|10:27": 1,
+  "scalp|HARSHA|10:27": 1,
+  "scalp|ATOMBERG|10:28": 1,
+  "scalp|SHALPAINTS|10:29": 1,
+  "scalp|SVATANTRA|10:28": 1,
+  "scalp|PFC|10:29": 1,
+  "scalp|HARSHA|10:29": 1,
+  "scalp|TONBO|10:30": 1,
+  "scalp|SVATANTRA|10:30": 1,
+  "scalp|PFC|10:30": 1,
+  "scalp|APOLLOHOSP|10:30": 1,
+  "scalp|SHALPAINTS|10:31": 1,
+  "scalp|SVATANTRA|10:31": 1,
+  "scalp|HARSHA|10:30": 1,
+  "scalp|ATOMBERG|10:31": 1,
+  "scalp|SVATANTRA|10:32": 1,
+  "scalp|PFC|10:32": 1,
+  "scalp|HARSHA|10:32": 1,
+  "scalp|JIOFIN|10:32": 1,
+  "scalp|SHALPAINTS|10:33": 1,
+  "scalp|SVATANTRA|10:33": 1,
+  "scalp|PFC|10:33": 1,
+  "scalp|HARSHA|10:33": 1,
+  "scalp|JIOFIN|10:33": 1,
+  "scalp|SHALPAINTS|10:34": 1,
+  "scalp|IIFL|10:34": 1,
+  "scalp|SVATANTRA|10:34": 1,
+  "scalp|PFC|10:34": 1,
+  "scalp|HARSHA|10:34": 1,
+  "scalp|JIOFIN|10:34": 1,
+  "scalp|APOLLOHOSP|10:34": 1,
+  "scalp|SHALPAINTS|10:35": 1,
+  "scalp|IIFL|10:35": 1,
+  "scalp|SVATANTRA|10:35": 1,
+  "scalp|PFC|10:35": 1,
+  "scalp|HARSHA|10:35": 1,
+  "scalp|JIOFIN|10:35": 1,
+  "scalp|APOLLOHOSP|10:35": 1,
+  "scalp|SHALPAINTS|10:36": 1,
+  "scalp|IIFL|10:36": 1,
+  "scalp|SVATANTRA|10:36": 1,
+  "scalp|PFC|10:36": 1,
+  "scalp|ACUTAAS|10:36": 1,
+  "scalp|HARSHA|10:36": 1,
+  "scalp|JIOFIN|10:36": 1,
+  "scalp|APOLLOHOSP|10:36": 1,
+  "scalp|SHALPAINTS|10:37": 1,
+  "scalp|IIFL|10:37": 1,
+  "scalp|SVATANTRA|10:37": 1,
+  "scalp|PFC|10:37": 1,
+  "scalp|HARSHA|10:37": 1,
+  "scalp|JIOFIN|10:37": 1,
+  "scalp|APOLLOHOSP|10:37": 1,
+  "scalp|SHALPAINTS|10:38": 1,
+  "scalp|TONBO|10:38": 1,
+  "scalp|SVATANTRA|10:38": 1,
+  "scalp|PFC|10:38": 1,
+  "scalp|ACUTAAS|10:38": 1,
+  "scalp|JIOFIN|10:38": 1,
+  "scalp|APOLLOHOSP|10:38": 1,
+  "scalp|ATOMBERG|10:38": 1,
+  "scalp|SHALPAINTS|10:39": 1,
+  "scalp|TONBO|10:39": 1,
+  "scalp|SVATANTRA|10:39": 1,
+  "scalp|PFC|10:39": 1,
+  "scalp|HARSHA|10:39": 1,
+  "scalp|JIOFIN|10:39": 1,
+  "scalp|APOLLOHOSP|10:39": 1,
+  "scalp|SHALPAINTS|10:40": 1,
+  "scalp|TONBO|10:40": 1,
+  "scalp|SVATANTRA|10:40": 1,
+  "scalp|PFC|10:40": 1,
+  "scalp|HARSHA|10:40": 1,
+  "scalp|JIOFIN|10:40": 1,
+  "scalp|APOLLOHOSP|10:40": 1,
+  "scalp|SHALPAINTS|10:42": 1,
+  "scalp|TONBO|10:41": 1,
+  "scalp|SVATANTRA|10:41": 1,
+  "scalp|PFC|10:41": 1,
+  "scalp|JIOFIN|10:42": 1,
+  "scalp|APOLLOHOSP|10:42": 1,
+  "scalp|SHALPAINTS|10:43": 1,
+  "scalp|TONBO|10:43": 1,
+  "scalp|SVATANTRA|10:43": 1,
+  "scalp|PHOENIXLTD|10:42": 1,
+  "scalp|PFC|10:43": 1,
+  "scalp|SHALPAINTS|10:44": 1,
+  "scalp|SVATANTRA|10:44": 1,
+  "scalp|HARSHA|10:44": 1,
+  "scalp|JIOFIN|10:44": 1,
+  "scalp|SHALPAINTS|10:45": 1,
+  "scalp|SVATANTRA|10:45": 1,
+  "scalp|PFC|10:45": 1,
+  "scalp|ACUTAAS|10:45": 1,
+  "scalp|SHALPAINTS|10:46": 1,
+  "scalp|SVATANTRA|10:46": 1,
+  "scalp|PFC|10:46": 1,
+  "scalp|JIOFIN|10:46": 1,
+  "scalp|BELRISE|10:47": 1,
+  "scalp|IIFL|10:47": 1,
+  "scalp|TONBO|10:47": 1,
+  "scalp|SVATANTRA|10:47": 1,
+  "scalp|PFC|10:47": 1,
+  "scalp|JIOFIN|10:47": 1,
+  "scalp|APOLLOHOSP|10:47": 1,
+  "scalp|TONBO|10:50": 1,
+  "scalp|SVATANTRA|10:50": 1,
+  "scalp|PFC|10:50": 1,
+  "scalp|JIOFIN|10:50": 1,
+  "scalp|APOLLOHOSP|10:50": 1,
+  "scalp|KAYNES|10:50": 1,
+  "scalp|SHALPAINTS|10:51": 1,
+  "scalp|TONBO|10:51": 1,
+  "scalp|SVATANTRA|10:51": 1,
+  "scalp|PFC|10:51": 1,
+  "scalp|JIOFIN|10:51": 1,
+  "scalp|APOLLOHOSP|10:51": 1,
+  "scalp|SHALPAINTS|10:52": 1,
+  "scalp|TONBO|10:52": 1,
+  "scalp|SVATANTRA|10:52": 1,
+  "scalp|PFC|10:52": 1,
+  "scalp|JIOFIN|10:52": 1,
+  "scalp|APOLLOHOSP|10:52": 1,
+  "scalp|KAYNES|10:52": 1,
+  "scalp|SHALPAINTS|10:53": 1,
+  "scalp|TONBO|10:53": 1,
+  "scalp|SVATANTRA|10:53": 1,
+  "scalp|PHOENIXLTD|10:53": 1,
+  "scalp|PFC|10:53": 1,
+  "scalp|HARSHA|10:53": 1,
+  "scalp|APOLLOHOSP|10:53": 1,
+  "scalp|KAYNES|10:53": 1,
+  "scalp|SHALPAINTS|10:54": 1,
+  "scalp|TONBO|10:54": 1,
+  "scalp|SVATANTRA|10:54": 1,
+  "scalp|PHOENIXLTD|10:54": 1,
+  "scalp|PFC|10:54": 1,
+  "scalp|HARSHA|10:54": 1,
+  "scalp|APOLLOHOSP|10:54": 1,
+  "scalp|KAYNES|10:54": 1,
+  "scalp|BELRISE|10:55": 1,
+  "scalp|SHALPAINTS|10:55": 1,
+  "scalp|IIFL|10:55": 1,
+  "scalp|TONBO|10:55": 1,
+  "scalp|SVATANTRA|10:55": 1,
+  "scalp|PHOENIXLTD|10:55": 1,
+  "scalp|PFC|10:55": 1,
+  "scalp|HARSHA|10:55": 1,
+  "scalp|APOLLOHOSP|10:55": 1,
+  "scalp|ATOMBERG|10:55": 1,
+  "scalp|KAYNES|10:55": 1,
+  "scalp|SHALPAINTS|10:56": 1,
+  "scalp|TONBO|10:56": 1,
+  "scalp|SVATANTRA|10:56": 1,
+  "scalp|PHOENIXLTD|10:56": 1,
+  "scalp|PFC|10:56": 1,
+  "scalp|HARSHA|10:56": 1,
+  "scalp|APOLLOHOSP|10:56": 1,
+  "scalp|KAYNES|10:56": 1,
+  "scalp|SHALPAINTS|10:57": 1,
+  "scalp|TONBO|10:57": 1,
+  "scalp|SVATANTRA|10:57": 1,
+  "scalp|PHOENIXLTD|10:57": 1,
+  "scalp|PFC|10:57": 1,
+  "scalp|HARSHA|10:57": 1,
+  "scalp|APOLLOHOSP|10:57": 1,
+  "scalp|KAYNES|10:57": 1,
+  "scalp|WAAREEENER|10:58": 1,
+  "scalp|SHALPAINTS|10:59": 1,
+  "scalp|TONBO|10:58": 1,
+  "scalp|SVATANTRA|10:58": 1,
+  "scalp|PHOENIXLTD|10:59": 1,
+  "scalp|PFC|10:59": 1,
+  "scalp|HARSHA|10:58": 1,
+  "scalp|APOLLOHOSP|10:59": 1,
+  "scalp|KAYNES|10:58": 1,
+  "scalp|BELRISE|11:00": 1,
+  "scalp|WAAREEENER|11:00": 1,
+  "scalp|TONBO|11:00": 1,
+  "scalp|SVATANTRA|10:59": 1,
+  "scalp|PHOENIXLTD|11:00": 1,
+  "scalp|PFC|11:00": 1,
+  "scalp|KAYNES|11:00": 1,
+  "scalp|SHALPAINTS|11:01": 1,
+  "scalp|TONBO|11:01": 1,
+  "scalp|SVATANTRA|11:01": 1,
+  "scalp|PHOENIXLTD|11:01": 1,
+  "scalp|PFC|11:01": 1,
+  "scalp|HARSHA|11:01": 1,
+  "scalp|APOLLOHOSP|11:01": 1,
+  "scalp|KAYNES|11:01": 1,
+  "scalp|SHALPAINTS|11:02": 1,
+  "scalp|TONBO|11:02": 1,
+  "scalp|SVATANTRA|11:02": 1,
+  "scalp|PHOENIXLTD|11:02": 1,
+  "scalp|PFC|11:02": 1,
+  "scalp|HARSHA|11:02": 1,
+  "scalp|KAYNES|11:02": 1,
+  "scalp|SHALPAINTS|11:03": 1,
+  "scalp|TONBO|11:03": 1,
+  "scalp|SVATANTRA|11:03": 1,
+  "scalp|PHOENIXLTD|11:03": 1,
+  "scalp|PFC|11:03": 1,
+  "scalp|HARSHA|11:03": 1,
+  "scalp|APOLLOHOSP|11:03": 1,
+  "scalp|ATOMBERG|11:03": 1,
+  "scalp|KAYNES|11:03": 1,
+  "scalp|WAAREEENER|11:04": 1,
+  "scalp|SHALPAINTS|11:04": 1,
+  "scalp|TONBO|11:04": 1,
+  "scalp|SVATANTRA|11:04": 1,
+  "scalp|PFC|11:04": 1,
+  "scalp|HARSHA|11:04": 1,
+  "scalp|APOLLOHOSP|11:04": 1,
+  "scalp|KAYNES|11:04": 1,
+  "scalp|SHALPAINTS|11:05": 1,
+  "scalp|TONBO|11:05": 1,
+  "scalp|SVATANTRA|11:05": 1,
+  "scalp|PHOENIXLTD|11:05": 1,
+  "scalp|PFC|11:05": 1,
+  "scalp|ACUTAAS|11:05": 1,
+  "scalp|HARSHA|11:05": 1,
+  "scalp|APOLLOHOSP|11:05": 1,
+  "scalp|KAYNES|11:05": 1,
+  "scalp|BELRISE|11:06": 1,
+  "scalp|WAAREEENER|11:06": 1,
+  "scalp|SHALPAINTS|11:06": 1,
+  "scalp|TONBO|11:06": 1,
+  "scalp|SVATANTRA|11:06": 1,
+  "scalp|PHOENIXLTD|11:06": 1,
+  "scalp|PFC|11:06": 1,
+  "scalp|HARSHA|11:06": 1,
+  "scalp|KAYNES|11:06": 1,
+  "scalp|SHALPAINTS|11:07": 1,
+  "scalp|TONBO|11:07": 1,
+  "scalp|SVATANTRA|11:07": 1,
+  "scalp|PHOENIXLTD|11:07": 1,
+  "scalp|PFC|11:07": 1,
+  "scalp|HARSHA|11:07": 1,
+  "scalp|KAYNES|11:07": 1,
+  "scalp|BELRISE|11:08": 1,
+  "scalp|WAAREEENER|11:08": 1,
+  "scalp|SHALPAINTS|11:08": 1,
+  "scalp|TONBO|11:08": 1,
+  "scalp|SVATANTRA|11:08": 1,
+  "scalp|PHOENIXLTD|11:08": 1,
+  "scalp|PFC|11:08": 1,
+  "scalp|HARSHA|11:08": 1,
+  "scalp|KAYNES|11:08": 1,
+  "scalp|BELRISE|11:09": 1,
+  "scalp|WAAREEENER|11:09": 1,
+  "scalp|SHALPAINTS|11:09": 1,
+  "scalp|TONBO|11:09": 1,
+  "scalp|SVATANTRA|11:09": 1,
+  "scalp|PHOENIXLTD|11:09": 1,
+  "scalp|PFC|11:09": 1,
+  "scalp|HARSHA|11:09": 1,
+  "scalp|NATCOPHARM|11:09": 1,
+  "scalp|APOLLOHOSP|11:09": 1,
+  "scalp|KAYNES|11:09": 1,
+  "scalp|BELRISE|11:10": 1,
+  "scalp|WAAREEENER|11:10": 1,
+  "scalp|SHALPAINTS|11:10": 1,
+  "scalp|IIFL|11:10": 1,
+  "scalp|TONBO|11:10": 1,
+  "scalp|SVATANTRA|11:10": 1,
+  "scalp|PHOENIXLTD|11:10": 1,
+  "scalp|PFC|11:10": 1,
+  "scalp|HARSHA|11:10": 1,
+  "scalp|NATCOPHARM|11:10": 1,
+  "scalp|KAYNES|11:10": 1,
+  "scalp|BELRISE|11:11": 1,
+  "scalp|WAAREEENER|11:11": 1,
+  "scalp|SHALPAINTS|11:11": 1,
+  "scalp|BLS|11:11": 1,
+  "scalp|TONBO|11:11": 1,
+  "scalp|SVATANTRA|11:11": 1,
+  "scalp|PHOENIXLTD|11:11": 1,
+  "scalp|PFC|11:11": 1,
+  "scalp|HARSHA|11:11": 1,
+  "scalp|NATCOPHARM|11:11": 1,
+  "scalp|APOLLOHOSP|11:11": 1,
+  "scalp|KAYNES|11:11": 1,
+  "scalp|BELRISE|11:12": 1,
+  "scalp|WAAREEENER|11:12": 1,
+  "scalp|SHALPAINTS|11:12": 1,
+  "scalp|TONBO|11:12": 1,
+  "scalp|SVATANTRA|11:12": 1,
+  "scalp|PHOENIXLTD|11:12": 1,
+  "scalp|PFC|11:12": 1,
+  "scalp|HARSHA|11:12": 1,
+  "scalp|NATCOPHARM|11:12": 1,
+  "scalp|KAYNES|11:12": 1,
+  "scalp|ACUTAAS|11:12": 1,
+  "scalp|BELRISE|11:13": 1,
+  "scalp|WAAREEENER|11:13": 1,
+  "scalp|SHALPAINTS|11:13": 1,
+  "scalp|TONBO|11:13": 1,
+  "scalp|SVATANTRA|11:13": 1,
+  "scalp|PHOENIXLTD|11:13": 1,
+  "scalp|PFC|11:13": 1,
+  "scalp|HARSHA|11:13": 1,
+  "scalp|NATCOPHARM|11:13": 1,
+  "scalp|KAYNES|11:13": 1,
+  "scalp|WAAREEENER|11:14": 1,
+  "scalp|SHALPAINTS|11:15": 1,
+  "scalp|TONBO|11:14": 1,
+  "scalp|SVATANTRA|11:14": 1,
+  "scalp|PHOENIXLTD|11:14": 1,
+  "scalp|PFC|11:15": 1,
+  "scalp|HARSHA|11:14": 1,
+  "scalp|NATCOPHARM|11:14": 1,
+  "scalp|KAYNES|11:14": 1,
+  "scalp|BELRISE|11:16": 1,
+  "scalp|SHALPAINTS|11:16": 1,
+  "scalp|TONBO|11:16": 1,
+  "scalp|SVATANTRA|11:15": 1,
+  "scalp|PHOENIXLTD|11:16": 1,
+  "scalp|PFC|11:16": 1,
+  "scalp|HARSHA|11:16": 1,
+  "scalp|NATCOPHARM|11:15": 1,
+  "scalp|KAYNES|11:15": 1,
+  "scalp|SHALPAINTS|11:17": 1,
+  "scalp|IIFL|11:17": 1,
+  "scalp|TONBO|11:17": 1,
+  "scalp|SVATANTRA|11:17": 1,
+  "scalp|PHOENIXLTD|11:17": 1,
+  "scalp|PFC|11:17": 1,
+  "scalp|HARSHA|11:17": 1,
+  "scalp|NATCOPHARM|11:17": 1,
+  "scalp|APOLLOHOSP|11:16": 1,
+  "scalp|KAYNES|11:17": 1,
+  "scalp|SHALPAINTS|11:20": 1,
+  "scalp|TONBO|11:20": 1,
+  "scalp|SVATANTRA|11:20": 1,
+  "scalp|PHOENIXLTD|11:20": 1,
+  "scalp|PFC|11:20": 1,
+  "scalp|HARSHA|11:20": 1,
+  "scalp|NATCOPHARM|11:20": 1,
+  "scalp|KAYNES|11:20": 1,
+  "scalp|SHALPAINTS|11:21": 1,
+  "scalp|TONBO|11:21": 1,
+  "scalp|SVATANTRA|11:21": 1,
+  "scalp|PHOENIXLTD|11:21": 1,
+  "scalp|PFC|11:21": 1,
+  "scalp|HARSHA|11:21": 1,
+  "scalp|NATCOPHARM|11:21": 1,
+  "scalp|APOLLOHOSP|11:21": 1,
+  "scalp|KAYNES|11:21": 1,
+  "scalp|SHALPAINTS|11:22": 1,
+  "scalp|TONBO|11:22": 1,
+  "scalp|SVATANTRA|11:22": 1,
+  "scalp|PHOENIXLTD|11:22": 1,
+  "scalp|PFC|11:22": 1,
+  "scalp|HARSHA|11:22": 1,
+  "scalp|NATCOPHARM|11:22": 1,
+  "scalp|KAYNES|11:22": 1,
+  "scalp|SHALPAINTS|11:23": 1,
+  "scalp|BLS|11:23": 1,
+  "scalp|TONBO|11:23": 1,
+  "scalp|SVATANTRA|11:23": 1,
+  "scalp|PHOENIXLTD|11:23": 1,
+  "scalp|PFC|11:23": 1,
+  "scalp|HARSHA|11:23": 1,
+  "scalp|NATCOPHARM|11:23": 1,
+  "scalp|APOLLOHOSP|11:23": 1,
+  "scalp|KAYNES|11:23": 1,
+  "scalp|SHALPAINTS|11:24": 1,
+  "scalp|TONBO|11:24": 1,
+  "scalp|SVATANTRA|11:24": 1,
+  "scalp|PHOENIXLTD|11:24": 1,
+  "scalp|PFC|11:24": 1,
+  "scalp|HARSHA|11:24": 1,
+  "scalp|NATCOPHARM|11:24": 1,
+  "scalp|KAYNES|11:24": 1,
+  "scalp|SHALPAINTS|11:25": 1,
+  "scalp|TONBO|11:25": 1,
+  "scalp|SVATANTRA|11:25": 1,
+  "scalp|PHOENIXLTD|11:25": 1,
+  "scalp|PFC|11:25": 1,
+  "scalp|HARSHA|11:25": 1,
+  "scalp|NATCOPHARM|11:25": 1,
+  "scalp|KAYNES|11:25": 1,
+  "scalp|SHALPAINTS|11:26": 1,
+  "scalp|TONBO|11:26": 1,
+  "scalp|SVATANTRA|11:26": 1,
+  "scalp|PHOENIXLTD|11:26": 1,
+  "scalp|PFC|11:26": 1,
+  "scalp|HARSHA|11:26": 1,
+  "scalp|NATCOPHARM|11:26": 1,
+  "scalp|KAYNES|11:26": 1,
+  "scalp|SHALPAINTS|11:28": 1,
+  "scalp|IIFL|11:27": 1,
+  "scalp|TONBO|11:28": 1,
+  "scalp|SVATANTRA|11:27": 1,
+  "scalp|MARUTI|11:27": 1,
+  "scalp|PHOENIXLTD|11:28": 1,
+  "scalp|PFC|11:28": 1,
+  "scalp|HARSHA|11:27": 1,
+  "scalp|NATCOPHARM|11:27": 1,
+  "scalp|KAYNES|11:27": 1,
+  "scalp|SHALPAINTS|11:29": 1,
+  "scalp|TONBO|11:29": 1,
+  "scalp|SVATANTRA|11:29": 1,
+  "scalp|MARUTI|11:29": 1,
+  "scalp|PFC|11:29": 1,
+  "scalp|HARSHA|11:29": 1,
+  "scalp|NATCOPHARM|11:29": 1,
+  "scalp|KAYNES|11:28": 1,
+  "scalp|TONBO|11:30": 1,
+  "scalp|SVATANTRA|11:30": 1,
+  "scalp|PHOENIXLTD|11:30": 1,
+  "scalp|PFC|11:30": 1,
+  "scalp|NATCOPHARM|11:30": 1,
+  "scalp|KAYNES|11:30": 1,
+  "scalp|BELRISE|11:31": 1,
+  "scalp|WAAREEENER|11:31": 1,
+  "scalp|SHALPAINTS|11:31": 1,
+  "scalp|COFORGE|11:31": 1,
+  "scalp|TONBO|11:31": 1,
+  "scalp|SVATANTRA|11:31": 1,
+  "scalp|PHOENIXLTD|11:31": 1,
+  "scalp|PFC|11:31": 1,
+  "scalp|HARSHA|11:31": 1,
+  "scalp|NATCOPHARM|11:31": 1,
+  "scalp|APOLLOHOSP|11:31": 1,
+  "scalp|KAYNES|11:31": 1,
+  "scalp|SHALPAINTS|11:32": 1,
+  "scalp|TONBO|11:32": 1,
+  "scalp|SVATANTRA|11:32": 1,
+  "scalp|PHOENIXLTD|11:32": 1,
+  "scalp|PFC|11:32": 1,
+  "scalp|HARSHA|11:32": 1,
+  "scalp|NATCOPHARM|11:32": 1,
+  "scalp|KAYNES|11:32": 1,
+  "scalp|SHALPAINTS|11:33": 1,
+  "scalp|TONBO|11:33": 1,
+  "scalp|SVATANTRA|11:33": 1,
+  "scalp|MARUTI|11:33": 1,
+  "scalp|PHOENIXLTD|11:33": 1,
+  "scalp|PFC|11:33": 1,
+  "scalp|HARSHA|11:33": 1,
+  "scalp|NATCOPHARM|11:33": 1,
+  "scalp|WAAREEENER|11:34": 1,
+  "scalp|SHALPAINTS|11:34": 1,
+  "scalp|COFORGE|11:34": 1,
+  "scalp|TONBO|11:34": 1,
+  "scalp|SVATANTRA|11:34": 1,
+  "scalp|PHOENIXLTD|11:34": 1,
+  "scalp|PFC|11:34": 1,
+  "scalp|HARSHA|11:34": 1,
+  "scalp|NATCOPHARM|11:34": 1,
+  "scalp|KAYNES|11:34": 1,
+  "scalp|SHALPAINTS|11:35": 1,
+  "scalp|TONBO|11:35": 1,
+  "scalp|SVATANTRA|11:35": 1,
+  "scalp|PHOENIXLTD|11:35": 1,
+  "scalp|PFC|11:35": 1,
+  "scalp|HARSHA|11:35": 1,
+  "scalp|NATCOPHARM|11:35": 1,
+  "scalp|APOLLOHOSP|11:35": 1,
+  "scalp|KAYNES|11:35": 1,
+  "scalp|SHALPAINTS|11:36": 1,
+  "scalp|TONBO|11:36": 1,
+  "scalp|SVATANTRA|11:36": 1,
+  "scalp|MARUTI|11:36": 1,
+  "scalp|PHOENIXLTD|11:36": 1,
+  "scalp|PFC|11:36": 1,
+  "scalp|HARSHA|11:36": 1,
+  "scalp|TITAN|11:36": 1,
+  "scalp|NATCOPHARM|11:36": 1,
+  "scalp|KAYNES|11:36": 1,
+  "scalp|SHALPAINTS|11:37": 1,
+  "scalp|TONBO|11:37": 1,
+  "scalp|SVATANTRA|11:37": 1,
+  "scalp|MARUTI|11:37": 1,
+  "scalp|PHOENIXLTD|11:37": 1,
+  "scalp|PFC|11:37": 1,
+  "scalp|HARSHA|11:37": 1,
+  "scalp|NATCOPHARM|11:37": 1,
+  "scalp|KAYNES|11:37": 1,
+  "scalp|SHALPAINTS|11:38": 1,
+  "scalp|TONBO|11:38": 1,
+  "scalp|SVATANTRA|11:38": 1,
+  "scalp|MARUTI|11:38": 1,
+  "scalp|PHOENIXLTD|11:38": 1,
+  "scalp|PFC|11:38": 1,
+  "scalp|HARSHA|11:38": 1,
+  "scalp|NATCOPHARM|11:38": 1,
+  "scalp|KAYNES|11:38": 1,
+  "scalp|BELRISE|11:39": 1,
+  "scalp|WAAREEENER|11:39": 1,
+  "scalp|SHALPAINTS|11:39": 1,
+  "scalp|COFORGE|11:39": 1,
+  "scalp|TONBO|11:39": 1,
+  "scalp|SVATANTRA|11:39": 1,
+  "scalp|MARUTI|11:39": 1,
+  "scalp|DIXON|11:39": 1,
+  "scalp|PHOENIXLTD|11:39": 1,
+  "scalp|PFC|11:39": 1,
+  "scalp|HARSHA|11:39": 1,
+  "scalp|NATCOPHARM|11:39": 1,
+  "scalp|KAYNES|11:39": 1,
+  "scalp|SHALPAINTS|11:41": 1,
+  "scalp|TONBO|11:40": 1,
+  "scalp|SVATANTRA|11:40": 1,
+  "scalp|MARUTI|11:40": 1,
+  "scalp|PHOENIXLTD|11:40": 1,
+  "scalp|PFC|11:40": 1,
+  "scalp|HARSHA|11:40": 1,
+  "scalp|NATCOPHARM|11:40": 1,
+  "scalp|KAYNES|11:40": 1,
+  "scalp|SHALPAINTS|11:42": 1,
+  "scalp|COFORGE|11:41": 1,
+  "scalp|TONBO|11:42": 1,
+  "scalp|SVATANTRA|11:41": 1,
+  "scalp|MARUTI|11:41": 1,
+  "scalp|DIXON|11:41": 1,
+  "scalp|PHOENIXLTD|11:42": 1,
+  "scalp|PFC|11:42": 1,
+  "scalp|TECHM|11:41": 1,
+  "scalp|HARSHA|11:42": 1,
+  "scalp|NATCOPHARM|11:42": 1,
+  "scalp|APOLLOHOSP|11:41": 1,
+  "scalp|KAYNES|11:42": 1,
+  "scalp|SVATANTRA|11:43": 1,
+  "scalp|MARUTI|11:43": 1,
+  "scalp|PHOENIXLTD|11:43": 1,
+  "scalp|PFC|11:43": 1,
+  "scalp|HARSHA|11:43": 1,
+  "scalp|NATCOPHARM|11:43": 1,
+  "scalp|BEL|11:42": 1,
+  "scalp|KAYNES|11:43": 1,
+  "scalp|SHALPAINTS|11:44": 1,
+  "scalp|TONBO|11:44": 1,
+  "scalp|SVATANTRA|11:44": 1,
+  "scalp|PFC|11:44": 1,
+  "scalp|SHALPAINTS|11:45": 1,
+  "scalp|TONBO|11:45": 1,
+  "scalp|MARUTI|11:45": 1,
+  "scalp|PHOENIXLTD|11:45": 1,
+  "scalp|PFC|11:45": 1,
+  "scalp|HARSHA|11:45": 1,
+  "scalp|NATCOPHARM|11:45": 1,
+  "scalp|KAYNES|11:45": 1,
+  "scalp|SHALPAINTS|11:46": 1,
+  "scalp|TONBO|11:46": 1,
+  "scalp|MARUTI|11:46": 1,
+  "scalp|PHOENIXLTD|11:46": 1,
+  "scalp|PFC|11:46": 1,
+  "scalp|HARSHA|11:46": 1,
+  "scalp|NATCOPHARM|11:46": 1,
+  "scalp|KAYNES|11:46": 1,
+  "scalp|WAAREEENER|11:47": 1,
+  "scalp|SHALPAINTS|11:47": 1,
+  "scalp|TONBO|11:47": 1,
+  "scalp|PHOENIXLTD|11:47": 1,
+  "scalp|PFC|11:47": 1,
+  "scalp|HARSHA|11:47": 1,
+  "scalp|NATCOPHARM|11:47": 1,
+  "scalp|KAYNES|11:47": 1,
+  "scalp|BELRISE|11:50": 1,
+  "scalp|SHALPAINTS|11:50": 1,
+  "scalp|MARUTI|11:50": 1,
+  "scalp|PHOENIXLTD|11:50": 1,
+  "scalp|PFC|11:50": 1,
+  "scalp|HARSHA|11:50": 1,
+  "scalp|NATCOPHARM|11:50": 1,
+  "scalp|KAYNES|11:50": 1,
+  "scalp|SHALPAINTS|11:51": 1,
+  "scalp|MARUTI|11:51": 1,
+  "scalp|PHOENIXLTD|11:51": 1,
+  "scalp|PFC|11:51": 1,
+  "scalp|TECHM|11:51": 1,
+  "scalp|HARSHA|11:51": 1,
+  "scalp|NATCOPHARM|11:51": 1,
+  "scalp|KAYNES|11:51": 1,
+  "scalp|SHALPAINTS|11:52": 1,
+  "scalp|MARUTI|11:52": 1,
+  "scalp|PHOENIXLTD|11:52": 1,
+  "scalp|PFC|11:52": 1,
+  "scalp|HARSHA|11:52": 1,
+  "scalp|NATCOPHARM|11:52": 1,
+  "scalp|KAYNES|11:52": 1,
+  "scalp|BELRISE|11:53": 1,
+  "scalp|SHALPAINTS|11:53": 1,
+  "scalp|BLS|11:53": 1,
+  "scalp|MARUTI|11:53": 1,
+  "scalp|PHOENIXLTD|11:53": 1,
+  "scalp|PFC|11:53": 1,
+  "scalp|TECHM|11:53": 1,
+  "scalp|HARSHA|11:53": 1,
+  "scalp|NATCOPHARM|11:53": 1,
+  "scalp|KAYNES|11:53": 1,
+  "scalp|SHALPAINTS|11:54": 1,
+  "scalp|BLS|11:54": 1,
+  "scalp|MARUTI|11:54": 1,
+  "scalp|PHOENIXLTD|11:54": 1,
+  "scalp|PFC|11:54": 1,
+  "scalp|TECHM|11:54": 1,
+  "scalp|HARSHA|11:54": 1,
+  "scalp|NATCOPHARM|11:54": 1,
+  "scalp|KAYNES|11:54": 1,
+  "scalp|INDIGO|11:55": 1,
+  "scalp|IIFL|11:55": 1,
+  "scalp|MARUTI|11:55": 1,
+  "scalp|PHOENIXLTD|11:55": 1,
+  "scalp|PFC|11:55": 1,
+  "scalp|HARSHA|11:55": 1,
+  "scalp|NATCOPHARM|11:55": 1,
+  "scalp|KAYNES|11:55": 1,
+  "scalp|SHALPAINTS|11:55": 1,
+  "scalp|BLS|11:55": 1,
+  "scalp|TECHM|11:55": 1,
+  "scalp|VAML|11:56": 1,
+  "scalp|SHALPAINTS|11:57": 1,
+  "scalp|BLS|11:57": 1,
+  "scalp|COFORGE|11:56": 1,
+  "scalp|ADANIPOWER|11:56": 1,
+  "scalp|MARUTI|11:56": 1,
+  "scalp|DIXON|11:56": 1,
+  "scalp|PHOENIXLTD|11:56": 1,
+  "scalp|PFC|11:56": 1,
+  "scalp|TECHM|11:56": 1,
+  "scalp|HARSHA|11:56": 1,
+  "scalp|NATCOPHARM|11:56": 1,
+  "scalp|KAYNES|11:56": 1,
+  "scalp|BLS|11:58": 1,
+  "scalp|COFORGE|11:58": 1,
+  "scalp|MARUTI|11:57": 1,
+  "scalp|PHOENIXLTD|11:58": 1,
+  "scalp|PFC|11:58": 1,
+  "scalp|TECHM|11:58": 1,
+  "scalp|HARSHA|11:57": 1,
+  "scalp|NATCOPHARM|11:58": 1,
+  "scalp|KAYNES|11:57": 1,
+  "scalp|SHALPAINTS|11:59": 1,
+  "scalp|BLS|11:59": 1,
+  "scalp|COFORGE|11:59": 1,
+  "scalp|MARUTI|11:58": 1,
+  "scalp|HARSHA|11:59": 1,
+  "scalp|NATCOPHARM|11:59": 1,
+  "scalp|KAYNES|11:58": 1,
+  "scalp|SHALPAINTS|12:00": 1,
+  "scalp|BLS|12:00": 1,
+  "scalp|COFORGE|12:00": 1,
+  "scalp|MARUTI|12:00": 1,
+  "scalp|PHOENIXLTD|12:00": 1,
+  "scalp|PFC|12:00": 1,
+  "scalp|TECHM|11:59": 1,
+  "scalp|HARSHA|12:00": 1,
+  "scalp|TITAN|12:00": 1,
+  "scalp|NATCOPHARM|12:00": 1,
+  "scalp|KAYNES|12:00": 1,
+  "scalp|SHALPAINTS|12:01": 1,
+  "scalp|BLS|12:01": 1,
+  "scalp|PHOENIXLTD|12:01": 1,
+  "scalp|PFC|12:01": 1,
+  "scalp|TECHM|12:00": 1,
+  "scalp|NATCOPHARM|12:01": 1,
+  "scalp|KAYNES|12:01": 1,
+  "scalp|CUPID|12:02": 1,
+  "scalp|SHALPAINTS|12:02": 1,
+  "scalp|BLS|12:02": 1,
+  "scalp|COFORGE|12:02": 1,
+  "scalp|MARUTI|12:02": 1,
+  "scalp|PHOENIXLTD|12:02": 1,
+  "scalp|PFC|12:02": 1,
+  "scalp|TECHM|12:02": 1,
+  "scalp|HARSHA|12:02": 1,
+  "scalp|TITAN|12:02": 1,
+  "scalp|NATCOPHARM|12:02": 1,
+  "scalp|VAML|12:03": 1,
+  "scalp|SHALPAINTS|12:03": 1,
+  "scalp|BLS|12:03": 1,
+  "scalp|COFORGE|12:03": 1,
+  "scalp|ADANIPOWER|12:03": 1,
+  "scalp|MARUTI|12:03": 1,
+  "scalp|PHOENIXLTD|12:03": 1,
+  "scalp|PFC|12:03": 1,
+  "scalp|TECHM|12:03": 1,
+  "scalp|HARSHA|12:03": 1,
+  "scalp|TITAN|12:03": 1,
+  "scalp|NATCOPHARM|12:03": 1,
+  "scalp|KAYNES|12:02": 1,
+  "scalp|CUPID|12:04": 1,
+  "scalp|SHALPAINTS|12:04": 1,
+  "scalp|BLS|12:04": 1,
+  "scalp|COFORGE|12:04": 1,
+  "scalp|MARUTI|12:04": 1,
+  "scalp|PHOENIXLTD|12:04": 1,
+  "scalp|PFC|12:04": 1,
+  "scalp|TECHM|12:04": 1,
+  "scalp|HARSHA|12:04": 1,
+  "scalp|TITAN|12:04": 1,
+  "scalp|NATCOPHARM|12:04": 1,
+  "scalp|KAYNES|12:04": 1,
+  "scalp|HDFCBANK|12:05": 1,
+  "scalp|WAAREEENER|12:05": 1,
+  "scalp|SHALPAINTS|12:05": 1,
+  "scalp|BLS|12:05": 1,
+  "scalp|COFORGE|12:05": 1,
+  "scalp|ADANIPOWER|12:05": 1,
+  "scalp|MARUTI|12:05": 1,
+  "scalp|DIXON|12:05": 1,
+  "scalp|PHOENIXLTD|12:05": 1,
+  "scalp|PFC|12:05": 1,
+  "scalp|TECHM|12:05": 1,
+  "scalp|HARSHA|12:05": 1,
+  "scalp|TITAN|12:05": 1,
+  "scalp|DIVISLAB|12:05": 1,
+  "scalp|NATCOPHARM|12:05": 1,
+  "scalp|TCS|12:05": 1,
+  "scalp|KAYNES|12:05": 1,
+  "scalp|BELRISE|12:06": 1,
+  "scalp|CUPID|12:06": 1,
+  "scalp|SHALPAINTS|12:06": 1,
+  "scalp|BLS|12:06": 1,
+  "scalp|COFORGE|12:06": 1,
+  "scalp|INDIGO|12:06": 1,
+  "scalp|MARUTI|12:06": 1,
+  "scalp|PHOENIXLTD|12:06": 1,
+  "scalp|PFC|12:06": 1,
+  "scalp|TECHM|12:06": 1,
+  "scalp|HARSHA|12:06": 1,
+  "scalp|TITAN|12:06": 1,
+  "scalp|NATCOPHARM|12:06": 1,
+  "scalp|KAYNES|12:06": 1,
+  "scalp|CUPID|12:07": 1,
+  "scalp|LAURUSLABS|12:07": 1,
+  "scalp|WAAREEENER|12:07": 1,
+  "scalp|SHALPAINTS|12:07": 1,
+  "scalp|BLS|12:07": 1,
+  "scalp|COFORGE|12:07": 1,
+  "scalp|ADANIPOWER|12:07": 1,
+  "scalp|MARUTI|12:07": 1,
+  "scalp|DIXON|12:07": 1,
+  "scalp|PHOENIXLTD|12:07": 1,
+  "scalp|PFC|12:07": 1,
+  "scalp|TECHM|12:07": 1,
+  "scalp|HARSHA|12:07": 1,
+  "scalp|TITAN|12:07": 1,
+  "scalp|NATCOPHARM|12:07": 1,
+  "scalp|KAYNES|12:07": 1,
+  "scalp|HDFCBANK|12:08": 1,
+  "scalp|CUPID|12:08": 1,
+  "scalp|VAML|12:08": 1,
+  "scalp|SHALPAINTS|12:08": 1,
+  "scalp|BLS|12:08": 1,
+  "scalp|COFORGE|12:08": 1,
+  "scalp|ADANIPOWER|12:08": 1,
+  "scalp|MARUTI|12:08": 1,
+  "scalp|PHOENIXLTD|12:08": 1,
+  "scalp|PFC|12:08": 1,
+  "scalp|TECHM|12:08": 1,
+  "scalp|HARSHA|12:08": 1,
+  "scalp|TITAN|12:08": 1,
+  "scalp|NATCOPHARM|12:08": 1,
+  "scalp|KAYNES|12:08": 1,
+  "scalp|CUPID|12:09": 1,
+  "scalp|VAML|12:09": 1,
+  "scalp|WAAREEENER|12:09": 1,
+  "scalp|BLS|12:09": 1,
+  "scalp|COFORGE|12:09": 1,
+  "scalp|IIFL|12:09": 1,
+  "scalp|ADANIPOWER|12:09": 1,
+  "scalp|MARUTI|12:09": 1,
+  "scalp|PHOENIXLTD|12:09": 1,
+  "scalp|PFC|12:09": 1,
+  "scalp|TECHM|12:09": 1,
+  "scalp|HARSHA|12:09": 1,
+  "scalp|TITAN|12:09": 1,
+  "scalp|NATCOPHARM|12:09": 1,
+  "scalp|KAYNES|12:09": 1,
+  "scalp|HDFCBANK|12:10": 1,
+  "scalp|BELRISE|12:10": 1,
+  "scalp|VAML|12:10": 1,
+  "scalp|BLS|12:11": 1,
+  "scalp|COFORGE|12:10": 1,
+  "scalp|ADANIPOWER|12:11": 1,
+  "scalp|MARUTI|12:10": 1,
+  "scalp|PHOENIXLTD|12:10": 1,
+  "scalp|PFC|12:11": 1,
+  "scalp|TECHM|12:10": 1,
+  "scalp|HARSHA|12:10": 1,
+  "scalp|NATCOPHARM|12:10": 1,
+  "scalp|ATOMBERG|12:10": 1,
+  "scalp|KAYNES|12:10": 1,
+  "scalp|VAML|12:12": 1,
+  "scalp|WAAREEENER|12:11": 1,
+  "scalp|BLS|12:12": 1,
+  "scalp|ADANIPOWER|12:12": 1,
+  "scalp|MARUTI|12:11": 1,
+  "scalp|PFC|12:12": 1,
+  "scalp|TECHM|12:11": 1,
+  "scalp|HARSHA|12:12": 1,
+  "scalp|NATCOPHARM|12:12": 1,
+  "scalp|KAYNES|12:11": 1,
+  "scalp|CUPID|12:13": 1,
+  "scalp|VAML|12:13": 1,
+  "scalp|WAAREEENER|12:12": 1,
+  "scalp|BLS|12:13": 1,
+  "scalp|ADANIPOWER|12:13": 1,
+  "scalp|MARUTI|12:12": 1,
+  "scalp|PFC|12:13": 1,
+  "scalp|TECHM|12:13": 1,
+  "scalp|HARSHA|12:13": 1,
+  "scalp|NATCOPHARM|12:13": 1,
+  "scalp|KAYNES|12:13": 1,
+  "scalp|CUPID|12:14": 1,
+  "scalp|LAURUSLABS|12:13": 1,
+  "scalp|VAML|12:14": 1,
+  "scalp|WAAREEENER|12:14": 1,
+  "scalp|BLS|12:14": 1,
+  "scalp|COFORGE|12:14": 1,
+  "scalp|INDIGO|12:14": 1,
+  "scalp|ADANIPOWER|12:14": 1,
+  "scalp|HARSHA|12:14": 1,
+  "scalp|TITAN|12:13": 1,
+  "scalp|NATCOPHARM|12:14": 1,
+  "scalp|SVATANTRA|12:14": 1,
+  "scalp|CUPID|12:15": 1,
+  "scalp|LAURUSLABS|12:15": 1,
+  "scalp|VAML|12:15": 1,
+  "scalp|WAAREEENER|12:15": 1,
+  "scalp|BLS|12:15": 1,
+  "scalp|COFORGE|12:15": 1,
+  "scalp|SVATANTRA|12:15": 1,
+  "scalp|ADANIPOWER|12:15": 1,
+  "scalp|PFC|12:15": 1,
+  "scalp|TECHM|12:15": 1,
+  "scalp|HARSHA|12:15": 1,
+  "scalp|TITAN|12:15": 1,
+  "scalp|NATCOPHARM|12:15": 1,
+  "scalp|KAYNES|12:15": 1,
+  "scalp|CUPID|12:16": 1,
+  "scalp|LAURUSLABS|12:16": 1,
+  "scalp|VAML|12:16": 1,
+  "scalp|BLS|12:16": 1,
+  "scalp|COFORGE|12:16": 1,
+  "scalp|INDIGO|12:15": 1,
+  "scalp|SVATANTRA|12:16": 1,
+  "scalp|ADANIPOWER|12:16": 1,
+  "scalp|TECHM|12:16": 1,
+  "scalp|HARSHA|12:16": 1,
+  "scalp|TITAN|12:16": 1,
+  "scalp|NATCOPHARM|12:16": 1,
+  "scalp|CUPID|12:17": 1,
+  "scalp|LAURUSLABS|12:17": 1,
+  "scalp|VAML|12:17": 1,
+  "scalp|WAAREEENER|12:17": 1,
+  "scalp|BLS|12:17": 1,
+  "scalp|COFORGE|12:17": 1,
+  "scalp|INDIGO|12:17": 1,
+  "scalp|IIFL|12:17": 1,
+  "scalp|SVATANTRA|12:17": 1,
+  "scalp|ADANIPOWER|12:17": 1,
+  "scalp|PFC|12:17": 1,
+  "scalp|TECHM|12:17": 1,
+  "scalp|HARSHA|12:17": 1,
+  "scalp|TITAN|12:17": 1,
+  "scalp|NATCOPHARM|12:17": 1,
+  "scalp|FORCEMOT|12:17": 1,
+  "scalp|KAYNES|12:17": 1,
+  "scalp|CUPID|12:20": 1,
+  "scalp|LAURUSLABS|12:20": 1,
+  "scalp|VAML|12:20": 1,
+  "scalp|WAAREEENER|12:20": 1,
+  "scalp|BLS|12:20": 1,
+  "scalp|COFORGE|12:20": 1,
+  "scalp|INDIGO|12:20": 1,
+  "scalp|IIFL|12:20": 1,
+  "scalp|TONBO|12:20": 1,
+  "scalp|SVATANTRA|12:20": 1,
+  "scalp|ADANIPOWER|12:20": 1,
+  "scalp|PFC|12:20": 1,
+  "scalp|ACUTAAS|12:20": 1,
+  "scalp|TECHM|12:20": 1,
+  "scalp|SWIGGY|12:20": 1,
+  "scalp|HARSHA|12:20": 1,
+  "scalp|TITAN|12:20": 1,
+  "scalp|NATCOPHARM|12:20": 1,
+  "scalp|KOTAKBANK|12:20": 1,
+  "scalp|M&M|12:20": 1,
+  "scalp|ATOMBERG|12:20": 1,
+  "scalp|KAYNES|12:20": 1,
+  "scalp|KALYANKJIL|12:21": 1,
+  "scalp|CUPID|12:21": 1,
+  "scalp|LAURUSLABS|12:21": 1,
+  "scalp|VAML|12:21": 1,
+  "scalp|WAAREEENER|12:21": 1,
+  "scalp|BLS|12:21": 1,
+  "scalp|COFORGE|12:21": 1,
+  "scalp|INDIGO|12:21": 1,
+  "scalp|IIFL|12:21": 1,
+  "scalp|TONBO|12:21": 1,
+  "scalp|SVATANTRA|12:21": 1,
+  "scalp|ADANIPOWER|12:21": 1,
+  "scalp|MARUTI|12:21": 1,
+  "scalp|PFC|12:21": 1,
+  "scalp|TECHM|12:21": 1,
+  "scalp|DATAPATTNS|12:21": 1,
+  "scalp|HARSHA|12:21": 1,
+  "scalp|TITAN|12:21": 1,
+  "scalp|NATCOPHARM|12:21": 1,
+  "scalp|TCS|12:21": 1,
+  "scalp|LT|12:21": 1,
+  "scalp|KAYNES|12:21": 1,
+  "scalp|HDFCBANK|12:22": 1,
+  "scalp|CUPID|12:22": 1,
+  "scalp|LAURUSLABS|12:22": 1,
+  "scalp|VAML|12:22": 1,
+  "scalp|WAAREEENER|12:22": 1,
+  "scalp|BLS|12:22": 1,
+  "scalp|COFORGE|12:22": 1,
+  "scalp|INDIGO|12:22": 1,
+  "scalp|IIFL|12:22": 1,
+  "scalp|TONBO|12:22": 1,
+  "scalp|SVATANTRA|12:22": 1,
+  "scalp|ADANIPOWER|12:22": 1,
+  "scalp|PFC|12:22": 1,
+  "scalp|ACUTAAS|12:22": 1,
+  "scalp|TECHM|12:22": 1,
+  "scalp|SWIGGY|12:22": 1,
+  "scalp|HARSHA|12:22": 1,
+  "scalp|TITAN|12:22": 1,
+  "scalp|NATCOPHARM|12:22": 1,
+  "scalp|M&M|12:22": 1,
+  "scalp|ATOMBERG|12:22": 1,
+  "scalp|KAYNES|12:22": 1,
+  "scalp|BELRISE|12:23": 1,
+  "scalp|CUPID|12:23": 1,
+  "scalp|LAURUSLABS|12:23": 1,
+  "scalp|VAML|12:23": 1,
+  "scalp|WAAREEENER|12:23": 1,
+  "scalp|COFORGE|12:23": 1,
+  "scalp|IIFL|12:23": 1,
+  "scalp|TONBO|12:23": 1,
+  "scalp|SVATANTRA|12:23": 1,
+  "scalp|ADANIPOWER|12:23": 1,
+  "scalp|PFC|12:23": 1,
+  "scalp|HARSHA|12:23": 1,
+  "scalp|TITAN|12:23": 1,
+  "scalp|NATCOPHARM|12:23": 1,
+  "scalp|KOTAKBANK|12:23": 1,
+  "scalp|TCS|12:23": 1,
+  "scalp|ATOMBERG|12:23": 1,
+  "scalp|KAYNES|12:23": 1,
+  "scalp|BLS|12:23": 1,
+  "scalp|HDFCBANK|12:24": 1,
+  "scalp|KALYANKJIL|12:24": 1,
+  "scalp|ICICIBANK|12:24": 1,
+  "scalp|CUPID|12:24": 1,
+  "scalp|LAURUSLABS|12:24": 1,
+  "scalp|VAML|12:24": 1,
+  "scalp|WAAREEENER|12:24": 1,
+  "scalp|BLS|12:25": 1,
+  "scalp|COFORGE|12:24": 1,
+  "scalp|IIFL|12:24": 1,
+  "scalp|TONBO|12:24": 1,
+  "scalp|BHARTIARTL|12:24": 1,
+  "scalp|SVATANTRA|12:24": 1,
+  "scalp|ADANIPOWER|12:25": 1,
+  "scalp|MARUTI|12:24": 1,
+  "scalp|SHRIRAMFIN|12:24": 1,
+  "scalp|RELIANCE|12:24": 1,
+  "scalp|PFC|12:25": 1,
+  "scalp|SWIGGY|12:24": 1,
+  "scalp|DATAPATTNS|12:24": 1,
+  "scalp|HARSHA|12:24": 1,
+  "scalp|TITAN|12:24": 1,
+  "scalp|DIVISLAB|12:24": 1,
+  "scalp|NATCOPHARM|12:24": 1,
+  "scalp|INFY|12:24": 1,
+  "scalp|M&M|12:24": 1,
+  "scalp|ATOMBERG|12:24": 1,
+  "scalp|LT|12:24": 1,
+  "scalp|KAYNES|12:24": 1,
+  "scalp|CUPID|12:26": 1,
+  "scalp|LAURUSLABS|12:26": 1,
+  "scalp|VAML|12:26": 1,
+  "scalp|WAAREEENER|12:26": 1,
+  "scalp|BLS|12:26": 1,
+  "scalp|COFORGE|12:25": 1,
+  "scalp|IIFL|12:26": 1,
+  "scalp|TONBO|12:26": 1,
+  "scalp|MCX|12:25": 1,
+  "scalp|SVATANTRA|12:26": 1,
+  "scalp|ADANIPOWER|12:26": 1,
+  "scalp|MARUTI|12:25": 1,
+  "scalp|BAJFINANCE|12:26": 1,
+  "scalp|PFC|12:26": 1,
+  "scalp|SBIN|12:25": 1,
+  "scalp|HARSHA|12:26": 1,
+  "scalp|TITAN|12:25": 1,
+  "scalp|NATCOPHARM|12:26": 1,
+  "scalp|KAYNES|12:26": 1,
+  "scalp|CUPID|12:27": 1,
+  "scalp|LAURUSLABS|12:27": 1,
+  "scalp|VAML|12:27": 1,
+  "scalp|WAAREEENER|12:27": 1,
+  "scalp|COFORGE|12:27": 1,
+  "scalp|IIFL|12:27": 1,
+  "scalp|TONBO|12:27": 1,
+  "scalp|SVATANTRA|12:27": 1,
+  "scalp|ADANIPOWER|12:27": 1,
+  "scalp|BAJFINANCE|12:27": 1,
+  "scalp|PFC|12:27": 1,
+  "scalp|HARSHA|12:27": 1,
+  "scalp|TITAN|12:27": 1,
+  "scalp|NATCOPHARM|12:27": 1,
+  "scalp|ATOMBERG|12:27": 1,
+  "scalp|KAYNES|12:27": 1,
+  "scalp|BLS|12:27": 1,
+  "scalp|CUPID|12:28": 1,
+  "scalp|LAURUSLABS|12:28": 1,
+  "scalp|VAML|12:28": 1,
+  "scalp|WAAREEENER|12:28": 1,
+  "scalp|BLS|12:28": 1,
+  "scalp|IIFL|12:28": 1,
+  "scalp|TONBO|12:28": 1,
+  "scalp|SVATANTRA|12:28": 1,
+  "scalp|ADANIPOWER|12:28": 1,
+  "scalp|MARUTI|12:28": 1,
+  "scalp|PFC|12:28": 1,
+  "scalp|ETERNAL|12:28": 1,
+  "scalp|HARSHA|12:28": 1,
+  "scalp|TITAN|12:28": 1,
+  "scalp|NATCOPHARM|12:28": 1,
+  "scalp|APOLLOHOSP|12:28": 1,
+  "scalp|CUPID|12:29": 1,
+  "scalp|LAURUSLABS|12:29": 1,
+  "scalp|VAML|12:29": 1,
+  "scalp|WAAREEENER|12:29": 1,
+  "scalp|BLS|12:29": 1,
+  "scalp|COFORGE|12:29": 1,
+  "scalp|IIFL|12:29": 1,
+  "scalp|TONBO|12:29": 1,
+  "scalp|SVATANTRA|12:29": 1,
+  "scalp|ADANIPOWER|12:29": 1,
+  "scalp|MARUTI|12:29": 1,
+  "scalp|PFC|12:29": 1,
+  "scalp|ETERNAL|12:29": 1,
+  "scalp|HARSHA|12:29": 1,
+  "scalp|NATCOPHARM|12:29": 1,
+  "scalp|APOLLOHOSP|12:29": 1,
+  "scalp|CUPID|12:30": 1,
+  "scalp|LAURUSLABS|12:30": 1,
+  "scalp|VAML|12:30": 1,
+  "scalp|WAAREEENER|12:30": 1,
+  "scalp|BLS|12:30": 1,
+  "scalp|COFORGE|12:30": 1,
+  "scalp|IIFL|12:30": 1,
+  "scalp|TONBO|12:30": 1,
+  "scalp|SVATANTRA|12:30": 1,
+  "scalp|ADANIPOWER|12:30": 1,
+  "scalp|MARUTI|12:30": 1,
+  "scalp|PFC|12:30": 1,
+  "scalp|ETERNAL|12:30": 1,
+  "scalp|HARSHA|12:30": 1,
+  "scalp|NATCOPHARM|12:30": 1,
+  "scalp|APOLLOHOSP|12:30": 1,
+  "scalp|CUPID|12:31": 1,
+  "scalp|LAURUSLABS|12:31": 1,
+  "scalp|VAML|12:31": 1,
+  "scalp|WAAREEENER|12:31": 1,
+  "scalp|BLS|12:31": 1,
+  "scalp|COFORGE|12:31": 1,
+  "scalp|IIFL|12:31": 1,
+  "scalp|TONBO|12:31": 1,
+  "scalp|SVATANTRA|12:31": 1,
+  "scalp|ADANIPOWER|12:31": 1,
+  "scalp|MARUTI|12:31": 1,
+  "scalp|PFC|12:31": 1,
+  "scalp|ETERNAL|12:31": 1,
+  "scalp|HARSHA|12:31": 1,
+  "scalp|NATCOPHARM|12:31": 1,
+  "scalp|APOLLOHOSP|12:31": 1,
+  "scalp|CUPID|12:32": 1,
+  "scalp|LAURUSLABS|12:32": 1,
+  "scalp|VAML|12:32": 1,
+  "scalp|WAAREEENER|12:32": 1,
+  "scalp|COFORGE|12:32": 1,
+  "scalp|IIFL|12:32": 1,
+  "scalp|TONBO|12:32": 1,
+  "scalp|SVATANTRA|12:32": 1,
+  "scalp|ADANIPOWER|12:32": 1,
+  "scalp|MARUTI|12:32": 1,
+  "scalp|BAJFINANCE|12:32": 1,
+  "scalp|ETERNAL|12:32": 1,
+  "scalp|HARSHA|12:32": 1,
+  "scalp|NATCOPHARM|12:32": 1,
+  "scalp|BLS|12:32": 1,
+  "scalp|PFC|12:32": 1,
+  "scalp|APOLLOHOSP|12:32": 1,
+  "scalp|CUPID|12:33": 1,
+  "scalp|LAURUSLABS|12:33": 1,
+  "scalp|VAML|12:33": 1,
+  "scalp|WAAREEENER|12:33": 1,
+  "scalp|BLS|12:33": 1,
+  "scalp|COFORGE|12:33": 1,
+  "scalp|IIFL|12:33": 1,
+  "scalp|TONBO|12:33": 1,
+  "scalp|SVATANTRA|12:33": 1,
+  "scalp|ADANIPOWER|12:33": 1,
+  "scalp|MARUTI|12:33": 1,
+  "scalp|BAJFINANCE|12:33": 1,
+  "scalp|PFC|12:33": 1,
+  "scalp|ACUTAAS|12:33": 1,
+  "scalp|ETERNAL|12:33": 1,
+  "scalp|HARSHA|12:33": 1,
+  "scalp|NATCOPHARM|12:33": 1,
+  "scalp|APOLLOHOSP|12:33": 1,
+  "scalp|AXISBANK|12:33": 1,
+  "scalp|M&M|12:33": 1,
+  "scalp|TCS|12:33": 1,
+  "scalp|PAYTM|12:33": 1,
+  "scalp|CUPID|12:34": 1,
+  "scalp|LAURUSLABS|12:34": 1,
+  "scalp|VAML|12:34": 1,
+  "scalp|WAAREEENER|12:34": 1,
+  "scalp|COFORGE|12:34": 1,
+  "scalp|IIFL|12:34": 1,
+  "scalp|TONBO|12:34": 1,
+  "scalp|SVATANTRA|12:34": 1,
+  "scalp|ADANIPOWER|12:34": 1,
+  "scalp|MARUTI|12:34": 1,
+  "scalp|BAJFINANCE|12:34": 1,
+  "scalp|PFC|12:34": 1,
+  "scalp|ETERNAL|12:34": 1,
+  "scalp|HARSHA|12:34": 1,
+  "scalp|NATCOPHARM|12:34": 1,
+  "scalp|APOLLOHOSP|12:34": 1,
+  "scalp|DRREDDY|12:34": 1,
+  "scalp|CUPID|12:35": 1,
+  "scalp|LAURUSLABS|12:35": 1,
+  "scalp|VAML|12:35": 1,
+  "scalp|WAAREEENER|12:35": 1,
+  "scalp|COFORGE|12:35": 1,
+  "scalp|IIFL|12:35": 1,
+  "scalp|TONBO|12:35": 1,
+  "scalp|SVATANTRA|12:35": 1,
+  "scalp|ADANIPOWER|12:35": 1,
+  "scalp|MARUTI|12:35": 1,
+  "scalp|BAJFINANCE|12:35": 1,
+  "scalp|PFC|12:35": 1,
+  "scalp|ETERNAL|12:35": 1,
+  "scalp|HARSHA|12:35": 1,
+  "scalp|NATCOPHARM|12:35": 1,
+  "scalp|APOLLOHOSP|12:35": 1,
+  "scalp|TCS|12:35": 1,
+  "scalp|FORCEMOT|12:35": 1,
+  "scalp|DRREDDY|12:35": 1,
+  "scalp|CUPID|12:36": 1,
+  "scalp|LAURUSLABS|12:36": 1,
+  "scalp|VAML|12:36": 1,
+  "scalp|WAAREEENER|12:36": 1,
+  "scalp|COFORGE|12:36": 1,
+  "scalp|IIFL|12:36": 1,
+  "scalp|TONBO|12:36": 1,
+  "scalp|SVATANTRA|12:36": 1,
+  "scalp|ADANIPOWER|12:36": 1,
+  "scalp|MARUTI|12:36": 1,
+  "scalp|BAJFINANCE|12:36": 1,
+  "scalp|SHRIRAMFIN|12:36": 1,
+  "scalp|PFC|12:36": 1,
+  "scalp|ETERNAL|12:36": 1,
+  "scalp|HARSHA|12:36": 1,
+  "scalp|NATCOPHARM|12:36": 1,
+  "scalp|M&M|12:36": 1,
+  "scalp|DRREDDY|12:36": 1,
+  "scalp|ENCUBE|12:36": 1,
+  "scalp|PAYTM|12:36": 1,
+  "scalp|HDFCBANK|12:37": 1,
+  "scalp|KALYANKJIL|12:37": 1,
+  "scalp|BSE|12:37": 1,
+  "scalp|BELRISE|12:37": 1,
+  "scalp|ICICIBANK|12:37": 1,
+  "scalp|CUPID|12:37": 1,
+  "scalp|LAURUSLABS|12:37": 1,
+  "scalp|VAML|12:37": 1,
+  "scalp|WAAREEENER|12:37": 1,
+  "scalp|COFORGE|12:37": 1,
+  "scalp|IIFL|12:37": 1,
+  "scalp|TONBO|12:37": 1,
+  "scalp|BHARTIARTL|12:37": 1,
+  "scalp|MCX|12:37": 1,
+  "scalp|SVATANTRA|12:37": 1,
+  "scalp|ADANIPOWER|12:38": 1,
+  "scalp|BAJFINANCE|12:37": 1,
+  "scalp|RELIANCE|12:37": 1,
+  "scalp|PFC|12:38": 1,
+  "scalp|ACUTAAS|12:38": 1,
+  "scalp|SWIGGY|12:37": 1,
+  "scalp|DATAPATTNS|12:37": 1,
+  "scalp|ETERNAL|12:37": 1,
+  "scalp|SBIN|12:37": 1,
+  "scalp|HARSHA|12:37": 1,
+  "scalp|TITAN|12:37": 1,
+  "scalp|DIVISLAB|12:37": 1,
+  "scalp|NATCOPHARM|12:37": 1,
+  "scalp|INFY|12:37": 1,
+  "scalp|KOTAKBANK|12:37": 1,
+  "scalp|AXISBANK|12:37": 1,
+  "scalp|DRREDDY|12:38": 1,
+  "scalp|ATOMBERG|12:37": 1,
+  "scalp|LT|12:38": 1,
+  "scalp|ENCUBE|12:37": 1,
+  "scalp|PAYTM|12:38": 1,
+  "scalp|HDFCBANK|12:38": 1,
+  "scalp|KALYANKJIL|12:38": 1,
+  "scalp|BSE|12:38": 1,
+  "scalp|BELRISE|12:39": 1,
+  "scalp|ICICIBANK|12:38": 1,
+  "scalp|CUPID|12:39": 1,
+  "scalp|LAURUSLABS|12:38": 1,
+  "scalp|VAML|12:39": 1,
+  "scalp|WAAREEENER|12:38": 1,
+  "scalp|COFORGE|12:38": 1,
+  "scalp|IIFL|12:39": 1,
+  "scalp|TONBO|12:39": 1,
+  "scalp|BHARTIARTL|12:38": 1,
+  "scalp|MCX|12:39": 1,
+  "scalp|SVATANTRA|12:38": 1,
+  "scalp|ADANIPOWER|12:39": 1,
+  "scalp|MARUTI|12:38": 1,
+  "scalp|BAJFINANCE|12:38": 1,
+  "scalp|SHRIRAMFIN|12:39": 1,
+  "scalp|RELIANCE|12:39": 1,
+  "scalp|ACUTAAS|12:39": 1,
+  "scalp|DATAPATTNS|12:39": 1,
+  "scalp|ETERNAL|12:38": 1,
+  "scalp|SBIN|12:39": 1,
+  "scalp|HARSHA|12:39": 1,
+  "scalp|TITAN|12:39": 1,
+  "scalp|DIVISLAB|12:39": 1,
+  "scalp|NATCOPHARM|12:39": 1,
+  "scalp|INFY|12:39": 1,
+  "scalp|KOTAKBANK|12:38": 1,
+  "scalp|AXISBANK|12:39": 1,
+  "scalp|M&M|12:39": 1,
+  "scalp|TCS|12:38": 1,
+  "scalp|FORCEMOT|12:38": 1,
+  "scalp|DRREDDY|12:39": 1,
+  "scalp|ATOMBERG|12:39": 1,
+  "scalp|LT|12:39": 1,
+  "scalp|KAYNES|12:38": 1,
+  "scalp|HDFCBANK|12:40": 1,
+  "scalp|KALYANKJIL|12:40": 1,
+  "scalp|BSE|12:39": 1,
+  "scalp|BELRISE|12:40": 1,
+  "scalp|ICICIBANK|12:39": 1,
+  "scalp|CUPID|12:40": 1,
+  "scalp|LAURUSLABS|12:40": 1,
+  "scalp|VAML|12:40": 1,
+  "scalp|WAAREEENER|12:40": 1,
+  "scalp|COFORGE|12:39": 1,
+  "scalp|IIFL|12:40": 1,
+  "scalp|TONBO|12:40": 1,
+  "scalp|BHARTIARTL|12:40": 1,
+  "scalp|SVATANTRA|12:40": 1,
+  "scalp|ADANIPOWER|12:40": 1,
+  "scalp|MARUTI|12:39": 1,
+  "scalp|BAJFINANCE|12:40": 1,
+  "scalp|RELIANCE|12:40": 1,
+  "scalp|PFC|12:40": 1,
+  "scalp|ACUTAAS|12:40": 1,
+  "scalp|DATAPATTNS|12:40": 1,
+  "scalp|ETERNAL|12:40": 1,
+  "scalp|SBIN|12:40": 1,
+  "scalp|HARSHA|12:40": 1,
+  "scalp|TITAN|12:40": 1,
+  "scalp|DIVISLAB|12:40": 1,
+  "scalp|NATCOPHARM|12:40": 1,
+  "scalp|KOTAKBANK|12:39": 1,
+  "scalp|APOLLOHOSP|12:39": 1,
+  "scalp|AXISBANK|12:40": 1,
+  "scalp|TCS|12:40": 1,
+  "scalp|FORCEMOT|12:40": 1,
+  "scalp|ATOMBERG|12:40": 1,
+  "scalp|LT|12:40": 1,
+  "scalp|PAYTM|12:40": 1,
+  "scalp|DIXON|12:40": 1,
+  "scalp|PHOENIXLTD|12:40": 1,
+  "scalp|KALYANKJIL|12:41": 1,
+  "scalp|BSE|12:41": 1,
+  "scalp|BELRISE|12:41": 1,
+  "scalp|ICICIBANK|12:40": 1,
+  "scalp|CUPID|12:41": 1,
+  "scalp|VAML|12:41": 1,
+  "scalp|WAAREEENER|12:41": 1,
+  "scalp|COFORGE|12:41": 1,
+  "scalp|IIFL|12:41": 1,
+  "scalp|TONBO|12:41": 1,
+  "scalp|MCX|12:41": 1,
+  "scalp|SVATANTRA|12:41": 1,
+  "scalp|ADANIPOWER|12:41": 1,
+  "scalp|MARUTI|12:41": 1,
+  "scalp|SHRIRAMFIN|12:40": 1,
+  "scalp|PHOENIXLTD|12:41": 1,
+  "scalp|PFC|12:41": 1,
+  "scalp|ACUTAAS|12:41": 1,
+  "scalp|DATAPATTNS|12:41": 1,
+  "scalp|ETERNAL|12:41": 1,
+  "scalp|HARSHA|12:41": 1,
+  "scalp|DIVISLAB|12:41": 1,
+  "scalp|NATCOPHARM|12:41": 1,
+  "scalp|INFY|12:41": 1,
+  "scalp|KOTAKBANK|12:41": 1,
+  "scalp|M&M|12:40": 1,
+  "scalp|FORCEMOT|12:41": 1,
+  "scalp|DRREDDY|12:41": 1,
+  "scalp|ATOMBERG|12:41": 1,
+  "scalp|KAYNES|12:41": 1,
+  "scalp|HDFCBANK|12:42": 1,
+  "scalp|KALYANKJIL|12:42": 1,
+  "scalp|BELRISE|12:42": 1,
+  "scalp|ICICIBANK|12:42": 1,
+  "scalp|CUPID|12:42": 1,
+  "scalp|LAURUSLABS|12:42": 1,
+  "scalp|VAML|12:42": 1,
+  "scalp|WAAREEENER|12:42": 1,
+  "scalp|COFORGE|12:42": 1,
+  "scalp|IIFL|12:42": 1,
+  "scalp|TONBO|12:42": 1,
+  "scalp|BHARTIARTL|12:42": 1,
+  "scalp|MCX|12:42": 1,
+  "scalp|SVATANTRA|12:42": 1,
+  "scalp|ADANIPOWER|12:42": 1,
+  "scalp|MARUTI|12:42": 1,
+  "scalp|BAJFINANCE|12:42": 1,
+  "scalp|SHRIRAMFIN|12:41": 1,
+  "scalp|DIXON|12:42": 1,
+  "scalp|PHOENIXLTD|12:42": 1,
+  "scalp|RELIANCE|12:42": 1,
+  "scalp|PFC|12:42": 1,
+  "scalp|ACUTAAS|12:42": 1,
+  "scalp|DATAPATTNS|12:42": 1,
+  "scalp|ETERNAL|12:42": 1,
+  "scalp|SBIN|12:42": 1,
+  "scalp|HARSHA|12:42": 1,
+  "scalp|TITAN|12:42": 1,
+  "scalp|DIVISLAB|12:42": 1,
+  "scalp|NATCOPHARM|12:42": 1,
+  "scalp|INFY|12:42": 1,
+  "scalp|AXISBANK|12:42": 1,
+  "scalp|M&M|12:42": 1,
+  "scalp|TCS|12:42": 1,
+  "scalp|FORCEMOT|12:42": 1,
+  "scalp|DRREDDY|12:42": 1,
+  "scalp|LT|12:42": 1,
+  "scalp|KAYNES|12:42": 1,
+  "scalp|ENCUBE|12:42": 1,
+  "scalp|PAYTM|12:42": 1,
+  "scalp|HDFCBANK|12:43": 1,
+  "scalp|KALYANKJIL|12:43": 1,
+  "scalp|BSE|12:43": 1,
+  "scalp|BELRISE|12:43": 1,
+  "scalp|ICICIBANK|12:43": 1,
+  "scalp|CUPID|12:43": 1,
+  "scalp|LAURUSLABS|12:43": 1,
+  "scalp|VAML|12:43": 1,
+  "scalp|WAAREEENER|12:43": 1,
+  "scalp|COFORGE|12:43": 1,
+  "scalp|IIFL|12:43": 1,
+  "scalp|TONBO|12:43": 1,
+  "scalp|BHARTIARTL|12:43": 1,
+  "scalp|MCX|12:43": 1,
+  "scalp|SVATANTRA|12:43": 1,
+  "scalp|ADANIPOWER|12:43": 1,
+  "scalp|MARUTI|12:43": 1,
+  "scalp|BAJFINANCE|12:43": 1,
+  "scalp|SHRIRAMFIN|12:43": 1,
+  "scalp|DIXON|12:43": 1,
+  "scalp|PHOENIXLTD|12:43": 1,
+  "scalp|RELIANCE|12:43": 1,
+  "scalp|PFC|12:43": 1,
+  "scalp|DATAPATTNS|12:43": 1,
+  "scalp|ETERNAL|12:43": 1,
+  "scalp|SBIN|12:43": 1,
+  "scalp|HARSHA|12:43": 1,
+  "scalp|TITAN|12:43": 1,
+  "scalp|DIVISLAB|12:43": 1,
+  "scalp|NATCOPHARM|12:43": 1,
+  "scalp|INFY|12:43": 1,
+  "scalp|KOTAKBANK|12:43": 1,
+  "scalp|M&M|12:43": 1,
+  "scalp|TCS|12:43": 1,
+  "scalp|DRREDDY|12:43": 1,
+  "scalp|LT|12:43": 1,
+  "scalp|KAYNES|12:43": 1,
+  "scalp|ENCUBE|12:43": 1,
+  "scalp|PAYTM|12:43": 1,
+  "scalp|HDFCBANK|12:44": 1,
+  "scalp|KALYANKJIL|12:44": 1,
+  "scalp|BSE|12:44": 1,
+  "scalp|BELRISE|12:44": 1,
+  "scalp|ICICIBANK|12:44": 1,
+  "scalp|CUPID|12:44": 1,
+  "scalp|LAURUSLABS|12:44": 1,
+  "scalp|VAML|12:44": 1,
+  "scalp|WAAREEENER|12:44": 1,
+  "scalp|COFORGE|12:44": 1,
+  "scalp|IIFL|12:44": 1,
+  "scalp|TONBO|12:44": 1,
+  "scalp|BHARTIARTL|12:44": 1,
+  "scalp|MCX|12:44": 1,
+  "scalp|SVATANTRA|12:44": 1,
+  "scalp|ADANIPOWER|12:44": 1,
+  "scalp|MARUTI|12:44": 1,
+  "scalp|BAJFINANCE|12:44": 1,
+  "scalp|SHRIRAMFIN|12:44": 1,
+  "scalp|DIXON|12:44": 1,
+  "scalp|PHOENIXLTD|12:44": 1,
+  "scalp|RELIANCE|12:44": 1,
+  "scalp|PFC|12:44": 1,
+  "scalp|DATAPATTNS|12:44": 1,
+  "scalp|ETERNAL|12:44": 1,
+  "scalp|SBIN|12:44": 1,
+  "scalp|HARSHA|12:44": 1,
+  "scalp|TITAN|12:44": 1,
+  "scalp|DIVISLAB|12:44": 1,
+  "scalp|NATCOPHARM|12:44": 1,
+  "scalp|INFY|12:44": 1,
+  "scalp|KOTAKBANK|12:44": 1,
+  "scalp|M&M|12:44": 1,
+  "scalp|TCS|12:44": 1,
+  "scalp|FORCEMOT|12:44": 1,
+  "scalp|DRREDDY|12:44": 1,
+  "scalp|ATOMBERG|12:44": 1,
+  "scalp|LT|12:44": 1,
+  "scalp|KAYNES|12:44": 1,
+  "scalp|ENCUBE|12:44": 1,
+  "scalp|PAYTM|12:44": 1,
+  "scalp|HDFCBANK|12:45": 1,
+  "scalp|KALYANKJIL|12:45": 1,
+  "scalp|BSE|12:45": 1,
+  "scalp|BELRISE|12:45": 1,
+  "scalp|ICICIBANK|12:45": 1,
+  "scalp|CUPID|12:45": 1,
+  "scalp|LAURUSLABS|12:45": 1,
+  "scalp|VAML|12:45": 1,
+  "scalp|WAAREEENER|12:45": 1,
+  "scalp|COFORGE|12:45": 1,
+  "scalp|IIFL|12:45": 1,
+  "scalp|TONBO|12:45": 1,
+  "scalp|BHARTIARTL|12:45": 1,
+  "scalp|MCX|12:45": 1,
+  "scalp|SVATANTRA|12:45": 1,
+  "scalp|ADANIPOWER|12:45": 1,
+  "scalp|MARUTI|12:45": 1,
+  "scalp|BAJFINANCE|12:45": 1,
+  "scalp|SHRIRAMFIN|12:45": 1,
+  "scalp|DIXON|12:45": 1,
+  "scalp|PHOENIXLTD|12:45": 1,
+  "scalp|RELIANCE|12:45": 1,
+  "scalp|PFC|12:45": 1,
+  "scalp|ACUTAAS|12:45": 1,
+  "scalp|DATAPATTNS|12:45": 1,
+  "scalp|ETERNAL|12:45": 1,
+  "scalp|SBIN|12:45": 1,
+  "scalp|HARSHA|12:45": 1,
+  "scalp|TITAN|12:45": 1,
+  "scalp|DIVISLAB|12:45": 1,
+  "scalp|NATCOPHARM|12:45": 1,
+  "scalp|INFY|12:45": 1,
+  "scalp|KOTAKBANK|12:45": 1,
+  "scalp|M&M|12:45": 1,
+  "scalp|TCS|12:45": 1,
+  "scalp|FORCEMOT|12:45": 1,
+  "scalp|DRREDDY|12:45": 1,
+  "scalp|ATOMBERG|12:45": 1,
+  "scalp|LT|12:45": 1,
+  "scalp|ENCUBE|12:45": 1,
+  "scalp|PAYTM|12:45": 1,
+  "scalp|HDFCBANK|12:46": 1,
+  "scalp|KALYANKJIL|12:46": 1,
+  "scalp|BSE|12:46": 1,
+  "scalp|BELRISE|12:46": 1,
+  "scalp|ICICIBANK|12:46": 1,
+  "scalp|CUPID|12:46": 1,
+  "scalp|LAURUSLABS|12:46": 1,
+  "scalp|VAML|12:46": 1,
+  "scalp|WAAREEENER|12:46": 1,
+  "scalp|COFORGE|12:46": 1,
+  "scalp|IIFL|12:46": 1,
+  "scalp|TONBO|12:46": 1,
+  "scalp|BHARTIARTL|12:46": 1,
+  "scalp|MCX|12:46": 1,
+  "scalp|SVATANTRA|12:46": 1,
+  "scalp|ADANIPOWER|12:46": 1,
+  "scalp|MARUTI|12:46": 1,
+  "scalp|BAJFINANCE|12:46": 1,
+  "scalp|SHRIRAMFIN|12:46": 1,
+  "scalp|DIXON|12:46": 1,
+  "scalp|PHOENIXLTD|12:46": 1,
+  "scalp|RELIANCE|12:46": 1,
+  "scalp|PFC|12:46": 1,
+  "scalp|ACUTAAS|12:46": 1,
+  "scalp|DATAPATTNS|12:46": 1,
+  "scalp|ETERNAL|12:46": 1,
+  "scalp|SBIN|12:46": 1,
+  "scalp|HARSHA|12:46": 1,
+  "scalp|TITAN|12:46": 1,
+  "scalp|DIVISLAB|12:46": 1,
+  "scalp|NATCOPHARM|12:46": 1,
+  "scalp|INFY|12:46": 1,
+  "scalp|KOTAKBANK|12:46": 1,
+  "scalp|M&M|12:46": 1,
+  "scalp|TCS|12:46": 1,
+  "scalp|FORCEMOT|12:46": 1,
+  "scalp|DRREDDY|12:46": 1,
+  "scalp|ATOMBERG|12:46": 1,
+  "scalp|LT|12:46": 1,
+  "scalp|ENCUBE|12:46": 1,
+  "scalp|PAYTM|12:46": 1,
+  "scalp|HDFCBANK|12:47": 1,
+  "scalp|KALYANKJIL|12:47": 1,
+  "scalp|BSE|12:47": 1,
+  "scalp|BELRISE|12:47": 1,
+  "scalp|ICICIBANK|12:47": 1,
+  "scalp|CUPID|12:47": 1,
+  "scalp|LAURUSLABS|12:47": 1,
+  "scalp|VAML|12:47": 1,
+  "scalp|WAAREEENER|12:47": 1,
+  "scalp|COFORGE|12:47": 1,
+  "scalp|IIFL|12:47": 1,
+  "scalp|TONBO|12:47": 1,
+  "scalp|BHARTIARTL|12:47": 1,
+  "scalp|MCX|12:47": 1,
+  "scalp|SVATANTRA|12:47": 1,
+  "scalp|MARUTI|12:47": 1,
+  "scalp|BAJFINANCE|12:47": 1,
+  "scalp|SHRIRAMFIN|12:47": 1,
+  "scalp|DIXON|12:47": 1,
+  "scalp|PHOENIXLTD|12:47": 1,
+  "scalp|RELIANCE|12:47": 1,
+  "scalp|DATAPATTNS|12:47": 1,
+  "scalp|ETERNAL|12:47": 1,
+  "scalp|SBIN|12:47": 1,
+  "scalp|HARSHA|12:47": 1,
+  "scalp|DIVISLAB|12:47": 1,
+  "scalp|NATCOPHARM|12:47": 1,
+  "scalp|INFY|12:47": 1,
+  "scalp|KOTAKBANK|12:47": 1,
+  "scalp|M&M|12:47": 1,
+  "scalp|TCS|12:47": 1,
+  "scalp|FORCEMOT|12:47": 1,
+  "scalp|DRREDDY|12:47": 1,
+  "scalp|ATOMBERG|12:47": 1,
+  "scalp|LT|12:47": 1,
+  "scalp|ENCUBE|12:47": 1,
+  "scalp|ADANIPOWER|12:47": 1,
+  "scalp|PFC|12:47": 1,
+  "scalp|ACUTAAS|12:47": 1,
+  "scalp|TITAN|12:47": 1,
+  "scalp|PAYTM|12:47": 1
  },
- "seq": 219,
+ "seq": 228,
  "rebased": true,
  "cool": {
   "RELIANCE": 1795670361.958872,
@@ -21741,7 +23608,7 @@
   "APLAPOLLO": 1795671934.253016,
   "VEDL": 1795755308.200004,
   "KEI": 1795755513.63566,
-  "INDIGO": 1795755762.654438,
+  "INDIGO": 1798009490.908272,
   "LICI": 1796013287.364656,
   "UNIONBANK": 1796014170.752881,
   "BSE": 1796363033.56034,
@@ -21769,7 +23636,7 @@
   "PAYTM": 1797314404.189841,
   "APOLLOHOSP": 1797225339.876107,
   "HCLTECH": 1797489950.506421,
-  "DIXON": 1797315647.936009,
+  "DIXON": 1798008747.138685,
   "SIEMENS": 1797400342.362573,
   "ATHERENERG": 1797400484.430987,
   "INDHOTEL": 1797487804.085707,
@@ -21793,7 +23660,13 @@
   "AZAD": 1797919176.773338,
   "ADANIENSOL": 1797919863.014754,
   "ETERNAL": 1797923385.98475,
-  "SILVERBEES": 1797923581.960959
+  "SILVERBEES": 1797923581.960959,
+  "SVATANTRA": 1798007181.709167,
+  "TONBO": 1798007548.88422,
+  "PHOENIXLTD": 1798008778.104362,
+  "TECHM": 1798009490.908272,
+  "SWIGGY": 1798010405.178075,
+  "AXISBANK": 1798010673.734519
  },
  "streak": {
   "2026-11-19": 3,
@@ -21816,2782 +23689,2114 @@
   "2026-12-17": 3,
   "2026-12-18": 4,
   "2026-12-21": 3,
-  "2026-12-22": 4
+  "2026-12-22": 4,
+  "2026-12-23": 4
  },
  "straddle_sheet": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "at": "10:00",
   "expiry": "2026-12-29",
-  "spot": 25428.55,
+  "spot": 25413.3,
   "sheet": [
    {
-    "strike": 25350.0,
-    "cost": 355.75,
-    "call": 245.65,
-    "put": 110.1,
-    "be_up": 25706,
-    "be_dn": 24994,
-    "need_up_pct": 1.09,
-    "need_dn_pct": 1.71,
-    "net_delta": 0.28,
+    "strike": 25300.0,
+    "cost": 323.65,
+    "call": 240.15,
+    "put": 83.5,
+    "be_up": 25624,
+    "be_dn": 24976,
+    "need_up_pct": 0.83,
+    "need_dn_pct": 1.72,
+    "net_delta": 0.35,
     "spread_pct": 0.3,
-    "oi": 140530,
+    "oi": 3056885,
+    "pop_expiry": 39.8,
+    "cost_vs_move": 0.89,
+    "score": 1.418,
+    "chosen": false
+   },
+   {
+    "strike": 25350.0,
+    "cost": 307.5,
+    "call": 206.45,
+    "put": 101.05,
+    "be_up": 25658,
+    "be_dn": 25042,
+    "need_up_pct": 0.96,
+    "need_dn_pct": 1.46,
+    "net_delta": 0.25,
+    "spread_pct": 0.3,
+    "oi": 1290575,
     "pop_expiry": 40.7,
     "cost_vs_move": 0.84,
-    "score": 1.92,
+    "score": 1.172,
     "chosen": false
    },
    {
     "strike": 25400.0,
-    "cost": 345.4,
-    "call": 215.25,
-    "put": 130.15,
-    "be_up": 25745,
-    "be_dn": 25055,
-    "need_up_pct": 1.25,
-    "need_dn_pct": 1.47,
-    "net_delta": 0.18,
+    "cost": 296.7,
+    "call": 176.6,
+    "put": 120.1,
+    "be_up": 25697,
+    "be_dn": 25103,
+    "need_up_pct": 1.12,
+    "need_dn_pct": 1.22,
+    "net_delta": 0.14,
     "spread_pct": 0.3,
-    "oi": 1332370,
-    "pop_expiry": 41.3,
-    "cost_vs_move": 0.82,
-    "score": 1.854,
-    "chosen": false
+    "oi": 8489715,
+    "pop_expiry": 41.7,
+    "cost_vs_move": 0.81,
+    "score": 0.915,
+    "chosen": true
    },
    {
     "strike": 25450.0,
-    "cost": 338.65,
-    "call": 186.8,
-    "put": 151.85,
-    "be_up": 25789,
-    "be_dn": 25111,
-    "need_up_pct": 1.42,
-    "need_dn_pct": 1.25,
-    "net_delta": 0.09,
-    "spread_pct": 0.3,
-    "oi": 695175,
-    "pop_expiry": 42.2,
+    "cost": 291.35,
+    "call": 148.4,
+    "put": 142.95,
+    "be_up": 25741,
+    "be_dn": 25159,
+    "need_up_pct": 1.29,
+    "need_dn_pct": 1.0,
+    "net_delta": 0.03,
+    "spread_pct": 0.2,
+    "oi": 4544865,
+    "pop_expiry": 42.8,
     "cost_vs_move": 0.8,
-    "score": 1.833,
+    "score": 0.965,
     "chosen": false
    },
    {
     "strike": 25500.0,
-    "cost": 336.55,
-    "call": 159.9,
-    "put": 176.65,
-    "be_up": 25837,
-    "be_dn": 25163,
-    "need_up_pct": 1.6,
-    "need_dn_pct": 1.04,
-    "net_delta": -0.0,
-    "spread_pct": 0.3,
-    "oi": 7488390,
-    "pop_expiry": 43.1,
+    "cost": 291.3,
+    "call": 124.05,
+    "put": 167.25,
+    "be_up": 25791,
+    "be_dn": 25209,
+    "need_up_pct": 1.49,
+    "need_dn_pct": 0.81,
+    "net_delta": -0.08,
+    "spread_pct": 0.2,
+    "oi": 11953110,
+    "pop_expiry": 43.8,
     "cost_vs_move": 0.8,
-    "score": 1.872,
+    "score": 1.186,
     "chosen": false
-   },
-   {
-    "strike": 25550.0,
-    "cost": 338.55,
-    "call": 136.55,
-    "put": 202.0,
-    "be_up": 25889,
-    "be_dn": 25211,
-    "need_up_pct": 1.81,
-    "need_dn_pct": 0.85,
-    "net_delta": -0.1,
-    "spread_pct": 0.3,
-    "oi": 1498380,
-    "pop_expiry": 44.1,
-    "cost_vs_move": 0.8,
-    "score": 0.921,
-    "chosen": true
    }
   ],
   "conditions": {
    "go": true,
-   "lean": -1,
-   "steps": 2,
-   "basis": "the morning's move from the open (-0.56%)",
-   "confidence": "High",
-   "news_support": 1,
+   "lean": 0,
+   "steps": 0,
+   "basis": "a flat market: at the money",
+   "confidence": "Normal",
+   "news_support": 0,
    "news_against": 0,
    "reasons": [
-    "the first 45 minutes covered 0.74% (high to low): the market is moving",
-    "NIFTY is -0.56% from its open by 10:00",
-    "market-wide news today: Gold hits near three-week low as US rate hike bets weigh; IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i"
+    "market-wide news today: Sensex tumbles 1,000 points: Why is stock market down today? - India Today; Australia's securities regulator suspends online registers and portals until January 4 ami"
    ],
    "go_signals": [
-    "the first 45 minutes covered 0.74% (high to low): the market is moving",
-    "NIFTY is -0.56% from its open by 10:00",
-    "market-wide news today: Gold hits near three-week low as US rate hike bets weigh; IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i"
+    "market-wide news today: Sensex tumbles 1,000 points: Why is stock market down today? - India Today; Australia's securities regulator suspends online registers and portals until January 4 ami"
    ],
    "skip_signals": [],
    "news": {
     "strong": 0,
     "net": 0,
     "macro": [
-     "Gold hits near three-week low as US rate hike bets weigh",
-     "IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% i",
-     "How the Hormuz Crisis Is Redrawing India's Energy Map - Crude Oil Prices Today | OilPrice."
+     "Sensex tumbles 1,000 points: Why is stock market down today? - India Today",
+     "Australia's securities regulator suspends online registers and portals until January 4 ami",
+     "Brent crude remains above $90 a barrel amidst persistent Hormuz attacks, Eisenkot-Trump me"
     ],
     "mood": "bearish",
-    "fc": -0.09
+    "fc": -0.25
    }
   }
  },
  "ema_vwap_state": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "vw0": [
-   204593728.95,
-   7995.0,
+   259534886.65,
+   10205.0,
    "09:15"
   ],
-  "cum": 2797340.0,
+  "cum": 1788150.0,
   "qbars": {
    "09:15": [
-    25577.0,
-    25625.2,
-    25577.0,
-    25625.2,
-    16380.0
+    25413.9,
+    25464.2,
+    25413.9,
+    25448.2,
+    16640.0
    ],
    "09:16": [
-    25598.8,
-    25609.4,
-    25598.8,
-    25600.0,
+    25431.0,
+    25480.0,
+    25431.0,
+    25470.0,
     25415.0
    ],
    "09:17": [
-    25607.8,
-    25607.8,
-    25585.0,
-    25585.0,
-    32175.0
+    25495.0,
+    25499.0,
+    25466.8,
+    25472.9,
+    20410.0
    ],
    "09:18": [
-    25570.0,
-    25570.0,
-    25544.0,
-    25544.0,
-    30420.0
-   ],
-   "09:19": [
-    25559.3,
-    25559.3,
-    25550.1,
-    25550.1,
-    44265.0
-   ],
-   "09:20": [
-    25534.0,
-    25535.1,
-    25525.0,
-    25535.1,
-    33605.0
-   ],
-   "09:21": [
-    25535.0,
-    25550.0,
-    25535.0,
-    25536.0,
-    14040.0
-   ],
-   "09:22": [
-    25539.9,
-    25550.0,
-    25539.9,
-    25544.2,
-    9295.0
-   ],
-   "09:23": [
-    25535.0,
-    25541.9,
-    25530.1,
-    25530.1,
-    25350.0
-   ],
-   "09:24": [
-    25520.0,
-    25528.7,
-    25516.2,
-    25528.7,
-    30355.0
-   ],
-   "09:25": [
-    25520.0,
-    25526.5,
-    25520.0,
-    25521.0,
-    11180.0
-   ],
-   "09:26": [
-    25530.0,
-    25534.2,
-    25522.0,
-    25534.2,
-    7410.0
-   ],
-   "09:27": [
-    25536.2,
-    25536.2,
-    25527.0,
-    25527.0,
-    5915.0
-   ],
-   "09:28": [
-    25525.0,
-    25525.0,
-    25510.1,
-    25515.2,
-    24310.0
-   ],
-   "09:29": [
-    25511.0,
-    25522.3,
-    25511.0,
-    25522.3,
-    8320.0
-   ],
-   "09:30": [
-    25525.0,
-    25530.0,
-    25510.1,
-    25510.1,
-    28470.0
-   ],
-   "09:31": [
-    25505.0,
-    25510.0,
-    25490.0,
-    25490.0,
-    43810.0
-   ],
-   "09:32": [
-    25485.3,
-    25499.7,
-    25485.3,
-    25492.0,
-    13585.0
-   ],
-   "09:33": [
-    25497.9,
-    25497.9,
-    25481.0,
-    25489.9,
+    25466.9,
+    25469.3,
+    25451.4,
+    25451.4,
     15015.0
    ],
-   "09:34": [
-    25483.0,
-    25509.0,
-    25483.0,
-    25505.0,
-    13520.0
+   "09:19": [
+    25460.8,
+    25476.6,
+    25460.8,
+    25476.6,
+    6305.0
    ],
-   "09:35": [
-    25515.0,
-    25524.9,
-    25511.0,
-    25513.2,
-    14625.0
+   "09:20": [
+    25480.6,
+    25492.1,
+    25470.0,
+    25492.1,
+    28340.0
    ],
-   "09:36": [
-    25505.0,
-    25505.0,
-    25492.0,
-    25495.5,
-    9685.0
-   ],
-   "09:37": [
-    25495.0,
-    25504.1,
-    25495.0,
-    25500.1,
-    12350.0
-   ],
-   "09:38": [
-    25496.1,
-    25500.1,
-    25496.1,
-    25500.1,
-    9035.0
-   ],
-   "09:39": [
-    25500.1,
-    25514.4,
-    25500.1,
-    25514.4,
-    7735.0
-   ],
-   "09:40": [
-    25507.3,
-    25520.5,
-    25507.3,
-    25520.0,
-    5655.0
-   ],
-   "09:41": [
-    25516.8,
-    25516.8,
-    25490.0,
-    25490.0,
-    22555.0
-   ],
-   "09:42": [
-    25490.0,
-    25498.0,
-    25490.0,
-    25498.0,
+   "09:21": [
+    25490.1,
+    25490.1,
+    25475.0,
+    25475.0,
     5785.0
    ],
-   "09:43": [
-    25487.0,
-    25492.3,
-    25485.1,
-    25485.1,
-    7800.0
-   ],
-   "09:44": [
-    25485.1,
-    25486.3,
-    25485.1,
-    25486.3,
-    8905.0
-   ],
-   "09:45": [
-    25496.1,
-    25496.1,
-    25488.0,
-    25490.2,
-    7345.0
-   ],
-   "09:46": [
-    25502.0,
-    25503.5,
-    25491.0,
-    25503.5,
-    7020.0
-   ],
-   "09:47": [
-    25495.4,
-    25495.4,
-    25491.0,
-    25494.0,
-    5785.0
-   ],
-   "09:48": [
-    25491.0,
-    25493.0,
-    25490.0,
-    25493.0,
-    3510.0
-   ],
-   "09:49": [
-    25500.0,
-    25502.1,
-    25496.7,
-    25500.0,
-    4160.0
-   ],
-   "09:50": [
-    25490.2,
-    25492.7,
-    25490.0,
-    25490.0,
-    2535.0
-   ],
-   "09:51": [
-    25489.0,
-    25502.0,
-    25489.0,
-    25502.0,
-    6825.0
-   ],
-   "09:52": [
-    25502.0,
-    25502.0,
-    25486.2,
-    25486.2,
-    8905.0
-   ],
-   "09:53": [
-    25490.0,
-    25490.1,
-    25486.3,
-    25486.3,
-    2470.0
-   ],
-   "09:54": [
-    25488.0,
-    25493.9,
-    25488.0,
-    25490.1,
-    3055.0
-   ],
-   "09:55": [
-    25491.8,
-    25499.5,
-    25491.8,
-    25495.7,
-    9035.0
-   ],
-   "09:56": [
-    25500.2,
-    25511.2,
-    25500.2,
-    25504.0,
-    4290.0
-   ],
-   "09:57": [
-    25500.0,
-    25505.1,
-    25495.0,
-    25505.1,
-    5915.0
-   ],
-   "09:58": [
-    25493.9,
-    25504.0,
+   "09:22": [
     25492.0,
-    25492.0,
-    1300.0
-   ],
-   "09:59": [
-    25500.0,
-    25500.0,
-    25495.4,
-    25495.4,
-    2535.0
-   ],
-   "10:00": [
-    25495.6,
-    25500.0,
-    25495.6,
-    25499.1,
-    2145.0
-   ],
-   "10:01": [
-    25495.0,
-    25500.0,
-    25490.7,
-    25500.0,
-    1820.0
-   ],
-   "10:02": [
-    25495.0,
-    25500.7,
-    25495.0,
-    25498.8,
-    1755.0
-   ],
-   "10:03": [
-    25497.5,
-    25498.0,
-    25497.5,
-    25498.0,
-    1560.0
-   ],
-   "10:04": [
-    25491.0,
-    25491.0,
-    25476.9,
-    25480.0,
-    16250.0
-   ],
-   "10:05": [
-    25477.0,
-    25497.0,
-    25477.0,
-    25497.0,
-    3510.0
-   ],
-   "10:06": [
-    25483.7,
-    25494.7,
-    25480.0,
-    25480.0,
-    22295.0
-   ],
-   "10:07": [
-    25485.0,
-    25485.0,
-    25483.2,
-    25483.2,
-    3510.0
-   ],
-   "10:08": [
-    25495.0,
-    25495.0,
-    25483.0,
-    25483.0,
-    7800.0
-   ],
-   "10:09": [
-    25481.0,
-    25486.0,
-    25481.0,
-    25486.0,
-    4940.0
-   ],
-   "10:10": [
-    25485.0,
     25497.8,
-    25485.0,
-    25495.3,
-    2990.0
+    25490.0,
+    25490.0,
+    10855.0
    ],
-   "10:11": [
-    25488.0,
-    25500.0,
-    25488.0,
-    25500.0,
-    1690.0
-   ],
-   "10:12": [
-    25493.0,
-    25499.0,
-    25485.0,
-    25485.0,
-    2405.0
-   ],
-   "10:13": [
-    25480.0,
-    25485.0,
-    25480.0,
-    25485.0,
-    1560.0
-   ],
-   "10:14": [
-    25485.0,
-    25488.0,
-    25480.0,
-    25480.1,
-    1300.0
-   ],
-   "10:15": [
-    25484.9,
-    25484.9,
-    25484.0,
-    25484.0,
-    3120.0
-   ],
-   "10:16": [
-    25477.0,
-    25484.5,
-    25476.5,
-    25476.5,
-    1495.0
-   ],
-   "10:17": [
-    25477.3,
-    25484.0,
-    25476.4,
-    25481.1,
-    4810.0
-   ],
-   "10:18": [
-    25476.3,
-    25491.3,
-    25476.3,
-    25481.0,
-    3445.0
-   ],
-   "10:19": [
-    25481.0,
-    25492.0,
-    25481.0,
+   "09:23": [
+    25491.9,
+    25498.0,
     25486.0,
-    1885.0
-   ],
-   "10:20": [
-    25493.0,
-    25495.0,
-    25490.0,
-    25495.0,
-    3185.0
-   ],
-   "10:21": [
-    25500.0,
-    25504.9,
-    25500.0,
-    25504.9,
-    2470.0
-   ],
-   "10:22": [
-    25500.0,
-    25510.0,
-    25500.0,
-    25507.7,
-    3185.0
-   ],
-   "10:23": [
-    25500.0,
-    25508.6,
-    25495.0,
-    25495.0,
-    3900.0
-   ],
-   "10:24": [
-    25500.0,
-    25500.0,
-    25493.0,
-    25500.0,
-    2860.0
-   ],
-   "10:25": [
-    25500.0,
-    25508.6,
-    25500.0,
-    25508.6,
-    1040.0
-   ],
-   "10:26": [
-    25509.0,
-    25516.7,
-    25509.0,
-    25511.0,
-    6110.0
-   ],
-   "10:27": [
-    25515.1,
-    25515.1,
-    25504.4,
-    25504.4,
-    16445.0
-   ],
-   "10:28": [
-    25507.1,
-    25507.1,
-    25500.0,
-    25500.0,
-    1430.0
-   ],
-   "10:29": [
-    25504.0,
-    25504.0,
-    25490.0,
-    25490.0,
-    2665.0
-   ],
-   "10:30": [
-    25490.0,
-    25493.2,
-    25487.0,
-    25488.5,
-    3705.0
-   ],
-   "10:31": [
-    25493.0,
-    25493.0,
-    25487.0,
-    25490.0,
-    650.0
-   ],
-   "10:32": [
-    25488.0,
-    25494.7,
-    25482.1,
-    25482.1,
-    3640.0
-   ],
-   "10:33": [
-    25476.3,
-    25481.0,
-    25470.0,
-    25473.8,
-    18850.0
-   ],
-   "10:34": [
-    25468.5,
-    25470.0,
-    25463.0,
-    25467.8,
-    10920.0
-   ],
-   "10:35": [
-    25468.0,
-    25475.9,
-    25466.0,
-    25466.2,
-    10140.0
-   ],
-   "10:36": [
-    25467.0,
-    25484.6,
-    25467.0,
-    25484.6,
-    4810.0
-   ],
-   "10:37": [
-    25485.9,
-    25490.0,
-    25485.0,
-    25490.0,
-    2535.0
-   ],
-   "10:38": [
-    25485.0,
-    25488.0,
-    25485.0,
-    25488.0,
-    1365.0
-   ],
-   "10:39": [
-    25485.0,
-    25485.0,
-    25482.0,
-    25482.0,
-    1040.0
-   ],
-   "10:40": [
-    25480.0,
-    25488.0,
-    25480.0,
-    25487.0,
-    650.0
-   ],
-   "10:41": [
-    25488.0,
-    25493.4,
-    25480.0,
-    25493.4,
-    2080.0
-   ],
-   "10:42": [
-    25495.0,
-    25500.0,
-    25494.0,
-    25500.0,
-    2925.0
-   ],
-   "10:43": [
-    25503.5,
-    25503.5,
-    25495.3,
-    25495.3,
-    2145.0
-   ],
-   "10:44": [
-    25494.7,
-    25494.7,
-    25491.9,
-    25491.9,
-    780.0
-   ],
-   "10:45": [
-    25495.0,
-    25502.7,
-    25480.2,
-    25502.7,
-    2925.0
-   ],
-   "10:46": [
-    25492.8,
-    25519.9,
-    25492.8,
-    25519.0,
-    6045.0
-   ],
-   "10:47": [
-    25520.0,
-    25520.0,
-    25506.0,
-    25506.0,
-    2990.0
-   ],
-   "10:48": [
-    25515.0,
-    25526.2,
-    25515.0,
-    25526.2,
-    7605.0
-   ],
-   "10:49": [
-    25526.0,
-    25526.0,
-    25515.0,
-    25517.2,
-    3510.0
-   ],
-   "10:50": [
-    25500.0,
-    25510.0,
-    25500.0,
-    25510.0,
-    4485.0
-   ],
-   "10:51": [
-    25500.0,
-    25520.0,
-    25500.0,
-    25512.0,
-    3445.0
-   ],
-   "10:52": [
-    25515.0,
-    25521.3,
-    25512.0,
-    25512.0,
-    8190.0
-   ],
-   "10:53": [
-    25500.2,
-    25510.0,
-    25500.2,
-    25506.0,
-    3380.0
-   ],
-   "10:54": [
-    25506.0,
-    25516.9,
-    25506.0,
-    25506.0,
-    1950.0
-   ],
-   "10:55": [
-    25506.1,
-    25518.9,
-    25506.1,
-    25515.0,
-    780.0
-   ],
-   "10:56": [
-    25516.0,
-    25516.0,
-    25510.0,
-    25515.1,
-    1690.0
-   ],
-   "10:57": [
-    25510.1,
-    25511.7,
-    25500.5,
-    25503.0,
-    1365.0
-   ],
-   "10:58": [
-    25503.0,
-    25510.0,
-    25503.0,
-    25503.0,
-    2145.0
-   ],
-   "10:59": [
-    25512.0,
-    25515.2,
-    25512.0,
-    25515.0,
-    975.0
-   ],
-   "11:00": [
-    25514.0,
-    25516.0,
-    25512.0,
-    25512.0,
-    1040.0
-   ],
-   "11:01": [
-    25515.0,
-    25519.0,
-    25511.0,
-    25511.0,
-    1430.0
-   ],
-   "11:02": [
-    25520.0,
-    25524.3,
-    25513.2,
-    25521.7,
-    1950.0
-   ],
-   "11:03": [
-    25516.3,
-    25516.3,
-    25507.0,
-    25510.0,
-    2145.0
-   ],
-   "11:04": [
-    25510.0,
-    25510.0,
-    25503.0,
-    25503.0,
-    1495.0
-   ],
-   "11:05": [
-    25503.0,
-    25503.0,
-    25500.0,
-    25500.0,
-    3315.0
-   ],
-   "11:06": [
-    25500.0,
-    25504.1,
-    25500.0,
-    25500.0,
-    1105.0
-   ],
-   "11:07": [
-    25504.1,
-    25504.1,
-    25481.1,
-    25481.1,
-    20280.0
-   ],
-   "11:08": [
-    25481.1,
-    25490.5,
-    25480.0,
-    25490.5,
-    3705.0
-   ],
-   "11:09": [
-    25480.0,
-    25480.1,
-    25480.0,
-    25480.1,
-    3120.0
-   ],
-   "11:10": [
-    25472.4,
-    25475.5,
-    25472.4,
-    25475.5,
-    4420.0
-   ],
-   "11:11": [
-    25473.0,
-    25487.9,
-    25472.0,
-    25477.0,
-    7670.0
-   ],
-   "11:12": [
-    25477.0,
-    25489.3,
-    25477.0,
-    25477.0,
-    1690.0
-   ],
-   "11:13": [
-    25477.0,
-    25483.0,
-    25472.0,
-    25472.7,
-    2990.0
-   ],
-   "11:14": [
-    25485.4,
-    25485.4,
-    25470.6,
-    25479.9,
-    1690.0
-   ],
-   "11:15": [
-    25471.9,
-    25475.5,
-    25471.9,
-    25475.5,
-    1040.0
-   ],
-   "11:16": [
-    25475.0,
-    25475.0,
-    25465.1,
-    25466.0,
-    4030.0
-   ],
-   "11:17": [
-    25465.0,
-    25479.9,
-    25463.0,
-    25479.9,
-    3380.0
-   ],
-   "11:18": [
-    25479.9,
-    25479.9,
-    25470.0,
-    25470.0,
-    1755.0
-   ],
-   "11:19": [
-    25461.0,
-    25461.0,
-    25450.2,
-    25450.2,
-    19500.0
-   ],
-   "11:20": [
-    25450.0,
-    25450.2,
-    25450.0,
-    25450.1,
-    13195.0
-   ],
-   "11:21": [
-    25450.4,
-    25458.1,
-    25450.0,
-    25453.5,
-    8320.0
-   ],
-   "11:22": [
-    25453.0,
-    25453.0,
-    25450.0,
-    25452.0,
-    6630.0
-   ],
-   "11:23": [
-    25452.1,
-    25460.0,
-    25452.0,
-    25460.0,
-    12545.0
-   ],
-   "11:24": [
-    25464.0,
-    25465.1,
-    25459.1,
-    25462.4,
-    3250.0
-   ],
-   "11:25": [
-    25465.0,
-    25474.5,
-    25462.4,
-    25474.5,
-    10140.0
-   ],
-   "11:26": [
-    25476.0,
-    25476.0,
-    25462.4,
-    25462.4,
-    4030.0
-   ],
-   "11:27": [
-    25475.5,
-    25475.5,
-    25460.6,
-    25468.7,
-    3250.0
-   ],
-   "11:28": [
-    25460.0,
-    25461.3,
-    25460.0,
-    25461.3,
-    1625.0
-   ],
-   "11:29": [
-    25460.5,
-    25460.5,
-    25455.0,
-    25458.0,
-    2470.0
-   ],
-   "11:30": [
-    25458.0,
-    25467.8,
-    25449.0,
-    25467.8,
-    28210.0
-   ],
-   "11:31": [
-    25466.8,
-    25466.8,
-    25455.1,
-    25465.0,
-    1950.0
-   ],
-   "11:32": [
-    25454.4,
-    25464.0,
-    25454.4,
-    25462.0,
-    3055.0
-   ],
-   "11:33": [
-    25463.0,
-    25466.9,
-    25463.0,
-    25464.0,
-    7345.0
-   ],
-   "11:34": [
-    25460.5,
-    25460.5,
-    25460.0,
-    25460.0,
-    650.0
-   ],
-   "11:35": [
-    25460.0,
-    25469.9,
-    25460.0,
-    25465.0,
-    2860.0
-   ],
-   "11:36": [
-    25455.0,
-    25460.5,
-    25451.0,
-    25451.0,
-    3055.0
-   ],
-   "11:37": [
-    25451.0,
-    25460.8,
-    25450.0,
-    25460.8,
-    3640.0
-   ],
-   "11:38": [
-    25449.7,
-    25463.1,
-    25446.9,
-    25458.9,
-    3770.0
-   ],
-   "11:39": [
-    25458.0,
-    25458.0,
-    25443.8,
-    25450.0,
-    6825.0
-   ],
-   "11:40": [
-    25441.0,
-    25450.0,
-    25440.0,
-    25450.0,
-    6565.0
-   ],
-   "11:41": [
-    25439.5,
-    25440.0,
-    25435.0,
-    25435.0,
-    12740.0
-   ],
-   "11:42": [
-    25430.0,
-    25443.0,
-    25430.0,
-    25430.0,
-    7410.0
-   ],
-   "11:43": [
-    25430.0,
-    25441.7,
-    25429.2,
-    25439.4,
-    6240.0
-   ],
-   "11:44": [
-    25435.0,
-    25450.0,
-    25432.0,
-    25450.0,
-    8320.0
-   ],
-   "11:45": [
-    25437.2,
-    25450.7,
-    25435.7,
-    25449.6,
-    8905.0
-   ],
-   "11:46": [
-    25440.0,
-    25452.7,
-    25440.0,
-    25441.0,
-    2990.0
-   ],
-   "11:47": [
-    25440.0,
-    25440.0,
-    25425.0,
-    25425.0,
-    6760.0
-   ],
-   "11:48": [
-    25430.0,
-    25436.8,
-    25430.0,
-    25436.8,
-    4615.0
-   ],
-   "11:49": [
-    25430.0,
-    25430.0,
-    25425.0,
-    25430.0,
-    19240.0
-   ],
-   "11:50": [
-    25430.0,
-    25430.0,
-    25418.0,
-    25418.0,
-    17355.0
-   ],
-   "11:51": [
-    25411.2,
-    25422.0,
-    25410.6,
-    25422.0,
-    11180.0
-   ],
-   "11:52": [
-    25425.0,
-    25436.0,
-    25420.0,
-    25436.0,
+    25498.0,
     6435.0
    ],
-   "11:53": [
-    25432.0,
-    25434.3,
-    25420.8,
-    25431.1,
-    3835.0
+   "09:24": [
+    25499.0,
+    25512.9,
+    25492.4,
+    25492.4,
+    16315.0
    ],
-   "11:54": [
-    25425.0,
-    25429.3,
-    25420.0,
-    25420.0,
-    2795.0
+   "09:25": [
+    25492.0,
+    25493.5,
+    25482.0,
+    25485.0,
+    4485.0
    ],
-   "11:55": [
-    25422.0,
-    25432.1,
-    25420.0,
-    25432.1,
-    5720.0
-   ],
-   "11:56": [
-    25430.0,
-    25433.9,
-    25420.0,
-    25433.9,
-    2665.0
-   ],
-   "11:57": [
-    25430.0,
-    25434.0,
-    25424.0,
-    25424.0,
-    10010.0
-   ],
-   "11:58": [
-    25424.0,
-    25427.9,
-    25424.0,
-    25427.0,
-    2990.0
-   ],
-   "11:59": [
-    25427.0,
-    25427.0,
-    25420.0,
-    25420.0,
-    3250.0
-   ],
-   "12:00": [
-    25420.1,
-    25425.1,
-    25420.1,
-    25420.3,
-    2860.0
-   ],
-   "12:01": [
-    25421.0,
-    25425.7,
-    25421.0,
-    25422.1,
-    4810.0
-   ],
-   "12:02": [
-    25420.0,
-    25422.9,
-    25410.0,
-    25420.1,
-    9295.0
-   ],
-   "12:03": [
-    25424.0,
-    25424.4,
-    25414.1,
-    25416.0,
-    7670.0
-   ],
-   "12:04": [
-    25423.2,
-    25423.2,
-    25411.0,
-    25416.0,
+   "09:26": [
+    25482.6,
+    25485.0,
+    25465.1,
+    25472.0,
     5980.0
    ],
-   "12:05": [
-    25416.0,
-    25416.0,
-    25409.0,
-    25409.0,
-    4160.0
-   ],
-   "12:06": [
-    25415.2,
-    25415.2,
-    25407.6,
-    25408.0,
-    5200.0
-   ],
-   "12:07": [
-    25410.0,
-    25420.0,
-    25407.7,
-    25415.0,
-    2405.0
-   ],
-   "12:08": [
-    25411.0,
-    25420.5,
-    25410.1,
-    25418.8,
-    4225.0
-   ],
-   "12:09": [
-    25413.0,
-    25418.0,
-    25410.1,
-    25417.6,
-    3250.0
-   ],
-   "12:10": [
-    25415.8,
-    25415.8,
-    25408.0,
-    25415.0,
-    4160.0
-   ],
-   "12:11": [
-    25411.0,
-    25411.0,
-    25402.0,
-    25402.7,
-    14885.0
-   ],
-   "12:12": [
-    25400.2,
-    25406.1,
-    25400.1,
-    25403.2,
-    19175.0
-   ],
-   "12:13": [
-    25403.0,
-    25403.0,
-    25399.0,
-    25402.2,
-    21645.0
-   ],
-   "12:14": [
-    25406.2,
-    25406.2,
-    25393.0,
-    25393.0,
-    5135.0
-   ],
-   "12:15": [
-    25405.0,
-    25405.0,
-    25389.6,
-    25389.6,
-    12545.0
-   ],
-   "12:16": [
-    25380.0,
-    25397.5,
-    25375.5,
-    25396.4,
-    14560.0
-   ],
-   "12:17": [
-    25398.9,
-    25405.0,
-    25398.9,
-    25405.0,
-    5980.0
-   ],
-   "12:18": [
-    25404.0,
-    25405.0,
-    25397.5,
-    25397.5,
-    8580.0
-   ],
-   "12:19": [
-    25395.0,
-    25395.0,
-    25385.0,
-    25385.0,
-    3055.0
-   ],
-   "12:20": [
-    25381.0,
-    25390.0,
-    25381.0,
-    25390.0,
-    6760.0
-   ],
-   "12:21": [
-    25376.3,
-    25389.8,
-    25376.3,
-    25378.1,
-    5980.0
-   ],
-   "12:22": [
-    25389.7,
-    25389.7,
-    25380.0,
-    25382.0,
-    4355.0
-   ],
-   "12:23": [
-    25379.0,
-    25380.0,
-    25375.0,
-    25379.5,
-    7410.0
-   ],
-   "12:24": [
-    25380.0,
-    25387.9,
-    25376.0,
-    25376.0,
+   "09:27": [
+    25480.0,
+    25492.5,
+    25470.7,
+    25492.5,
     5525.0
    ],
-   "12:25": [
-    25376.0,
-    25388.0,
-    25376.0,
-    25388.0,
-    4875.0
+   "09:28": [
+    25474.8,
+    25486.4,
+    25471.0,
+    25486.4,
+    4420.0
    ],
-   "12:26": [
-    25389.0,
-    25395.0,
-    25389.0,
-    25393.0,
-    8515.0
+   "09:29": [
+    25490.5,
+    25492.5,
+    25485.0,
+    25485.6,
+    7215.0
    ],
-   "12:27": [
-    25376.0,
-    25386.5,
-    25375.0,
-    25375.0,
-    7345.0
-   ],
-   "12:28": [
-    25380.1,
-    25384.8,
-    25380.1,
-    25384.8,
-    10400.0
-   ],
-   "12:29": [
-    25371.0,
-    25378.0,
-    25370.0,
-    25370.1,
-    7800.0
-   ],
-   "12:30": [
-    25373.5,
-    25373.5,
-    25365.0,
-    25369.0,
-    8970.0
-   ],
-   "12:31": [
-    25369.0,
-    25370.0,
-    25360.0,
-    25360.0,
+   "09:30": [
+    25495.0,
+    25497.9,
+    25481.0,
+    25481.0,
     5720.0
    ],
-   "12:32": [
-    25362.0,
-    25362.0,
-    25354.0,
-    25360.0,
+   "09:31": [
+    25475.0,
+    25475.0,
+    25462.5,
+    25462.5,
+    4745.0
+   ],
+   "09:32": [
+    25454.4,
+    25470.9,
+    25451.8,
+    25451.8,
+    5915.0
+   ],
+   "09:33": [
+    25460.0,
+    25460.2,
+    25451.3,
+    25454.9,
+    32110.0
+   ],
+   "09:34": [
+    25451.3,
+    25455.2,
+    25437.4,
+    25438.4,
+    11440.0
+   ],
+   "09:35": [
+    25432.7,
+    25433.0,
+    25422.7,
+    25422.7,
+    11765.0
+   ],
+   "09:36": [
+    25423.6,
+    25445.0,
+    25423.0,
+    25440.7,
+    7215.0
+   ],
+   "09:37": [
+    25441.2,
+    25444.0,
+    25440.4,
+    25440.7,
+    2925.0
+   ],
+   "09:38": [
+    25440.7,
+    25440.7,
+    25426.1,
+    25426.1,
+    6500.0
+   ],
+   "09:39": [
+    25426.1,
+    25458.0,
+    25426.1,
+    25458.0,
+    3640.0
+   ],
+   "09:40": [
+    25460.0,
+    25460.0,
+    25453.2,
+    25460.0,
+    5460.0
+   ],
+   "09:41": [
+    25456.2,
+    25456.2,
+    25441.0,
+    25447.4,
+    6110.0
+   ],
+   "09:42": [
+    25445.0,
+    25469.0,
+    25445.0,
+    25469.0,
+    3055.0
+   ],
+   "09:43": [
+    25475.5,
+    25485.2,
+    25475.5,
+    25482.5,
+    5330.0
+   ],
+   "09:44": [
+    25470.7,
+    25470.7,
+    25451.0,
+    25451.0,
+    5525.0
+   ],
+   "09:45": [
+    25461.9,
+    25493.0,
+    25461.9,
+    25493.0,
+    4290.0
+   ],
+   "09:46": [
+    25510.0,
+    25521.7,
+    25510.0,
+    25510.0,
+    24245.0
+   ],
+   "09:47": [
+    25505.0,
+    25505.1,
+    25492.8,
+    25504.7,
+    7020.0
+   ],
+   "09:48": [
+    25499.2,
+    25499.2,
+    25481.0,
+    25481.0,
+    6175.0
+   ],
+   "09:49": [
+    25488.9,
+    25504.5,
+    25488.9,
+    25504.5,
+    2925.0
+   ],
+   "09:52": [
+    25481.0,
+    25487.1,
+    25466.6,
+    25466.6,
+    25805.0
+   ],
+   "09:53": [
+    25474.0,
+    25484.7,
+    25473.0,
+    25480.4,
+    5005.0
+   ],
+   "09:54": [
+    25472.0,
+    25481.5,
+    25470.0,
+    25481.5,
+    3575.0
+   ],
+   "09:55": [
+    25481.3,
+    25482.5,
+    25460.6,
+    25460.6,
+    3900.0
+   ],
+   "09:56": [
+    25461.1,
+    25470.0,
+    25461.1,
+    25470.0,
+    2405.0
+   ],
+   "09:57": [
+    25470.0,
+    25485.5,
+    25470.0,
+    25485.5,
+    2730.0
+   ],
+   "09:58": [
+    25488.0,
+    25488.0,
+    25461.6,
+    25461.6,
+    3575.0
+   ],
+   "09:59": [
+    25461.1,
+    25469.0,
+    25461.1,
+    25464.9,
+    2210.0
+   ],
+   "10:00": [
+    25462.1,
+    25476.4,
+    25462.1,
+    25464.3,
+    4160.0
+   ],
+   "10:01": [
+    25467.5,
+    25467.5,
+    25455.5,
+    25464.2,
+    5265.0
+   ],
+   "10:02": [
+    25455.5,
+    25458.0,
+    25447.8,
+    25447.8,
+    6175.0
+   ],
+   "10:03": [
+    25447.8,
+    25448.2,
+    25446.1,
+    25448.2,
+    4745.0
+   ],
+   "10:04": [
+    25441.5,
+    25458.6,
+    25441.5,
+    25451.3,
+    3770.0
+   ],
+   "10:05": [
+    25448.0,
+    25448.0,
+    25441.0,
+    25444.6,
+    2535.0
+   ],
+   "10:06": [
+    25441.0,
+    25448.0,
+    25441.0,
+    25441.0,
+    3185.0
+   ],
+   "10:07": [
+    25439.0,
+    25439.0,
+    25425.6,
+    25425.6,
     7410.0
    ],
-   "12:33": [
-    25351.1,
+   "10:08": [
+    25427.5,
+    25428.1,
+    25421.0,
+    25421.0,
+    8190.0
+   ],
+   "10:09": [
+    25415.9,
+    25417.8,
+    25415.9,
+    25416.7,
+    9555.0
+   ],
+   "10:10": [
+    25424.0,
+    25424.0,
+    25411.9,
+    25411.9,
+    11505.0
+   ],
+   "10:11": [
+    25411.9,
+    25413.0,
+    25411.0,
+    25413.0,
+    5005.0
+   ],
+   "10:12": [
+    25412.5,
+    25421.9,
+    25412.5,
+    25421.8,
+    4420.0
+   ],
+   "10:13": [
+    25418.0,
+    25418.0,
+    25406.1,
+    25406.1,
+    7280.0
+   ],
+   "10:14": [
+    25411.2,
+    25415.5,
+    25411.2,
+    25414.2,
+    4550.0
+   ],
+   "10:15": [
+    25411.0,
+    25411.0,
+    25400.5,
+    25401.0,
+    15145.0
+   ],
+   "10:16": [
+    25408.0,
+    25422.0,
+    25408.0,
+    25421.4,
+    5655.0
+   ],
+   "10:17": [
+    25420.4,
+    25422.8,
+    25415.0,
+    25415.0,
+    3055.0
+   ],
+   "10:18": [
+    25422.0,
+    25423.6,
+    25420.2,
+    25420.2,
+    4420.0
+   ],
+   "10:19": [
+    25418.0,
+    25420.0,
+    25414.5,
+    25414.5,
+    3250.0
+   ],
+   "10:22": [
+    25384.7,
+    25384.7,
+    25382.3,
+    25383.5,
+    38285.0
+   ],
+   "10:23": [
+    25389.0,
+    25389.0,
+    25387.0,
+    25387.0,
+    4940.0
+   ],
+   "10:24": [
+    25382.0,
+    25382.0,
+    25371.0,
+    25371.0,
+    9750.0
+   ],
+   "10:25": [
+    25368.4,
+    25370.0,
+    25368.0,
+    25369.8,
+    7280.0
+   ],
+   "10:26": [
+    25368.0,
+    25368.0,
+    25357.0,
+    25357.0,
+    7930.0
+   ],
+   "10:27": [
+    25357.0,
+    25362.9,
+    25351.0,
+    25362.1,
+    10530.0
+   ],
+   "10:28": [
+    25359.0,
+    25360.0,
+    25356.6,
+    25359.6,
+    8190.0
+   ],
+   "10:29": [
+    25355.0,
+    25368.6,
+    25352.0,
+    25364.9,
+    11050.0
+   ],
+   "10:30": [
+    25356.0,
+    25364.5,
+    25356.0,
     25362.0,
-    25350.2,
-    25362.0,
-    16965.0
+    2925.0
    ],
-   "12:34": [
+   "10:31": [
+    25370.0,
+    25374.3,
+    25367.7,
+    25372.1,
+    5980.0
+   ],
+   "10:32": [
+    25371.3,
+    25382.8,
+    25365.8,
+    25382.8,
+    10985.0
+   ],
+   "10:33": [
+    25383.2,
+    25383.2,
+    25375.0,
+    25375.0,
+    1690.0
+   ],
+   "10:34": [
+    25371.0,
+    25380.0,
+    25370.8,
+    25377.8,
+    3055.0
+   ],
+   "10:35": [
+    25373.0,
+    25379.5,
+    25371.0,
+    25374.9,
+    2405.0
+   ],
+   "10:36": [
+    25374.0,
+    25375.4,
+    25371.3,
+    25373.2,
+    2015.0
+   ],
+   "10:37": [
+    25374.4,
+    25380.0,
+    25373.2,
+    25379.8,
+    3380.0
+   ],
+   "10:38": [
+    25381.0,
+    25388.0,
+    25380.0,
+    25388.0,
+    3250.0
+   ],
+   "10:39": [
+    25390.0,
+    25390.0,
+    25375.0,
+    25375.0,
+    4225.0
+   ],
+   "10:40": [
+    25373.2,
+    25379.2,
+    25371.3,
+    25373.0,
+    1820.0
+   ],
+   "10:41": [
+    25371.3,
+    25372.0,
+    25360.0,
+    25360.0,
+    5200.0
+   ],
+   "10:42": [
+    25365.0,
+    25373.5,
     25361.5,
-    25361.5,
-    25350.0,
-    25354.0,
-    6240.0
+    25373.5,
+    1170.0
    ],
-   "12:35": [
-    25353.7,
-    25353.7,
-    25344.0,
-    25344.0,
-    14495.0
+   "10:43": [
+    25367.0,
+    25385.0,
+    25367.0,
+    25384.1,
+    3575.0
    ],
-   "12:36": [
-    25348.0,
-    25348.0,
-    25340.0,
-    25340.0,
-    7605.0
+   "10:44": [
+    25382.5,
+    25388.5,
+    25381.0,
+    25381.0,
+    3055.0
    ],
-   "12:37": [
-    25337.4,
-    25339.0,
-    25332.0,
-    25332.0,
-    8320.0
+   "10:45": [
+    25388.9,
+    25388.9,
+    25380.3,
+    25386.9,
+    2015.0
    ],
-   "12:38": [
-    25334.8,
-    25349.5,
-    25331.2,
-    25349.5,
-    11895.0
+   "10:46": [
+    25387.9,
+    25387.9,
+    25382.4,
+    25387.0,
+    1625.0
    ],
-   "12:39": [
-    25345.0,
-    25345.0,
-    25335.0,
-    25335.0,
-    8645.0
+   "10:47": [
+    25387.0,
+    25397.0,
+    25387.0,
+    25397.0,
+    2145.0
    ],
-   "12:40": [
-    25335.0,
-    25335.0,
-    25312.0,
-    25318.9,
-    20930.0
+   "10:48": [
+    25400.0,
+    25412.9,
+    25400.0,
+    25410.3,
+    10790.0
    ],
-   "12:41": [
-    25308.0,
-    25308.4,
-    25301.1,
-    25308.4,
-    17485.0
+   "10:49": [
+    25411.4,
+    25411.4,
+    25410.0,
+    25410.0,
+    3055.0
    ],
-   "12:42": [
-    25314.8,
-    25325.5,
-    25314.8,
-    25325.5,
-    15535.0
+   "10:52": [
+    25397.3,
+    25399.2,
+    25397.3,
+    25397.3,
+    10530.0
    ],
-   "12:43": [
-    25317.0,
-    25320.0,
-    25306.1,
-    25315.0,
-    19760.0
+   "10:53": [
+    25400.0,
+    25410.0,
+    25400.0,
+    25407.4,
+    2470.0
    ],
-   "12:44": [
-    25310.0,
-    25324.8,
-    25310.0,
-    25324.5,
-    13520.0
+   "10:54": [
+    25407.0,
+    25407.4,
+    25393.3,
+    25393.3,
+    2145.0
    ],
-   "12:45": [
-    25315.0,
-    25321.5,
-    25310.0,
-    25310.0,
+   "10:55": [
+    25397.4,
+    25397.4,
+    25392.1,
+    25392.1,
+    910.0
+   ],
+   "10:56": [
+    25386.0,
+    25395.0,
+    25386.0,
+    25395.0,
+    3120.0
+   ],
+   "10:57": [
+    25400.3,
+    25410.0,
+    25399.5,
+    25410.0,
+    2535.0
+   ],
+   "10:58": [
+    25411.0,
+    25419.9,
+    25410.0,
+    25419.9,
+    2665.0
+   ],
+   "10:59": [
+    25420.3,
+    25420.3,
+    25410.0,
+    25411.2,
+    3120.0
+   ],
+   "11:00": [
+    25400.4,
+    25406.8,
+    25400.4,
+    25405.0,
+    1885.0
+   ],
+   "11:01": [
+    25400.1,
+    25402.1,
+    25396.2,
+    25398.7,
+    2405.0
+   ],
+   "11:02": [
+    25394.7,
+    25395.0,
+    25386.9,
+    25386.9,
+    2535.0
+   ],
+   "11:03": [
+    25390.0,
+    25391.0,
+    25387.5,
+    25387.5,
+    4030.0
+   ],
+   "11:04": [
+    25390.0,
+    25392.0,
+    25389.0,
+    25391.0,
+    1300.0
+   ],
+   "11:05": [
+    25399.9,
+    25400.0,
+    25391.0,
+    25391.0,
+    1885.0
+   ],
+   "11:06": [
+    25394.9,
+    25400.6,
+    25391.9,
+    25399.5,
     6565.0
    ],
+   "11:07": [
+    25399.5,
+    25399.5,
+    25392.0,
+    25395.0,
+    1755.0
+   ],
+   "11:08": [
+    25392.0,
+    25407.6,
+    25392.0,
+    25405.5,
+    3055.0
+   ],
+   "11:09": [
+    25396.0,
+    25396.0,
+    25386.0,
+    25391.8,
+    1820.0
+   ],
+   "11:10": [
+    25386.8,
+    25405.0,
+    25386.8,
+    25404.9,
+    1755.0
+   ],
+   "11:11": [
+    25404.9,
+    25410.0,
+    25396.5,
+    25410.0,
+    6045.0
+   ],
+   "11:12": [
+    25410.0,
+    25410.0,
+    25400.6,
+    25402.5,
+    15990.0
+   ],
+   "11:13": [
+    25403.2,
+    25403.2,
+    25393.0,
+    25393.0,
+    1885.0
+   ],
+   "11:14": [
+    25393.0,
+    25395.0,
+    25391.3,
+    25391.3,
+    3250.0
+   ],
+   "11:15": [
+    25396.9,
+    25396.9,
+    25385.0,
+    25390.0,
+    2275.0
+   ],
+   "11:16": [
+    25389.0,
+    25398.8,
+    25385.0,
+    25395.0,
+    1950.0
+   ],
+   "11:17": [
+    25405.6,
+    25405.6,
+    25395.0,
+    25395.9,
+    1950.0
+   ],
+   "11:18": [
+    25395.2,
+    25400.6,
+    25395.2,
+    25400.6,
+    8645.0
+   ],
+   "11:19": [
+    25395.0,
+    25395.0,
+    25395.0,
+    25395.0,
+    845.0
+   ],
+   "11:22": [
+    25390.0,
+    25393.3,
+    25390.0,
+    25393.3,
+    31070.0
+   ],
+   "11:23": [
+    25392.4,
+    25392.4,
+    25390.0,
+    25391.0,
+    1040.0
+   ],
+   "11:24": [
+    25400.0,
+    25408.5,
+    25400.0,
+    25408.5,
+    7995.0
+   ],
+   "11:25": [
+    25408.5,
+    25408.5,
+    25406.3,
+    25406.3,
+    650.0
+   ],
+   "11:26": [
+    25395.1,
+    25397.7,
+    25395.0,
+    25396.0,
+    780.0
+   ],
+   "11:27": [
+    25396.0,
+    25396.0,
+    25390.0,
+    25390.0,
+    1820.0
+   ],
+   "11:28": [
+    25390.0,
+    25390.0,
+    25385.0,
+    25385.0,
+    4095.0
+   ],
+   "11:29": [
+    25382.0,
+    25384.0,
+    25380.0,
+    25381.0,
+    2925.0
+   ],
+   "11:30": [
+    25388.8,
+    25390.5,
+    25382.1,
+    25385.0,
+    4030.0
+   ],
+   "11:31": [
+    25386.8,
+    25392.4,
+    25380.1,
+    25392.4,
+    2405.0
+   ],
+   "11:32": [
+    25392.4,
+    25393.4,
+    25390.0,
+    25393.4,
+    390.0
+   ],
+   "11:33": [
+    25393.8,
+    25394.4,
+    25391.3,
+    25391.3,
+    715.0
+   ],
+   "11:34": [
+    25398.2,
+    25398.6,
+    25396.6,
+    25398.6,
+    715.0
+   ],
+   "11:35": [
+    25390.0,
+    25414.0,
+    25390.0,
+    25414.0,
+    5460.0
+   ],
+   "11:36": [
+    25419.3,
+    25419.3,
+    25410.0,
+    25413.0,
+    2795.0
+   ],
+   "11:37": [
+    25413.1,
+    25413.1,
+    25395.0,
+    25395.0,
+    1560.0
+   ],
+   "11:38": [
+    25399.8,
+    25399.8,
+    25392.6,
+    25397.9,
+    15340.0
+   ],
+   "11:39": [
+    25397.7,
+    25397.7,
+    25390.0,
+    25390.0,
+    8645.0
+   ],
+   "11:40": [
+    25397.1,
+    25397.1,
+    25390.0,
+    25392.8,
+    4355.0
+   ],
+   "11:41": [
+    25393.0,
+    25420.0,
+    25393.0,
+    25406.2,
+    5005.0
+   ],
+   "11:42": [
+    25405.1,
+    25413.9,
+    25402.6,
+    25402.6,
+    1300.0
+   ],
+   "11:43": [
+    25413.4,
+    25413.7,
+    25405.0,
+    25413.7,
+    2210.0
+   ],
+   "11:44": [
+    25415.2,
+    25430.0,
+    25415.2,
+    25430.0,
+    5720.0
+   ],
+   "11:45": [
+    25435.0,
+    25435.0,
+    25419.9,
+    25419.9,
+    4485.0
+   ],
+   "11:46": [
+    25419.9,
+    25419.9,
+    25407.0,
+    25407.0,
+    975.0
+   ],
+   "11:47": [
+    25407.0,
+    25407.0,
+    25400.0,
+    25400.0,
+    3120.0
+   ],
+   "11:48": [
+    25403.6,
+    25406.4,
+    25400.0,
+    25400.6,
+    1755.0
+   ],
+   "11:49": [
+    25400.0,
+    25400.0,
+    25400.0,
+    25400.0,
+    130.0
+   ],
+   "11:52": [
+    25409.6,
+    25409.6,
+    25396.1,
+    25396.1,
+    3185.0
+   ],
+   "11:53": [
+    25396.1,
+    25403.0,
+    25396.1,
+    25403.0,
+    455.0
+   ],
+   "11:54": [
+    25407.5,
+    25407.8,
+    25400.1,
+    25407.8,
+    1235.0
+   ],
+   "11:55": [
+    25409.9,
+    25410.0,
+    25400.4,
+    25401.0,
+    1430.0
+   ],
+   "11:56": [
+    25401.0,
+    25406.2,
+    25401.0,
+    25406.0,
+    325.0
+   ],
+   "11:57": [
+    25409.0,
+    25422.9,
+    25409.0,
+    25422.9,
+    975.0
+   ],
+   "11:58": [
+    25422.9,
+    25422.9,
+    25405.0,
+    25405.0,
+    975.0
+   ],
+   "11:59": [
+    25405.0,
+    25413.4,
+    25405.0,
+    25405.1,
+    2925.0
+   ],
+   "12:00": [
+    25412.5,
+    25413.3,
+    25400.4,
+    25413.3,
+    1300.0
+   ],
+   "12:01": [
+    25415.9,
+    25416.0,
+    25400.4,
+    25400.4,
+    1885.0
+   ],
+   "12:02": [
+    25400.4,
+    25403.7,
+    25400.4,
+    25403.7,
+    585.0
+   ],
+   "12:03": [
+    25404.1,
+    25407.7,
+    25404.1,
+    25407.7,
+    390.0
+   ],
+   "12:04": [
+    25411.0,
+    25411.0,
+    25401.0,
+    25402.4,
+    2210.0
+   ],
+   "12:05": [
+    25400.0,
+    25404.7,
+    25391.0,
+    25391.0,
+    4225.0
+   ],
+   "12:06": [
+    25391.1,
+    25395.2,
+    25384.0,
+    25384.0,
+    3380.0
+   ],
+   "12:07": [
+    25390.1,
+    25397.1,
+    25384.0,
+    25387.4,
+    3575.0
+   ],
+   "12:08": [
+    25386.0,
+    25392.0,
+    25381.0,
+    25381.0,
+    15795.0
+   ],
+   "12:09": [
+    25382.9,
+    25384.0,
+    25378.2,
+    25384.0,
+    21970.0
+   ],
+   "12:10": [
+    25378.3,
+    25390.0,
+    25378.3,
+    25390.0,
+    2795.0
+   ],
+   "12:11": [
+    25378.4,
+    25385.0,
+    25375.5,
+    25375.5,
+    2405.0
+   ],
+   "12:12": [
+    25375.0,
+    25393.3,
+    25375.0,
+    25393.3,
+    3315.0
+   ],
+   "12:13": [
+    25389.5,
+    25394.2,
+    25389.5,
+    25390.0,
+    1690.0
+   ],
+   "12:14": [
+    25393.6,
+    25393.9,
+    25378.2,
+    25378.2,
+    3315.0
+   ],
+   "12:15": [
+    25378.2,
+    25384.4,
+    25375.0,
+    25375.0,
+    2015.0
+   ],
+   "12:16": [
+    25375.0,
+    25384.0,
+    25373.7,
+    25384.0,
+    2080.0
+   ],
+   "12:17": [
+    25384.4,
+    25390.0,
+    25384.4,
+    25390.0,
+    1170.0
+   ],
+   "12:18": [
+    25390.0,
+    25394.8,
+    25385.0,
+    25394.8,
+    1950.0
+   ],
+   "12:19": [
+    25394.8,
+    25394.8,
+    25390.0,
+    25390.0,
+    4030.0
+   ],
+   "12:22": [
+    25425.0,
+    25431.1,
+    25415.4,
+    25415.4,
+    27430.0
+   ],
+   "12:23": [
+    25428.1,
+    25454.4,
+    25425.5,
+    25454.4,
+    13065.0
+   ],
+   "12:24": [
+    25455.0,
+    25456.3,
+    25440.0,
+    25455.0,
+    7085.0
+   ],
+   "12:25": [
+    25449.0,
+    25452.0,
+    25440.0,
+    25452.0,
+    2730.0
+   ],
+   "12:26": [
+    25445.0,
+    25450.0,
+    25445.0,
+    25449.0,
+    2080.0
+   ],
+   "12:27": [
+    25441.0,
+    25446.0,
+    25441.0,
+    25445.0,
+    3445.0
+   ],
+   "12:28": [
+    25454.8,
+    25454.9,
+    25445.0,
+    25454.8,
+    31525.0
+   ],
+   "12:29": [
+    25447.0,
+    25456.3,
+    25443.3,
+    25456.3,
+    3445.0
+   ],
+   "12:30": [
+    25453.5,
+    25454.0,
+    25449.0,
+    25449.0,
+    4225.0
+   ],
+   "12:31": [
+    25454.5,
+    25455.3,
+    25448.7,
+    25454.7,
+    2080.0
+   ],
+   "12:32": [
+    25452.2,
+    25460.0,
+    25450.0,
+    25460.0,
+    10010.0
+   ],
+   "12:33": [
+    25460.0,
+    25464.9,
+    25457.0,
+    25457.0,
+    5460.0
+   ],
+   "12:34": [
+    25457.1,
+    25457.1,
+    25450.0,
+    25450.0,
+    4355.0
+   ],
+   "12:35": [
+    25448.6,
+    25459.2,
+    25448.6,
+    25451.0,
+    5135.0
+   ],
+   "12:36": [
+    25454.9,
+    25475.6,
+    25454.9,
+    25475.6,
+    8645.0
+   ],
+   "12:37": [
+    25485.0,
+    25487.0,
+    25476.5,
+    25478.5,
+    11310.0
+   ],
+   "12:38": [
+    25475.0,
+    25479.8,
+    25465.8,
+    25465.8,
+    11245.0
+   ],
+   "12:39": [
+    25465.8,
+    25475.0,
+    25465.1,
+    25468.8,
+    2405.0
+   ],
+   "12:40": [
+    25470.0,
+    25479.0,
+    25470.0,
+    25473.9,
+    5395.0
+   ],
+   "12:41": [
+    25470.0,
+    25478.4,
+    25470.0,
+    25476.9,
+    2730.0
+   ],
+   "12:42": [
+    25477.0,
+    25501.8,
+    25477.0,
+    25501.8,
+    22750.0
+   ],
+   "12:43": [
+    25500.0,
+    25500.0,
+    25498.8,
+    25498.8,
+    10790.0
+   ],
+   "12:44": [
+    25495.1,
+    25498.6,
+    25486.4,
+    25486.4,
+    5850.0
+   ],
+   "12:45": [
+    25488.0,
+    25488.1,
+    25485.0,
+    25485.0,
+    2405.0
+   ],
    "12:46": [
-    25312.0,
-    25316.5,
-    25312.0,
-    25315.4,
-    5590.0
+    25484.1,
+    25485.0,
+    25480.0,
+    25485.0,
+    5070.0
    ],
    "12:47": [
-    25305.1,
-    25325.0,
-    25305.1,
-    25325.0,
-    6695.0
+    25485.0,
+    25485.0,
+    25476.5,
+    25476.5,
+    2405.0
    ],
    "12:48": [
-    25325.8,
-    25325.8,
-    25320.0,
-    25320.0,
-    9295.0
+    25471.9,
+    25486.3,
+    25471.7,
+    25486.3,
+    4030.0
    ],
    "12:49": [
-    25320.4,
-    25340.0,
-    25320.0,
-    25340.0,
+    25483.9,
+    25487.5,
+    25478.2,
+    25479.7,
     5200.0
    ],
    "12:50": [
-    25340.0,
-    25351.3,
-    25336.4,
-    25338.9,
-    14170.0
-   ],
-   "12:51": [
-    25350.7,
-    25354.6,
-    25350.0,
-    25354.6,
-    9295.0
+    25481.6,
+    25481.6,
+    25477.7,
+    25477.7,
+    1105.0
    ],
    "12:52": [
-    25350.3,
-    25350.3,
-    25340.9,
-    25350.0,
-    5850.0
+    25482.0,
+    25488.1,
+    25482.0,
+    25484.8,
+    7670.0
    ],
    "12:53": [
-    25347.6,
-    25348.7,
-    25335.0,
-    25335.0,
-    7865.0
+    25489.0,
+    25490.0,
+    25482.3,
+    25490.0,
+    3380.0
    ],
    "12:54": [
-    25337.0,
-    25339.9,
-    25324.8,
-    25324.8,
-    5720.0
+    25490.3,
+    25490.3,
+    25485.0,
+    25485.0,
+    715.0
    ],
    "12:55": [
-    25325.3,
-    25341.0,
-    25325.0,
-    25341.0,
-    5265.0
+    25484.0,
+    25495.0,
+    25484.0,
+    25492.7,
+    4940.0
    ],
    "12:56": [
-    25340.0,
-    25350.0,
-    25340.0,
-    25349.3,
-    4420.0
-   ],
-   "12:57": [
-    25349.3,
-    25349.3,
-    25325.0,
-    25325.3,
-    5070.0
-   ],
-   "12:58": [
-    25325.2,
-    25328.9,
-    25325.0,
-    25325.0,
-    5265.0
-   ],
-   "12:59": [
-    25330.0,
-    25341.6,
-    25330.0,
-    25334.2,
-    4095.0
-   ],
-   "13:00": [
-    25348.0,
-    25348.0,
-    25341.5,
-    25343.7,
-    4875.0
-   ],
-   "13:01": [
-    25344.9,
-    25349.0,
-    25342.0,
-    25349.0,
-    3770.0
-   ],
-   "13:02": [
-    25348.0,
-    25360.0,
-    25348.0,
-    25357.8,
-    7345.0
-   ],
-   "13:03": [
-    25350.0,
-    25350.0,
-    25348.6,
-    25349.0,
-    9620.0
-   ],
-   "13:04": [
-    25345.0,
-    25354.4,
-    25345.0,
-    25351.8,
+    25494.8,
+    25499.9,
+    25490.0,
+    25496.0,
     3315.0
    ],
-   "13:05": [
-    25348.5,
-    25348.9,
-    25336.8,
-    25336.8,
-    3575.0
-   ],
-   "13:06": [
-    25334.7,
-    25342.5,
-    25334.0,
-    25334.0,
-    2210.0
-   ],
-   "13:07": [
-    25343.3,
-    25348.5,
-    25343.3,
-    25348.1,
-    1430.0
-   ],
-   "13:08": [
-    25348.1,
-    25349.6,
-    25344.4,
-    25344.4,
-    26065.0
-   ],
-   "13:09": [
-    25336.8,
-    25336.8,
-    25332.0,
-    25332.0,
-    2080.0
-   ],
-   "13:10": [
-    25339.0,
-    25339.3,
-    25334.8,
-    25334.8,
-    2925.0
-   ],
-   "13:11": [
-    25335.0,
-    25344.0,
-    25335.0,
-    25338.1,
-    2080.0
-   ],
-   "13:12": [
-    25336.0,
-    25340.6,
-    25331.1,
-    25331.1,
-    2730.0
-   ],
-   "13:13": [
-    25325.6,
-    25325.6,
-    25322.0,
-    25322.0,
-    3965.0
-   ],
-   "13:14": [
-    25322.0,
-    25328.4,
-    25322.0,
-    25328.4,
-    1755.0
-   ],
-   "13:15": [
-    25330.0,
-    25330.6,
-    25323.2,
-    25323.2,
-    2730.0
-   ],
-   "13:16": [
-    25325.2,
-    25346.5,
-    25325.2,
-    25346.5,
-    2145.0
-   ],
-   "13:17": [
-    25346.5,
-    25350.5,
-    25346.5,
-    25348.0,
-    3900.0
-   ],
-   "13:18": [
-    25346.0,
-    25362.0,
-    25346.0,
-    25362.0,
-    2080.0
-   ],
-   "13:19": [
-    25364.5,
-    25372.0,
-    25362.0,
-    25362.0,
-    24570.0
-   ],
-   "13:20": [
-    25355.0,
-    25374.0,
-    25355.0,
-    25374.0,
-    8125.0
-   ],
-   "13:21": [
-    25377.0,
-    25388.0,
-    25377.0,
-    25378.0,
-    8970.0
-   ],
-   "13:22": [
-    25374.0,
-    25374.0,
-    25366.5,
-    25368.0,
-    9425.0
-   ],
-   "13:23": [
-    25366.0,
-    25366.0,
-    25362.0,
-    25362.0,
-    3185.0
-   ],
-   "13:24": [
-    25362.0,
-    25364.0,
-    25360.0,
-    25360.0,
-    2080.0
-   ],
-   "13:25": [
-    25355.1,
-    25356.0,
-    25350.0,
-    25350.0,
-    7995.0
-   ],
-   "13:26": [
-    25353.0,
-    25372.0,
-    25353.0,
-    25372.0,
-    2080.0
-   ],
-   "13:27": [
-    25372.0,
-    25384.0,
-    25372.0,
-    25384.0,
-    5590.0
-   ],
-   "13:28": [
-    25384.6,
-    25385.1,
-    25384.6,
-    25385.1,
-    4485.0
-   ],
-   "13:29": [
-    25385.1,
-    25385.1,
-    25380.0,
-    25380.0,
-    2145.0
-   ],
-   "13:30": [
-    25375.0,
-    25379.0,
-    25375.0,
-    25379.0,
-    1170.0
-   ],
-   "13:31": [
-    25371.0,
-    25382.0,
-    25371.0,
-    25382.0,
-    2015.0
-   ],
-   "13:32": [
-    25380.0,
-    25400.0,
-    25380.0,
-    25400.0,
-    9360.0
-   ],
-   "13:33": [
-    25402.0,
-    25402.0,
-    25395.1,
-    25395.1,
-    3705.0
-   ],
-   "13:34": [
-    25397.1,
-    25397.1,
-    25392.0,
-    25396.0,
-    29315.0
-   ],
-   "13:35": [
-    25399.0,
-    25400.1,
-    25397.4,
-    25400.1,
-    4095.0
-   ],
-   "13:36": [
-    25400.0,
-    25400.0,
-    25398.0,
-    25398.0,
-    6110.0
-   ],
-   "13:37": [
-    25390.0,
-    25390.0,
-    25388.0,
-    25388.0,
-    6175.0
-   ],
-   "13:38": [
-    25388.0,
-    25394.3,
-    25388.0,
-    25394.3,
-    3575.0
-   ],
-   "13:39": [
-    25383.0,
-    25392.2,
-    25382.5,
-    25384.6,
-    7670.0
-   ],
-   "13:40": [
-    25388.2,
-    25390.0,
-    25386.9,
-    25386.9,
-    5460.0
-   ],
-   "13:41": [
-    25390.7,
-    25396.9,
-    25387.3,
-    25396.9,
+   "12:57": [
+    25494.6,
+    25497.2,
+    25494.6,
+    25494.8,
     3120.0
    ],
-   "13:42": [
-    25400.0,
-    25402.0,
-    25393.0,
-    25393.0,
-    3250.0
+   "12:58": [
+    25490.0,
+    25490.0,
+    25486.0,
+    25486.2,
+    1560.0
    ],
-   "13:43": [
-    25398.0,
-    25398.0,
-    25390.0,
-    25397.1,
-    2080.0
+   "12:59": [
+    25488.0,
+    25494.3,
+    25488.0,
+    25494.3,
+    1040.0
    ],
-   "13:44": [
-    25387.1,
-    25399.0,
-    25387.1,
-    25399.0,
-    2015.0
+   "13:00": [
+    25494.3,
+    25497.0,
+    25490.9,
+    25491.1,
+    1235.0
    ],
-   "13:45": [
-    25405.0,
-    25405.9,
-    25403.0,
-    25405.9,
+   "13:01": [
+    25497.0,
+    25500.0,
+    25490.1,
+    25499.3,
+    4420.0
+   ],
+   "13:02": [
+    25497.9,
+    25497.9,
+    25484.0,
+    25497.2,
+    5070.0
+   ],
+   "13:03": [
+    25499.9,
+    25499.9,
+    25490.3,
+    25490.3,
     5005.0
    ],
-   "13:46": [
-    25411.0,
-    25413.5,
-    25401.2,
-    25410.0,
-    13585.0
+   "13:04": [
+    25495.0,
+    25507.4,
+    25495.0,
+    25507.4,
+    10075.0
    ],
-   "13:47": [
-    25410.0,
-    25410.0,
-    25395.0,
-    25404.3,
-    4810.0
-   ],
-   "13:48": [
-    25403.8,
-    25403.8,
-    25394.3,
-    25400.0,
-    4810.0
-   ],
-   "13:49": [
-    25402.8,
-    25410.0,
-    25402.8,
-    25408.5,
-    5135.0
-   ],
-   "13:50": [
-    25416.3,
-    25438.0,
-    25410.3,
-    25438.0,
-    25805.0
-   ],
-   "13:51": [
-    25439.0,
-    25440.0,
-    25434.1,
-    25434.1,
-    17745.0
-   ],
-   "13:52": [
-    25435.7,
-    25437.9,
-    25429.7,
-    25437.1,
-    12025.0
-   ],
-   "13:53": [
-    25443.0,
-    25443.7,
-    25437.8,
-    25437.8,
-    10790.0
-   ],
-   "13:54": [
-    25439.0,
-    25440.0,
-    25435.0,
-    25440.0,
-    3965.0
-   ],
-   "13:55": [
-    25448.0,
-    25453.3,
-    25442.8,
-    25442.8,
-    23855.0
-   ],
-   "13:56": [
-    25442.5,
-    25459.0,
-    25442.5,
-    25459.0,
-    9035.0
-   ],
-   "13:57": [
-    25459.0,
-    25459.0,
-    25446.0,
-    25452.0,
-    10725.0
-   ],
-   "13:58": [
-    25443.6,
-    25451.5,
-    25441.9,
-    25441.9,
-    11050.0
-   ],
-   "13:59": [
-    25441.4,
-    25444.0,
-    25441.3,
-    25444.0,
-    6760.0
-   ],
-   "14:00": [
-    25445.0,
-    25445.0,
-    25432.0,
-    25442.0,
-    7670.0
-   ],
-   "14:01": [
-    25440.0,
-    25440.0,
-    25434.7,
-    25435.0,
-    2015.0
-   ],
-   "14:02": [
-    25435.0,
-    25440.0,
-    25435.0,
-    25435.0,
-    1495.0
-   ],
-   "14:03": [
-    25435.0,
-    25438.1,
-    25431.0,
-    25431.0,
-    2275.0
-   ],
-   "14:04": [
-    25439.3,
-    25439.3,
-    25425.0,
-    25432.7,
-    7995.0
-   ],
-   "14:05": [
-    25425.0,
-    25430.0,
-    25425.0,
-    25430.0,
-    3120.0
-   ],
-   "14:06": [
-    25422.0,
-    25422.0,
-    25421.0,
-    25421.3,
-    1040.0
-   ],
-   "14:07": [
-    25421.1,
-    25435.0,
-    25421.1,
-    25435.0,
-    3380.0
-   ],
-   "14:08": [
-    25435.0,
-    25443.0,
-    25435.0,
-    25443.0,
+   "13:05": [
+    25501.3,
+    25505.0,
+    25500.0,
+    25500.0,
     3705.0
    ],
-   "14:09": [
-    25444.5,
-    25444.5,
-    25439.5,
-    25439.5,
-    5395.0
+   "13:06": [
+    25501.3,
+    25509.2,
+    25501.3,
+    25501.3,
+    24960.0
    ],
-   "14:10": [
-    25437.7,
-    25444.0,
-    25437.7,
-    25443.1,
-    4095.0
-   ],
-   "14:11": [
-    25443.1,
-    25454.3,
-    25439.9,
-    25451.0,
-    9750.0
-   ],
-   "14:12": [
-    25445.0,
-    25445.0,
-    25438.0,
-    25445.0,
-    2210.0
-   ],
-   "14:13": [
-    25439.0,
-    25441.4,
-    25439.0,
-    25441.4,
-    2340.0
-   ],
-   "14:14": [
-    25439.0,
-    25439.0,
-    25430.0,
-    25430.0,
-    4485.0
-   ],
-   "14:15": [
-    25428.0,
-    25434.2,
-    25420.0,
-    25420.2,
-    2990.0
-   ],
-   "14:16": [
-    25420.7,
-    25428.0,
-    25420.0,
-    25420.0,
-    3055.0
-   ],
-   "14:17": [
-    25428.0,
-    25428.0,
-    25414.0,
-    25414.0,
-    3055.0
-   ],
-   "14:18": [
-    25414.0,
-    25414.0,
-    25410.0,
-    25411.0,
-    975.0
-   ],
-   "14:19": [
-    25404.7,
-    25422.2,
-    25404.7,
-    25414.0,
-    26715.0
-   ],
-   "14:20": [
-    25410.0,
-    25415.0,
-    25407.0,
-    25415.0,
-    2730.0
-   ],
-   "14:21": [
-    25405.3,
-    25414.4,
-    25405.0,
-    25405.0,
-    2665.0
-   ],
-   "14:22": [
-    25412.5,
-    25420.5,
-    25412.5,
-    25420.0,
-    7085.0
-   ],
-   "14:23": [
-    25415.0,
-    25415.0,
-    25413.0,
-    25413.0,
-    2405.0
-   ],
-   "14:24": [
-    25415.0,
-    25415.5,
-    25407.5,
-    25407.5,
-    3965.0
-   ],
-   "14:25": [
-    25411.0,
-    25424.0,
-    25411.0,
-    25424.0,
-    14430.0
-   ],
-   "14:26": [
-    25430.0,
-    25438.0,
-    25430.0,
-    25436.0,
-    4615.0
-   ],
-   "14:27": [
-    25435.4,
-    25440.0,
-    25431.5,
-    25439.0,
-    2015.0
-   ],
-   "14:28": [
-    25435.7,
-    25440.0,
-    25430.0,
-    25440.0,
-    3835.0
-   ],
-   "14:29": [
-    25438.2,
-    25449.0,
-    25438.2,
-    25449.0,
-    3640.0
-   ],
-   "14:30": [
-    25450.0,
-    25455.0,
-    25450.0,
-    25455.0,
-    3640.0
-   ],
-   "14:31": [
-    25470.0,
-    25475.0,
-    25464.3,
-    25475.0,
-    20085.0
-   ],
-   "14:32": [
-    25478.0,
-    25478.0,
-    25469.0,
-    25474.0,
-    9230.0
-   ],
-   "14:33": [
-    25464.1,
-    25473.6,
-    25462.6,
-    25473.0,
-    7605.0
-   ],
-   "14:34": [
-    25464.1,
-    25473.0,
-    25464.1,
-    25473.0,
-    2795.0
-   ],
-   "14:35": [
-    25467.0,
-    25499.4,
-    25467.0,
-    25499.4,
-    42510.0
-   ],
-   "14:36": [
-    25499.3,
-    25499.3,
-    25483.2,
-    25492.1,
-    19435.0
-   ],
-   "14:37": [
-    25498.0,
-    25500.0,
+   "13:07": [
+    25508.5,
+    25508.5,
     25493.0,
-    25499.9,
-    14430.0
-   ],
-   "14:38": [
-    25491.1,
-    25495.1,
-    25490.1,
-    25495.1,
-    10205.0
-   ],
-   "14:39": [
-    25490.0,
-    25495.0,
-    25485.0,
-    25493.2,
-    6175.0
-   ],
-   "14:40": [
-    25494.5,
-    25514.0,
-    25494.5,
-    25511.0,
-    26845.0
-   ],
-   "14:41": [
-    25511.0,
-    25519.0,
-    25508.3,
-    25519.0,
-    15470.0
-   ],
-   "14:42": [
-    25515.0,
-    25515.0,
-    25507.3,
-    25507.3,
-    16445.0
-   ],
-   "14:43": [
-    25507.1,
-    25508.0,
-    25500.9,
-    25500.9,
-    8320.0
-   ],
-   "14:44": [
-    25505.0,
-    25507.1,
-    25498.0,
-    25507.1,
-    8255.0
-   ],
-   "14:45": [
-    25508.8,
-    25510.0,
-    25508.8,
-    25509.7,
-    6110.0
-   ],
-   "14:46": [
-    25505.0,
-    25509.0,
-    25492.8,
-    25500.0,
-    6565.0
-   ],
-   "14:47": [
-    25490.2,
-    25502.0,
-    25490.2,
-    25495.2,
-    3835.0
-   ],
-   "14:48": [
-    25503.0,
-    25505.0,
-    25500.0,
-    25500.0,
-    2860.0
-   ],
-   "14:49": [
-    25495.1,
-    25495.1,
-    25490.0,
-    25492.6,
-    3055.0
-   ],
-   "14:50": [
-    25495.1,
-    25505.3,
-    25495.1,
-    25505.3,
-    10400.0
-   ],
-   "14:51": [
-    25508.6,
-    25508.6,
-    25502.0,
-    25503.0,
-    2470.0
-   ],
-   "14:52": [
-    25504.2,
-    25504.2,
-    25491.0,
-    25491.0,
-    2405.0
-   ],
-   "14:53": [
-    25491.0,
-    25491.0,
-    25486.3,
-    25486.6,
+    25496.9,
     6825.0
    ],
-   "14:54": [
-    25486.6,
-    25500.0,
-    25486.6,
-    25500.0,
-    2990.0
+   "13:08": [
+    25493.0,
+    25497.9,
+    25493.0,
+    25497.9,
+    7345.0
    ],
-   "14:55": [
-    25491.1,
-    25491.1,
-    25481.0,
-    25481.0,
-    5330.0
-   ],
-   "14:56": [
-    25485.7,
-    25486.0,
-    25481.0,
-    25486.0,
-    1690.0
-   ],
-   "14:57": [
-    25488.4,
-    25488.4,
-    25484.0,
-    25488.4,
-    4810.0
-   ],
-   "14:58": [
-    25482.0,
-    25494.9,
-    25482.0,
-    25494.9,
-    3185.0
-   ],
-   "14:59": [
-    25487.1,
-    25489.9,
-    25486.1,
-    25488.1,
-    1625.0
-   ],
-   "15:00": [
-    25490.0,
-    25494.9,
-    25487.5,
+   "13:09": [
+    25497.6,
+    25498.0,
     25492.2,
-    2925.0
+    25492.2,
+    5460.0
    ],
-   "15:01": [
-    25493.0,
-    25493.0,
-    25483.2,
-    25483.2,
-    4615.0
-   ],
-   "15:02": [
-    25480.7,
-    25487.9,
-    25480.0,
-    25484.9,
-    2600.0
-   ],
-   "15:03": [
-    25481.7,
-    25481.7,
-    25468.7,
-    25468.7,
-    7540.0
-   ],
-   "15:04": [
-    25474.3,
-    25485.0,
-    25474.3,
-    25485.0,
-    6565.0
-   ],
-   "15:05": [
-    25475.0,
-    25485.0,
-    25475.0,
-    25485.0,
-    3770.0
-   ],
-   "15:06": [
-    25484.9,
-    25494.0,
-    25484.9,
-    25494.0,
-    5200.0
-   ],
-   "15:07": [
-    25485.0,
-    25490.0,
-    25480.0,
-    25489.2,
-    845.0
-   ],
-   "15:08": [
-    25495.0,
-    25495.0,
-    25482.1,
-    25485.0,
-    3250.0
-   ],
-   "15:09": [
-    25483.1,
-    25497.3,
-    25483.1,
-    25497.3,
-    2210.0
-   ],
-   "15:10": [
-    25496.0,
-    25496.0,
-    25479.7,
-    25479.7,
-    19435.0
-   ],
-   "15:11": [
-    25479.7,
-    25484.8,
-    25479.0,
-    25480.0,
-    1040.0
-   ],
-   "15:12": [
-    25485.0,
-    25502.0,
-    25485.0,
-    25502.0,
-    8645.0
-   ],
-   "15:13": [
-    25505.0,
-    25507.7,
-    25501.0,
-    25507.7,
-    3510.0
-   ],
-   "15:14": [
-    25502.0,
-    25505.0,
-    25501.0,
-    25501.7,
-    4745.0
-   ],
-   "15:15": [
-    25505.0,
-    25507.9,
-    25503.0,
-    25503.0,
-    5330.0
-   ],
-   "15:16": [
-    25504.0,
-    25511.9,
-    25504.0,
-    25510.0,
-    11115.0
-   ],
-   "15:17": [
-    25511.8,
-    25511.8,
-    25510.0,
-    25510.0,
-    6110.0
-   ],
-   "15:18": [
-    25509.9,
-    25511.7,
-    25509.9,
-    25511.7,
-    7215.0
-   ],
-   "15:19": [
-    25511.7,
-    25511.9,
-    25508.3,
-    25508.3,
-    15210.0
-   ],
-   "15:20": [
-    25503.0,
-    25503.0,
-    25499.0,
-    25499.0,
-    11115.0
-   ],
-   "15:21": [
-    25501.9,
-    25503.0,
-    25501.9,
-    25502.4,
-    5265.0
-   ],
-   "15:22": [
-    25501.5,
-    25501.5,
-    25497.0,
-    25498.0,
-    8775.0
-   ],
-   "15:23": [
-    25492.1,
-    25499.9,
-    25492.0,
-    25499.9,
-    10465.0
-   ],
-   "15:24": [
+   "13:10": [
     25500.0,
+    25509.7,
     25500.0,
-    25495.0,
-    25498.0,
-    10400.0
-   ],
-   "15:25": [
-    25492.6,
-    25500.0,
-    25492.6,
-    25495.3,
+    25509.7,
     8060.0
    ],
-   "15:26": [
-    25496.0,
-    25505.0,
-    25496.0,
-    25505.0,
-    17875.0
+   "13:11": [
+    25507.8,
+    25511.7,
+    25507.8,
+    25511.0,
+    16835.0
    ],
-   "15:27": [
-    25500.1,
-    25505.0,
-    25497.4,
-    25497.4,
-    6435.0
+   "13:12": [
+    25509.1,
+    25509.1,
+    25504.5,
+    25506.4,
+    7150.0
    ],
-   "15:28": [
-    25500.8,
-    25501.0,
-    25499.8,
+   "13:13": [
+    25505.0,
+    25505.0,
     25500.0,
-    3380.0
+    25500.0,
+    4550.0
    ],
-   "15:29": [
+   "13:14": [
+    25506.5,
+    25506.5,
+    25496.7,
+    25500.0,
+    4550.0
+   ],
+   "13:15": [
+    25500.0,
+    25510.0,
+    25500.0,
+    25502.0,
+    5785.0
+   ],
+   "13:16": [
+    25503.0,
+    25509.0,
+    25501.5,
+    25502.1,
+    4420.0
+   ],
+   "13:17": [
+    25502.0,
+    25509.0,
     25501.0,
-    25501.0,
+    25509.0,
+    11830.0
+   ],
+   "13:18": [
+    25517.0,
+    25517.0,
+    25509.1,
+    25511.0,
+    9425.0
+   ],
+   "13:19": [
+    25510.0,
+    25517.7,
+    25507.0,
+    25507.0,
+    6565.0
+   ],
+   "13:20": [
+    25507.0,
+    25507.0,
+    25500.2,
+    25500.2,
+    2470.0
+   ],
+   "13:22": [
+    25495.0,
+    25500.0,
+    25493.9,
+    25493.9,
+    26585.0
+   ],
+   "13:23": [
     25497.0,
-    25500.0,
-    3575.0
+    25498.3,
+    25495.5,
+    25497.6,
+    10335.0
+   ],
+   "13:24": [
+    25497.1,
+    25498.9,
+    25490.0,
+    25490.0,
+    12935.0
+   ],
+   "13:25": [
+    25495.0,
+    25495.0,
+    25476.1,
+    25476.1,
+    9295.0
+   ],
+   "13:26": [
+    25474.8,
+    25479.4,
+    25473.5,
+    25475.4,
+    15015.0
+   ],
+   "13:27": [
+    25474.0,
+    25474.0,
+    25460.0,
+    25465.6,
+    6955.0
+   ],
+   "13:28": [
+    25476.8,
+    25476.8,
+    25470.2,
+    25470.2,
+    4095.0
+   ],
+   "13:29": [
+    25473.5,
+    25480.0,
+    25473.0,
+    25480.0,
+    3900.0
+   ],
+   "13:30": [
+    25473.0,
+    25477.9,
+    25472.0,
+    25473.8,
+    3900.0
+   ],
+   "13:31": [
+    25461.0,
+    25461.0,
+    25451.0,
+    25453.0,
+    11765.0
+   ],
+   "13:32": [
+    25455.5,
+    25455.5,
+    25443.0,
+    25444.0,
+    14430.0
+   ],
+   "13:33": [
+    25445.1,
+    25448.0,
+    25444.0,
+    25447.0,
+    5655.0
+   ],
+   "13:34": [
+    25437.7,
+    25440.0,
+    25431.0,
+    25431.0,
+    14365.0
+   ],
+   "13:35": [
+    25432.1,
+    25446.4,
+    25432.1,
+    25445.0,
+    14365.0
+   ],
+   "13:36": [
+    25443.0,
+    25449.4,
+    25441.0,
+    25442.4,
+    12610.0
+   ],
+   "13:37": [
+    25442.4,
+    25442.4,
+    25433.7,
+    25433.7,
+    4745.0
+   ],
+   "13:38": [
+    25430.2,
+    25445.6,
+    25430.2,
+    25434.8,
+    10595.0
+   ],
+   "13:39": [
+    25434.8,
+    25458.7,
+    25434.8,
+    25458.7,
+    14560.0
+   ],
+   "13:40": [
+    25460.0,
+    25460.0,
+    25451.9,
+    25452.6,
+    4615.0
+   ],
+   "13:41": [
+    25450.1,
+    25450.1,
+    25438.0,
+    25438.0,
+    4550.0
+   ],
+   "13:42": [
+    25436.1,
+    25460.0,
+    25436.1,
+    25460.0,
+    5200.0
+   ],
+   "13:43": [
+    25460.0,
+    25462.9,
+    25458.3,
+    25458.3,
+    13650.0
+   ],
+   "13:44": [
+    25465.0,
+    25465.5,
+    25457.0,
+    25457.0,
+    3770.0
+   ],
+   "13:45": [
+    25457.0,
+    25463.4,
+    25457.0,
+    25458.1,
+    4810.0
+   ],
+   "13:46": [
+    25461.6,
+    25465.0,
+    25461.5,
+    25465.0,
+    2535.0
+   ],
+   "13:47": [
+    25475.0,
+    25476.1,
+    25467.4,
+    25467.4,
+    4225.0
+   ],
+   "13:48": [
+    25460.2,
+    25465.9,
+    25460.2,
+    25460.4,
+    5915.0
+   ],
+   "13:49": [
+    25460.7,
+    25463.7,
+    25460.7,
+    25462.7,
+    13390.0
+   ],
+   "13:50": [
+    25467.0,
+    25474.4,
+    25467.0,
+    25470.7,
+    5915.0
+   ],
+   "13:52": [
+    25469.2,
+    25469.2,
+    25459.1,
+    25459.1,
+    18135.0
+   ],
+   "13:53": [
+    25461.3,
+    25461.3,
+    25445.4,
+    25445.4,
+    8320.0
+   ],
+   "13:54": [
+    25446.8,
+    25460.0,
+    25446.8,
+    25452.1,
+    5200.0
+   ],
+   "13:55": [
+    25452.1,
+    25452.1,
+    25442.4,
+    25445.0,
+    12350.0
+   ],
+   "13:56": [
+    25448.0,
+    25451.0,
+    25448.0,
+    25451.0,
+    4355.0
+   ],
+   "13:57": [
+    25445.0,
+    25448.2,
+    25442.0,
+    25445.0,
+    6630.0
+   ],
+   "13:58": [
+    25442.0,
+    25450.0,
+    25442.0,
+    25449.9,
+    4550.0
+   ],
+   "13:59": [
+    25445.0,
+    25450.0,
+    25438.3,
+    25439.8,
+    3120.0
+   ],
+   "14:00": [
+    25450.3,
+    25464.6,
+    25450.3,
+    25462.0,
+    6890.0
+   ],
+   "14:01": [
+    25471.1,
+    25471.1,
+    25460.0,
+    25465.5,
+    3705.0
+   ],
+   "14:02": [
+    25469.0,
+    25469.0,
+    25460.0,
+    25460.0,
+    3770.0
+   ],
+   "14:03": [
+    25468.7,
+    25469.0,
+    25460.0,
+    25469.0,
+    3185.0
+   ],
+   "14:04": [
+    25463.2,
+    25470.1,
+    25463.2,
+    25470.1,
+    10660.0
+   ],
+   "14:05": [
+    25480.0,
+    25481.8,
+    25480.0,
+    25480.0,
+    4485.0
+   ],
+   "14:06": [
+    25480.0,
+    25480.0,
+    25471.0,
+    25473.9,
+    1885.0
+   ],
+   "14:07": [
+    25470.0,
+    25474.0,
+    25470.0,
+    25470.7,
+    3900.0
+   ],
+   "14:08": [
+    25459.5,
+    25472.3,
+    25459.5,
+    25468.2,
+    12220.0
+   ],
+   "14:09": [
+    25468.2,
+    25468.2,
+    25468.2,
+    25468.2,
+    585.0
    ]
   },
-  "acted": "15:30",
+  "acted": "14:09",
   "rule_skips": [
    {
-    "end": "09:21",
-    "dir": "up",
-    "spot": 25493.9,
-    "why": "expiry day: your rule's desks buy nothing that expires today"
+    "end": "09:39",
+    "dir": "down",
+    "spot": 25386.45,
+    "why": "outside your rule's buying hours (09:45-14:45)"
    },
    {
-    "end": "14:36",
+    "end": "12:36",
     "dir": "up",
-    "spot": 25426.5,
-    "why": "expiry day: your rule's desks buy nothing that expires today"
+    "spot": 25421.9,
+    "why": "your rule is not saying calls: only 55% of NIFTY's weight is falling (needs 60%); the option flow is -0.07 (needs -0.20 or less); the future is rising right now (+0.23% in 15 minutes)"
    }
   ]
  },
- "straddle_told": "2026-12-22"
+ "straddle_told": "2026-12-23"
 }

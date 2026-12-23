@@ -1,48 +1,86 @@
 {
- "at": "15:45:56",
- "day": "2026-12-22",
+ "at": "14:09:11",
+ "day": "2026-12-23",
  "mode": {
   "code": "MODE_2_VOLATILE",
   "name": "Volatile",
   "plain": "a normal, lively market",
-  "vix": 13.34
+  "vix": 13.12
  },
- "status": "Live read",
- "final": false,
+ "status": "Decided at 10:00 with NIFTY at 25,413",
+ "final": true,
  "prediction": {
-  "direction": "DOWN",
-  "headline": "NIFTY is more likely to fall than rise today",
-  "confidence": "High",
-  "spot": 25465.2,
+  "direction": "SIDEWAYS",
+  "headline": "No clear direction for the rest of today",
+  "confidence": null,
+  "spot": 25435.65,
   "day_range": [
-   25356,
-   25786
+   25200,
+   25620
   ],
-  "close_range": null
+  "close_range": [
+   25338,
+   25533
+  ],
+  "basis": "Neither world markets nor NIFTY's own move are strong enough to call",
+  "measured": "No tested edge right now.",
+  "hit": null,
+  "source": "all factors",
+  "desk_lean": "SIDEWAYS"
  },
  "why": [
-  "NIFTY is at 25,465, down 97 points (-0.38%) from yesterday's close of 25,563.",
-  "This morning it opened almost where it closed yesterday and has fallen 106 points since.",
-  "India VIX, the market's 'fear gauge', is 13.3 (down 2% since yesterday: traders expect smaller moves than before). That points to a normal, lively market: NIFTY could move about 215 points up or down over the whole day.",
-  "Big news for the whole market today: Brent crude remains above $90 a barrel amidst persistent Hormuz attacks, Eisenkot-Trump me.",
-  "Also: our forecast team's view is neutral and the morning news brief reads the mood as mixed.",
-  "This momentum read follows the move since this morning's open, which is falling, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts."
+  "NIFTY is at 25,436, down 30 points (-0.12%) from yesterday's close of 25,465.",
+  "Live call, all factors: no clear direction for the rest of today. Neither world markets nor NIFTY's own move are strong enough to call. No tested edge right now.",
+  "Nikkei 225 is down 1.4% since NIFTY's last close: on past days that has meant about -48 NIFTY points.",
+  "Hang Seng is up 1.6% since NIFTY's last close: on past days that has meant about +39 NIFTY points.",
+  "US dollar index is up 0.3% since NIFTY's last close: on past days that has meant about -14 NIFTY points.",
+  "The rupee is 0.06% weaker (92.85 per dollar) since NIFTY's last close: on past days that has meant about -6 NIFTY points.",
+  "Inside NIFTY: 20 of the 50 stocks we can see are up and 29 are down.",
+  "This morning it opened 56 points lower than yesterday's close and has risen 26 points since.",
+  "India VIX, the market's 'fear gauge', is 13.1. That points to a normal, lively market: NIFTY could move about 210 points up or down over the whole day.",
+  "Big news for the whole market today: AI-powered ARTEX attacks target US chipmakers, federal agencies - BleepingComputer.",
+  "Also: our forecast team's view is negative and the morning news brief reads the mood as mixed.",
+  "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts neither way."
  ],
  "plan": "Your rule leads every desk: an option is bought only on the side it says (calls when most of NIFTY's weight and the option money are bullish, puts when bearish), between 09:45 and 14:45. The desk that bought a call and a put together is off while your rule leads.",
- "trade": null,
+ "trade": {
+  "id": "F261223-220",
+  "label": "NIFTY long straddle \u00b7 12-29",
+  "status": "OPEN",
+  "pnl_rs": -1607.5,
+  "opened": "10:00:01",
+  "closed": "",
+  "why": ""
+ },
  "chart": {
   "levels": [
    {
-    "px": 25562.55,
+    "px": 25465.2,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25570.9,
+    "px": 25409.6,
     "label": "Today's open",
+    "kind": "ref"
+   },
+   {
+    "px": 25413.3,
+    "label": "Momentum read decided here (10:00)",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1798020000,
+    "px": 25533.35,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1798020000,
+    "px": 25337.95,
+    "label": "Likely low by close"
+   }
+  ]
  }
 }
