@@ -1083,6 +1083,10 @@ def run() -> None:
 
     def turn_now(today: str) -> float | None:
         """How far NIFTY has to come back for a turn today, in points."""
+        if sdl.get("day") != today:                                     # just restarted, the latest closes are not read yet: keep today's number
+            old_ = (swd["st"].get("now") or {}).get("turn") if swd["st"].get("day") == today else None
+            if old_:
+                return old_
         cl_ = [r_[1] for r_ in sdl.get("closes") or [] if r_[0] < today]
         return DX.turn_points(TDC.day_vol(cl_), cl_[-1]) if cl_ else None
 
