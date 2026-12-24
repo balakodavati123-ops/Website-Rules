@@ -1,6 +1,316 @@
 {
- "updated_at": "2026-12-24T01:35:22+05:30",
- "today": {},
+ "updated_at": "2026-12-24T12:26:06+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,246",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1245.5,
+   "win_rate": 12.5,
+   "dates": [
+    "2025-10-30",
+    "2023-08-18",
+    "2025-11-07",
+    "2026-09-10",
+    "2026-02-12"
+   ]
+  },
+  "features": {
+   "vix": 13.07,
+   "vix_pct": 35.3,
+   "rv_iv": 0.43,
+   "gap": -0.14,
+   "vix_chg": 1.53,
+   "dte": 5,
+   "prev_close": 25526.0
+  },
+  "strike": 25300,
+  "expiry": "2026-12-29",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1364.5,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 486,
+   "avg_rs": -1675.8,
+   "win_rate": 15.4,
+   "pf": 0.21
+  },
+  "at": "12:26",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": -1,
+  "steps": 2,
+  "basis": "the morning's move from the open (-0.71%)",
+  "confidence": "High",
+  "news_support": 1,
+  "news_against": 1,
+  "reasons": [
+   "the first 45 minutes covered 0.83% (high to low): the market is moving",
+   "NIFTY is -0.71% from its open by 10:00",
+   "market-wide news today: Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti A; Bosch Share Price Today: Stock Tanks 11% A Day After Stock Split, Bonus Issue Adjustment"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.83% (high to low): the market is moving",
+   "NIFTY is -0.71% from its open by 10:00",
+   "market-wide news today: Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti A; Bosch Share Price Today: Stock Tanks 11% A Day After Stock Split, Bonus Issue Adjustment"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 1,
+   "net": 1,
+   "macro": [
+    "Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti A",
+    "Bosch Share Price Today: Stock Tanks 11% A Day After Stock Split, Bonus Issue Adjustment",
+    "Why is TVS Supply Chains share price falling today? Stock crashes 7% after large trade, ex"
+   ],
+   "mood": "bearish",
+   "fc": 0.18
+  }
+ },
+ "sheet": {
+  "day": "2026-12-24",
+  "at": "10:00",
+  "expiry": "2026-12-29",
+  "spot": 25386.6,
+  "sheet": [
+   {
+    "strike": 25300.0,
+    "cost": 262.1,
+    "call": 186.1,
+    "put": 76.0,
+    "be_up": 25562,
+    "be_dn": 25038,
+    "need_up_pct": 0.69,
+    "need_dn_pct": 1.37,
+    "net_delta": 0.32,
+    "spread_pct": 0.3,
+    "oi": 3501550,
+    "pop_expiry": 40.7,
+    "cost_vs_move": 0.86,
+    "score": 1.971,
+    "chosen": false
+   },
+   {
+    "strike": 25350.0,
+    "cost": 250.5,
+    "call": 155.45,
+    "put": 95.05,
+    "be_up": 25600,
+    "be_dn": 25100,
+    "need_up_pct": 0.84,
+    "need_dn_pct": 1.13,
+    "net_delta": 0.2,
+    "spread_pct": 0.3,
+    "oi": 2140515,
+    "pop_expiry": 41.2,
+    "cost_vs_move": 0.83,
+    "score": 1.879,
+    "chosen": false
+   },
+   {
+    "strike": 25400.0,
+    "cost": 244.9,
+    "call": 127.6,
+    "put": 117.3,
+    "be_up": 25645,
+    "be_dn": 25155,
+    "need_up_pct": 1.02,
+    "need_dn_pct": 0.91,
+    "net_delta": 0.07,
+    "spread_pct": 0.3,
+    "oi": 10871185,
+    "pop_expiry": 42.0,
+    "cost_vs_move": 0.81,
+    "score": 1.832,
+    "chosen": false
+   },
+   {
+    "strike": 25450.0,
+    "cost": 246.15,
+    "call": 103.0,
+    "put": 143.15,
+    "be_up": 25696,
+    "be_dn": 25204,
+    "need_up_pct": 1.22,
+    "need_dn_pct": 0.72,
+    "net_delta": -0.06,
+    "spread_pct": 0.2,
+    "oi": 4556500,
+    "pop_expiry": 42.7,
+    "cost_vs_move": 0.81,
+    "score": 0.896,
+    "chosen": false
+   },
+   {
+    "strike": 25500.0,
+    "cost": 254.45,
+    "call": 82.05,
+    "put": 172.4,
+    "be_up": 25754,
+    "be_dn": 25246,
+    "need_up_pct": 1.45,
+    "need_dn_pct": 0.56,
+    "net_delta": -0.19,
+    "spread_pct": 0.2,
+    "oi": 12757810,
+    "pop_expiry": 43.4,
+    "cost_vs_move": 0.84,
+    "score": 0.98,
+    "chosen": true
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": -1,
+   "steps": 2,
+   "basis": "the morning's move from the open (-0.41%)",
+   "confidence": "High",
+   "news_support": 1,
+   "news_against": 1,
+   "reasons": [
+    "NIFTY is -0.41% from its open by 10:00",
+    "market-wide news today: Stock Crash: AGI Infra, Ratnaveer Precision, Motisons shares tank another 10% after price ; Crude oil price today: Brent futures fall as Trump rules out immediate attack on Iran"
+   ],
+   "go_signals": [
+    "NIFTY is -0.41% from its open by 10:00",
+    "market-wide news today: Stock Crash: AGI Infra, Ratnaveer Precision, Motisons shares tank another 10% after price ; Crude oil price today: Brent futures fall as Trump rules out immediate attack on Iran"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 0,
+    "net": 0,
+    "macro": [
+     "Stock Crash: AGI Infra, Ratnaveer Precision, Motisons shares tank another 10% after price ",
+     "Crude oil price today: Brent futures fall as Trump rules out immediate attack on Iran",
+     "Sensex falls 400 pts, Nifty below 25,400: US Fed rate hike concerns among key factors behi"
+    ],
+    "mood": "bearish",
+    "fc": 0.18
+   }
+  }
+ },
+ "live": {
+  "n": 18,
+  "wins": 6,
+  "total_rs": -855,
+  "trades": [
+   {
+    "id": "F261130-119",
+    "day": "2026-11-30",
+    "label": "NIFTY long straddle \u00b7 12-01",
+    "status": "WIN",
+    "pnl_rs": 5357.25,
+    "why": "time"
+   },
+   {
+    "id": "F261201-130",
+    "day": "2026-12-01",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -2189.25,
+    "why": "time"
+   },
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   },
+   {
+    "id": "F261216-178",
+    "day": "2026-12-16",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -206.75,
+    "why": "time"
+   },
+   {
+    "id": "F261217-184",
+    "day": "2026-12-17",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -1737.5,
+    "why": "time"
+   },
+   {
+    "id": "F261218-193",
+    "day": "2026-12-18",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -2095.0,
+    "why": "time"
+   },
+   {
+    "id": "F261221-199",
+    "day": "2026-12-21",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "WIN",
+    "pnl_rs": 375.0,
+    "why": "time"
+   },
+   {
+    "id": "F261222-207",
+    "day": "2026-12-22",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -2576.0,
+    "why": "time"
+   },
+   {
+    "id": "F261223-220",
+    "day": "2026-12-23",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -1204.5,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-19 15:47",
   "data": {

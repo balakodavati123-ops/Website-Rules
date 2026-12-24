@@ -1,18 +1,44 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "brief": {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "at": "08:50",
-  "prev_close": 25465.2,
-  "prev_day": "2026-12-22",
+  "prev_close": 25526.0,
+  "prev_day": "2026-12-23",
   "signs": [
+   {
+    "key": "usvix",
+    "label": "US VIX last night",
+    "value": -9.625,
+    "reading": "-9.63%",
+    "points": "UP",
+    "dir": 1,
+    "strong": false,
+    "record": {
+     "gap": {
+      "right_pct": 72.0,
+      "days": 651,
+      "verdict": "edge"
+     },
+     "session": {
+      "right_pct": 45.6,
+      "days": 651,
+      "verdict": "reversed"
+     },
+     "day": {
+      "right_pct": 59.3,
+      "days": 651,
+      "verdict": "edge"
+     }
+    }
+   },
    {
     "key": "spx",
     "label": "S&P 500 last night",
-    "value": -0.423,
-    "reading": "-0.42%",
-    "points": "DOWN",
-    "dir": -1,
+    "value": 0.825,
+    "reading": "+0.82%",
+    "points": "UP",
+    "dir": 1,
     "strong": false,
     "record": {
      "gap": {
@@ -35,10 +61,10 @@
    {
     "key": "ndx",
     "label": "Nasdaq last night",
-    "value": -1.084,
-    "reading": "-1.08%",
-    "points": "DOWN",
-    "dir": -1,
+    "value": 1.144,
+    "reading": "+1.14%",
+    "points": "UP",
+    "dir": 1,
     "strong": false,
     "record": {
      "gap": {
@@ -59,27 +85,53 @@
     }
    },
    {
-    "key": "mom5",
-    "label": "NIFTY's last five sessions",
-    "value": -1.681,
-    "reading": "-1.68%",
-    "points": "DOWN",
-    "dir": -1,
-    "strong": false,
+    "key": "brent",
+    "label": "Brent crude yesterday",
+    "value": -6.177,
+    "reading": "-6.18%",
+    "points": "UP",
+    "dir": 1,
+    "strong": true,
     "record": {
      "gap": {
-      "right_pct": 57.8,
-      "days": 631,
-      "verdict": "edge"
+      "right_pct": 47.2,
+      "days": 655,
+      "verdict": "coin flip"
      },
      "session": {
-      "right_pct": 46.8,
-      "days": 631,
+      "right_pct": 53.3,
+      "days": 180,
       "verdict": "coin flip"
      },
      "day": {
-      "right_pct": 53.9,
-      "days": 631,
+      "right_pct": 56.7,
+      "days": 180,
+      "verdict": "coin flip"
+     }
+    }
+   },
+   {
+    "key": "usdinr",
+    "label": "Dollar in rupees yesterday",
+    "value": 0.403,
+    "reading": "+0.40%",
+    "points": "DOWN",
+    "dir": -1,
+    "strong": true,
+    "record": {
+     "gap": {
+      "right_pct": 55.3,
+      "days": 497,
+      "verdict": "edge"
+     },
+     "session": {
+      "right_pct": 44.7,
+      "days": 161,
+      "verdict": "coin flip"
+     },
+     "day": {
+      "right_pct": 53.4,
+      "days": 161,
       "verdict": "coin flip"
      }
     }
@@ -87,8 +139,8 @@
    {
     "key": "ma20",
     "label": "NIFTY against its 20-day average",
-    "value": -1.25,
-    "reading": "-1.2% from its 20-day average",
+    "value": -0.957,
+    "reading": "-1.0% from its 20-day average",
     "points": "DOWN",
     "dir": -1,
     "strong": false,
@@ -111,53 +163,27 @@
     }
    },
    {
-    "key": "mom2",
-    "label": "NIFTY's last two sessions",
-    "value": -1.024,
-    "reading": "-1.02%",
-    "points": "DOWN",
-    "dir": -1,
-    "strong": false,
+    "key": "loc",
+    "label": "Where NIFTY closed in yesterday's range",
+    "value": 0.5,
+    "reading": "closed in the upper third",
+    "points": "UP",
+    "dir": 1,
+    "strong": true,
     "record": {
      "gap": {
-      "right_pct": 55.7,
-      "days": 698,
+      "right_pct": 56.9,
+      "days": 810,
       "verdict": "edge"
      },
      "session": {
-      "right_pct": 46.8,
-      "days": 698,
+      "right_pct": 49.0,
+      "days": 420,
       "verdict": "coin flip"
      },
      "day": {
-      "right_pct": 51.3,
-      "days": 698,
-      "verdict": "coin flip"
-     }
-    }
-   },
-   {
-    "key": "mom1",
-    "label": "NIFTY's last session",
-    "value": -0.381,
-    "reading": "-0.38%",
-    "points": "DOWN",
-    "dir": -1,
-    "strong": false,
-    "record": {
-     "gap": {
-      "right_pct": 55.2,
-      "days": 743,
-      "verdict": "edge"
-     },
-     "session": {
-      "right_pct": 47.8,
-      "days": 743,
-      "verdict": "coin flip"
-     },
-     "day": {
-      "right_pct": 51.1,
-      "days": 743,
+      "right_pct": 52.1,
+      "days": 420,
       "verdict": "coin flip"
      }
     }
@@ -165,8 +191,8 @@
    {
     "key": "fii_level",
     "label": "Foreign funds' net futures position",
-    "value": -104670,
-    "reading": "net short 104,670 contracts",
+    "value": -106586,
+    "reading": "net short 106,586 contracts",
     "points": "DOWN",
     "dir": -1,
     "strong": false,
@@ -189,88 +215,36 @@
     }
    },
    {
-    "key": "usvix",
-    "label": "US VIX last night",
-    "value": 2.059,
-    "reading": "+2.06%",
-    "points": "-",
-    "dir": 0,
+    "key": "gold",
+    "label": "Gold yesterday",
+    "value": 1.095,
+    "reading": "+1.10%",
+    "points": "DOWN",
+    "dir": -1,
     "strong": false,
     "record": {
      "gap": {
-      "right_pct": 72.0,
-      "days": 651,
-      "verdict": "edge"
+      "right_pct": 45.4,
+      "days": 637,
+      "verdict": "reversed"
      },
      "session": {
-      "right_pct": 45.6,
-      "days": 651,
+      "right_pct": 45.4,
+      "days": 637,
       "verdict": "reversed"
      },
      "day": {
-      "right_pct": 59.3,
-      "days": 651,
-      "verdict": "edge"
-     }
-    }
-   },
-   {
-    "key": "brent",
-    "label": "Brent crude yesterday",
-    "value": 0.309,
-    "reading": "+0.31%",
-    "points": "-",
-    "dir": 0,
-    "strong": false,
-    "record": {
-     "gap": {
-      "right_pct": 47.2,
-      "days": 655,
-      "verdict": "coin flip"
-     },
-     "session": {
-      "right_pct": 51.9,
-      "days": 655,
-      "verdict": "coin flip"
-     },
-     "day": {
-      "right_pct": 50.8,
-      "days": 655,
-      "verdict": "coin flip"
-     }
-    }
-   },
-   {
-    "key": "usdinr",
-    "label": "Dollar in rupees yesterday",
-    "value": 0.08,
-    "reading": "+0.08%",
-    "points": "-",
-    "dir": 0,
-    "strong": false,
-    "record": {
-     "gap": {
-      "right_pct": 55.3,
-      "days": 497,
-      "verdict": "edge"
-     },
-     "session": {
-      "right_pct": 47.7,
-      "days": 497,
-      "verdict": "coin flip"
-     },
-     "day": {
-      "right_pct": 53.1,
-      "days": 497,
-      "verdict": "coin flip"
+      "right_pct": 45.2,
+      "days": 637,
+      "verdict": "reversed"
      }
     }
    },
    {
     "key": "dxy",
     "label": "US dollar index yesterday",
-    "value": 0.044,
-    "reading": "+0.04%",
+    "value": 0.112,
+    "reading": "+0.11%",
     "points": "-",
     "dir": 0,
     "strong": false,
@@ -295,8 +269,8 @@
    {
     "key": "us10y",
     "label": "US 10-year yield yesterday",
-    "value": 0.02,
-    "reading": "+0.02%",
+    "value": 0.339,
+    "reading": "+0.34%",
     "points": "-",
     "dir": 0,
     "strong": false,
@@ -319,36 +293,10 @@
     }
    },
    {
-    "key": "gold",
-    "label": "Gold yesterday",
-    "value": -0.407,
-    "reading": "-0.41%",
-    "points": "-",
-    "dir": 0,
-    "strong": false,
-    "record": {
-     "gap": {
-      "right_pct": 45.4,
-      "days": 637,
-      "verdict": "reversed"
-     },
-     "session": {
-      "right_pct": 45.4,
-      "days": 637,
-      "verdict": "reversed"
-     },
-     "day": {
-      "right_pct": 45.2,
-      "days": 637,
-      "verdict": "reversed"
-     }
-    }
-   },
-   {
     "key": "invix",
     "label": "India VIX yesterday",
-    "value": -1.784,
-    "reading": "-1.78%",
+    "value": -2.294,
+    "reading": "-2.29%",
     "points": "-",
     "dir": 0,
     "strong": false,
@@ -373,8 +321,8 @@
    {
     "key": "fii_chg",
     "label": "Foreign funds' index futures yesterday",
-    "value": -4581,
-    "reading": "cut 4,581 net long contracts",
+    "value": -1916,
+    "reading": "cut 1,916 net long contracts",
     "points": "-",
     "dir": 0,
     "strong": false,
@@ -397,27 +345,79 @@
     }
    },
    {
-    "key": "loc",
-    "label": "Where NIFTY closed in yesterday's range",
-    "value": 0.101,
-    "reading": "closed mid-range",
+    "key": "mom1",
+    "label": "NIFTY's last session",
+    "value": 0.239,
+    "reading": "+0.24%",
     "points": "-",
     "dir": 0,
     "strong": false,
     "record": {
      "gap": {
-      "right_pct": 56.9,
-      "days": 810,
+      "right_pct": 55.2,
+      "days": 743,
       "verdict": "edge"
      },
      "session": {
-      "right_pct": 48.0,
-      "days": 810,
+      "right_pct": 47.8,
+      "days": 743,
       "verdict": "coin flip"
      },
      "day": {
-      "right_pct": 50.5,
-      "days": 810,
+      "right_pct": 51.1,
+      "days": 743,
+      "verdict": "coin flip"
+     }
+    }
+   },
+   {
+    "key": "mom2",
+    "label": "NIFTY's last two sessions",
+    "value": -0.143,
+    "reading": "-0.14%",
+    "points": "-",
+    "dir": 0,
+    "strong": false,
+    "record": {
+     "gap": {
+      "right_pct": 55.7,
+      "days": 698,
+      "verdict": "edge"
+     },
+     "session": {
+      "right_pct": 46.8,
+      "days": 698,
+      "verdict": "coin flip"
+     },
+     "day": {
+      "right_pct": 51.3,
+      "days": 698,
+      "verdict": "coin flip"
+     }
+    }
+   },
+   {
+    "key": "mom5",
+    "label": "NIFTY's last five sessions",
+    "value": -0.548,
+    "reading": "-0.55%",
+    "points": "-",
+    "dir": 0,
+    "strong": false,
+    "record": {
+     "gap": {
+      "right_pct": 57.8,
+      "days": 631,
+      "verdict": "edge"
+     },
+     "session": {
+      "right_pct": 46.8,
+      "days": 631,
+      "verdict": "coin flip"
+     },
+     "day": {
+      "right_pct": 53.9,
+      "days": 631,
       "verdict": "coin flip"
      }
     }
@@ -425,18 +425,18 @@
   ],
   "lean_gap": {
    "target": "gap",
-   "vote": -5,
-   "direction": "DOWN",
+   "vote": 3,
+   "direction": "UP",
    "voters": [
     "spx",
     "ndx",
-    "mom1",
-    "mom2",
-    "mom5",
-    "ma20"
+    "usvix",
+    "gold",
+    "fii_level",
+    "loc"
    ],
    "for": 6,
-   "against": 1,
+   "against": 3,
    "tested_right_pct": 63.9,
    "tested_days": 366,
    "edge": true,
@@ -444,16 +444,16 @@
   },
   "lean_day": {
    "target": "day",
-   "vote": -4,
-   "direction": "DOWN",
+   "vote": 2,
+   "direction": "UP",
    "voters": [
     "spx",
     "ndx",
-    "mom5",
-    "ma20"
+    "usvix",
+    "gold"
    ],
    "for": 4,
-   "against": 0,
+   "against": 2,
    "tested_right_pct": 55.7,
    "tested_days": 327,
    "edge": true,
@@ -461,27 +461,34 @@
   },
   "lean_session": {
    "target": "session",
-   "vote": 3,
-   "direction": "UP",
+   "vote": -1,
+   "direction": "DOWN",
    "voters": [
     "spx",
     "ndx",
-    "mom2"
+    "usvix"
    ],
    "for": 3,
-   "against": 0,
-   "tested_right_pct": 55.3,
-   "tested_days": 313,
+   "against": 2,
+   "tested_right_pct": 54.2,
+   "tested_days": 421,
    "edge": false,
    "base_up_pct": 49.4
   },
   "size": {
-   "vix": 13.377,
-   "sigma_pct": 0.84,
-   "sigma_pts": 215,
+   "vix": 13.073,
+   "sigma_pct": 0.82,
+   "sigma_pts": 210,
    "move_over_sigma_median": 0.55,
    "base_big_day_pct": 18.0,
-   "warnings": [],
+   "warnings": [
+    {
+     "key": "crude_shock",
+     "label": "Brent moved 3%+ yesterday",
+     "big_day_pct": 29.4,
+     "days": 180
+    }
+   ],
    "vix_band": {
     "band": "12-14",
     "days": 317,
@@ -489,383 +496,78 @@
     "avg_range_pct": 0.89,
     "big_day_pct": 14.8
    },
-   "big_day_odds_pct": 14.8
+   "big_day_odds_pct": 29.4
   },
-  "after_run": {
-   "after": "two sessions down 1%+",
-   "days": 163,
-   "next_day_same_way_pct": 49.1,
-   "next_day_avg_pct": 0.01,
-   "next3_same_way_pct": 47.2,
-   "next3_avg_pct": 0.09,
-   "next3_reverse_1pct_pct": 22.1
-  },
+  "after_run": null,
   "to_expiry": {
    "expiry": "2026-12-29",
-   "sessions": 5,
-   "fall_1pct": 24.0,
-   "rise_1pct": 33.1,
-   "fall_2pct": 11.9,
-   "rise_2pct": 14.1,
-   "median_abs_pct": 1.16
+   "sessions": 4,
+   "fall_1pct": 21.5,
+   "rise_1pct": 29.8,
+   "fall_2pct": 8.8,
+   "rise_2pct": 10.5,
+   "median_abs_pct": 1.04
   },
   "events_today": [],
   "events_soon": [],
   "asof": {
-   "spx": "2026-12-22",
-   "ndx": "2026-12-22",
-   "usvix": "2026-12-22",
-   "brent": "2026-12-22",
-   "usdinr": "2026-12-22",
-   "dxy": "2026-12-22",
-   "us10y": "2026-12-22",
-   "gold": "2026-12-22",
-   "invix": "2026-12-22"
+   "spx": "2026-12-23",
+   "ndx": "2026-12-23",
+   "usvix": "2026-12-23",
+   "brent": "2026-12-23",
+   "usdinr": "2026-12-23",
+   "dxy": "2026-12-23",
+   "us10y": "2026-12-23",
+   "gold": "2026-12-23",
+   "invix": "2026-12-23"
   },
-  "headline": "gap likely down, day lean down, \u00b1215 pts typical",
+  "headline": "gap likely up, day lean up, \u00b1210 pts typical",
   "lines": [
-   "Opening gap: down more likely, 6 signs to 1 (S&P 500 last night, Nasdaq last night, NIFTY's last session). Signs like these called the gap right 63.9% of 366 test days (gaps were up 53.6% of days anyway).",
-   "Full day (close to close): lean DOWN, 4 signs to 0, right 55.7% of 327 test days: a small edge, most of it in the gap.",
+   "Opening gap: up more likely, 6 signs to 3 (S&P 500 last night, Nasdaq last night, US VIX last night). Signs like these called the gap right 63.9% of 366 test days (gaps were up 53.6% of days anyway).",
+   "Full day (close to close): lean UP, 4 signs to 2, right 55.7% of 327 test days: a small edge, most of it in the gap.",
    "After the open (09:15 to the close): no sign has a tested edge; the best combination was right 54.2% and could be luck. Do not bet on direction from these alone.",
-   "Size: India VIX 13.4 means a typical day of about \u00b1215 points (0.84%); chance of a 1%+ day about 14.8% (18% on an average day).",
-   "After two sessions down 1%+: the next day went the same way 49.1% of 163 times since 2022; a 1%+ reversal within three days came 22.1% of the time.",
-   "To expiry (2026-12-29, 5 sessions incl. today): NIFTY fell 1%+ in 24.0% and rose 1%+ in 33.1% of such windows since 2022. An option bought out of the money needs that move, and soon.",
-   "Levels: support 25,272, 25,500; resistance 25,634, 26,000."
+   "Size: India VIX 13.1 means a typical day of about \u00b1210 points (0.82%); chance of a 1%+ day about 29.4% (18% on an average day). Warnings on: Brent moved 3%+ yesterday.",
+   "To expiry (2026-12-29, 4 sessions incl. today): NIFTY fell 1%+ in 21.5% and rose 1%+ in 29.8% of such windows since 2022. An option bought out of the money needs that move, and soon.",
+   "Levels: support 25,384, 25,500; resistance 25,597, 26,000."
   ]
  },
- "review": {
-  "day": "2026-12-23",
-  "at": "15:40",
-  "prev_close": 25465.2,
-  "open": 25409.6,
-  "high": 25517.4,
-  "t_high": "14:26",
-  "low": 25312.4,
-  "t_low": "10:28",
-  "close": 25459.95,
-  "gap_pts": -55.6,
-  "session_pts": 50.4,
-  "day_pts": -5.2,
-  "day_pct": -0.02,
-  "range_pts": 205.0,
-  "legs": [
-   {
-    "from": "09:15",
-    "to": "10:28",
-    "start": 25409.6,
-    "end": 25312.4,
-    "pts": -97.2,
-    "headlines": [
-     {
-      "hm": "09:10",
-      "headline": "Stock markets fall for 2nd day amid rising crude oil prices; Sensex drops 446 points - The Pioneer",
-      "source": "GoogleNews",
-      "score": 6
-     },
-     {
-      "hm": "09:46",
-      "headline": "NIFTY50 and SENSEX open in red; oil sensitive stocks lose as Brent crude jumps 4% - Upstox",
-      "source": "GoogleNews",
-      "score": 5
-     },
-     {
-      "hm": "09:15",
-      "headline": "US 10-year Treasury yield holds above 5%: What upcoming inflation data could mean for Fed rate decisions",
-      "source": "Mint",
-      "score": 4
-     }
-    ]
-   },
-   {
-    "from": "10:28",
-    "to": "13:11",
-    "start": 25312.4,
-    "end": 25468.0,
-    "pts": 155.6,
-    "headlines": [
-     {
-      "hm": "11:59",
-      "headline": "Stock markets open lower amid crude oil surge, foreign fund outflows; Sensex falls 133 points - Telegraph India",
-      "source": "GoogleNews",
-      "score": 7
-     },
-     {
-      "hm": "12:30",
-      "headline": "Crude surge, elevated US yields and rupee weakness deepen sell-off in Indian equities",
-      "source": "BusinessLine",
-      "score": 6
-     },
-     {
-      "hm": "12:35",
-      "headline": "Stock Markets Fall: Sensex Drops 400 Pts Amid Crude, US Yields - Rediff Money",
-      "source": "GoogleNews-Business",
-      "score": 6
-     }
-    ]
-   },
-   {
-    "from": "13:11",
-    "to": "13:34",
-    "start": 25468.0,
-    "end": 25394.35,
-    "pts": -73.7
-   },
-   {
-    "from": "13:34",
-    "to": "14:26",
-    "start": 25394.35,
-    "end": 25517.4,
-    "pts": 123.1,
-    "headlines": [
-     {
-      "hm": "13:06",
-      "headline": "Up 10% in a month! Why small-cap energy stock is rising 13% today despite Sensex, Nifty fall? Do you own? Check returns",
-      "source": "Mint",
-      "score": 4
-     },
-     {
-      "hm": "14:10",
-      "headline": "Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kotak Neo",
-      "source": "GoogleNews",
-      "score": 4
-     },
-     {
-      "hm": "13:06",
-      "headline": "Budget 2027: Will EV Subsidies Survive An Oil Shock Year? Tata Motors, M&M, TVS Motor Among Auto Stocks To Watch",
-      "source": "NDTVProfit",
-      "score": 3
-     }
-    ]
-   },
-   {
-    "from": "14:26",
-    "to": "15:09",
-    "start": 25517.4,
-    "end": 25425.55,
-    "pts": -91.9
-   },
-   {
-    "from": "15:09",
-    "to": "15:29",
-    "start": 25425.55,
-    "end": 25459.95,
-    "pts": 34.4
-   }
-  ],
-  "big_legs": [
-   {
-    "from": "10:28",
-    "to": "13:11",
-    "start": 25312.4,
-    "end": 25468.0,
-    "pts": 155.6,
-    "headlines": [
-     {
-      "hm": "11:59",
-      "headline": "Stock markets open lower amid crude oil surge, foreign fund outflows; Sensex falls 133 points - Telegraph India",
-      "source": "GoogleNews",
-      "score": 7
-     },
-     {
-      "hm": "12:30",
-      "headline": "Crude surge, elevated US yields and rupee weakness deepen sell-off in Indian equities",
-      "source": "BusinessLine",
-      "score": 6
-     },
-     {
-      "hm": "12:35",
-      "headline": "Stock Markets Fall: Sensex Drops 400 Pts Amid Crude, US Yields - Rediff Money",
-      "source": "GoogleNews-Business",
-      "score": 6
-     }
-    ]
-   },
-   {
-    "from": "13:34",
-    "to": "14:26",
-    "start": 25394.35,
-    "end": 25517.4,
-    "pts": 123.1,
-    "headlines": [
-     {
-      "hm": "13:06",
-      "headline": "Up 10% in a month! Why small-cap energy stock is rising 13% today despite Sensex, Nifty fall? Do you own? Check returns",
-      "source": "Mint",
-      "score": 4
-     },
-     {
-      "hm": "14:10",
-      "headline": "Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kotak Neo",
-      "source": "GoogleNews",
-      "score": 4
-     },
-     {
-      "hm": "13:06",
-      "headline": "Budget 2027: Will EV Subsidies Survive An Oil Shock Year? Tata Motors, M&M, TVS Motor Among Auto Stocks To Watch",
-      "source": "NDTVProfit",
-      "score": 3
-     }
-    ]
-   },
-   {
-    "from": "09:15",
-    "to": "10:28",
-    "start": 25409.6,
-    "end": 25312.4,
-    "pts": -97.2,
-    "headlines": [
-     {
-      "hm": "09:10",
-      "headline": "Stock markets fall for 2nd day amid rising crude oil prices; Sensex drops 446 points - The Pioneer",
-      "source": "GoogleNews",
-      "score": 6
-     },
-     {
-      "hm": "09:46",
-      "headline": "NIFTY50 and SENSEX open in red; oil sensitive stocks lose as Brent crude jumps 4% - Upstox",
-      "source": "GoogleNews",
-      "score": 5
-     },
-     {
-      "hm": "09:15",
-      "headline": "US 10-year Treasury yield holds above 5%: What upcoming inflation data could mean for Fed rate decisions",
-      "source": "Mint",
-      "score": 4
-     }
-    ]
-   }
-  ],
-  "heavy": [
-   {
-    "symbol": "ICICIBANK",
-    "name": "ICICI Bank",
-    "chg_pct": 0.75,
-    "weight": 8.8,
-    "pts": 16.8
-   },
-   {
-    "symbol": "ETERNAL",
-    "name": "Eternal",
-    "chg_pct": 3.15,
-    "weight": 1.7,
-    "pts": 13.6
-   },
-   {
-    "symbol": "INFY",
-    "name": "Infosys",
-    "chg_pct": -1.08,
-    "weight": 4.9,
-    "pts": -13.5
-   },
-   {
-    "symbol": "BAJFINANCE",
-    "name": "Bajaj Finance",
-    "chg_pct": 1.81,
-    "weight": 2.3,
-    "pts": 10.6
-   }
-  ],
-  "sectors": [
-   {
-    "sector": "Banks & finance",
-    "w": 39.26,
-    "pts": 41.4,
-    "up": 7,
-    "n": 11,
-    "chg": 0.42
-   },
-   {
-    "sector": "IT",
-    "w": 7.78,
-    "pts": -26.1,
-    "up": 0,
-    "n": 5,
-    "chg": -1.29
-   },
-   {
-    "sector": "Consumer",
-    "w": 5.83,
-    "pts": 19.8,
-    "up": 3,
-    "n": 4,
-    "chg": 1.37
-   }
-  ],
-  "jolts": [],
-  "scorecard": {
-   "signs": [
-    {
-     "key": "spx",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    },
-    {
-     "key": "ndx",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    },
-    {
-     "key": "mom5",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    },
-    {
-     "key": "ma20",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    },
-    {
-     "key": "mom2",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    },
-    {
-     "key": "mom1",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    },
-    {
-     "key": "fii_level",
-     "dir": -1,
-     "gap_right": true,
-     "day_right": true,
-     "session_right": false
-    }
+ "review": null,
+ "jolts": [
+  {
+   "at": "10:17",
+   "window_min": 60,
+   "from": "09:17",
+   "pts": -153,
+   "pct": -0.6,
+   "price": 25322.75,
+   "day_pts": -203,
+   "why": [
+    "Headlines: 09:53 Sensex falls 400 pts, Nifty below 25,400: US Fed rate hike concerns among key factors behind market... - Money | 09:07 Rupee falls 13 paise to 92.95 against US dollar in early trade | 09:07 Bosch shares jump 5% after 1:5 stock split, 3:1 bonus issue adjustment",
+    "Pulling it: HDFC Bank -1.1% (-36 pts on the day), Bharti Airtel -2.7% (-32 pts on the day), ITC -1.6% (-15 pts on the day)",
+    "Bank Nifty -0.29% on the day."
    ],
-   "lean_gap": true,
-   "lean_day": true,
-   "lines": [
-    "This morning's signs: gap lean down: right; day lean down: right; 7 of 7 signs had the day's direction."
+   "headlines": [
+    {
+     "hm": "09:53",
+     "headline": "Sensex falls 400 pts, Nifty below 25,400: US Fed rate hike concerns among key factors behind market... - Moneycontrol.com",
+     "source": "GoogleNews",
+     "score": 6
+    },
+    {
+     "hm": "09:07",
+     "headline": "Rupee falls 13 paise to 92.95 against US dollar in early trade",
+     "source": "ET",
+     "score": 3
+    },
+    {
+     "hm": "09:07",
+     "headline": "Bosch shares jump 5% after 1:5 stock split, 3:1 bonus issue adjustment",
+     "source": "BusinessStandard",
+     "score": 3
+    }
    ]
-  },
-  "lines": [
-   "NIFTY closed at 25,460, -5 points (-0.02%).",
-   "It opened -56 from yesterday's close and then moved +50 from 09:15 to the close: the gap and the session counted about equally. High 25,517 at 14:26, low 25,312 at 10:28 (range 205, against a typical \u00b1215 day).",
-   "Biggest swing: 10:28-13:11 +156 pts (25,312 to 25,468). Headlines around it: 11:59 Stock markets open lower amid crude oil surge, foreign fund outflows; Sensex falls 133 points - Tele | 12:30 Crude surge, elevated US yields and rupee weakness deepen sell-off in Indian equities | 12:35 Stock Markets Fall: Sensex Drops 400 Pts Amid Crude, US Yields - Rediff Money.",
-   "Biggest swing: 13:34-14:26 +123 pts (25,394 to 25,517). Headlines around it: 13:06 Up 10% in a month! Why small-cap energy stock is rising 13% today despite Sensex, Nifty fall? Do you | 14:10 Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kota | 13:06 Budget 2027: Will EV Subsidies Survive An Oil Shock Year? Tata Motors, M&M, TVS Motor Among Auto Sto.",
-   "Points inside NIFTY: ICICI Bank +0.8% (+17), Eternal +3.1% (+14), Infosys -1.1% (-14), Bajaj Finance +1.8% (+11).",
-   "Sectors: Banks & finance +41 pts, IT -26 pts, Consumer +20 pts.",
-   "Breadth: 25 of 50 NIFTY stocks rose (Mixed: no clear majority).",
-   "World since yesterday's close: S&P 500 futures +0.03% (+1 pts by the desk's weights), Dollar in rupees -0.00% (+0 pts by the desk's weights), US dollar index -0.00% (+0 pts by the desk's weights).",
-   "India VIX 13.0 (-2.5%): traders expect similar moves ahead.",
-   "Foreign funds: net short 104,670 index futures (-4,581 on the last NSE report, 2026-12-22).",
-   "This morning's signs: gap lean down: right; day lean down: right; 7 of 7 signs had the day's direction."
-  ],
-  "headline": "NIFTY -5 pts (-0.02%): gap -56, session +50"
- },
- "jolts": [],
+  }
+ ],
  "stats": {
   "days": 12,
   "signs": [

@@ -1,6 +1,32 @@
 {
- "intents": {},
+ "intents": {
+  "K261224-230": {
+   "id": "K261224-230",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "ADANIPOWER",
+   "label": "ADANIPOWER short",
+   "side": "SELL",
+   "qty": 209,
+   "entry": 191.2317,
+   "stop": 191.8,
+   "target": 190.55,
+   "created": "12:21:10",
+   "day": "2026-12-24",
+   "hold_min": 10,
+   "qty_sent": 209,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.68,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "12:21:10",
+   "text": "REJECTED ADANIPOWER short: target is less than 1.2 times the risk"
+  },
   {
    "t": "12:44:23",
    "text": "REJECTED AXISBANK long: target is less than 1.2 times the risk"
@@ -476,10 +502,6 @@
   {
    "t": "12:07:39",
    "text": "DRY SELL 179 GROWW stop 223.15 (gate closed)"
-  },
-  {
-   "t": "12:02:25",
-   "text": "DRY BUY 49 HDFCBANK stop 810.65 (gate closed)"
   }
  ],
  "day": {
@@ -493,7 +515,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-24T07:15:35+05:30",
+ "updated_at": "2026-12-24T12:26:13+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,

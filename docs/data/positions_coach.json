@@ -1,68 +1,15 @@
 {
- "day": "2026-12-23",
- "pairs": [
-  {
-   "id": "NIFTY|2026-12-29|25400|CE+NIFTY|2026-12-29|25400|PE",
-   "ce": "NIFTY|2026-12-29|25400|CE",
-   "pe": "NIFTY|2026-12-29|25400|PE",
-   "name": "25400 CE + 25400 PE",
-   "expiry": "2026-12-29",
-   "qty": 65.0,
-   "entry": {
-    "NIFTY|2026-12-29|25400|CE": 190.0,
-    "NIFTY|2026-12-29|25400|PE": 88.15
-   },
-   "peak": {
-    "NIFTY|2026-12-29|25400|CE": 191.9,
-    "NIFTY|2026-12-29|25400|PE": 97.55
-   },
-   "win": "NIFTY|2026-12-29|25400|PE",
-   "sold": {
-    "NIFTY|2026-12-29|25400|PE": {
-     "rs": 318.5,
-     "at": "15:15",
-     "by": "plan",
-     "px": 93.05,
-     "why": "15:15: out \u00b7 locks +\u20b9318"
-    },
-    "NIFTY|2026-12-29|25400|CE": {
-     "rs": -146.25,
-     "at": "15:15",
-     "by": "plan",
-     "px": 187.75,
-     "why": "15:15: out"
-    }
-   },
-   "status": "OPEN",
-   "day": "2026-12-23",
-   "floor": 185.1,
-   "target": 190.0
-  }
- ],
- "sent": {
-  "NIFTY|2026-12-29|25400|CE": {
-   "last": "SELL",
-   "at": "15:25",
-   "n": 4,
-   "near": null,
-   "sell_n": 3
-  },
-  "NIFTY|2026-12-29|25400|PE": {
-   "last": "SELL",
-   "at": "15:15",
-   "n": 7,
-   "near": "HOLD|87.26",
-   "sell_n": 1
-  }
- },
+ "day": "2026-12-24",
+ "pairs": [],
+ "sent": {},
  "carried": [
-  "NIFTY|2026-12-22|25350|CE",
-  "NIFTY|2026-12-22|25400|PE"
+  "NIFTY|2026-12-29|25400|CE",
+  "NIFTY|2026-12-29|25400|PE"
  ],
  "ended": [
-  "25350 CE + 25400 PE"
+  "25400 CE + 25400 PE"
  ],
- "at": "2026-12-23T15:31:54+05:30",
+ "at": "2026-12-24T12:25:57+05:30",
  "legs": [
   {
    "key": "NIFTY|2026-12-29|25400|CE",
@@ -71,26 +18,27 @@
    "strike": 25400.0,
    "expiry": "2026-12-29",
    "qty": 65.0,
-   "avg": 190.0,
-   "ltp": 192.0,
-   "realized": -464.75,
+   "avg": 133.0,
+   "ltp": 105.1,
+   "realized": 0.0,
    "name": "25400 CE",
-   "px": 192.25,
-   "pair": "NIFTY|2026-12-29|25400|CE+NIFTY|2026-12-29|25400|PE",
-   "action": "SELL",
-   "urgent": true,
-   "why": "15:15: out (still held)"
+   "px": 103.15,
+   "pair": null,
+   "action": "HOLD",
+   "why": "the tested plan: keep it with the stop Rs 79.8, sell at 15:15 on Mon 28 Dec if still out of the money",
+   "urgent": false
   }
  ],
  "eye": {
   "tilt": 0,
-  "votes": 0,
+  "votes": -1,
   "lines": [
-   "Heaviest stocks: nobody in control, order books -0.12",
-   "Your rule: NO TRADE \u00b7 order books: mixed",
-   "Options price \u00b10 pts for the rest of today"
+   "Heaviest stocks: nobody in control, order books -0.11",
+   "Your rule: BUY PUTS \u00b7 the order books are mixed",
+   "Quantum: NIFTY 25,201-25,425 at the close (8 in 10), middle 25,308",
+   "Options price \u00b1118 pts for the rest of today"
   ],
-  "spot": 25459.6
+  "spot": 25311.0
  },
  "rule": {
   "win": 0.3,
