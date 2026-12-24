@@ -1,44 +1,47 @@
 {
- "day": "2026-12-24",
- "direction": "DOWN",
- "prob_up": 0.38,
- "open": null,
+ "day": "2026-12-25",
+ "direction": "SIDEWAYS",
+ "prob_up": 0.5,
+ "open": {
+  "pts": 0.0,
+  "why": "World points are flat at -0.3 and I cannot confirm that Indian markets open on Christmas, so I assume a roughly flat open if they do."
+ },
  "close": {
-  "p50": 25282.0,
-  "low": 25230.0,
-  "high": 25365.0
+  "p50": 25270.0,
+  "low": 25060.0,
+  "high": 25495.0
  },
  "path": [
   {
    "t": "09:45",
-   "px": 25410.0
+   "px": 25280.0
   },
   {
    "t": "11:00",
-   "px": 25328.0
+   "px": 25275.0
   },
   {
    "t": "12:30",
-   "px": 25320.0
+   "px": 25270.0
   },
   {
    "t": "14:00",
-   "px": 25295.0
+   "px": 25270.0
   },
   {
    "t": "15:30",
-   "px": 25282.0
+   "px": 25270.0
   }
  ],
- "why": "Nifty is at 25,290 with under an hour left, about 120 points below the 09:45 level near 25,410 that the close is scored against, so the call is firmly down. The live call leans down at 54%, and the desk model gives p_up 0.47 with a tight 25,230 to 25,364 range around 25,280. Similar days are 47% up, but with so little time left I expect a narrow range.",
+ "why": "Nifty closed at 25,280.4 between the 25,000 put wall and the 25,500 call wall. The desk model gives p_up 0.50 with a 25,270 median and a wide 25,058 to 25,495 range. I cannot verify from the facts whether the market is open on 25 December; if it is shut, this call does not apply. If open, I expect a flat open and a range with no trade.",
  "trade": "none",
  "watch": [
-  "25,300 strike",
-  "25,230 support",
-  "Last-hour flows",
-  "US futures"
+  "Whether markets are open",
+  "25,000 put wall",
+  "25,500 call wall",
+  "Bank liquidity"
  ],
- "time": "24 Dec 14:50",
- "at": 1798104053.011487,
+ "time": "24 Dec 15:51",
+ "at": 1798107672.176617,
  "model": "Claude (your plan, scheduled)"
 }
