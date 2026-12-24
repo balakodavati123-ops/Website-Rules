@@ -2088,7 +2088,7 @@ it decides and its scored record. The feed lists the changes of mind as they hap
 
 - The first trade of the day carries the edge (192 BUY calls, 67% won, +₹518). A second one is close to break-even, and the difference from zero could be luck.
 - On a day whose first call was a BUY, the phone gets one message for each later trade, marked PAPER. On other days it stays on the dashboard.
-- Eleven filters for a better second trade (stronger score, a longer wait, time of day and so on) were tried. None held up both before and after July 2025 on enough trades.
+- Ten filters for a better second trade (stronger score, a longer wait, time of day and so on) were tried. None held up both before and after July 2025 on enough trades.
 
 **Fixed: options bought today were taken for carried ones.** The exit agent did not save a sale made late in the day, and the position coach stops at 15:31 while options now trade later. An option sold in the evening and bought again next morning was then filed as "carried", so neither the day exit nor the pair rule ran on it. Now your order list decides: an option is today's when today's buys cover all you hold of it.
 
