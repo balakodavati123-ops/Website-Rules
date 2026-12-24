@@ -78,6 +78,16 @@ def test_carried_pairs_and_other_desks_calls_are_left_alone():
     assert not p and st["pos"][KEY]["from"] == "11:00" and st["pos"][KEY]["best_spot"] == 25100
 
 
+def test_an_option_bought_again_the_next_morning_is_not_a_carried_one():
+    st, _ = run([("15:00", 100, 25000)])                                                    # sold after the last pass of the day: still open in the state
+    st, p = DX.step(st, at("09:55", 28), [{**leg(100), "today": True}], 25000, 60)
+    assert st["pos"][KEY]["open"] and st["carried"] == []
+    st, p = DX.step(st, at("10:20", 28), [{**leg(95), "today": True}], 25061, 60)
+    assert p and p[0][0].startswith("SELL 25000 PE")
+    st, p = DX.step({}, at("10:20", 28), [{**leg(50), "today": False}], 25061, 60)
+    assert not p and st["pos"] == {}                                                        # your orders say it is from an earlier day
+
+
 def test_every_desk_says_the_same_sell():
     pos = {"symbol": "NIFTY", "kind": "PE", "strike": 25000, "expiry": "2026-12-29", "qty": 65, "avg": 100.0, "ltp": 101.0, "name": "NIFTY 2026-12-29 25000 PE", "security_id": "1"}
     br = {"ok": True, "open": [pos], "buying_power": 20000.0}

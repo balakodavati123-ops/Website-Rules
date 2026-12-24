@@ -48,8 +48,15 @@ def _f(x, d=0.0) -> float:
         return d
 
 
+def _done(broker: dict, sid, side: str) -> list:
+    """Today's filled orders of one contract on one side: [(time, quantity)], oldest first."""
+    return sorted((str(o.get("time") or ""), _f(o.get("filled"))) for o in broker.get("orders") or [] if str(o.get("security_id")) == str(sid) and o.get("side") == side and _f(o.get("filled")) > 0)
+
+
 def legs_from(broker: dict) -> tuple[list[dict], list[dict]]:
-    """(open long NIFTY options, today's closed NIFTY option rows) from broker.json."""
+    """(open long NIFTY options, today's closed NIFTY option rows) from broker.json. today: True when today's buys cover all you hold of it,
+    False when some of it is from an earlier day, None when the order list is not in: your orders decide it, not what a desk remembers
+    (on 24 Dec 2026 a call sold after 15:31 and bought again next morning was taken for a carried one)."""
     rows = broker.get("positions") or broker.get("open") or []
     op, shut = [], []
     for r in rows:
@@ -58,11 +65,18 @@ def legs_from(broker: dict) -> tuple[list[dict], list[dict]]:
         q = _f(r.get("qty"))
         leg = {"key": _key(r), "sid": r.get("security_id"), "kind": r["kind"], "strike": _f(r["strike"]), "expiry": r["expiry"], "qty": q,
                "avg": _f(r.get("avg")), "ltp": r.get("ltp"), "realized": _f(r.get("realized")), "name": f"{int(_f(r['strike']))} {r['kind']}"}
+        buys, sells = _done(broker, leg["sid"], "BUY"), _done(broker, leg["sid"], "SELL")
+        leg.update(today=sum(x for _, x in buys) >= q if broker.get("orders_ok") else None, bought=buys[-1][0] if buys else None, sold=sells[-1][0] if sells else None)
         if q > 0:
             op.append(leg)
         elif q == 0 and leg["realized"]:
             shut.append(leg)
     return op, shut
+
+
+def _secs(t: str) -> int:
+    h, m, s = (t.split(":") + ["0", "0"])[:3]
+    return int(h) * 3600 + int(m) * 60 + int(float(s))
 
 
 def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None = None) -> list[dict]:
@@ -82,9 +96,10 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None 
     for l in op:                                                   # one leg open, its partner sold today: run the second half of the plan
         if l["key"] in used:
             continue
-        other = [s for s in shut if s["expiry"] == l["expiry"] and s["kind"] != l["kind"] and s["realized"] > 0]
+        other = [s for s in shut if s["expiry"] == l["expiry"] and s["kind"] != l["kind"] and s["realized"] > 0
+                 and not (l.get("bought") and s.get("sold") and s["sold"] < l["bought"])]                      # sold before this one was bought: not its partner
         if other:
-            s = max(other, key=lambda s: s["realized"])
+            s = min(other, key=lambda s: (abs(_secs(s["bought"]) - _secs(l["bought"])) if s.get("bought") and l.get("bought") else 0, -s["realized"]))
             ce, pe = (l, s) if l["kind"] == "CE" else (s, l)
             p = _new_pair(ce, pe, today)
             p["win"] = s["key"]
@@ -253,8 +268,10 @@ def _mins(a: str, b: str) -> int:
 
 
 def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_: dict, quantum: dict | None = None,
-         singles_advice: dict | None = None) -> tuple[dict, list]:
+         singles_advice: dict | None = None, against: dict | None = None) -> tuple[dict, list]:
     """One pass. quotes: {position key: (bid, ask, last)}. singles_advice: {position key: exit_plan advice} for options not in a pair.
+    against: {position key: why} the one trade says SELL for a leg that bets against your rule or the 2-hour call: a leg held alone says the
+    same here, with no second alert. A straddle with both legs open is left to its own rule.
     Returns (book, pushes). Pushes only when a leg's instruction changes, when a sell price is near, and SELL reminders."""
     today, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     if book.get("day") != today:                                     # a new day: the legs you held at yesterday's last read are carried
@@ -266,6 +283,7 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
         book["ended"] = (book.get("ended") or []) + [p["name"] for p in live_]
         book["pairs"] = [p for p in book["pairs"] if p.get("day") == today]
     op, shut = legs_from(broker)
+    book["carried"] = sorted((set(book.get("carried") or []) - {l["key"] for l in op if l["today"] is True}) | {l["key"] for l in op if l["today"] is False})
     px = {}
     for l in op:
         b, a, last = (quotes.get(l["key"]) or (None, None, None))
@@ -288,6 +306,9 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
             leg = legs.get(k)
             if not leg:
                 continue
+            if act["action"] != "SELL" and k in (against or {}) and not all(x in legs for x in (p["ce"], p["pe"])):
+                out_legs.append({**leg, "pair": p["id"], **act, "action": "SELL", "why": against[k], "urgent": True})
+                continue
             out_legs.append({**leg, "pair": p["id"], **act})
             pushes += _maybe(sent, leg, act, hm, eye_, qh.get(leg["name"]), p)
         if all(k not in legs for k in (p["ce"], p["pe"])):          # done when both legs have left your account, not when the plan says sell
@@ -297,6 +318,8 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
             continue
         adv = (singles_advice or {}).get(l["key"]) or {}
         act = {"action": adv.get("action", "HOLD").split(",")[0], "why": adv.get("why") or "the tested exit plan", "urgent": adv.get("action") == "SELL"}
+        if act["action"] != "SELL" and l["key"] in (against or {}):
+            act = {"action": "SELL", "why": against[l["key"]], "urgent": True}
         out_legs.append({**l, "pair": None, **act})
     book.update({"at": now.isoformat(timespec="seconds"), "pairs": pairs, "legs": out_legs, "eye": eye_,
                  "rule": {k: rule.get(k) for k in ("win", "trail", "loser", "stop")}, "record": rule.get("record"), "text": rule.get("text")})

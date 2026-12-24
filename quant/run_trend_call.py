@@ -262,7 +262,14 @@ def trade_day(a) -> dict | None:
         if not t:
             return None
         c = DAY[day][:, 3]
-        return {"day": day, "m": m, "side": s, "pts": s * float(c[min(m + 121, 370)] - c[m + 1]), "rule": None if sig is None else int(sig[m]) * s,
+        first_buy, end, again = sig is not None and int(sig[m]) == s and (date.fromisoformat(e) - date.fromisoformat(day)).days >= T.MIN_DAYS, m + 1 + t["held"], []
+        for m2, spot2, P2, Q2 in rows:                                  # the later trades of the day: the next look after the last one is closed
+            s2 = T.side_of(P2, Q2) if end < m2 <= T.LAST else 0
+            t2 = play(day, e, m2, spot2, s2) if s2 else None
+            if t2:
+                end = m2 + 1 + t2["held"]
+                again.append({"rs": t2["rs"], "side": s2, "after_buy": first_buy, "after_win": t["rs"] > 0})
+        return {"again": again, "day": day, "m": m, "side": s, "pts": s * float(c[min(m + 121, 370)] - c[m + 1]), "rule": None if sig is None else int(sig[m]) * s,
                 "dte": (date.fromisoformat(e) - date.fromisoformat(day)).days, "score": (P + Q) / 2, "opposite": o["rs"] if o else None, **t}
     return None
 
@@ -327,7 +334,10 @@ def main(argv: list[str]) -> dict:
     hit = lambda z: {"hit_pct": round(100 * float((z.pts > 0).mean()), 1), "pts": round(float(z.pts.mean()), 1)}      # noqa: E731
     S = lambda z: stat(z.rs, hit(z)) if len(z) else {"n": 0}                                                          # noqa: E731
     new, buy = R.day >= SEALED, (R.rule == 1) & (R.dte >= T.MIN_DAYS)
-    out = {"rule": f"first reading of the day between 11:46 and 13:56 with |score| >= {T.FIRE}, both parts >= {T.EACH} the same way", "from": R.day.min(), "to": R.day.max(), "days": len(todo),
+    again = pd.DataFrame([{**x, "day": d} for d, v in zip(R.day, R.pop("again")) for x in v])
+    ab = again[again.after_buy]
+    out = {"again": {**stat(ab.rs), "after_a_win": stat(ab[ab.after_win].rs), "before_sealed": stat(ab[ab.day < SEALED].rs), "sealed": stat(ab[ab.day >= SEALED].rs), "after_a_paper_call": stat(again[~again.after_buy].rs)},
+           "rule": f"first reading of the day between 11:46 and 13:56 with |score| >= {T.FIRE}, both parts >= {T.EACH} the same way", "from": R.day.min(), "to": R.day.max(), "days": len(todo),
            "all": S(R), "sealed": S(R[new]), "before_sealed": S(R[~new]), "by_year": {y: S(g) for y, g in R.groupby(R.day.str[:4])}, "against": stat(R.opposite.dropna()),
            "against_sealed": stat(R[new].opposite.dropna()),
            "buy": {**S(R[buy]), "from": R[buy].day.min(), "to": R[buy].day.max(), "unseen": S(R[buy & new]), "before": S(R[buy & ~new]), "by_year": {y: S(g) for y, g in R[buy].groupby(R.day.str[:4])},

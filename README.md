@@ -2073,6 +2073,29 @@ it decides and its scored record. The feed lists the changes of mind as they hap
 
 **Noticed on the way:** the "price of protection" reading in the 2-hour call uses the nearest 50-point strike, so it jumps when NIFTY moves from one strike to the next. A smoother version was tested and the call earned less (+₹125 a lot against +₹189), so the call stays as it was tested.
 
+## 4af. The 2-hour call keeps going after its first trade, and two fixes (added 24 Dec 2026)
+
+**No more "done for today":** after the first trade is closed, the call keeps looking every 10 minutes to 13:59. The panel shows the side it reads now, when it looks next, and the next trade with its entry, stop, target and exit time. After 13:59 it still shows the side, but no new buys: they lost in the tests.
+
+**The later trades run on paper.** `quant/run_trend_call.py` now plays them too (real option prices, after costs, one lot):
+
+| Later trades of a day | Trades | Won | Average a lot |
+|---|---|---|---|
+| After a BUY call | 103 | 59% | +₹140 |
+| … when that BUY won | 92 | 59% | +₹39 |
+| … before Jul 2025 / since | 57 / 46 | 56% / 63% | +₹10 / +₹300 |
+| After a first call that was paper only | 388 | 59% | −₹106 |
+
+- The first trade of the day carries the edge (192 BUY calls, 67% won, +₹518). A second one is close to break-even, and the difference from zero could be luck.
+- On a day whose first call was a BUY, the phone gets one message for each later trade, marked PAPER. On other days it stays on the dashboard.
+- Eleven filters for a better second trade (stronger score, a longer wait, time of day and so on) were tried. None held up both before and after July 2025 on enough trades.
+
+**Fixed: options bought today were taken for carried ones.** The exit agent did not save a sale made late in the day, and the position coach stops at 15:31 while options now trade later. An option sold in the evening and bought again next morning was then filed as "carried", so neither the day exit nor the pair rule ran on it. Now your order list decides: an option is today's when today's buys cover all you hold of it.
+
+**Fixed: one voice for an option against the call.** The trade desk said SELL while the position card said HOLD. The coach and the exit plan card now show the same SELL. It holds for the call's whole two hours, also after the desk has sold its own option, and once your phone has been told, it stays until you have sold. A straddle with both legs open is left to its own rule.
+
+**Also:** NIFTY's minutes are read fresh for each reading, so it is no longer two to four minutes late.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

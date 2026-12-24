@@ -22,18 +22,28 @@
   const sg = (v, d = 2) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d), rs = (v) => (v >= 0 ? '+' : '−') + '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
   const col = (v, t) => `<b class="${v >= 0 ? 'u' : 'd'}">${t}</b>`, px = (v) => '₹' + (+v).toFixed(2);
   const ist = () => { const d = new Date(Date.now() + 19800000); return { day: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16) }; };
-  let D = null, MR = null;                       /* MR: the tested record from the repository, until the engine's first read of the day */
+  let D = null, MR = null;
+  const nx2 = () => ((D || {}).model || {}).again || (MR || {}).again || {};                       /* MR: the tested record from the repository, until the engine's first read of the day */
 
   /* what the call says now: one word for the badge, one line under it */
   function verdict(Q, n) {
-    if (!Q || Q.day !== n.day || (!Q.reading && n.hm > '15:30')) return { w: 'READS FROM 09:45', c: '', t: 'The next market day: read every minute, and it can fire once between 11:46 and 13:59.' };
+    if (!Q || Q.day !== n.day || (!Q.reading && n.hm > '15:30')) return { w: 'READS FROM 09:45', c: '', t: 'The next market day: read every minute, and it can fire from 11:46 to 13:59.' };
     const a = Q.active, f = Q.fired, r = Q.reading, W = Q.window || ['11:46', '13:59'], last = (Q.calls || []).filter((c) => c.status === 'CLOSED').slice(-1)[0];
+    const nx = (Q.model || {}).again || (MR || {}).again, nw = (nx || {}).after_a_win || {};
+    const rec = nx && nx.n ? `Second trades after a BUY: ${nx.n} in the tests, ${Math.round(nx.win_pct)}% won, <b>${rs(nx.avg_rs)}</b> a lot${nw.n ? ` (${rs(nw.avg_rs)} when the first one won)` : ''}.` : '';
     if (a) {
       const dn = a.side === 'PUT', way = dn ? 'DOWN' : 'UP';
+      if (a.again) return { w: `${dn ? '▼ PUT' : '▲ CALL'} · TRADE ${a.again}, PAPER`, c: dn ? 'ldown' : 'lup', t: `<b>NIFTY ${a.name}</b> at ${px(a.entry)} · target <b>${px(a.target)}</b> · stop <b>${px(a.stop)}</b>${a.locked ? ' (half the gain locked)' : ''} · out by <b>${a.until}</b>${a.now != null ? ` · now ${px(a.now)}` : ''}. ${Q.fired && Q.fired.buy ? rec : 'Today\'s first call was not a BUY.'}` };
       if (a.paper) return { w: `${dn ? '▼' : '▲'} LIKELY ${way} · NO BUY`, c: dn ? 'ldown' : 'lup', t: `Until ${a.until}. No BUY: ${a.why_paper}. Holding ${dn ? 'calls' : 'puts'}? This is against them. ${a.name} is followed on paper.` };
       return { w: `${dn ? '▼ BUY PUT' : '▲ BUY CALL'}`, c: dn ? 'down' : 'up', t: `<b>NIFTY ${a.name}</b> at ${px(a.entry)} · target <b>${px(a.target)}</b> · stop <b>${px(a.stop)}</b>${a.locked ? ' (half the gain locked)' : ''} · out by <b>${a.until}</b>. Your rule agrees.` };
     }
-    if (f && last) return { w: 'DONE FOR TODAY', c: '', t: `${last.paper ? 'Paper: ' : ''}${last.name} bought ${px(last.entry)} at ${last.at}, sold ${px(last.exit)} at ${last.exit_at} (${({ STOP: 'stop', TARGET: 'target', LOCK: 'gain locked', TIME: 'two hours up' })[last.why_out] || last.why_out}): ${col(last.rs, rs(last.rs))} a lot after charges.` };
+    if (f && last) {
+      const s = r ? r.score : 0, nd = Q.need || 0.5, on = r && r.side, was = `${last.paper ? 'Paper: ' : ''}${last.name} ${px(last.entry)} at ${last.at} → ${px(last.exit)} at ${last.exit_at} (${({ STOP: 'stop', TARGET: 'target', LOCK: 'gain locked', TIME: 'two hours up' })[last.why_out] || last.why_out}): ${col(last.rs, rs(last.rs))} a lot.`;
+      if (n.hm > '15:30') return { w: `TODAY ${rs(Q.today_rs)}`, c: Q.today_rs >= 0 ? 'lup' : 'ldown', t: was };
+      const w = !r ? 'LOOKING' : on ? (s < 0 ? '▼ STILL DOWN' : '▲ STILL UP') : Math.abs(s) >= 0.2 ? (s < 0 ? '▼ LEANS DOWN' : '▲ LEANS UP') : 'NO SIDE NOW', c = !on ? '' : s < 0 ? 'ldown' : 'lup';
+      const m = +n.hm.slice(0, 2) * 60 + +n.hm.slice(3, 5), k = m + ((6 - (m % 10)) + 10) % 10, nl = `${String(Math.floor(k / 60)).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}`;
+      return { w, c, t: (n.hm <= W[1] ? `Next trade: at the ${k === m ? 'current' : nl} look, if it still reads ±${nd.toFixed(2)} or more. ${rec}` : `No new buys after ${W[1]}: they lost in the tests. An option against this side is still a SELL.`) + `<br>${was}` };
+    }
     if (!r) return { w: 'WAITING FOR DATA', c: '', t: 'NIFTY\'s minutes or the option chain are not in yet.' };
     if (n.hm < W[0]) return { w: `WAIT TO ${W[0]}`, c: '', t: `It reads ${sg(r.score)} now. Buys before ${W[0]} lost in the tests, so it does not fire earlier.` };
     if (n.hm > W[1]) return { w: 'NO TRADE TODAY', c: '', t: `It never reached ±${(Q.need || 0.5).toFixed(2)} between ${W[0]} and ${W[1]}.` };
@@ -73,10 +83,10 @@ ${R.map((r) => `<circle cx="${X(r[0]).toFixed(1)}" cy="${Y(r[1]).toFixed(1)}" r=
     const d2 = el('div', '', `<small>What it sees</small>` + (p ? `<div class="q2-t">NIFTY ${col(p.day_pct, sg(p.day_pct) + '%')} on the day, ${col(p.open_pct, sg(p.open_pct) + '%')} from the open, ${p.range15 > 0 ? 'above' : p.range15 < 0 ? 'below' : 'inside'} its first 15 minutes.<br>Option writers and volume ${col(p.flow, sg(p.flow))}, last 30 minutes ${col(p.writing30, sg(p.writing30))}.<br>Put protection ${p.skew_level + p.skew_change > 0.15 ? 'dearer' : p.skew_level + p.skew_change < -0.15 ? 'cheaper' : 'priced'} ${Math.abs(p.skew_level + p.skew_change) > 0.15 ? 'than usual' : 'as usual'}.</div>` : '<div class="q2-t">Fills in from 09:45 on a market day.</div>') + spark(today ? Q.reads : null, Q && Q.need));
     const b = M.buy || {}, u = b.unseen || {}, lv = L.buy || {}, lp = L.paper || {};
     const d3 = el('div', '', '<small>Its record</small>' + (b.n ? `<div class="q2-t"><b>Tested, real option prices, after costs:</b><br>${b.n} BUY calls, <b>${Math.round(b.win_pct)}%</b> won, average <b>${rs(b.avg_rs)}</b> a lot, about one a week.<br>Since Jul 2025: ${u.n}, <b>${Math.round(u.win_pct)}%</b> won, <b>${rs(u.avg_rs)}</b>.` : '<div class="q2-t">Loading the tested record.') +
-      `<br><b>Live since 23 Dec:</b> ${lv.n ? `${lv.n} BUY, ${lv.won} won, ${col(lv.total_rs, rs(lv.total_rs))}` : 'no BUY yet'}${lp.n ? ` · on paper ${lp.n}, ${lp.won} won, ${col(lp.total_rs, rs(lp.total_rs))}` : ''}.</div>`);
+      `${b.n && nx2().n ? `<br>Second trades of a day: ${nx2().n}, <b>${Math.round(nx2().win_pct)}%</b> won, <b>${rs(nx2().avg_rs)}</b> a lot.` : ''}<br><b>Live since 23 Dec:</b> ${lv.n ? `${lv.n} BUY, ${lv.won} won, ${col(lv.total_rs, rs(lv.total_rs))}` : 'no BUY yet'}${lp.n ? ` · on paper ${lp.n}, ${lp.won} won, ${col(lp.total_rs, rs(lp.total_rs))}` : ''}.</div>`);
     g.append(d1, d2, d3);
     const al = M.all || {}, ag = M.against || {}, dt = el('details', '', '<summary>How it works, and what the test does not prove</summary>');
-    dt.append(el('p', '', 'From late morning NIFTY tends to keep going the day\'s way for another 2–3 hours: true in all 12 years from 2015 to 2026. The call adds up where NIFTY stands on the day (price) and what the option money does (writers, volume, the price of protection). It fires once a day, at ±0.50.'),
+    dt.append(el('p', '', 'From late morning NIFTY tends to keep going the day\'s way for another 2–3 hours: true in all 12 years from 2015 to 2026. The call adds up where NIFTY stands on the day (price) and what the option money does (writers, volume, the price of protection). The first one of the day at ±0.50 is the tested call; later ones run on paper.'),
       el('p', '', 'A BUY needs your rule firing the same way at that moment and 3 or more days to expiry. It sells at −30%, at +50%, after two hours, or, once 15% up, when half of its best gain is gone: that last rule is what stops a winner turning into a loser.'),
       al.n ? el('p', '', `All ${al.n} calls since 2021, with no filter: ${Math.round(al.win_pct)}% won, ${rs(al.avg_rs)} a lot, NIFTY went the call's way ${Math.round(al.hit_pct)} times in 100. The two filters were chosen after seeing every year, so expect less than the BUY record shows. The wrong-side option at the same moments: ${rs(ag.avg_rs)} a lot.`) : el('p', '', ''));
     const open = box.querySelector('details'); if (open && open.open) dt.open = true;

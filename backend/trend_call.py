@@ -6,7 +6,9 @@ Two scores between -1 and +1, read every 10 minutes from 11:46 to 14:06 (backtes
             the day's range, and whether it is outside the first 15 minutes' range
   options   put writers against call writers and call against put volume within 300 points, the extra paid for puts 200 points away over
             calls 200 points away (against the last 20 days, and against 09:31 today), and the last 30 minutes' writing
-The call is their average. It fires once a day, the first time the average is 0.50 or more with both scores on the same side (0.20 or more each).
+The call is their average. It fires the first time in the day that the average is 0.50 or more with both scores on the same side (0.20 or more
+each). After that trade is closed it keeps looking every 10 minutes to 13:59: when it fires again, the next trade is shown with its entry, stop and
+target, on paper, because second trades made next to nothing in the tests ("again" in docs/models/trend_call.json).
 
 A phone BUY goes out only when your breadth-and-flow rule fires the same way at that moment and the option has 3 or more days left: those
 are the trades that made money. The rest are followed on paper. Exit: -30% stop, +50% target, once the option is 15% up it is sold when
@@ -230,13 +232,14 @@ def step(st: dict, now: datetime, r: dict | None, L: dict, expiry: str | None, r
                 rs = round((bid - a["entry"]) * a["lot"] - charge(a["entry"] * a["lot"], bid * a["lot"]), 1)
                 a.update({"status": "CLOSED", "exit": bid, "exit_at": hm, "why_out": why, "rs": rs})
                 st["active"] = None
-                st["record"] = (st.get("record") or [])[-KEEP_REC:] + [{k: a.get(k) for k in ("day", "at", "exit_at", "name", "expiry", "side", "entry", "exit", "why_out", "rs", "paper", "why_paper", "score", "spot")}]
+                st["looked"] = (_m(hm) - 556) // STEP                      # the next trade: from the next 10-minute look, as tested
+                st["record"] = (st.get("record") or [])[-KEEP_REC:] + [{k: a.get(k) for k in ("day", "at", "exit_at", "name", "expiry", "side", "entry", "exit", "why_out", "rs", "paper", "why_paper", "score", "spot", "again")}]
                 if not a["paper"]:
                     what = {"STOP": "stop", "TARGET": "target", "LOCK": "half of its best gain is gone", "TIME": "two hours are up"}[why]
                     pushes.append((f"SELL {a['name']} @ ₹{bid:.2f} · {why} (quantum)", f"Bought ₹{a['entry']:.2f} at {a['at']} → ₹{bid:.2f}: {_rs(rs)} a lot after charges ({what}).\n"
                                    "Alert only: you place the order.", 5, "atom_symbol"))
         return st, pushes
-    if st.get("fired") or not r or not (FIRST <= r["m"] <= LAST + 3) or r["m"] % STEP > 3 or st.get("looked") == r["m"] // STEP or not expiry:
+    if not r or not (FIRST <= r["m"] <= LAST + 3) or r["m"] % STEP > 3 or st.get("looked") == r["m"] // STEP or not expiry:
         return st, pushes
     st["looked"] = r["m"] // STEP                                      # one look every 10 minutes, as tested
     if not r["side"]:
@@ -249,6 +252,8 @@ def step(st: dict, now: datetime, r: dict | None, L: dict, expiry: str | None, r
         return st, pushes                                             # no price for the option: the next reading tries again
     left = (date.fromisoformat(expiry) - now.date()).days
     way = "UP" if s > 0 else "DOWN"
+    if st.get("fired"):                                                # not the day's first: followed on paper
+        return st, pushes + _again(st, r, s, k, kind, ask, o["key"], expiry, rule_side, lot, model, day, hm)
     st["fired"] = {"at": hm, "side": s, "score": r["score"], "until": _hm(min(_m(hm) + HOLD, _m(OUT_HM)))}
     if rule_side == -s:
         why_paper = f"your rule fires the other way ({'calls' if rule_side > 0 else 'puts'})"
@@ -280,11 +285,35 @@ def step(st: dict, now: datetime, r: dict | None, L: dict, expiry: str | None, r
     return st, pushes
 
 
+def again_line(model: dict) -> str:
+    g = model.get("again") or {}
+    w = g.get("after_a_win") or {}
+    return (f"second trades after a BUY call: {g['n']} in the tests, {g['win_pct']:.0f}% won, {_rs(g['avg_rs'])} a lot" + (f"; {_rs(w['avg_rs'])} when the first one won" if w.get("n") else "")) if g.get("n") else "second trades have no record yet"
+
+
+def _again(st: dict, r: dict, s: int, k: int, kind: str, ask: float, key: str, expiry: str, rule_side: int, lot: int, model: dict, day: str, hm: str) -> list:
+    """The day's second (third ...) trade: on the desk with its whole plan, on paper. One phone message, marked PAPER, only on a day whose
+    first call was a BUY and while your rule is not against it."""
+    n, until = len(st["calls"]) + 1, _hm(min(_m(hm) + HOLD, _m(OUT_HM)))
+    after_buy = bool(st["fired"].get("buy")) and rule_side != -s
+    call = {"day": day, "at": hm, "name": f"{k} {kind}", "key": key, "strike": k, "kind": kind, "expiry": expiry, "side": "CALL" if s > 0 else "PUT", "entry": round(ask, 2),
+            "stop": round(ask * (1 - STOP), 2), "target": round(ask * (1 + TARGET), 2), "until": until, "lot": lot, "status": "OPEN", "paper": True, "again": n,
+            "why_paper": again_line(model) if after_buy else "the first call of the day was not a BUY" if not st["fired"].get("buy") else "your rule fires the other way",
+            "spot": r["spot"], "score": r["score"], "price": r["price"], "options": r["options"], "source": "2-hour call"}
+    st["calls"].append(call)
+    st["active"] = call
+    if not after_buy:
+        return []
+    return [(f"PAPER · trade {n} today: {call['side']} NIFTY {call['name']} @ ₹{ask:.2f} (quantum)",
+             f"NIFTY {r['spot']:,.0f} still points {'UP' if s > 0 else 'DOWN'} ({r['score']:+.2f}).\nTarget ₹{call['target']:.2f} · Stop ₹{call['stop']:.2f} · Exit by {until}\n"
+             f"On paper: {again_line(model)}.", 3, "memo")]
+
+
 def summary(st: dict) -> dict:
-    """The live record: the BUY calls and the paper-only ones apart."""
+    """The live record: the BUY calls, the first calls that were paper only, and the later trades of a day, apart."""
     out = {}
-    for k, want in (("buy", False), ("paper", True)):
-        x = [t["rs"] for t in st.get("record") or [] if bool(t.get("paper")) == want and t.get("rs") is not None]
+    for k in ("buy", "paper", "again"):
+        x = [t["rs"] for t in st.get("record") or [] if ("again" if t.get("again") else "paper" if t.get("paper") else "buy") == k and t.get("rs") is not None]
         out[k] = {"n": len(x), "won": sum(v > 0 for v in x), "total_rs": round(sum(x), 1), "avg_rs": round(sum(x) / len(x), 1) if x else None}
     return out
 
@@ -293,8 +322,10 @@ def view(st: dict, now: datetime) -> dict:
     """What the switch desk needs: the side of today's fired call while its two hours run, whether it is a BUY, and this minute's reading."""
     hm, f, r = now.strftime("%H:%M"), st.get("fired") or {}, st.get("now") or {}
     today = st.get("day") == now.strftime("%Y-%m-%d")
-    live = bool(today and f and st.get("active") and hm <= f["until"])
-    return {"side": f.get("side") if live else 0, "buy": bool(live and f.get("buy")), "at": f.get("at") if today else None, "until": f.get("until") if live else None,
+    a = st.get("active") or {}
+    live = bool(today and f and a and not a.get("again") and hm <= f["until"])
+    held = bool(today and f and f["at"] <= hm <= f["until"])             # an option against the call stays a SELL for its two hours, also after ours is sold
+    return {"side": f.get("side") if live else 0, "against": -f["side"] if held else 0, "against_until": f.get("until") if held else None, "buy": bool(live and f.get("buy")), "at": f.get("at") if today else None, "until": f.get("until") if live else None,
             "late": _hm(_m(f["at"]) + 10) if live else None, "why_paper": f.get("why_paper") if live else None, "score": r.get("score") if today else None, "read_at": r.get("hm") if today else None, "fired": bool(today and f),
             "entry": {k: st["active"].get(k) for k in ("strike", "kind", "expiry", "entry", "stop", "target", "until", "key")} if live and f.get("buy") else None,
             "window": WINDOW}
@@ -304,4 +335,4 @@ def public(st: dict, model: dict) -> dict:
     calls = st.get("calls") or []
     return {"day": st.get("day"), "active": st.get("active"), "calls": calls, "today_rs": round(sum(c["rs"] for c in calls if c.get("status") == "CLOSED"), 2),
             "record_line": record_line(model), "reading": st.get("now"), "reads": st.get("reads") or [], "fired": st.get("fired"), "need": FIRE, "window": WINDOW,
-            "live": summary(st), "last": (st.get("record") or [])[-10:][::-1], "model": {k: model.get(k) for k in ("buy", "all", "sealed", "against")}}
+            "live": summary(st), "last": (st.get("record") or [])[-10:][::-1], "model": {k: model.get(k) for k in ("buy", "all", "sealed", "against", "again")}}

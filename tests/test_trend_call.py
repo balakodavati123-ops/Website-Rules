@@ -14,7 +14,8 @@ import trade_call as TC     # noqa: E402
 import trend_call as T      # noqa: E402
 
 DAY, IST = "2026-12-24", TC.IST
-MODEL = {"buy": {"n": 192, "avg_rs": 518.0, "win_pct": 67.0, "from": "2022-12-19", "to": "2026-11-06", "unseen": {"n": 86, "avg_rs": 358.0, "win_pct": 63.0}}, "all": {"n": 828, "avg_rs": 189.0, "hit_pct": 58.6}}
+MODEL = {"buy": {"n": 192, "avg_rs": 518.0, "win_pct": 67.0, "from": "2022-12-19", "to": "2026-11-06", "unseen": {"n": 86, "avg_rs": 358.0, "win_pct": 63.0}}, "all": {"n": 828, "avg_rs": 189.0, "hit_pct": 58.6},
+         "again": {"n": 103, "avg_rs": 139.7, "win_pct": 59.2, "after_a_win": {"n": 92, "avg_rs": 38.8}}}
 
 
 def at(m):
@@ -103,18 +104,50 @@ def test_the_rest_is_paper_only_and_says_why(rule, expiry, why):
 def test_once_up_15_percent_half_the_best_gain_is_kept():
     e = day()[0]["active"]["entry"]
     st, p = day(to=200, price=lambda m: e * (1.30 if m == 170 else 1.20 if m < 175 else 1.14))
-    assert [x[0].split(" ")[0] for x in p] == ["BUY", "MOVE", "SELL"]
-    assert "LOCK" in p[2][0] and st["active"] is None and st["calls"][0]["why_out"] == "LOCK" and st["calls"][0]["rs"] > 0
+    assert [x[0].split(" ")[0] for x in p] == ["BUY", "MOVE", "SELL", "PAPER"]
+    assert "LOCK" in p[2][0] and st["calls"][0]["why_out"] == "LOCK" and st["calls"][0]["rs"] > 0
     assert T.exit_why(-0.30, 0, 5) == "STOP" and T.exit_why(0.5, 0.5, 5) == "TARGET" and T.exit_why(0.02, 0.14, 119) is None and T.exit_why(0.02, 0.14, 120) == "TIME"
     assert T.exit_why(0.08, 0.15, 5) is None and T.exit_why(0.074, 0.15, 5) == "LOCK"
 
 
-def test_one_call_a_day_and_the_next_day_starts_clean():
-    st, p = day(to=290)
+def test_one_buy_a_day_and_the_next_day_starts_clean():
+    st, p = day(to=279)
     assert len(st["calls"]) == 1 and st["calls"][0]["why_out"] == "TIME" and len([x for x in p if x[0].startswith("BUY")]) == 1
     n = T.restore(json.loads(json.dumps(st)), "2026-12-28", MODEL)
     assert n["calls"] == [] and n["fired"] is None and n["record"][-1]["rs"] == st["calls"][0]["rs"] and n["skew_days"][-1][0] == DAY
     assert T.restore(json.loads(json.dumps(st)), DAY, MODEL)["calls"] == st["calls"]                      # an engine restart keeps the day
+
+
+def test_after_the_first_trade_it_keeps_looking_and_the_next_one_is_on_paper():
+    e = day()[0]["active"]["entry"]
+    px = lambda m: e * 1.6 if m == 156 else e                          # target hit at 11:52                      # noqa: E731
+    st, p = day(to=189, price=px)                                      # the made-up day reads under 0.50 from 11:56 to 12:16
+    v = T.view(st, at(189))
+    assert st["active"] is None and st["fired"] and v["side"] == 0 and v["against"] == -1 and v["against_until"] == "13:46"      # puts stay on the wrong side for the two hours
+    st, p = day(to=190, price=px)                                      # and fires again at the 12:26 look
+    a, v = st["active"], T.view(st, at(190))
+    assert a["again"] == 2 and a["paper"] and a["at"] == "12:26" and a["stop"] < a["entry"] < a["target"] and a["until"] == "14:26"
+    assert p[-1][0].startswith("PAPER · trade 2 today: CALL NIFTY") and p[-1][2] == 3 and "103 in the tests, 59% won, +₹140 a lot" in p[-1][1]
+    assert v["side"] == 0 and not v["buy"] and v["entry"] is None      # never the one trade to take
+    st, p = day(to=320, price=px)
+    s = T.summary(st)
+    assert s["buy"]["n"] == 1 and s["again"]["n"] >= 1 and s["paper"]["n"] == 0 and max(int(c["at"].replace(":", "")) for c in st["calls"]) < 1400
+    assert len([x for x in p if x[0].startswith("SELL")]) == 1          # paper trades send no SELL
+    json.dumps(st)
+
+
+def test_no_message_for_the_later_trades_when_the_first_call_was_not_a_buy():
+    e = day(rule=0)[0]["active"]["entry"]
+    st, p = day(rule=0, to=190, price=lambda m: e * 1.6 if m == 156 else e)
+    assert len(p) == 1 and st["calls"][1]["again"] == 2 and "not a BUY" in st["calls"][1]["why_paper"]
+
+
+def test_a_trade_closed_on_a_look_waits_for_the_next_one():
+    e = day()[0]["active"]["entry"]
+    px = lambda m: e * 1.6 if m == 190 else e                          # noqa: E731
+    st, _ = day(to=193, price=px)                                      # closed at 12:26, itself a look that fires
+    assert st["active"] is None and len(st["calls"]) == 1
+    assert day(to=200, price=px)[0]["active"]["at"] == "12:36"
 
 
 def test_one_look_every_ten_minutes():

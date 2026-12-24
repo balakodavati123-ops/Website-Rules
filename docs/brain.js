@@ -141,7 +141,7 @@ function hz() { return open_() && OC && OC.epm && OC.epm.moves && OC.epm.moves.t
 function callOf() { const M = S.macro || {}; return M.day === today() ? M.call : null; }
 
 /* ---------------- loaders ---------------- */
-async function imLoad() { const [b, rt, ex, at] = await Promise.all([get('broker'), get('real_trades'), get('exit_plan'), get('audit_trail')]); if (b) S.im = b; if (rt) S.rt = rt; if (ex) S.ex = ex; if (at) S.at = at; drawOv(); if (!$('t-audit').hidden) drawAudit2(); }
+async function imLoad() { const [b, rt, ex, at] = await Promise.all([get('broker'), get('real_trades'), get('exit_plan'), get('audit_trail')]); S.pc = (await get('positions_coach').catch(() => null)) || S.pc; if (b) S.im = b; if (rt) S.rt = rt; if (ex) S.ex = ex; if (at) S.at = at; drawOv(); if (!$('t-audit').hidden) drawAudit2(); }
 async function lcLoad2() { if ($('t-co').hidden && $('t-fno').hidden && $('t-over').hidden) return; const c = await get('candles'); if (c) S.lc = c; }
 async function ocLoad() { const c = await get('fno_chain'); if (c) { OC = c; } }
 setInterval(imLoad, 20000); imLoad(); setInterval(lcLoad2, 30000); setTimeout(lcLoad2, 1500);
@@ -601,7 +601,7 @@ function callBar(id, F, tag, after, pre) {
   if (a && a.paper) {
     const dn = a.side === 'PUT';
     bar.hidden = false; bar.className = 'fc pre';
-    bar.innerHTML = `<b>${tag} · NIFTY likely ${dn ? '▼ DOWN' : '▲ UP'} to ${a.until}</b><span>No BUY: ${a.why_paper}</span><span class="fc-n">${a.name} on paper${a.now != null ? ` ₹${a.entry.toFixed(2)} → ₹${a.now.toFixed(2)}` : ''}</span><span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
+    bar.innerHTML = `<b>${tag} · ${a.again ? `PAPER, trade ${a.again} today` : 'NIFTY likely'} ${dn ? '▼ DOWN' : '▲ UP'} to ${a.until}</b><span>${a.again ? '' : 'No BUY: '}${a.why_paper}</span><span class="fc-n">${a.name} on paper${a.now != null ? ` ₹${a.entry.toFixed(2)} → ₹${a.now.toFixed(2)}` : ''}</span><span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
     return bar;
   }
   const last = F && !a ? (F.calls || []).filter((c) => c.status === 'CLOSED' && !c.paper).slice(-1)[0] : null;
@@ -916,7 +916,8 @@ function exDraw() {
   if (!P.length) h += '<div class="mut">No open NIFTY option in INDmoney right now. When you buy one, the desk sends its exit plan to your phone within a minute, then tells you when it turns green or red, checks it at 09:30, 13:00 and 14:45, and watches the stop and the time stop.</div>';
   P.forEach((p) => {
     const s = p.state || {}, o = p.odds || {}, ts = p.time_stop || {};
-    const fl = p.flip || {}, a = p.advice || null, net = p.pnl_net_rs;
+    const co = S.pc && S.pc.day === today() ? (S.pc.legs || []).find((l) => l.key === p.key) : null;      /* one voice: the coach's SELL shows here too */
+    const fl = p.flip || {}, a = p.advice && co && co.action === 'SELL' && p.advice.action !== 'SELL' ? { ...p.advice, action: 'SELL', why: String(co.why || '').replace(/\.$/, ''), note: '' } : p.advice || null, net = p.pnl_net_rs;
     h += `<div class="ex-pos"><div class="ex-t"><b>${p.name}</b>${net != null ? `<span class="ex-pill ${fl.state === 'green' || (!fl.state && net >= 0) ? 'g' : 'r'}">${(fl.state || (net >= 0 ? 'green' : 'red')).toUpperCase()} ${net >= 0 ? '+' : '−'}₹${fnum(Math.abs(Math.round(net)))} after charges</span>` : ''} <span class="mut">· ${fnum(p.qty)} qty · paid ${rs(p.avg)} · now ${rs(p.ltp)} · ${s.left} session${s.left === 1 ? '' : 's'} to expiry · ${Math.abs(s.otm)} pts ${s.itm ? 'in' : 'out of'} the money</span></div>`;
     if (a) h += `<div class="ex-rec ${a.action === 'SELL' ? 'sell' : a.action === 'HOLD' ? '' : 'caution'}"><span class="ex-act ${a.action === 'SELL' ? 'down' : a.action === 'HOLD' ? 'up' : ''}">${a.action}</span>${a.why}.${a.note ? `<div style="margin-top:3px">${a.note}</div>` : ''}` +
       ((a.conditions || []).length ? `<div class="mut" style="margin-top:6px">Market at ${a.at}: ${a.for} sign${a.for === 1 ? '' : 's'} for this ${p.kind}, ${a.against} against</div><ul class="ex-c">` +

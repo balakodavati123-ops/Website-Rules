@@ -222,3 +222,16 @@ def test_no_new_put_while_a_put_stop_is_selling_or_just_sold():
 def test_holding_the_same_option_is_never_bought_again():
     p = TC.plan(cs("DOWN", 0.40), chain(), broker(held=[("PE", 25700, 140.0, "7")]), {}, LIVE, "live")
     assert p["action"] == "HOLD" and not any(s["do"] == "BUY" for s in p["steps"])
+
+
+def test_a_sell_against_the_2_hour_call_stays_and_a_straddle_is_left_alone():
+    now = datetime(2026, 12, 24, 12, 30, tzinfo=TC.IST)
+    br = {"ok": True, "buying_power": 0.0, "open": [{"symbol": "NIFTY", "kind": "CE", "strike": 25400, "expiry": "2026-12-29", "qty": 65, "avg": 133.0, "ltp": 110.0, "security_id": "1"}]}
+    cs = {"p_up": 0.5, "direction": "NONE", "strength": "none", "right_in_100": 50, "proven": 0}
+    gone = {"side": 0, "against": 1, "against_until": "13:48", "at": "11:48", "until": None, "buy": False, "fired": True}     # the desk sold its own put, the two hours go on
+    do = lambda **k: TC.plan(cs, {}, br, {}, now, "live", **k)["steps"][0]                                                    # noqa: E731
+    s = do(trend=gone)
+    assert s["do"] == "SELL" and s["on_trend"] and "down since 11:48, to 13:48" in s["why"]
+    assert do(trend={**gone, "against": 0})["do"] == "HOLD" and do(trend={**gone, "against": -1})["do"] == "HOLD"
+    assert do(trend={**gone, "against": 0}, said={s["name"]})["do"] == "SELL"                                                 # told once: a SELL until it is sold
+    assert do(trend=gone, straddle={"NIFTY|2026-12-29|25400|CE"})["do"] == "HOLD"

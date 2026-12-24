@@ -196,7 +196,7 @@ def trend_gates(trend: dict, side: int, hm: str, session: str, days_left: int | 
     elif trend.get("side"):
         now, ok = f"{word[trend['side']]} since {trend['at']}" + (f", paper only: {trend['why_paper']}" if trend.get("why_paper") else ""), False
     elif trend.get("fired"):
-        now, ok = f"today's call ({trend.get('at')}) is over", False
+        now, ok = f"today's BUY ({trend.get('at')}) is done; the next trades run on paper", False
     else:
         now, ok = ("not read yet" if sc is None else f"reads {sc:+.2f}, fires at ±0.50") + (f", from {a}" if session == "live" and hm < a else ""), False
     g = [{"id": "trend", "label": f"The 2-hour call fires the same way ({a}–{b})", "ok": ok, "now": now}]
@@ -262,7 +262,10 @@ def carry_why(kind: str, spot: float | None, day_open: float | None, hm: str, se
 
 
 def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, now: datetime, session: str, rule: dict | None = None,
-         trend: dict | None = None, spot: float | None = None, day_open: float | None = None, quiet: set | None = None) -> dict:
+         trend: dict | None = None, spot: float | None = None, day_open: float | None = None, quiet: set | None = None,
+         straddle: set | None = None, said: set | None = None) -> dict:
+    """straddle: the position keys of a call and a put held together: the pair rule (backend/leg_coach.py) runs those, not the direction.
+    said: the names your phone was told to SELL today because of the 2-hour call: they stay a SELL while you hold them."""
     if rule is not None:
         cs = rule_view(rule, cs)
     R = cs.get("rule")
@@ -276,6 +279,7 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
     held = [p for p in broker.get("open") or [] if str(p.get("symbol", "NIFTY")).upper().startswith("NIFTY") and p.get("kind") in ("CE", "PE") and float(p.get("qty") or 0) > 0]
     steps, freed, why = [], 0.0, []
     tside = (trend or {}).get("side") or 0
+    wrong = (trend or {}).get("against", -tside)                      # +1: calls are against the 2-hour call, -1: puts; for its whole two hours
     d, strength = cs["direction"], cs["strength"]
     for p in held:
         a = advice.get(str(p.get("security_id"))) or advice.get(f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}") or {}
@@ -290,9 +294,14 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         if ad.get("action") == "SELL":
             steps.append({**base, "do": "SELL", "on_stop": True, "why": "exit plan: " + str(ad.get("why") or "")})
             freed += val
-        elif tside and (p["kind"] == "CE") != (tside > 0):
-            steps.append({**base, "do": "SELL", "on_trend": True, "why": f"it bets against the 2-hour call ({'up' if tside > 0 else 'down'} since {trend['at']}, to {trend['until']}): "
+        elif f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}" in (straddle or set()):
+            steps.append({**base, "do": "HOLD", "why": "one leg of your straddle or strangle: the position coach runs both legs together"})
+        elif wrong and (p["kind"] == "CE") == (wrong > 0):
+            steps.append({**base, "do": "SELL", "on_trend": True, "why": f"it bets against the 2-hour call ({'up' if wrong < 0 else 'down'} since {trend['at']}, to {trend.get('against_until') or trend['until']}): "
                           "an option on the wrong side of it lost ₹416 a lot on average in the next two hours"})
+            freed += val
+        elif name in (said or set()):
+            steps.append({**base, "do": "SELL", "on_trend": True, "why": "it was a SELL when the 2-hour call fired against it, and you still hold it"})
             freed += val
         elif against and strength == "edge":
             steps.append({**base, "do": "SELL", "why": (f"it bets against your rule: the 50 stocks and the option flow say {'calls' if d == 'UP' else 'puts'}" if R else
@@ -546,7 +555,7 @@ def agents_vs_rule(rule: dict, voters: list[dict], macro: dict | None, ema: dict
 
 def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: dict | None, forecast: dict | None, ai: dict | None, chain: dict | None,
           broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict, flow: dict | None = None, ema: dict | None = None,
-          trend: dict | None = None, day_open: float | None = None, quiet: set | None = None) -> dict:
+          trend: dict | None = None, day_open: float | None = None, quiet: set | None = None, straddle: set | None = None) -> dict:
     macro, fv, ai = macro or {}, (fno_view or {}), ai or {}
     day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     nifty = macro.get("nifty") or {}
@@ -591,7 +600,8 @@ def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: d
             vs.append(voter("Similar past days (40 most alike since 2022)", "UP" if path["up_share"] > 0.5 else "DOWN" if path["up_share"] < 0.5 else "SIDEWAYS",
                             ar.get("right_pct"), ar.get("days"), f"{round(path['up_share'] * 100)}% of them rose from here; tested right {ar.get('right_pct')}% of {ar.get('days')} days"))
     cs = consensus(vs)
-    pl = plan(cs, chain, broker, exitb, now, session, rule=flow, trend=trend, spot=spot, day_open=day_open, quiet=quiet)
+    said = {x.split("|", 2)[2] for x in st.get("told") or [] if x.startswith(f"{day}|on_trend|")}
+    pl = plan(cs, chain, broker, exitb, now, session, rule=flow, trend=trend, spot=spot, day_open=day_open, quiet=quiet, straddle=straddle, said=said)
     if flow is not None:
         flow_track(st, now, flow, chain, session)
     gapst = STUDY.get("gap") or {}

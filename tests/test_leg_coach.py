@@ -64,6 +64,43 @@ def test_the_other_leg_is_cut_where_the_pair_is_back_to_zero():
     assert a[CE]["action"] == "SELL" and "back to zero" in a[CE]["why"]   # 74 is below 100 - 25 = 75
 
 
+def order(sid, side, hm, qty=65):
+    return {"security_id": str(sid), "side": side, "time": hm + ":00", "filled": qty, "status": "SUCCESS", "name": "NIFTY"}
+
+
+def test_your_orders_decide_what_was_carried_not_the_desks_memory():
+    """24 Dec 2026: a call sold after 15:31 and bought again the next morning was taken for a carried one, so no desk ran it."""
+    old = {"day": "2026-12-23", "legs": [{"key": CE}, {"key": PE}], "pairs": []}
+    now = datetime(2026, 12, 24, 10, 30, tzinfo=IST)
+    br = {"orders_ok": True, "positions": [row("CE", 65, 133.0), row("PE", 0, 147.0, realized=2000.0)], "orders": [order(1, "BUY", "09:54"), order(2, "BUY", "09:53"), order(2, "SELL", "10:23")]}
+    q = {CE: (110.0, 111.0, 110.0)}
+    b, _ = LC.step(now, br, q, dict(old), {**RULE, "loser": "hold"}, {"lines": [], "tilt": 0})
+    assert CE not in b["carried"] and b["pairs"][0]["win"] == PE and b["legs"][0]["pair"]
+    b, _ = LC.step(now, {**br, "orders": []}, q, {"day": "2026-12-24", "legs": [], "pairs": []}, RULE, {"lines": [], "tilt": 0})
+    assert b["carried"] == [CE] and not b["pairs"]                 # no buy today: it is from an earlier day, even when the desk forgot
+    b, _ = LC.step(now, {**br, "orders": [], "orders_ok": False}, q, dict(old), RULE, {"lines": [], "tilt": 0})
+    assert CE in b["carried"]                                       # no order list: what was held yesterday
+
+
+def test_the_partner_is_the_leg_held_at_the_same_time():
+    pos = [row("CE", 65, 133.0), row("PE", 0, 147.0, realized=2000.0), row("PE", 0, 173.0, strike=26100, realized=2100.0, sid=3), row("PE", 0, 136.0, strike=25950, realized=100.0, sid=4)]
+    od = [order(1, "BUY", "09:54"), order(2, "BUY", "09:53"), order(2, "SELL", "10:23"), order(3, "BUY", "09:17"), order(3, "SELL", "09:48"), order(4, "BUY", "10:36"), order(4, "SELL", "11:03")]
+    op, shut = LC.legs_from({"orders_ok": True, "positions": pos, "orders": od})
+    assert [p["pe"] for p in LC.match_pairs({}, op, shut)] == [PE]
+
+
+def test_a_leg_left_alone_says_the_same_sell_as_the_one_trade():
+    now, q, why = datetime(2026, 12, 24, 12, 30, tzinfo=IST), {CE: (110.0, 111.0, 110.0), PE: (100.0, 101.0, 100.0)}, {CE: "it bets against the 2-hour call"}
+    od = [order(1, "BUY", "09:54"), order(2, "BUY", "09:53")]
+    half = {"orders_ok": True, "positions": [row("CE", 65, 133.0), row("PE", 0, 147.0, realized=2000.0)], "orders": od + [order(2, "SELL", "10:23")]}
+    b, p = LC.step(now, half, q, {}, {**RULE, "loser": "hold"}, {"lines": [], "tilt": 0}, None, {}, why)
+    assert b["legs"][0]["action"] == "SELL" and b["legs"][0]["why"] == why[CE] and not p                      # the phone has heard it from the trade desk
+    b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 65, 133.0)], "orders": od[:1]}, q, {}, RULE, {"lines": [], "tilt": 0}, None, {CE: {"action": "HOLD", "why": "x"}}, why)
+    assert b["legs"][0]["action"] == "SELL"
+    b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 65, 133.0), row("PE", 65, 116.0)], "orders": od}, q, {}, RULE, {"lines": [], "tilt": 0}, None, {}, why)
+    assert [l["action"] for l in b["legs"]] == ["HOLD", "HOLD"]     # a straddle with both legs open keeps its own rule
+
+
 def test_out_by_1515_and_the_pair_stop():
     p = pair()
     a = LC.plan_pair(p, {CE: 95.0, PE: 98.0}, RULE, "15:15")

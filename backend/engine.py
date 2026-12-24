@@ -1093,20 +1093,22 @@ def run() -> None:
     def day_exit_pass(now, today: str, legs_: list, spot) -> None:
         """The options you bought today, on the prices just read: STOP / LOCK / TURN / TIME. Pairs, carried options and the open calls of the desks
         that send their own SELL are left to their own plans."""
-        skip_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" for k_ in (p_["ce"], p_["pe"])}
+        skip_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" and p_.get("day") == today for k_ in (p_["ce"], p_["pe"])}
+        new_ = {l_["key"] for l_ in legs_ if l_.get("today") is True}    # your orders say it was bought today, whatever a desk remembers
         if lc["book"].get("day") == today:
-            skip_ |= set(lc["book"].get("carried") or [])
+            skip_ |= set(lc["book"].get("carried") or []) - new_
         else:                                                           # the coach has not read today yet: what it last saw is carried
-            skip_ |= {l_["key"] for l_ in lc["book"].get("legs") or []}
+            skip_ |= {l_["key"] for l_ in lc["book"].get("legs") or []} - new_
         for c_, on_ in ((qcalls["st"].get("active"), lambda c: not c.get("paper")), ((fcall["st"] or {}).get("active"), lambda c: not FCALL.lock_why(fcall["params"], c.get("expiry") == today))):
             if c_ and on_(c_):
                 skip_.add(f"NIFTY|{c_['expiry']}|{c_['strike']}|{c_['kind']}")
-        was_ = dx["st"].get("day"), len(dx["st"].get("pos") or {})
+        shape_ = lambda: (dx["st"].get("day"), {k_: p_.get("open") for k_, p_ in (dx["st"].get("pos") or {}).items()})        # noqa: E731
+        was_ = shape_()
         dx["st"], ps_ = DX.step(dx["st"], now, legs_, spot, turn_now(today), skip_)
         for ti_, bo_, pr_, tg_ in ps_:
             N.push(ti_, bo_, pr_, tg_)
         op_ = [p_ for p_ in dx["st"]["pos"].values() if p_.get("open")]
-        if op_ or ps_ or was_ != (dx["st"].get("day"), len(dx["st"]["pos"])):
+        if op_ or ps_ or was_ != shape_():                              # a sale is saved too, or tomorrow would take it for a carried option
             save("day_exit.json", dx["st"])
         status["desks"]["day_exit"] = "; ".join(f"{p_['name']} {'SELL ' + p_['sell']['why'] if p_['sell'] else 'hold, sells at ₹' + str(p_['level'])}" for p_ in op_) or \
             f"nothing bought today is open; a turn is {dx['st'].get('turn')} NIFTY points"
@@ -1145,7 +1147,7 @@ def run() -> None:
                 status["desks"]["swing"] = f"error: {type(e).__name__}: {str(e)[:100]}"
         a_, f_ = qcalls["st"].get("active"), qcalls["st"].get("fired") or {}
         status["desks"]["two_hour_call"] = ((f"{'paper ' if a_['paper'] else ''}{a_['side']} {a_['name']} from {a_['at']}, bought ₹{a_['entry']}, now ₹{a_.get('now')}" if a_ else
-                                             f"fired {f_['at']}, closed" if f_ else f"reading {rd_['score']:+.2f} (fires at ±{TDC.FIRE:.2f}, {TDC.WINDOW[0]}-{TDC.WINDOW[1]})" if rd_ else "waiting for data") +
+                                             f"fired {f_['at']}, {len(qcalls['st']['calls'])} trades done, reads {rd_['score']:+.2f}" if f_ and rd_ else f"fired {f_['at']}" if f_ else f"reading {rd_['score']:+.2f} (fires at ±{TDC.FIRE:.2f}, {TDC.WINDOW[0]}-{TDC.WINDOW[1]})" if rd_ else "waiting for data") +
                                             (f"; missing {', '.join(rd_['missing'])}" if rd_ and rd_["missing"] else ""))
 
     def quantum_tick(now, hhmm: str, today: str, q_idx: dict) -> None:
@@ -1184,6 +1186,12 @@ def run() -> None:
                                     got[k] = v
                     return got
                 rlq_ = rule_now(now)
+                done_ = (now - timedelta(minutes=1)).strftime("%H:%M")            # the last finished minute
+                if token and (not bars or bars[-1][0] < done_) and hhmm <= "15:31":
+                    try:                                                        # NIFTY's minutes, fresh: the call is read on the minute, not two or three late
+                        bars[:] = U.intraday(token, IDX["nifty"], 1)[:-1] or bars
+                    except Exception:
+                        pass
                 try:                                                            # the BUY call first: a fault in the picture below never stops it
                     trend_tick(now, today, bars, prev, rlq_, quote)
                 except Exception as e:
@@ -1307,7 +1315,7 @@ def run() -> None:
         qj_ = load("quantum.json", {})
         eye_ = LC.eye(load("order_books.json", {}), qj_, load("fno_chain.json", {}), (q_idx.get(IDX["nifty"]) or {}).get("last_price"), today)
         try:
-            day_exit_pass(now, today, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg")}, "px": quotes[l_["key"]][0] or quotes[l_["key"]][2]} for l_ in op_],
+            day_exit_pass(now, today, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg", "today")}, "px": quotes[l_["key"]][0] or quotes[l_["key"]][2]} for l_ in op_],
                           (q_idx.get(IDX["nifty"]) or {}).get("last_price"))
         except Exception as e_:
             status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
@@ -1318,7 +1326,11 @@ def run() -> None:
         fa_ = (fcall["st"] or {}).get("active")
         if fa_ and not FCALL.lock_why(fcall["params"], fa_.get("expiry") == now.strftime("%Y-%m-%d")):
             adv_[f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}"] = {"action": "HOLD", "why": f"fast call: SELL at ₹{fa_['target']:.2f} (target) or ₹{fa_['stop']:.2f} (stop), by {fa_['until']}"}
-        book_, pushes_ = LC.step(now, bs_, quotes, lc["book"], lc["rule"], eye_, qj_, adv_)
+        tc_, wrong_ = load("trade_call.json", {}), {}                   # the one trade says SELL for a leg against your rule or the 2-hour call: say it here too
+        if tc_.get("day") == today and (now - datetime.fromisoformat(tc_["at"])).total_seconds() < 300:
+            wrong_ = {f"NIFTY|{s_['expiry']}|{int(s_['strike'])}|{s_['kind']}": s_["why"] for s_ in (tc_.get("plan") or {}).get("steps") or []
+                      if s_.get("do") == "SELL" and not s_.get("on_stop") and s_.get("expiry")}
+        book_, pushes_ = LC.step(now, bs_, quotes, lc["book"], lc["rule"], eye_, qj_, adv_, wrong_)
         fl_ = [{"key": l_["key"], "name": l_["name"], "qty": l_["qty"], "avg": l_["avg"], "px": (quotes.get(l_["key"]) or (None, None, None))[0] or
                 (quotes.get(l_["key"]) or (None, None, None))[2]} for l_ in op_]
         lg["st"], lp_ = LG.fast(lg["st"], now, fl_)                    # your recovery on live prices: BACK NEAR COST / LOCK IT
@@ -1767,7 +1779,7 @@ def run() -> None:
         if fa_ and not FCALL.lock_why(fcall["params"], fa_.get("expiry") == now.strftime("%Y-%m-%d")):
             quiet_.add(f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}")
         try:                                                            # NIFTY as read on the last pass of this loop, seconds ago
-            day_exit_pass(now, td_, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg")}, "px": l_["ltp"]} for l_ in LC.legs_from(bs_)[0]],
+            day_exit_pass(now, td_, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg", "today")}, "px": l_["ltp"]} for l_ in LC.legs_from(bs_)[0]],
                           spot_ if ind_.get("day") == td_ else None)
         except Exception as e_:                                          # the exit plan still runs
             status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
@@ -1809,7 +1821,8 @@ def run() -> None:
         out_ = TC.build(now, mo_, load("fno_view.json", {}), load("decisions.json", {}), load("forecast.json", {}), ai_files[0].get("strategist"),
                         ch_, load("broker.json", {}), DX.overlay(load("exit_plan.json", {}), dx["st"], td_), px_, tc_hist[0] or None, st_, flow=fl_, ema=load("ema_vwap.json", {}),
                         trend=TDC.view(qcalls["st"], now), day_open=op_ or (mac["india"].get("nifty") or {}).get("open"),
-                        quiet={l_.get("key") for l_ in wo["st"].get("legs") or []} if wo["st"].get("on") else set())
+                        quiet={l_.get("key") for l_ in wo["st"].get("legs") or []} if wo["st"].get("on") else set(),
+                        straddle={k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" and p_.get("day") == td_ and not p_.get("sold") for k_ in (p_["ce"], p_["pe"])})
         nf_ = (mo_ or {}).get("nifty") or {}
         if now.strftime("%H:%M") >= "15:31" and px_ and mo_.get("day") == td_:
             row_ = TC.score(st_, td_, nf_.get("prev"), op_, nf_.get("last"))

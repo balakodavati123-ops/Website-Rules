@@ -55,7 +55,7 @@ def step(st: dict, now: datetime, bars: list[tuple], turn: float | None, L: dict
     last = S[-1] if S else None
     since = last[0] if last else 0
     ext = (max if last and last[1] > 0 else min)(c[since:]) if last else None
-    st["now"] = {"hm": hm, "spot": round(c[-1], 1), "turn": turn, "side": last[1] if last else 0, "from": round(last[2], 1) if last else None, "from_hm": hm_of(last[3]) if last else None,
+    st["now"] = {"hm": hm_of(m + 1), "spot": round(c[-1], 1), "turn": turn, "side": last[1] if last else 0, "from": round(last[2], 1) if last else None, "from_hm": hm_of(last[3]) if last else None,
                  "at": hm_of(last[0] + 1) if last else None, "best": round(ext, 1) if last else None, "flip": round(ext - last[1] * turn, 1) if last else None,
                  "up_at": None if last else round(min(c) + turn, 1), "down_at": None if last else round(max(c) - turn, 1), "turns": len(S)}
     a = st.get("active")

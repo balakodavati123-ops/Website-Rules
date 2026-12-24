@@ -64,7 +64,8 @@ def _why(p: dict) -> str:
 
 
 def step(st: dict | None, now: datetime, legs: list[dict], spot: float | None, turn: float | None, skip: set | None = None) -> tuple[dict, list]:
-    """One pass. legs: your open NIFTY options [{key, name, kind, qty, avg, px}] (px: the bid, or the last price). skip: position keys that follow
+    """One pass. legs: your open NIFTY options [{key, name, kind, qty, avg, px, today}] (px: the bid, or the last price; today: True when your
+    orders say all of it was bought today, False when not, None when unknown: then what was held at the last pass of yesterday is carried). skip: position keys that follow
     another plan. Returns the state (day_exit.json) and the phone messages. A SELL stays a SELL until the position is gone."""
     today, hm, skip = now.date().isoformat(), now.strftime("%H:%M"), skip or set()
     st = st or {}
@@ -76,7 +77,9 @@ def step(st: dict | None, now: datetime, legs: list[dict], spot: float | None, t
     out, pos, seen = [], st["pos"], set()
     for l in legs:
         k, avg, px = l["key"], float(l.get("avg") or 0), float(l.get("px") or 0)
-        if k in skip or k in st["carried"] or avg <= 0 or px <= 0 or float(l.get("qty") or 0) <= 0:
+        if l.get("today") is True and k in st["carried"]:
+            st["carried"].remove(k)
+        if k in skip or k in st["carried"] or l.get("today") is False or avg <= 0 or px <= 0 or float(l.get("qty") or 0) <= 0:
             continue
         seen.add(k)
         side, p = (1 if l["kind"] == "CE" else -1), pos.get(k)
