@@ -1,50 +1,106 @@
 {
- "at": "23:47:13",
- "day": "2026-12-24",
- "session": "closed",
+ "at": "05:28:21",
+ "day": "2026-12-25",
+ "session": "pre-open",
  "ref": {
   "day": "2026-12-24",
   "label": "since NIFTY's close on 24 Dec (15:30)"
  },
  "nifty": {
   "last": 25280.4,
-  "prev": 25526.0,
-  "chg_pct": -0.96,
-  "chg_pts": -245.6,
-  "source": "Upstox, real time"
+  "prev": 25459.95,
+  "chg_pct": -0.71,
+  "chg_pts": -179.5,
+  "source": "Yahoo Finance (delayed)"
  },
  "sensex": {
-  "last": 82179.2,
-  "prev": 82965.33,
-  "chg_pct": -0.95,
-  "chg_pts": -786.1,
-  "source": "Upstox, real time"
+  "last": 82141.19,
+  "prev": 82815.05,
+  "chg_pct": -0.81,
+  "chg_pts": -673.9,
+  "source": "Yahoo Finance (delayed)"
  },
- "banknifty": {
-  "last": 62977.1,
-  "prev": 62990.5,
-  "open": 62907.85,
-  "high": 63235.45,
-  "low": 62666.0
- },
- "vix": {
-  "last": 12.66,
-  "prev": 13.07,
-  "open": 13.07,
-  "high": 13.49,
-  "low": 12.47
- },
+ "banknifty": null,
+ "vix": null,
  "implied": {
-  "nifty_pct": 0.141,
-  "nifty_pts": 36.0,
-  "sensex_pct": 0.139,
-  "sensex_pts": 115.0,
+  "nifty_pct": 0.143,
+  "nifty_pts": 36.4,
+  "sensex_pct": 0.14,
+  "sensex_pts": 116.2,
   "missing": [],
-  "session_pct": 0.234,
-  "session_pts": 59.7
+  "session_pct": null,
+  "session_pts": null
  },
- "call": null,
- "pre_open": null,
+ "call": {
+  "direction": "UP",
+  "horizon": "today, close to close",
+  "headline": "More likely up than down today (before the open)",
+  "basis": "Last night's US close and yesterday's crude, rupee, dollar and yields (the pre-open model)",
+  "hit": 54.7,
+  "tested_days": 338,
+  "cut": "pre-open",
+  "confidence": "low",
+  "measured": "Tested on 338 days in 2025-26: right on the day's direction 55 times in 100. It says little about the move after the open (47 in 100)."
+ },
+ "pre_open": {
+  "pct": 0.27,
+  "direction": "UP",
+  "strong": false,
+  "hit": 54.7,
+  "tested_days": 338,
+  "open_to_close_hit": 47.0,
+  "inputs": [
+   {
+    "key": "spx_lastnight",
+    "name": "S&P 500 last night",
+    "chg_pct": 0.71,
+    "day": "2026-12-24",
+    "effect_pct": 0.136
+   },
+   {
+    "key": "vix_lastnight",
+    "name": "US VIX last night",
+    "chg_pct": -5.48,
+    "day": "2026-12-24",
+    "effect_pct": 0.038
+   },
+   {
+    "key": "dxy_yday",
+    "name": "US dollar index yesterday",
+    "chg_pct": -0.29,
+    "day": "2026-12-24",
+    "effect_pct": 0.038
+   },
+   {
+    "key": "ndx_lastnight",
+    "name": "Nasdaq last night",
+    "chg_pct": 0.63,
+    "day": "2026-12-24",
+    "effect_pct": 0.021
+   },
+   {
+    "key": "brent_yday",
+    "name": "Brent crude yesterday",
+    "chg_pct": -2.68,
+    "day": "2026-12-24",
+    "effect_pct": 0.012
+   },
+   {
+    "key": "usdinr_yday",
+    "name": "Dollar in rupees yesterday",
+    "chg_pct": 0.08,
+    "day": "2026-12-24",
+    "effect_pct": -0.001
+   },
+   {
+    "key": "us10y_yday",
+    "name": "US 10-year yield yesterday",
+    "chg_pct": 0.0,
+    "day": "2026-12-24",
+    "effect_pct": 0.0
+   }
+  ]
+ },
  "factors": [
   {
    "key": "usdinr",
@@ -56,7 +112,7 @@
    "weighted": true,
    "beta": -0.3471,
    "effect_pct": 0.035,
-   "effect_pts": 8.9,
+   "effect_pts": 8.8,
    "why": "A weaker rupee drives foreign investors out and makes oil imports dearer",
    "note": null,
    "stale": false,
@@ -117,19 +173,18 @@
    "key": "brent",
    "name": "Brent crude",
    "symbol": "BZ=F",
-   "last": 87.76,
-   "chg_pct": -0.03,
-   "as_of": "24 Dec 23:30",
+   "last": 88.22,
+   "chg_pct": 0.49,
+   "as_of": "25 Dec 00:13",
    "weighted": true,
    "beta": -0.0138,
-   "effect_pct": 0.0,
-   "effect_pts": 0.1,
+   "effect_pct": -0.007,
+   "effect_pts": -1.7,
    "why": "India imports most of its oil: dearer crude widens the trade gap and lifts inflation",
    "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    88.5,
     88.4,
     88.57,
     88.54,
@@ -176,7 +231,8 @@
     88.4,
     87.97,
     87.73,
-    87.76
+    87.75,
+    88.22
    ],
    "ref": 87.79
   },
@@ -184,19 +240,18 @@
    "key": "dxy",
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 106.07,
-   "chg_pct": -0.18,
-   "as_of": "24 Dec 23:27",
+   "last": 106.06,
+   "chg_pct": -0.19,
+   "as_of": "25 Dec 04:34",
    "weighted": true,
    "beta": -0.1694,
-   "effect_pct": 0.03,
-   "effect_pts": 7.7,
+   "effect_pct": 0.032,
+   "effect_pts": 8.0,
    "why": "A strong dollar pulls money out of emerging markets like India",
    "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    106.363,
     106.373,
     106.365,
     106.359,
@@ -242,8 +297,9 @@
     106.056,
     106.052,
     106.05,
-    106.068,
-    106.074
+    106.064,
+    106.047,
+    106.064
    ],
    "ref": 106.262
   },
@@ -251,19 +307,18 @@
    "key": "es",
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7490.5,
-   "chg_pct": 0.48,
-   "as_of": "24 Dec 23:30",
+   "last": 7494.25,
+   "chg_pct": 0.53,
+   "as_of": "24 Dec 23:44",
    "weighted": true,
    "beta": 0.1578,
-   "effect_pct": 0.076,
-   "effect_pts": 19.3,
+   "effect_pct": 0.084,
+   "effect_pts": 21.3,
    "why": "Wall Street's mood, live through the Indian day",
    "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    7427.0,
     7430.25,
     7429.25,
     7428.5,
@@ -310,7 +365,8 @@
     7497.25,
     7485.75,
     7496.75,
-    7490.5
+    7494.25,
+    7494.25
    ],
    "ref": 7454.75
   },
@@ -452,9 +508,9 @@
    "key": "wti",
    "name": "WTI crude",
    "symbol": "CL=F",
-   "last": 80.54,
-   "chg_pct": -0.37,
-   "as_of": "24 Dec 23:30",
+   "last": 80.93,
+   "chg_pct": 0.11,
+   "as_of": "25 Dec 00:14",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -464,7 +520,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    81.28,
     81.43,
     81.45,
     81.42,
@@ -511,7 +566,8 @@
     81.22,
     80.84,
     80.53,
-    80.54
+    80.5,
+    80.93
    ],
    "ref": 80.84
   },
@@ -519,9 +575,9 @@
    "key": "gold",
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3648.0,
-   "chg_pct": -0.26,
-   "as_of": "24 Dec 23:30",
+   "last": 3646.7,
+   "chg_pct": -0.3,
+   "as_of": "25 Dec 00:14",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -531,7 +587,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    3626.5,
     3628.3999,
     3631.3999,
     3630.2,
@@ -578,7 +633,8 @@
     3646.2,
     3648.0,
     3644.8,
-    3648.0
+    3647.6001,
+    3646.7
    ],
    "ref": 3657.5
   },
@@ -586,9 +642,9 @@
    "key": "silver",
    "name": "Silver",
    "symbol": "SI=F",
-   "last": 42.72,
-   "chg_pct": 0.59,
-   "as_of": "24 Dec 23:30",
+   "last": 42.75,
+   "chg_pct": 0.67,
+   "as_of": "25 Dec 00:14",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -598,7 +654,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    41.91,
     41.955,
     42.015,
     42.035,
@@ -645,7 +700,8 @@
     42.735,
     42.705,
     42.645,
-    42.72
+    42.74,
+    42.753
    ],
    "ref": 42.47
   },
@@ -654,8 +710,8 @@
    "name": "Copper",
    "symbol": "HG=F",
    "last": 5.51,
-   "chg_pct": -0.04,
-   "as_of": "24 Dec 23:30",
+   "chg_pct": 0.02,
+   "as_of": "25 Dec 00:14",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -665,7 +721,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    5.4785,
     5.4825,
     5.487,
     5.486,
@@ -712,7 +767,8 @@
     5.5155,
     5.5125,
     5.508,
-    5.5105
+    5.5135,
+    5.5135
    ],
    "ref": 5.5125
   },
@@ -721,8 +777,8 @@
    "name": "Natural gas",
    "symbol": "NG=F",
    "last": 3.12,
-   "chg_pct": -1.01,
-   "as_of": "24 Dec 23:30",
+   "chg_pct": -0.92,
+   "as_of": "25 Dec 00:14",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -732,7 +788,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    3.182,
     3.18,
     3.188,
     3.19,
@@ -779,7 +834,8 @@
     3.127,
     3.118,
     3.121,
-    3.122
+    3.112,
+    3.125
    ],
    "ref": 3.154
   },
@@ -788,8 +844,8 @@
    "name": "US 10-year yield",
    "symbol": "^TNX",
    "last": 5.03,
-   "chg_pct": 0.04,
-   "as_of": "24 Dec 23:22",
+   "chg_pct": 0.0,
+   "as_of": "25 Dec 01:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -799,11 +855,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    5.011,
-    5.005,
-    5.011,
-    5.011,
-    5.011,
     5.007,
     5.009,
     5.016,
@@ -846,7 +897,12 @@
     5.032,
     5.03,
     5.032,
-    5.03
+    5.028,
+    5.028,
+    5.028,
+    5.032,
+    5.03,
+    5.028
    ],
    "ref": 5.028
   },
@@ -854,9 +910,9 @@
    "key": "nq",
    "name": "Nasdaq futures",
    "symbol": "NQ=F",
-   "last": 28256.25,
-   "chg_pct": 0.37,
-   "as_of": "24 Dec 23:30",
+   "last": 28272.5,
+   "chg_pct": 0.43,
+   "as_of": "24 Dec 23:44",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -866,7 +922,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    28057.75,
     28087.25,
     28074.25,
     28069.25,
@@ -913,7 +968,8 @@
     28329.75,
     28258.75,
     28277.0,
-    28256.25
+    28272.5,
+    28272.5
    ],
    "ref": 28152.0
   },
@@ -921,9 +977,9 @@
    "key": "vix_us",
    "name": "US fear index (VIX)",
    "symbol": "^VIX",
-   "last": 14.91,
-   "chg_pct": -4.36,
-   "as_of": "24 Dec 23:22",
+   "last": 14.82,
+   "chg_pct": -4.94,
+   "as_of": "24 Dec 23:45",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -933,7 +989,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    15.86,
     15.87,
     15.87,
     15.81,
@@ -979,8 +1034,9 @@
     14.99,
     14.97,
     15.07,
-    14.95,
-    14.91
+    14.82,
+    14.82,
+    14.82
    ],
    "ref": 15.59
   },
@@ -1056,7 +1112,7 @@
    "name": "Euro Stoxx 50",
    "symbol": "^STOXX50E",
    "last": 6257.19,
-   "chg_pct": 0.25,
+   "chg_pct": 0.0,
    "as_of": "24 Dec 22:30",
    "weighted": false,
    "beta": null,
@@ -1116,38 +1172,26 @@
     6257.1899,
     6257.19
    ],
-   "ref": 6241.8198
-  },
-  {
-   "key": "mcx_crude",
-   "name": "MCX crude (rupees)",
-   "symbol": "CRUDEOILM FUT 19 JAN 27",
-   "last": 7499.0,
-   "chg_pct": -0.94,
-   "as_of": "24 Dec 23:47",
-   "weighted": false,
-   "why": "Crude traded in India, live all day (Upstox); includes the rupee's move",
-   "note": "change since MCX's previous close (23:30)",
-   "stale": false
+   "ref": 6257.1899
   }
  ],
  "news_tone": {
-  "headlines": 55,
-  "bad": 35,
-  "good": 11
+  "headlines": 23,
+  "bad": 18,
+  "good": 4
  },
  "caution": {
   "level": "WATCH",
   "side": "DOWN",
   "moves": [],
   "headlines": [
-   "Brent eases to $90 on Trump\u2019s signals of no immediate Iran strikes even as tanker attacks persist",
-   "Rupee falls 21 paise to close at 93.00 against US dollar",
-   "Taking Stock: No Santa rally on D-St; Sensex plunges 786 pts, Nifty below 25,300 - TradingView",
-   "Sensex & Nifty tumble nearly 1% dragged down by selling in IT and FMCG stocks - MillenniumPost"
+   "BSE SENSEX Sinks 786 Points to 82,179.20 as Fed Rate-Hike Fears Hit IT and FMCG Stocks - BBN Times",
+   "Liquor stock United Spirits tanks 8%, trades near 52-week low; here's why",
+   "AGI Infra Stock Crash: Here's what the company said about ED raids at its premises",
+   "U.S. inflation fears trigger sell-off in Indian equities; Nifty falls 1% - The Hindu"
   ],
-  "n_headlines": 71,
-  "text": "WATCH: 71 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
+  "n_headlines": 28,
+  "text": "WATCH: 28 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
  },
  "big_moves": [],
  "rupee_record": null,
@@ -1156,73 +1200,71 @@
   {
    "key": "geo",
    "label": "war, attacks, shipping, sanctions and tariffs",
-   "count": 27,
-   "neg": 24,
-   "pos": 3,
-   "latest": {
-    "headline": "Brent eases to $90 on Trump\u2019s signals of no immediate Iran strikes even as tanker attacks persist",
-    "source": "CNBC-TV18",
-    "time": "24 Dec 23:40"
-   }
-  },
-  {
-   "key": "rates",
-   "label": "RBI, rates and inflation",
-   "count": 17,
-   "neg": 7,
+   "count": 10,
+   "neg": 9,
    "pos": 1,
    "latest": {
-    "headline": "India stocks dip after RBI hikes rates for first time in nearly 4 yrs",
-    "source": "Yahoo-Nifty",
-    "time": "24 Dec 23:45"
-   }
-  },
-  {
-   "key": "rupee",
-   "label": "the rupee and the dollar",
-   "count": 12,
-   "neg": 7,
-   "pos": 4,
-   "latest": {
-    "headline": "Rupee falls 21 paise to close at 93.00 against US dollar",
-    "source": "BusinessLine",
-    "time": "24 Dec 23:35"
+    "headline": "ServiceNow warns of AI Platform zero-day exploited in attacks - BleepingComputer",
+    "source": "GoogleNews-Business",
+    "time": "25 Dec 02:46"
    }
   },
   {
    "key": "crude",
    "label": "crude oil",
-   "count": 11,
-   "neg": 10,
+   "count": 7,
+   "neg": 6,
    "pos": 1,
    "latest": {
-    "headline": "Brent eases to $90 on Trump\u2019s signals of no immediate Iran strikes even as tanker attacks persist",
-    "source": "CNBC-TV18",
-    "time": "24 Dec 23:40"
+    "headline": "Oil prices, corporate flows push rupee to sharpest weekly fall in sixteen",
+    "source": "ET",
+    "time": "25 Dec 04:17"
+   }
+  },
+  {
+   "key": "rupee",
+   "label": "the rupee and the dollar",
+   "count": 6,
+   "neg": 4,
+   "pos": 2,
+   "latest": {
+    "headline": "Oil prices, corporate flows push rupee to sharpest weekly fall in sixteen",
+    "source": "ET",
+    "time": "25 Dec 04:17"
+   }
+  },
+  {
+   "key": "rates",
+   "label": "RBI, rates and inflation",
+   "count": 5,
+   "neg": 4,
+   "pos": 0,
+   "latest": {
+    "headline": "U.S. inflation fears trigger sell-off in Indian equities; Nifty falls 1% - The Hindu",
+    "source": "GoogleNews",
+    "time": "25 Dec 04:22"
    }
   },
   {
    "key": "us",
    "label": "the US markets and the Fed",
-   "count": 8,
-   "neg": 0,
-   "pos": 3,
+   "count": 4,
+   "neg": 2,
+   "pos": 1,
    "latest": {
-    "headline": "Sensex settles 800 pts lower, Nifty ends below 25,300: US Fed rate hike concerns among key factors behind... - Moneycontrol.com",
+    "headline": "BSE SENSEX Sinks 786 Points to 82,179.20 as Fed Rate-Hike Fears Hit IT and FMCG Stocks - BBN Times",
     "source": "GoogleNews",
-    "time": "24 Dec 23:09"
+    "time": "25 Dec 05:08"
    }
   }
  ],
  "reasons": [
-  "NIFTY is down 246 points (-0.96%) at 25,280 at the close; Sensex -0.95%.",
-  "S&P 500 futures is up 0.5% since NIFTY's last close: on past days that has meant about +19 NIFTY points.",
+  "NIFTY is down 180 points (-0.71%) at 25,280 at its last close (24 Dec); Sensex -0.81%.",
+  "S&P 500 futures is up 0.5% since NIFTY's last close: on past days that has meant about +21 NIFTY points.",
   "The rupee is 0.10% stronger (92.83 per dollar) since NIFTY's last close: on past days that has meant about +9 NIFTY points.",
   "US dollar index is down 0.2% since NIFTY's last close: on past days that has meant about +8 NIFTY points.",
-  "India VIX, the fear gauge, is down 3% at 12.7: traders expect smaller moves.",
-  "India's own news today is mostly bad for the market: 35 bad and 11 good among 55 headlines on these themes (shown for context: headlines are not part of the tested call).",
-  "Today's headlines: 27 on war, attacks, shipping, sanctions and tariffs, 17 on RBI, rates and inflation, 12 on the rupee and the dollar, 11 on crude oil. Latest on war, attacks, shipping, sanctions and tariffs: \"Brent eases to $90 on Trump\u2019s signals of no immediate Iran strikes even as tanker attacks persist\".",
-  "World markets account for about +60 of NIFTY's -246 points in today's session. The rest is India's own news and money flows (on a typical day world markets explain about a fifth of the move)."
+  "India's own news today is mostly bad for the market: 18 bad and 4 good among 23 headlines on these themes (shown for context: headlines are not part of the tested call).",
+  "Today's headlines: 10 on war, attacks, shipping, sanctions and tariffs, 7 on crude oil, 6 on the rupee and the dollar, 5 on RBI, rates and inflation. Latest on war, attacks, shipping, sanctions and tariffs: \"ServiceNow warns of AI Platform zero-day exploited in attacks - BleepingComputer\"."
  ],
  "model": {
   "r2": 0.201,
@@ -1230,25 +1272,13 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "23:37:59",
+ "world_at": "05:18:52",
  "alerts": [
   {
-   "key": "2026-12-24:call:DOWN",
-   "at": "14:47",
-   "title": "Live call: NIFTY down",
-   "body": "More likely to fall than rise for the rest of today. NIFTY's own move so far; world markets are roughly neutral. In tests on 481 similar days (at 13:15), this was right 54 times in 100."
-  },
-  {
-   "key": "2026-12-24:silver:+1",
-   "at": "12:01",
-   "title": "Silver +3.0%",
-   "body": "Silver is up 3.0% since NIFTY's last close. Follows gold and industrial demand."
-  },
-  {
-   "key": "2026-12-24:caution:WATCH",
-   "at": "01:36",
+   "key": "2026-12-25:caution:WATCH",
+   "at": "00:20",
    "title": "WATCH: shock against Indian shares",
-   "body": "WATCH: 3 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens. Latest: Wall Street lower on AI worries, Middle East attacks push up oil prices - Reuters"
+   "body": "WATCH: 4 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens. Latest: Bank of India suspends fund transfers, QR payments after suspected cyber attack: Which services are hit? - Livemint"
   }
  ],
  "events": []
