@@ -20,9 +20,84 @@
    "margin": null,
    "est_cost": 37.68,
    "status": "REJECTED"
+  },
+  "K261224-231": {
+   "id": "K261224-231",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "DIXON",
+   "label": "DIXON long",
+   "side": "BUY",
+   "qty": 3,
+   "entry": 12450.4896,
+   "stop": 12402.95,
+   "target": 12507.5,
+   "created": "12:30:34",
+   "day": "2026-12-24",
+   "hold_min": 10,
+   "qty_sent": 3,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.81,
+   "status": "REJECTED"
+  },
+  "K261224-232": {
+   "id": "K261224-232",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "M&M",
+   "label": "M&M short",
+   "side": "SELL",
+   "qty": 11,
+   "entry": 3462.5074,
+   "stop": 3471.65,
+   "target": 3451.55,
+   "created": "12:41:06",
+   "day": "2026-12-24",
+   "hold_min": 10,
+   "qty_sent": 11,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.02,
+   "status": "REJECTED"
+  },
+  "K261224-233": {
+   "id": "K261224-233",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "BSE",
+   "label": "BSE short",
+   "side": "SELL",
+   "qty": 9,
+   "entry": 4276.8445,
+   "stop": 4289.65,
+   "target": 4261.5,
+   "created": "12:42:15",
+   "day": "2026-12-24",
+   "hold_min": 10,
+   "qty_sent": 9,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.16,
+   "status": "REJECTED"
   }
  },
  "events": [
+  {
+   "t": "12:42:15",
+   "text": "REJECTED BSE short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "12:41:06",
+   "text": "REJECTED M&M short: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "12:30:34",
+   "text": "REJECTED DIXON long: target is less than 1.2 times the risk"
+  },
   {
    "t": "12:21:10",
    "text": "REJECTED ADANIPOWER short: target is less than 1.2 times the risk"
@@ -490,18 +565,6 @@
   {
    "t": "09:44:04",
    "text": "DRY BUY 9 LT stop 4160.15 (gate closed)"
-  },
-  {
-   "t": "12:16:18",
-   "text": "DRY BUY 257 PNB stop 154.55 (gate closed)"
-  },
-  {
-   "t": "12:15:14",
-   "text": "DRY BUY 61 KALYANKJIL stop 647.4 (gate closed)"
-  },
-  {
-   "t": "12:07:39",
-   "text": "DRY SELL 179 GROWW stop 223.15 (gate closed)"
   }
  ],
  "day": {
@@ -515,7 +578,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-24T12:26:13+05:30",
+ "updated_at": "2026-12-24T18:07:07+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,

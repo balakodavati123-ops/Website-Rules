@@ -1,19 +1,11 @@
 {
- "open_day": "2026-12-24",
- "at": "2026-12-24T09:14:46+05:30",
- "close_day": "2026-12-23",
- "spot_close": 25459.6,
- "gift": {
-  "px": 25458.5,
-  "expiry": "2026-12-29",
-  "at": "24-Dec-2026 09:11:38",
-  "close": 25522.0,
-  "read": "2026-12-24T09:11:36+05:30",
-  "pct": -0.12,
-  "ref_hm": "15:30"
- },
+ "open_day": "2026-12-28",
+ "at": "2026-12-24T18:07:00+05:30",
+ "close_day": "2026-12-24",
+ "spot_close": 25263.65,
+ "gift": null,
  "legs_skipped": [],
- "book_at": "2026-12-24T09:13:54+05:30",
+ "book_at": "2026-12-24T18:06:17+05:30",
  "record": [
   {
    "day": "2026-12-18",
@@ -41,26 +33,51 @@
   }
  ],
  "est": {
-  "check": "08:45",
-  "pct": 0.36,
-  "p10": -0.056,
-  "p90": 0.796,
-  "edge": true,
+  "check": "18:30",
+  "pct": 0.018,
+  "p10": -0.592,
+  "p90": 0.529,
+  "edge": false,
   "test": {
    "days": 293,
    "from": "2025-10-03",
    "to": "2026-12-11",
-   "corr": 0.748,
-   "direction_hit": 71.0,
-   "mae_pct": 0.294,
+   "corr": 0.034,
+   "direction_hit": 49.1,
+   "mae_pct": 0.399,
    "mae_if_no_gap_pct": 0.386,
-   "big_days": 95,
-   "big_hit": 87.4,
-   "p10_pct": -0.416,
-   "p90_pct": 0.436
+   "big_days": 8,
+   "big_hit": 75.0,
+   "p10_pct": -0.61,
+   "p90_pct": 0.511
   },
   "missing": []
  },
+ "view": {
+  "likely_rs": -727.59,
+  "low_rs": -2881.99,
+  "high_rs": 2393.02,
+  "chance_up": 32,
+  "legs": [
+   {
+    "name": "25400 CE",
+    "qty": 65.0,
+    "close": 73.0,
+    "expiry": "2026-12-29",
+    "at_open_rs": -727.59,
+    "value_at_open": 61.81
+   }
+  ],
+  "if_gap": {
+   "-1.0": -3840.38,
+   "-0.5": -2768.68,
+   "+0.0": -818.66,
+   "+0.5": 2346.61,
+   "+1.0": 6931.32
+  },
+  "stop_gap": null
+ },
+ "sent": {},
  "state": {
   "gift": {
    "px": 25458.5,
@@ -69,17 +86,28 @@
    "close": 25522.0,
    "read": "2026-12-24T09:11:36+05:30"
   },
-  "open_day": "2026-12-24",
+  "open_day": "2026-12-28",
   "sent": {},
   "last_pct": null,
-  "spot": 25459.6,
+  "spot": 25263.65,
   "closes": {
-   "64019": 191.65
+   "64019": 73.0
   },
   "legs_at": null,
   "book": {
-   "at": "2026-12-24T09:13:54+05:30",
-   "open": []
+   "at": "2026-12-24T18:06:17+05:30",
+   "open": [
+    {
+     "symbol": "NIFTY",
+     "kind": "CE",
+     "strike": 25400,
+     "expiry": "2026-12-29",
+     "qty": 65.0,
+     "avg": 133.0,
+     "security_id": "64019",
+     "ltp": 56.4
+    }
+   ]
   },
   "gift_ref": {
    "day": "2026-12-23",
@@ -117,6 +145,6 @@
     "book_open_rs": -2267.25
    }
   ],
-  "gift_err": "HTTP Error 403: Forbidden"
+  "gift_err": "could not convert string to float: '-'"
  }
 }

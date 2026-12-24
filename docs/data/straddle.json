@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-24T12:26:06+05:30",
+ "updated_at": "2026-12-24T15:45:53+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,246",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,039",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1245.5,
-   "win_rate": 12.5,
+   "avg_rs": -1039.0,
+   "win_rate": 17.5,
    "dates": [
-    "2025-10-30",
-    "2023-08-18",
-    "2025-11-07",
-    "2026-09-10",
-    "2026-02-12"
+    "2023-09-01",
+    "2025-11-06",
+    "2024-07-26",
+    "2025-11-19",
+    "2026-09-10"
    ]
   },
   "features": {
@@ -21,7 +21,7 @@
    "vix_pct": 35.3,
    "rv_iv": 0.43,
    "gap": -0.14,
-   "vix_chg": 1.53,
+   "vix_chg": -3.75,
    "dte": 5,
    "prev_close": 25526.0
   },
@@ -52,35 +52,35 @@
    "win_rate": 15.4,
    "pf": 0.21
   },
-  "at": "12:26",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.71%)",
+  "basis": "the morning's move from the open (-0.82%)",
   "confidence": "High",
   "news_support": 1,
   "news_against": 1,
   "reasons": [
-   "the first 45 minutes covered 0.83% (high to low): the market is moving",
-   "NIFTY is -0.71% from its open by 10:00",
-   "market-wide news today: Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti A; Bosch Share Price Today: Stock Tanks 11% A Day After Stock Split, Bonus Issue Adjustment"
+   "the first 45 minutes covered 0.95% (high to low): the market is moving",
+   "NIFTY is -0.82% from its open by 10:00",
+   "market-wide news today: Swan Defence bags \u20b9751-1,500 crore order from Norway\u2019s Wilson ASA for four cargo vessels; GE Shipping orders 3 new tankers, buys a second-hand vessel; sells 19-year-old vessel"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.83% (high to low): the market is moving",
-   "NIFTY is -0.71% from its open by 10:00",
-   "market-wide news today: Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti A; Bosch Share Price Today: Stock Tanks 11% A Day After Stock Split, Bonus Issue Adjustment"
+   "the first 45 minutes covered 0.95% (high to low): the market is moving",
+   "NIFTY is -0.82% from its open by 10:00",
+   "market-wide news today: Swan Defence bags \u20b9751-1,500 crore order from Norway\u2019s Wilson ASA for four cargo vessels; GE Shipping orders 3 new tankers, buys a second-hand vessel; sells 19-year-old vessel"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 1,
-   "net": 1,
+   "strong": 0,
+   "net": 0,
    "macro": [
-    "Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti A",
-    "Bosch Share Price Today: Stock Tanks 11% A Day After Stock Split, Bonus Issue Adjustment",
-    "Why is TVS Supply Chains share price falling today? Stock crashes 7% after large trade, ex"
+    "Swan Defence bags \u20b9751-1,500 crore order from Norway\u2019s Wilson ASA for four cargo vessels",
+    "GE Shipping orders 3 new tankers, buys a second-hand vessel; sells 19-year-old vessel",
+    "Stock Market LIVE: Sensex plunges 842 points, Nifty at 25,264 in closing auction session"
    ],
    "mood": "bearish",
    "fc": 0.18
@@ -209,18 +209,10 @@
   }
  },
  "live": {
-  "n": 18,
-  "wins": 6,
-  "total_rs": -855,
+  "n": 19,
+  "wins": 7,
+  "total_rs": 358,
   "trades": [
-   {
-    "id": "F261130-119",
-    "day": "2026-11-30",
-    "label": "NIFTY long straddle \u00b7 12-01",
-    "status": "WIN",
-    "pnl_rs": 5357.25,
-    "why": "time"
-   },
    {
     "id": "F261201-130",
     "day": "2026-12-01",
@@ -307,6 +299,14 @@
     "label": "NIFTY long straddle \u00b7 12-29",
     "status": "LOSS",
     "pnl_rs": -1204.5,
+    "why": "time"
+   },
+   {
+    "id": "F261224-229",
+    "day": "2026-12-24",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "WIN",
+    "pnl_rs": 1213.5,
     "why": "time"
    }
   ]

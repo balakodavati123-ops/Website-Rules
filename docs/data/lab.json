@@ -1284,6 +1284,66 @@
    ]
   },
   {
+   "strategy": "long_straddle",
+   "team": "intraday",
+   "desk": "FNO",
+   "stage": "TESTED",
+   "closed": 19,
+   "open": 0,
+   "net_rs": 358.5,
+   "win_rate": 36.8,
+   "since": "2026-11-19",
+   "passed": 2,
+   "checks": [
+    {
+     "name": "Enough trades",
+     "ok": false,
+     "value": "19 closed",
+     "need": "30 or more"
+    },
+    {
+     "name": "Profit after charges",
+     "ok": true,
+     "value": "\u20b9358",
+     "need": "above \u20b90"
+    },
+    {
+     "name": "Survives double costs",
+     "ok": false,
+     "value": "\u20b9-1,162",
+     "need": "above \u20b90 with one more round trip of charges per trade"
+    },
+    {
+     "name": "Out of sample",
+     "ok": false,
+     "value": "\u20b9-6,024 on the latest 6",
+     "need": "the most recent 30% of trades still profitable"
+    },
+    {
+     "name": "Beats chance",
+     "ok": null,
+     "value": "needs 5 trades with a stop and target",
+     "need": "z of 1.0 or more"
+    },
+    {
+     "name": "Profitable on most days",
+     "ok": false,
+     "value": "7 of 19 days",
+     "need": "half the days or more, over 5+ days"
+    },
+    {
+     "name": "Losing streak in limits",
+     "ok": true,
+     "value": "worst run 8",
+     "need": "8 losses in a row at most"
+    }
+   ],
+   "lessons": [
+    "18 of 19 trades ended at the time.",
+    "Average win \u20b93,398 against average loss \u20b91,952."
+   ]
+  },
+  {
    "strategy": "mcx_momentum",
    "team": null,
    "desk": "COMMODITY",
@@ -1401,66 +1461,6 @@
    "lessons": [
     "16 of 18 trades ended at the EMA9 breach.",
     "Average win \u20b91,596 against average loss \u20b9946."
-   ]
-  },
-  {
-   "strategy": "long_straddle",
-   "team": "intraday",
-   "desk": "FNO",
-   "stage": "TESTED",
-   "closed": 18,
-   "open": 1,
-   "net_rs": -855.0,
-   "win_rate": 33.3,
-   "since": "2026-11-19",
-   "passed": 1,
-   "checks": [
-    {
-     "name": "Enough trades",
-     "ok": false,
-     "value": "18 closed",
-     "need": "30 or more"
-    },
-    {
-     "name": "Profit after charges",
-     "ok": false,
-     "value": "\u20b9-855",
-     "need": "above \u20b90"
-    },
-    {
-     "name": "Survives double costs",
-     "ok": false,
-     "value": "\u20b9-2,295",
-     "need": "above \u20b90 with one more round trip of charges per trade"
-    },
-    {
-     "name": "Out of sample",
-     "ok": false,
-     "value": "\u20b9-7,445 on the latest 6",
-     "need": "the most recent 30% of trades still profitable"
-    },
-    {
-     "name": "Beats chance",
-     "ok": null,
-     "value": "needs 5 trades with a stop and target",
-     "need": "z of 1.0 or more"
-    },
-    {
-     "name": "Profitable on most days",
-     "ok": false,
-     "value": "6 of 18 days",
-     "need": "half the days or more, over 5+ days"
-    },
-    {
-     "name": "Losing streak in limits",
-     "ok": true,
-     "value": "worst run 8",
-     "need": "8 losses in a row at most"
-    }
-   ],
-   "lessons": [
-    "17 of 18 trades ended at the time.",
-    "Average win \u20b93,762 against average loss \u20b91,952."
    ]
   },
   {
@@ -1588,47 +1588,47 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "INVESTIGATE",
-   "closed": 91,
-   "open": 1,
-   "net_rs": -6744.22,
-   "win_rate": 14.3,
+   "closed": 95,
+   "open": 0,
+   "net_rs": -6763.13,
+   "win_rate": 14.7,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": true,
-     "value": "91 closed",
+     "value": "95 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-6,744",
+     "value": "\u20b9-6,763",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-8,564",
+     "value": "\u20b9-8,663",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-1,768 on the latest 28",
+     "value": "\u20b9-1,399 on the latest 29",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 5 vs 41.7 by chance (z -7.72)",
+     "value": "targets 6 vs 43.5 by chance (z -7.72)",
      "need": "z of 1.0 or more"
     },
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "0 of 17 days",
+     "value": "0 of 18 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1639,8 +1639,8 @@
     }
    ],
    "lessons": [
-    "73 of 91 trades ended at the time.",
-    "Average win \u20b973 against average loss \u20b999."
+    "76 of 95 trades ended at the time.",
+    "Average win \u20b975 against average loss \u20b997."
    ]
   },
   {
@@ -1720,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-23",
-  "time": "23 Dec 15:50",
-  "text": "What worked: The early flat-open call (-15) was close, as Nifty opened about 18 points lower. Nifty closed at 25,526.0, up about 61 points from yesterday and about 80 above the roughly 25,447 level at 09:45. The later sideways calls at prob_up 0.50 were fair.\nWhat did not: My DOWN leans at 0.42 in the morning were wrong as Nifty recovered into the close. The company lost Rs 1,276.68 (Scalping -72.18 plus Intraday -1,204.50, which matches). The 29 December long straddle lost 1,204.50 and scalping won 3 of 8. COO notes say scalping targets hit 7 times against 53.7 expected by chance (z -8.56), so no edge so far, and the Nifty forecast was right on direction only 40% of 25 days. Paper results are not proof of an edge, and the lab's long_breakout +12,003.75 rests on only 5 closed trades.\nWhat I am changing tomorrow: Keep prob_up near 0.50 unless world markets and Nifty clearly agree, and avoid leaning on the early drop.\nWatch tomorrow: PCE inflation reaction, the 25,500 put wall and 26,000 call wall, rupee, crude.",
+  "day": "2026-12-24",
+  "time": "24 Dec 15:51",
+  "text": "What worked: My DOWN calls held. Nifty closed at 25,280.4, down about 245 points from yesterday and well below the roughly 25,410 level at 09:45, with Sensex down about 800 points at the low. The 29 December long straddle made Rs 1,213.50.\nWhat did not: My pre-open gap call of +10 was wrong in direction, though small, and the morning call was a coin flip until Nifty fell. Scalping lost Rs 18.91, winning 1 of 4. The company made Rs 1,194.59 in total (Scalping -18.91 plus Intraday +1,213.50, which matches). COO notes say scalping targets hit 8 times against 55.6 expected by chance (z -8.57), so no edge so far, and the Nifty forecast was right on direction only 38% of 26 days. One good straddle day is not proof of an edge, and the lab's long_breakout +12,003.75 rests on only 5 closed trades.\nWhat I am changing tomorrow: Keep the call flat, since I cannot verify whether the market trades on 25 December.\nWatch tomorrow: Whether markets are open, the 25,000 put wall and 25,500 call wall, bank liquidity, US futures.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "24 Dec 11:50",
+  "last": "24 Dec 15:51",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

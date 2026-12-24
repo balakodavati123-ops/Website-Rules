@@ -1,15 +1,57 @@
 {
  "day": "2026-12-24",
- "pairs": [],
- "sent": {},
+ "pairs": [
+  {
+   "id": "NIFTY|2026-12-29|25400|CE+NIFTY|2026-12-29|25400|PE",
+   "ce": "NIFTY|2026-12-29|25400|CE",
+   "pe": "NIFTY|2026-12-29|25400|PE",
+   "name": "25400 CE + 25400 PE",
+   "expiry": "2026-12-29",
+   "qty": 65.0,
+   "entry": {
+    "NIFTY|2026-12-29|25400|CE": 133.0,
+    "NIFTY|2026-12-29|25400|PE": 147.25
+   },
+   "peak": {
+    "NIFTY|2026-12-29|25400|CE": 122.55
+   },
+   "win": "NIFTY|2026-12-29|25400|PE",
+   "sold": {
+    "NIFTY|2026-12-29|25400|PE": {
+     "rs": 2011.75,
+     "at": null,
+     "by": "you"
+    },
+    "NIFTY|2026-12-29|25400|CE": {
+     "rs": -3721.25,
+     "at": "15:15",
+     "by": "plan",
+     "px": 75.75,
+     "why": "15:15: out"
+    }
+   },
+   "status": "OPEN",
+   "day": "2026-12-24",
+   "floor": 102.05,
+   "target": 133.0
+  }
+ ],
+ "sent": {
+  "NIFTY|2026-12-29|25400|CE": {
+   "last": "SELL",
+   "at": "15:27",
+   "n": 1,
+   "near": null,
+   "sell_n": 1
+  }
+ },
  "carried": [
-  "NIFTY|2026-12-29|25400|CE",
   "NIFTY|2026-12-29|25400|PE"
  ],
  "ended": [
   "25400 CE + 25400 PE"
  ],
- "at": "2026-12-24T12:25:57+05:30",
+ "at": "2026-12-24T15:31:49+05:30",
  "legs": [
   {
    "key": "NIFTY|2026-12-29|25400|CE",
@@ -19,26 +61,28 @@
    "expiry": "2026-12-29",
    "qty": 65.0,
    "avg": 133.0,
-   "ltp": 105.1,
+   "ltp": 71.2,
    "realized": 0.0,
    "name": "25400 CE",
-   "px": 103.15,
-   "pair": null,
-   "action": "HOLD",
-   "why": "the tested plan: keep it with the stop Rs 79.8, sell at 15:15 on Mon 28 Dec if still out of the money",
-   "urgent": false
+   "today": true,
+   "bought": "09:54:03",
+   "sold": null,
+   "px": 72.0,
+   "pair": "NIFTY|2026-12-29|25400|CE+NIFTY|2026-12-29|25400|PE",
+   "action": "SELL",
+   "urgent": true,
+   "why": "15:15: out (still held)"
   }
  ],
  "eye": {
   "tilt": 0,
   "votes": -1,
   "lines": [
-   "Heaviest stocks: nobody in control, order books -0.11",
+   "Heaviest stocks: nobody in control, order books -0.15",
    "Your rule: BUY PUTS \u00b7 the order books are mixed",
-   "Quantum: NIFTY 25,201-25,425 at the close (8 in 10), middle 25,308",
-   "Options price \u00b1118 pts for the rest of today"
+   "Options price \u00b10 pts for the rest of today"
   ],
-  "spot": 25311.0
+  "spot": 25263.65
  },
  "rule": {
   "win": 0.3,
