@@ -1,7 +1,7 @@
 {
- "at": "05:28:21",
+ "at": "11:10:16",
  "day": "2026-12-25",
- "session": "pre-open",
+ "session": "open",
  "ref": {
   "day": "2026-12-24",
   "label": "since NIFTY's close on 24 Dec (15:30)"
@@ -23,103 +23,48 @@
  "banknifty": null,
  "vix": null,
  "implied": {
-  "nifty_pct": 0.143,
-  "nifty_pts": 36.4,
-  "sensex_pct": 0.14,
-  "sensex_pts": 116.2,
-  "missing": [],
+  "nifty_pct": 0.004,
+  "nifty_pts": 1.0,
+  "sensex_pct": 0.0,
+  "sensex_pts": 0.1,
+  "missing": [
+   "Dollar in rupees (not updating)",
+   "Brent crude (not updating)",
+   "US dollar index (not updating)",
+   "S&P 500 futures (not updating)"
+  ],
   "session_pct": null,
   "session_pts": null
  },
  "call": {
-  "direction": "UP",
-  "horizon": "today, close to close",
-  "headline": "More likely up than down today (before the open)",
-  "basis": "Last night's US close and yesterday's crude, rupee, dollar and yields (the pre-open model)",
-  "hit": 54.7,
-  "tested_days": 338,
-  "cut": "pre-open",
-  "confidence": "low",
-  "measured": "Tested on 338 days in 2025-26: right on the day's direction 55 times in 100. It says little about the move after the open (47 in 100)."
+  "direction": "DOWN",
+  "headline": "More likely to fall than rise for the rest of today",
+  "basis": "NIFTY's own move so far; world markets are roughly neutral",
+  "hit": 55.1,
+  "tested_days": 481,
+  "cut": "10:15",
+  "measured": "In tests on 481 similar days (at 10:15), this was right 55 times in 100.",
+  "horizon": "rest of today",
+  "confidence": "low"
  },
- "pre_open": {
-  "pct": 0.27,
-  "direction": "UP",
-  "strong": false,
-  "hit": 54.7,
-  "tested_days": 338,
-  "open_to_close_hit": 47.0,
-  "inputs": [
-   {
-    "key": "spx_lastnight",
-    "name": "S&P 500 last night",
-    "chg_pct": 0.71,
-    "day": "2026-12-24",
-    "effect_pct": 0.136
-   },
-   {
-    "key": "vix_lastnight",
-    "name": "US VIX last night",
-    "chg_pct": -5.48,
-    "day": "2026-12-24",
-    "effect_pct": 0.038
-   },
-   {
-    "key": "dxy_yday",
-    "name": "US dollar index yesterday",
-    "chg_pct": -0.29,
-    "day": "2026-12-24",
-    "effect_pct": 0.038
-   },
-   {
-    "key": "ndx_lastnight",
-    "name": "Nasdaq last night",
-    "chg_pct": 0.63,
-    "day": "2026-12-24",
-    "effect_pct": 0.021
-   },
-   {
-    "key": "brent_yday",
-    "name": "Brent crude yesterday",
-    "chg_pct": -2.68,
-    "day": "2026-12-24",
-    "effect_pct": 0.012
-   },
-   {
-    "key": "usdinr_yday",
-    "name": "Dollar in rupees yesterday",
-    "chg_pct": 0.08,
-    "day": "2026-12-24",
-    "effect_pct": -0.001
-   },
-   {
-    "key": "us10y_yday",
-    "name": "US 10-year yield yesterday",
-    "chg_pct": 0.0,
-    "day": "2026-12-24",
-    "effect_pct": 0.0
-   }
-  ]
- },
+ "pre_open": null,
  "factors": [
   {
    "key": "usdinr",
    "name": "Dollar in rupees",
    "symbol": "INR=X",
-   "last": 92.827,
-   "chg_pct": -0.1,
-   "as_of": "24 Dec 22:04",
+   "last": 92.93,
+   "chg_pct": 0.01,
+   "as_of": "25 Dec 09:00",
    "weighted": true,
    "beta": -0.3471,
-   "effect_pct": 0.035,
-   "effect_pts": 8.8,
+   "effect_pct": -0.004,
+   "effect_pts": -1.0,
    "why": "A weaker rupee drives foreign investors out and makes oil imports dearer",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 09:00",
+   "stale": true,
    "via": null,
    "spark": [
-    92.835,
-    92.835,
     92.835,
     92.835,
     92.74,
@@ -165,7 +110,9 @@
     92.827,
     92.827,
     92.827,
-    92.827
+    92.827,
+    92.93,
+    92.93
    ],
    "ref": 92.92
   },
@@ -181,8 +128,8 @@
    "effect_pct": -0.007,
    "effect_pts": -1.7,
    "why": "India imports most of its oil: dearer crude widens the trade gap and lifts inflation",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 00:13",
+   "stale": true,
    "via": null,
    "spark": [
     88.4,
@@ -248,8 +195,8 @@
    "effect_pct": 0.032,
    "effect_pts": 8.0,
    "why": "A strong dollar pulls money out of emerging markets like India",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 04:34",
+   "stale": true,
    "via": null,
    "spark": [
     106.373,
@@ -315,8 +262,8 @@
    "effect_pct": 0.084,
    "effect_pts": 21.3,
    "why": "Wall Street's mood, live through the Indian day",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 24 Dec 23:44",
+   "stale": true,
    "via": null,
    "spark": [
     7430.25,
@@ -374,36 +321,18 @@
    "key": "n225",
    "name": "Nikkei 225",
    "symbol": "^N225",
-   "last": 60615.39,
-   "chg_pct": 0.0,
-   "as_of": "24 Dec 12:15",
+   "last": 60271.65,
+   "chg_pct": -0.74,
+   "as_of": "25 Dec 10:55",
    "weighted": true,
    "beta": 0.1359,
-   "effect_pct": 0.0,
-   "effect_pts": 0.0,
+   "effect_pct": -0.101,
+   "effect_pts": -25.7,
    "why": "Asia's biggest market, open before and during India's morning",
-   "note": "no trade since NIFTY's close",
+   "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    60707.7305,
-    60898.5,
-    60769.1992,
-    60733.1094,
-    60726.2812,
-    60631.9414,
-    60424.1289,
-    60505.2109,
-    60450.2305,
-    60350.1602,
-    60341.9688,
-    60297.75,
-    60274.0586,
-    60308.8516,
-    60348.0195,
-    60341.5781,
-    60310.2305,
-    60331.8984,
     60260.0195,
     60227.7383,
     60193.1211,
@@ -432,10 +361,28 @@
     60681.9297,
     60703.2188,
     60722.1094,
-    60615.3906,
-    60615.39
+    60543.6211,
+    60391.2617,
+    60445.4609,
+    60553.5391,
+    60398.4297,
+    60468.2891,
+    60417.4805,
+    60464.0,
+    60338.1094,
+    60315.2188,
+    60316.3203,
+    60228.25,
+    60253.4102,
+    60201.6914,
+    60289.5508,
+    60285.3008,
+    60305.7617,
+    60288.9102,
+    60267.8516,
+    60271.6484
    ],
-   "ref": 60615.39
+   "ref": 60722.1094
   },
   {
    "key": "hsi",
@@ -516,8 +463,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "US crude: confirms or questions Brent's move",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 00:14",
+   "stale": true,
    "via": null,
    "spark": [
     81.43,
@@ -583,8 +530,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Rises when investors run for safety",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 00:14",
+   "stale": true,
    "via": null,
    "spark": [
     3628.3999,
@@ -650,8 +597,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Follows gold and industrial demand",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 00:14",
+   "stale": true,
    "via": null,
    "spark": [
     41.955,
@@ -717,8 +664,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Leads metal stocks; reads China's demand",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 00:14",
+   "stale": true,
    "via": null,
    "spark": [
     5.4825,
@@ -784,8 +731,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Moves city gas and fertiliser companies",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 25 Dec 00:14",
+   "stale": true,
    "via": null,
    "spark": [
     3.18,
@@ -918,8 +865,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Leads Indian IT stocks",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 24 Dec 23:44",
+   "stale": true,
    "via": null,
    "spark": [
     28087.25,
@@ -1044,28 +991,18 @@
    "key": "sse",
    "name": "Shanghai",
    "symbol": "000001.SS",
-   "last": 3583.72,
-   "chg_pct": 0.0,
-   "as_of": "24 Dec 12:30",
+   "last": 3566.14,
+   "chg_pct": -0.45,
+   "as_of": "25 Dec 10:55",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
    "effect_pts": null,
    "why": "China demand: metals and commodities",
-   "note": "no trade since NIFTY's close",
+   "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    3617.5234,
-    3610.6299,
-    3607.501,
-    3607.2056,
-    3598.6675,
-    3606.8931,
-    3608.667,
-    3604.4622,
-    3601.8667,
-    3604.4143,
     3604.3174,
     3602.5249,
     3597.2786,
@@ -1102,10 +1039,20 @@
     3580.6902,
     3580.7822,
     3582.4087,
-    3583.7241,
-    3583.724
+    3595.6204,
+    3589.3962,
+    3583.4548,
+    3578.3872,
+    3575.7778,
+    3573.2781,
+    3575.0679,
+    3568.6245,
+    3568.5071,
+    3567.9275,
+    3566.3291,
+    3566.1399
    ],
-   "ref": 3583.724
+   "ref": 3582.4087
   },
   {
    "key": "stoxx",
@@ -1176,22 +1123,22 @@
   }
  ],
  "news_tone": {
-  "headlines": 23,
-  "bad": 18,
-  "good": 4
+  "headlines": 30,
+  "bad": 22,
+  "good": 5
  },
  "caution": {
   "level": "WATCH",
   "side": "DOWN",
   "moves": [],
   "headlines": [
-   "BSE SENSEX Sinks 786 Points to 82,179.20 as Fed Rate-Hike Fears Hit IT and FMCG Stocks - BBN Times",
-   "Liquor stock United Spirits tanks 8%, trades near 52-week low; here's why",
-   "AGI Infra Stock Crash: Here's what the company said about ED raids at its premises",
-   "U.S. inflation fears trigger sell-off in Indian equities; Nifty falls 1% - The Hindu"
+   "Top 5 wealth destroyers of 2026 plunge up to 96% YoY: Check details",
+   "India bonds boxed in; oil spike adds to caution",
+   "Trump Tariffs: US President Announces 100% Coal Import Duty",
+   "Nifty IT plunges over 2% as Coforge, Tech Mahindra, Persistent slide; IT stocks fall amid global tech... - Moneycontrol.com"
   ],
-  "n_headlines": 28,
-  "text": "WATCH: 28 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
+  "n_headlines": 40,
+  "text": "WATCH: 40 shock headlines. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
  },
  "big_moves": [],
  "rupee_record": null,
@@ -1200,13 +1147,25 @@
   {
    "key": "geo",
    "label": "war, attacks, shipping, sanctions and tariffs",
-   "count": 10,
-   "neg": 9,
+   "count": 12,
+   "neg": 11,
    "pos": 1,
    "latest": {
-    "headline": "ServiceNow warns of AI Platform zero-day exploited in attacks - BleepingComputer",
-    "source": "GoogleNews-Business",
-    "time": "25 Dec 02:46"
+    "headline": "Trump Tariffs: US President Announces 100% Coal Import Duty",
+    "source": "NDTVProfit",
+    "time": "25 Dec 08:52"
+   }
+  },
+  {
+   "key": "rates",
+   "label": "RBI, rates and inflation",
+   "count": 9,
+   "neg": 6,
+   "pos": 0,
+   "latest": {
+    "headline": "India bonds boxed in; oil spike adds to caution",
+    "source": "ET",
+    "time": "25 Dec 08:57"
    }
   },
   {
@@ -1224,47 +1183,37 @@
   {
    "key": "rupee",
    "label": "the rupee and the dollar",
-   "count": 6,
+   "count": 7,
    "neg": 4,
-   "pos": 2,
+   "pos": 3,
    "latest": {
-    "headline": "Oil prices, corporate flows push rupee to sharpest weekly fall in sixteen",
-    "source": "ET",
-    "time": "25 Dec 04:17"
-   }
-  },
-  {
-   "key": "rates",
-   "label": "RBI, rates and inflation",
-   "count": 5,
-   "neg": 4,
-   "pos": 0,
-   "latest": {
-    "headline": "U.S. inflation fears trigger sell-off in Indian equities; Nifty falls 1% - The Hindu",
-    "source": "GoogleNews",
-    "time": "25 Dec 04:22"
+    "headline": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets \u2013 Kitco AM Report - Kitco",
+    "source": "GoogleNews-Business",
+    "time": "25 Dec 09:17"
    }
   },
   {
    "key": "us",
    "label": "the US markets and the Fed",
-   "count": 4,
+   "count": 5,
    "neg": 2,
    "pos": 1,
    "latest": {
-    "headline": "BSE SENSEX Sinks 786 Points to 82,179.20 as Fed Rate-Hike Fears Hit IT and FMCG Stocks - BBN Times",
-    "source": "GoogleNews",
-    "time": "25 Dec 05:08"
+    "headline": "Gold prices face fresh pressure as Fed rate hike bets rise: Should Indian investors buy, hold or wait? - Livemint",
+    "source": "GoogleNews-Business",
+    "time": "25 Dec 08:27"
    }
   }
  ],
  "reasons": [
-  "NIFTY is down 180 points (-0.71%) at 25,280 at its last close (24 Dec); Sensex -0.81%.",
+  "NIFTY is down 180 points (-0.71%) at 25,280 so far today; Sensex -0.81%.",
+  "Nikkei 225 is down 0.7% since NIFTY's last close: on past days that has meant about -26 NIFTY points.",
   "S&P 500 futures is up 0.5% since NIFTY's last close: on past days that has meant about +21 NIFTY points.",
-  "The rupee is 0.10% stronger (92.83 per dollar) since NIFTY's last close: on past days that has meant about +9 NIFTY points.",
   "US dollar index is down 0.2% since NIFTY's last close: on past days that has meant about +8 NIFTY points.",
-  "India's own news today is mostly bad for the market: 18 bad and 4 good among 23 headlines on these themes (shown for context: headlines are not part of the tested call).",
-  "Today's headlines: 10 on war, attacks, shipping, sanctions and tariffs, 7 on crude oil, 6 on the rupee and the dollar, 5 on RBI, rates and inflation. Latest on war, attacks, shipping, sanctions and tariffs: \"ServiceNow warns of AI Platform zero-day exploited in attacks - BleepingComputer\"."
+  "Not updating right now (no fresh price from Yahoo): Dollar in rupees, Brent crude, US dollar index, S&P 500 futures, WTI crude, Gold, Silver, Copper, Natural gas, Nasdaq futures. Their last known moves are used.",
+  "India's own news today is mostly bad for the market: 22 bad and 5 good among 30 headlines on these themes (shown for context: headlines are not part of the tested call).",
+  "Today's headlines: 12 on war, attacks, shipping, sanctions and tariffs, 9 on RBI, rates and inflation, 7 on crude oil, 7 on the rupee and the dollar. Latest on war, attacks, shipping, sanctions and tariffs: \"Trump Tariffs: US President Announces 100% Coal Import Duty\".",
+  "World markets account for about +1 of NIFTY's -180 points today. The rest is India's own news and money flows (on a typical day world markets explain about a fifth of the move)."
  ],
  "model": {
   "r2": 0.201,
@@ -1272,8 +1221,14 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "05:18:52",
+ "world_at": "11:10:16",
  "alerts": [
+  {
+   "key": "2026-12-25:call:DOWN",
+   "at": "09:15",
+   "title": "Live call: NIFTY down",
+   "body": "More likely to fall than rise for the rest of today. NIFTY's own move so far; world markets are roughly neutral. In tests on 481 similar days (at 10:15), this was right 55 times in 100."
+  },
   {
    "key": "2026-12-25:caution:WATCH",
    "at": "00:20",
