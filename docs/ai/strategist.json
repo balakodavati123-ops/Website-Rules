@@ -4,12 +4,12 @@
  "prob_up": 0.5,
  "open": {
   "pts": 0.0,
-  "why": "World points are flat at -0.3 and I cannot confirm that Indian markets open on Christmas, so I assume a roughly flat open if they do."
+  "why": "A headline says markets are closed today for Christmas, so I expect no open and no gap."
  },
  "close": {
-  "p50": 25270.0,
-  "low": 25060.0,
-  "high": 25495.0
+  "p50": 25280.0,
+  "low": 25145.0,
+  "high": 25445.0
  },
  "path": [
   {
@@ -18,30 +18,30 @@
   },
   {
    "t": "11:00",
-   "px": 25275.0
+   "px": 25280.0
   },
   {
    "t": "12:30",
-   "px": 25270.0
+   "px": 25280.0
   },
   {
    "t": "14:00",
-   "px": 25270.0
+   "px": 25280.0
   },
   {
    "t": "15:30",
-   "px": 25270.0
+   "px": 25280.0
   }
  ],
- "why": "Nifty closed at 25,280.4 between the 25,000 put wall and the 25,500 call wall. The desk model gives p_up 0.50 with a 25,270 median and a wide 25,058 to 25,495 range. I cannot verify from the facts whether the market is open on 25 December; if it is shut, this call does not apply. If open, I expect a flat open and a range with no trade.",
+ "why": "One headline says Indian stock, currency and commodity markets are closed today and resume on December 28, so I expect Nifty to stay at its last close of 25,280.4 with no trade. If the market does open, the pre-open model leans up 0.27% but the desk model gives no edge (p_up 0.49), so I would still expect a flat range. The desk range is 25,145 to 25,445.",
  "trade": "none",
  "watch": [
-  "Whether markets are open",
-  "25,000 put wall",
-  "25,500 call wall",
+  "Confirmation that markets are shut",
+  "Gap on December 28",
+  "US chip export bill",
   "Bank liquidity"
  ],
- "time": "24 Dec 15:51",
- "at": 1798107672.176617,
+ "time": "25 Dec 08:51",
+ "at": 1798168863.004038,
  "model": "Claude (your plan, scheduled)"
 }
