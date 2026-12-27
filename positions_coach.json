@@ -1,0 +1,142 @@
+{
+ "day": "2026-12-24",
+ "pairs": [
+  {
+   "id": "NIFTY|2026-12-29|25400|CE+NIFTY|2026-12-29|25400|PE",
+   "ce": "NIFTY|2026-12-29|25400|CE",
+   "pe": "NIFTY|2026-12-29|25400|PE",
+   "name": "25400 CE + 25400 PE",
+   "expiry": "2026-12-29",
+   "qty": 65.0,
+   "entry": {
+    "NIFTY|2026-12-29|25400|CE": 133.0,
+    "NIFTY|2026-12-29|25400|PE": 147.25
+   },
+   "peak": {
+    "NIFTY|2026-12-29|25400|CE": 122.55
+   },
+   "win": "NIFTY|2026-12-29|25400|PE",
+   "sold": {
+    "NIFTY|2026-12-29|25400|PE": {
+     "rs": 2011.75,
+     "at": null,
+     "by": "you"
+    },
+    "NIFTY|2026-12-29|25400|CE": {
+     "rs": -3721.25,
+     "at": "15:15",
+     "by": "plan",
+     "px": 75.75,
+     "why": "15:15: out"
+    }
+   },
+   "status": "OPEN",
+   "day": "2026-12-24",
+   "floor": 102.05,
+   "target": 133.0
+  }
+ ],
+ "sent": {
+  "NIFTY|2026-12-29|25400|CE": {
+   "last": "SELL",
+   "at": "15:27",
+   "n": 1,
+   "near": null,
+   "sell_n": 1
+  }
+ },
+ "carried": [
+  "NIFTY|2026-12-29|25400|PE"
+ ],
+ "ended": [
+  "25400 CE + 25400 PE"
+ ],
+ "at": "2026-12-24T15:31:49+05:30",
+ "legs": [
+  {
+   "key": "NIFTY|2026-12-29|25400|CE",
+   "sid": "64019",
+   "kind": "CE",
+   "strike": 25400.0,
+   "expiry": "2026-12-29",
+   "qty": 65.0,
+   "avg": 133.0,
+   "ltp": 71.2,
+   "realized": 0.0,
+   "name": "25400 CE",
+   "today": true,
+   "bought": "09:54:03",
+   "sold": null,
+   "px": 72.0,
+   "pair": "NIFTY|2026-12-29|25400|CE+NIFTY|2026-12-29|25400|PE",
+   "action": "SELL",
+   "urgent": true,
+   "why": "15:15: out (still held)"
+  }
+ ],
+ "eye": {
+  "tilt": 0,
+  "votes": -1,
+  "lines": [
+   "Heaviest stocks: nobody in control, order books -0.15",
+   "Your rule: BUY PUTS \u00b7 the order books are mixed",
+   "Options price \u00b10 pts for the rest of today"
+  ],
+  "spot": 25263.65
+ },
+ "rule": {
+  "win": 0.3,
+  "trail": 0.1,
+  "loser": "hold",
+  "stop": null
+ },
+ "record": {
+  "before expiry day": {
+   "coach": {
+    "n": 360,
+    "avg_rs": -89.9,
+    "total_rs": -32354,
+    "win_pct": 37.5,
+    "worst_rs": -7928
+   },
+   "hold": {
+    "n": 360,
+    "avg_rs": -315.6,
+    "total_rs": -113634,
+    "win_pct": 30.8,
+    "worst_rs": -4365
+   },
+   "fixed": {
+    "n": 360,
+    "avg_rs": -234.9,
+    "total_rs": -84572,
+    "win_pct": 31.4,
+    "worst_rs": -4365
+   }
+  },
+  "expiry day": {
+   "coach": {
+    "n": 120,
+    "avg_rs": -537.5,
+    "total_rs": -64497,
+    "win_pct": 13.3,
+    "worst_rs": -3482
+   },
+   "hold": {
+    "n": 120,
+    "avg_rs": -1284.9,
+    "total_rs": -154191,
+    "win_pct": 27.5,
+    "worst_rs": -11682
+   },
+   "fixed": {
+    "n": 120,
+    "avg_rs": -678.1,
+    "total_rs": -81377,
+    "win_pct": 29.2,
+    "worst_rs": -5422
+   }
+  }
+ },
+ "text": "before expiry day: legs: winner at +30%, sold 10% off its best; other leg: hold. On fresh days (360 pairs) Rs -90 a pair, 38% won; holding both to 15:15 Rs -316; +50%/-35% Rs -235. expiry day: legs: winner at +30%, sold 30% off its best; other leg: zero; pair stop -30%. On fresh days (120 pairs) Rs -538 a pair, 13% won; holding both to 15:15 Rs -1285; +50%/-35% Rs -678. Picked on the days before 2025-10-15, scored on the days after."
+}
