@@ -2096,6 +2096,24 @@ it decides and its scored record. The feed lists the changes of mind as they hap
 
 **Also:** NIFTY's minutes are read fresh for each reading, so it is no longer two to four minutes late.
 
+## 4ag. Gamma exposure (GEX) as a direction and a target: tested, not used (added 27 Dec 2026)
+
+**The method** (a trading video): add up call gamma and put gamma, and one side must be twice the other (the bias); the biggest strike on that side that price has not touched today is the target; enter on a break of the opening low or high. `quant/run_gex.py`, 1,461 days from Dec 2020 to Dec 2026, real option prices after costs, one lot. The video gives no stop, so the main version sells when NIFTY closes beyond the other end of the first 15 minutes.
+
+| Claim | On NIFTY |
+|---|---|
+| One side is twice the other | under 1% of mornings; at 10:01 calls to puts sits between 0.9 and 1.5 on nine days in ten |
+| The method as shown | 6 trades in six years, none won, −₹2,441 a lot |
+| Heavy side = direction (against NIFTY's own last 120 days) | right 46–50% of the time, 557–593 days at each of four times |
+| Price goes to the biggest strike | heavy side touched on 34% of days from 09:31; the same distance the other way, 38% |
+| It picks the good breakouts | gamma strongly with the break: 567 trades, −₹144; against it: 286 trades, −₹13; every break: 1,862 trades, −₹242 |
+
+- **Looser versions:** 36 were run (ratio 1.5, gamma from the day's volume, openings of 5 to 30 minutes, three stops). Of the 27 with 20 trades or more, 10 made money on average, and none by more than luck would give (best t 1.45).
+- **Why it says little:** by open interest, calls get heavy after NIFTY has fallen, because writers sell them. By volume, it mostly repeats the move already made (correlation 0.65 to 0.79 with the day so far).
+- **As an exit for the 2-hour call:** selling when NIFTY touches the gamma strike made BUY calls ₹424 a lot against ₹518 with the live exits.
+- **Total gamma:** BUY calls did better when it was low (66 trades, +₹1,011) than high (59 trades, +₹185). Those are also the volatile days, and over all days NIFTY followed through no more often with low gamma (51%) than with high (54–55%). Not used.
+- **What the desk does with gamma:** the Gamma agent shows how many rupees an option moves for 50 NIFTY points near expiry. It gives no direction, and no trade call uses it.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).
