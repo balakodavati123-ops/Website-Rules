@@ -399,6 +399,7 @@ function sellWord(key) {
   const co = S.pc && S.pc.day === d ? (S.pc.legs || []).find((l) => l.key === key) : null, ex = S.ex && String(S.ex.at || '').slice(0, 10) === d ? (S.ex.positions || []).find((p) => p.key === key) : null;
   return co && co.action === 'SELL' ? { why: co.why } : st && st.do === 'SELL' ? { why: st.why } : ex && ex.open !== false && (ex.advice || {}).action === 'SELL' ? { why: ex.advice.why } : null;
 }
+window.sellWord = sellWord;                                                   /* books.js and agents.js show the same word */
 function tcAge() { const T = S.tc; return T && T.at ? (Date.now() - Date.parse(T.at)) / 60000 : null; }
 function tcLine() {
   /* one line for other pages: what the one trade says now, with a link to Desk TV */

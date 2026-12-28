@@ -83,7 +83,7 @@
       verdict: oe.pct != null ? `open ${sg(oe.pct)}% likely` : '—', text: ovv.likely_rs != null ? `your options ${inr(ovv.likely_rs)} at the open (${inr(ovv.low_rs)} to ${inr(ovv.high_rs)})` : (O.gift ? `GIFT ${sg(O.gift.pct)}%` : ''),
       how: 'From 15:30 to 09:15: estimates the next open from GIFT NIFTY and world markets (tested on 293 days: side right 71 in 100) and prices your carried options at it.', rec: '' });
     /* the gatekeepers of your own positions */
-    const sw = (k) => (typeof sellWord === 'function' ? sellWord(k) : null), pc = E.d.pc || {}, legs = (pc.legs || []).map((l) => { const w = l.action !== 'SELL' && sw(l.key); return w ? { ...l, action: 'SELL', why: w.why } : l; });
+    const sw = (k) => (window.sellWord ? window.sellWord(k) : null), pc = E.d.pc || {}, legs = (pc.legs || []).map((l) => { const w = l.action !== 'SELL' && sw(l.key); return w ? { ...l, action: 'SELL', why: w.why } : l; });
     out.push({ id: 'coach', gk: 1, name: 'Position coach', watches: 'each option you hold', tone: legs.some((l) => l.action === 'SELL') ? -1 : legs.length ? 0 : 0,
       verdict: legs.length ? legs.map((l) => `${l.action} ${l.name}`).join(' · ') : 'nothing held', text: legs.map((l) => `${l.name}: ${l.why || ''}`).join(' | '),
       how: 'One instruction per option you hold, every 15 seconds: BUY / SELL / HOLD from its own exit and the market around it. Pushes to your phone when it changes.', rec: '' });
