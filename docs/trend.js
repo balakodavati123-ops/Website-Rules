@@ -44,10 +44,11 @@
       const m = +n.hm.slice(0, 2) * 60 + +n.hm.slice(3, 5), k = m + ((6 - (m % 10)) + 10) % 10, nl = `${String(Math.floor(k / 60)).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}`;
       return { w, c, t: (n.hm <= W[1] ? `Next trade: at the ${k === m ? 'current' : nl} look, if it still reads ±${nd.toFixed(2)} or more. ${rec}` : `No new buys after ${W[1]}: they lost in the tests. An option against this side is still a SELL.`) + `<br>${was}` };
     }
+    const few = Q.days_left != null && Q.min_days && Q.days_left < Q.min_days ? ` This week's option has ${Q.days_left} day${Q.days_left === 1 ? '' : 's'} left and a BUY needs ${Q.min_days} or more, so today it can only be on paper.` : '';
     if (!r) return { w: 'WAITING FOR DATA', c: '', t: 'NIFTY\'s minutes or the option chain are not in yet.' };
-    if (n.hm < W[0]) return { w: `WAIT TO ${W[0]}`, c: '', t: `It reads ${sg(r.score)} now. Buys before ${W[0]} lost in the tests, so it does not fire earlier.` };
+    if (n.hm < W[0]) return { w: `WAIT TO ${W[0]}`, c: '', t: `It reads ${sg(r.score)} now. Buys before ${W[0]} lost in the tests, so it does not fire earlier.${few}` };
     if (n.hm > W[1]) return { w: 'NO TRADE TODAY', c: '', t: `It never reached ±${(Q.need || 0.5).toFixed(2)} between ${W[0]} and ${W[1]}.` };
-    return { w: 'NO TRADE YET', c: '', t: `It reads ${sg(r.score)}; it fires at ±${(Q.need || 0.5).toFixed(2)} with both scores on the same side. Next look on the next 10 minutes.` };
+    return { w: 'NO TRADE YET', c: '', t: `It reads ${sg(r.score)}; it fires at ±${(Q.need || 0.5).toFixed(2)} with both scores on the same side. Next look on the next 10 minutes.${few}` };
   }
 
   /* -1 ... +1 with the two firing zones; the needle is the call, the two dots its halves */

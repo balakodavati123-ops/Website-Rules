@@ -239,6 +239,7 @@ def step(st: dict, now: datetime, r: dict | None, L: dict, expiry: str | None, r
                     pushes.append((f"SELL {a['name']} @ ₹{bid:.2f} · {why} (quantum)", f"Bought ₹{a['entry']:.2f} at {a['at']} → ₹{bid:.2f}: {_rs(rs)} a lot after charges ({what}).\n"
                                    "Alert only: you place the order.", 5, "atom_symbol"))
         return st, pushes
+    st["days_left"] = (date.fromisoformat(expiry) - now.date()).days if expiry else None        # Desk TV says it when a BUY is ruled out today
     if not r or not (FIRST <= r["m"] <= LAST + 3) or r["m"] % STEP > 3 or st.get("looked") == r["m"] // STEP or not expiry:
         return st, pushes
     st["looked"] = r["m"] // STEP                                      # one look every 10 minutes, as tested
@@ -334,5 +335,5 @@ def view(st: dict, now: datetime) -> dict:
 def public(st: dict, model: dict) -> dict:
     calls = st.get("calls") or []
     return {"day": st.get("day"), "active": st.get("active"), "calls": calls, "today_rs": round(sum(c["rs"] for c in calls if c.get("status") == "CLOSED"), 2),
-            "record_line": record_line(model), "reading": st.get("now"), "reads": st.get("reads") or [], "fired": st.get("fired"), "need": FIRE, "window": WINDOW,
+            "record_line": record_line(model), "reading": st.get("now"), "reads": st.get("reads") or [], "fired": st.get("fired"), "need": FIRE, "window": WINDOW, "days_left": st.get("days_left"), "min_days": MIN_DAYS,
             "live": summary(st), "last": (st.get("record") or [])[-10:][::-1], "model": {k: model.get(k) for k in ("buy", "all", "sealed", "against", "again")}}

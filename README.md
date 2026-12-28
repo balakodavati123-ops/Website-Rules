@@ -2114,6 +2114,40 @@ it decides and its scored record. The feed lists the changes of mind as they hap
 - **Total gamma:** BUY calls did better when it was low (66 trades, +₹1,011) than high (59 trades, +₹185). Those are also the volatile days, and over all days NIFTY followed through no more often with low gamma (51%) than with high (54–55%). Not used.
 - **What the desk does with gamma:** the Gamma agent shows how many rupees an option moves for 50 NIFTY points near expiry. It gives no direction, and no trade call uses it.
 
+## 4ah. The coach after a second buy, and the jump alert (added 28 Dec 2026)
+
+**Two faults in the position coach, fixed**
+
+- **An option sold and bought again the same day is a new trade.** The coach had kept the first trade's buy price, best price and profit, and sent a SELL that the new trade had not earned. Buying more, or selling part, also starts the count again.
+- **A call and a put run as a pair only at equal size**, as the rule was tested. Two sales of 65 do not make a partner for 130.
+- **The plan card repeats the coach.** On a straddle leg it had shown its own fixed HOLD, so the card could say HOLD while the phone said SELL. Desk TV also shows a coach's SELL that is newer than the card.
+
+**Can a jump be seen coming?** `quant/run_jump.py`, 1,359 days from Dec 2020 to Dec 2026. A big move is half a normal day's move within 30 minutes; one followed 7.4% of 82,899 readings.
+
+| What pointed the right way before a big move | Right |
+|---|---|
+| Price score | 50% |
+| Option money | 55% |
+| 2-hour call | 55% |
+| The breadth and flow rule | 52% |
+| The 50 stocks | 45% |
+| The last 30 minutes | 54% |
+
+These lean on a few days with many readings: counted per day, every one is right 41–50% of the time. Nothing here sees a jump coming.
+
+**Buying in the first minute of a jump** (0.35 of a normal day's move within 10 minutes, beyond the range of the 30 minutes before; at-the-money option, real prices, after costs, the 2-hour call's exits):
+
+| Jumps, 09:30–14:30 | Trades | Won | Average a lot |
+|---|---|---|---|
+| All | 1,693 | 55% | −₹108 |
+| The breadth and flow rule silent | 924 | 53% | −₹236 |
+| The rule agrees | 356 | 64% | +₹333 (since Jul 2025: +₹306) |
+
+- An hour after a jump, NIFTY had gone further on 50% of them.
+- **The +₹333 is not proven:** without the ten best trades it is +₹67, the average per day is +₹8, and other jump sizes give anything from +₹28 to +₹519.
+
+**The jump alert** (`backend/jump.py`): one phone message in the minute a jump completes, marked "heads-up, not a BUY". It says how far NIFTY has moved, whether the rule agrees, which option you hold it runs against, today's option price and the record above. At most one every 20 minutes; after the daily STOP, only when it runs against an option you hold. Each jump is followed on paper under the swing desk on Desk TV, so a live record builds up.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

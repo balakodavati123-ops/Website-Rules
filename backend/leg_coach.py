@@ -67,7 +67,7 @@ def legs_from(broker: dict) -> tuple[list[dict], list[dict]]:
                "avg": _f(r.get("avg")), "ltp": r.get("ltp"), "realized": _f(r.get("realized")), "name": f"{int(_f(r['strike']))} {r['kind']}"}
         buys, sells = _done(broker, leg["sid"], "BUY"), _done(broker, leg["sid"], "SELL")
         leg.update(today=sum(x for _, x in buys) >= q if broker.get("orders_ok") else None, bought=buys[-1][0] if buys else None, sold=sells[-1][0] if sells else None,
-                   sold_qty=[sells[-1][1], sum(x for _, x in sells)] if sells else None)
+                   sold_qty=[sells[-1][1], sum(x for t, x in sells if not buys or t >= buys[-1][0])] if sells else None)   # the last sale, and all sold since the last buy
         if q > 0:
             op.append(leg)
         elif q == 0 and leg["realized"]:
@@ -103,12 +103,14 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None 
     """The pairs: ones already followed (kept while a leg is open), new ones from a call and a put on one expiry with the same quantity,
     and a leg whose partner was sold earlier today (rebuilt from the broker's day rows). A leg held from an earlier day (book["carried"])
     is never paired: the pair rule was tested on same-day pairs, so a carried leg follows its exit plan."""
-    keys_open = {l["key"]: l for l in op}
+    keys_open, gone = {l["key"]: l for l in op}, {l["key"]: l for l in shut}
     pairs = []
     for p in book.get("pairs") or []:
         if p.get("status") == "DONE" or not any(k in keys_open for k in (p["ce"], p["pe"])):
             continue
         new = _new_trade(p, keys_open)
+        if any(k in gone and gone[k].get("sold_qty") and p["qty"] not in gone[k]["sold_qty"] for k in (p["ce"], p["pe"])):
+            continue                                               # the leg you sold was another size: the two were never one pair
         for k in new:                                              # a new trade: its own buy price, best price and alerts
             (book.get("sent") or {}).pop(k, None)
         if not new:

@@ -20,16 +20,18 @@
       : `Sell at <b>${px(p.level)}</b>${p.level_why === 'LOCK' ? ' (half the gain)' : ''}${p.turn_at ? ` or when NIFTY reaches <b>${n0(p.turn_at)}</b>` : ''}; out by 15:15.`} Now ${px(p.px)}: ${col(p.gain_rs)}.</span></div>`).join('');
     const a = Q && Q.active, T = (Q && Q.trades) || [];
     const row = (x, o) => `${x.at} ${x.side} <b>${x.name}</b> ${px(x.entry)} → ${o ? `now ${px(x.now)}, sells at ${px(x.level)}` : `${px(x.exit)} at ${x.exit_at} (${WHY[x.why] || x.why}) ${col(x.rs)}`}`;
-    const L = (Q && Q.live) || {};
+    const L = (Q && Q.live) || {}, Jp = (Q && Q.jump) || {}, J = [...(Jp.list || [])].reverse(), JT = Jp.tested || {};
+    const jw = (r) => (r > 0 ? 'your rule agreed' : r < 0 ? 'against your rule' : 'your rule had not turned'), jr = (x) => (x ? `${n0(x.n)} jumps, <b>${Math.round(x.win_pct)}%</b> won, ${col(x.avg_rs)} a lot` : '');
+    const jump = J.map((j, i) => (i < 3 ? `<div class="q2-h"><span class="q2-b ${j.side > 0 ? 'lup' : 'ldown'}">JUMP ${j.side > 0 ? 'UP ▲' : 'DOWN ▼'} ${j.at}</span><span class="q2-w">NIFTY <b>${n0(j.from)}</b> to <b>${n0(j.to)}</b> in 10 minutes; ${jw(j.rule)}.${j.entry ? ` On paper: ${j.name} ${px(j.entry)} → ${j.rs != null ? `${px(j.exit)} at ${j.exit_at} ${col(j.rs)}` : px(j.now)}.` : ''}</span></div>` : '')).join('');
     const was = box.querySelector('details'), op = was && was.open;
     box.innerHTML = `<div class="q2-top"><b style="font-size:11.5px;letter-spacing:1.1px;color:#ffd166">SWING DESK · EVERY TURN, ON PAPER</b><span class="q2-at">${n ? `read at ${n.hm} IST · a turn is ${n0(n.turn)} points today` : 'market closed'}</span></div>` +
       (mine ? `<div class="q2-t" style="margin-top:6px">Your options bought today</div>${mine}` : '') +
-      `<div class="q2-h"><span class="q2-b ${c}">${w}</span><span class="q2-w">${l}</span></div><div class="q2-g">` +
+      jump + `<div class="q2-h"><span class="q2-b ${c}">${w}</span><span class="q2-w">${l}</span></div><div class="q2-g">` +
       `<div><small>Paper trades today${T.length ? ' · ' + rs(Q.today_rs) : ''}</small><div class="q2-t">${[...T.map((x) => row(x, 0)), ...(a ? [row(a, 1)] : [])].join('<br>') || 'None yet: one is opened at each turn from 09:30.'}</div></div>` +
       `<div><small>Its record</small><div class="q2-t">${s ? `<b>Tested, real option prices, after costs:</b><br>${n0(s.n)} turns, <b>${Math.round(s.win_pct)}%</b> won, average ${col(s.avg_rs)} a lot. Since Jul 2025: ${col(s.since_jul_2025.avg_rs)}.` : 'Loading the tested record.'}<br>` +
       `<b>Live since 23 Dec:</b> ${L.n ? `${L.n} trades, ${L.won} won, ${col(L.total_rs)}` : 'no trade yet'}.</div></div></div>` +
       `<details><summary>Why this is not a BUY on your phone, and how the exit works</summary><p>When a turn is confirmed, most of the move is over. In the tests NIFTY went on in the new direction about as often as not, so buying every turn lost money after costs. Use the turn level to get out, not to get in.</p>` +
-      `<p>The exit for every option you buy: 30% below your price; once it has been up 15%, half of the best gain; or when NIFTY has come back 0.4 of a normal day's move from its best level for you; out by 15:15. ` +
+      `${JT.rule_agrees ? `<p>The jump alert is a heads-up, not a BUY. Tested on real option prices: with your rule agreeing ${jr(JT.rule_agrees)}, but only ${rs(JT.rule_agrees.without_best_10_rs)} without the ten best; without it ${jr(JT.rule_silent)}. Nothing the desk reads knew the side of a jump beforehand.</p>` : ''}<p>The exit for every option you buy: 30% below your price; once it has been up 15%, half of the best gain; or when NIFTY has come back 0.4 of a normal day's move from its best level for you; out by 15:15. ` +
       (M.neutral ? `On ${n0(M.neutral.n)} test buys it cut the worst 5% from ${rs(M.hold.worst5_rs)} to ${rs(M.neutral.worst5_rs)} a lot, and gains of 15% that ended in a loss from ${Math.round(M.hold.gave_back_pct)}% to ${Math.round(M.neutral.gave_back_pct)}%. It does not make a bad entry profitable (average ${rs(M.neutral.avg_rs)}, holding ${rs(M.hold.avg_rs)}).` : '') + '</p></details>';
     if (op) box.querySelector('details').open = true;
   }

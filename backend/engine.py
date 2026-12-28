@@ -64,6 +64,7 @@ import events as EVT        # noqa: E402
 import market_why as MW      # noqa: E402
 import day_exit as DX        # noqa: E402
 import exit_plan as EXT      # noqa: E402
+import jump as JP  # noqa: E402
 import swing_desk as SWD     # noqa: E402
 import order_books as OB     # noqa: E402
 import option_charts as OCH  # noqa: E402
@@ -1079,6 +1080,7 @@ def run() -> None:
 
     dx = {"st": load("day_exit.json", {})}                              # the day exit: options you bought today (backend/day_exit.py)
     swd = {"st": load("swing_state.json", {})}                          # the swing desk, on paper (backend/swing_desk.py)
+    jmp = {"st": swd["st"].get("jump"), "model": JP.load_model(ROOT / "docs/models/jump.json")}   # the jump alert (backend/jump.py), kept in swing_state.json
     dx_model = DX.load_model(ROOT / "docs/models/day_exit.json")
 
     def turn_now(today: str) -> float | None:
@@ -1113,10 +1115,15 @@ def run() -> None:
         status["desks"]["day_exit"] = "; ".join(f"{p_['name']} {'SELL ' + p_['sell']['why'] if p_['sell'] else 'hold, sells at ₹' + str(p_['level'])}" for p_ in op_) or \
             f"nothing bought today is open; a turn is {dx['st'].get('turn')} NIFTY points"
 
-    def swing_tick(now, today: str, mb_: list, L_: dict, ex_: str | None, quote) -> None:
+    def swing_tick(now, today: str, mb_: list, L_: dict, ex_: str | None, quote, side_: int) -> None:
         swd["st"] = SWD.step(SWD.restore(swd["st"], today), now, mb_, turn_now(today), L_, ex_, quote, (lot_of("NIFTY", ex_) if ex_ else 0) or 65, QM.charges)
-        save("swing_state.json", swd["st"])
-        save("swing_desk.json", SWD.public(swd["st"], dx_model, dx["st"]))
+        held_ = [l_ for l_ in lc["book"].get("legs") or [] if l_.get("qty")] if lc["book"].get("day") == today else []
+        jmp["st"], ps_ = JP.step(jmp["st"], now, mb_, JP.vol_points(turn_now(today)), side_, L_, ex_, quote, (lot_of("NIFTY", ex_) if ex_ else 0) or 65, QM.charges, held_, jmp["model"])
+        for ti_, bo_, pr_, tg_ in ps_:
+            if not LG.stopped(lg["st"], today) or "against your" in bo_:       # after today's STOP only a jump that hits an option you hold
+                N.push(ti_, bo_, pr_, tg_)
+        save("swing_state.json", {**swd["st"], "jump": jmp["st"]})
+        save("swing_desk.json", {**SWD.public(swd["st"], dx_model, dx["st"]), "jump": JP.public(jmp["st"], jmp["model"])})
         n_ = swd["st"].get("now") or {}
         status["desks"]["swing"] = (f"{'UP' if n_.get('side') == 1 else 'DOWN' if n_.get('side') == -1 else 'no swing yet'}" + (f" from {n_['from']}, turns at {n_['flip']}" if n_.get("side") else "") +
                                     f"; {len(swd['st']['trades'])} paper trades closed today" + (f", {swd['st']['active']['name']} open" if swd['st'].get('active') else "") if n_ else "waiting for NIFTY's minutes")
@@ -1142,7 +1149,7 @@ def run() -> None:
             fcall["pub"] = True
         if fresh_:
             try:
-                swing_tick(now, today, mb_, L_, ex_, quote)
+                swing_tick(now, today, mb_, L_, ex_, quote, side_)
             except Exception as e:
                 status["desks"]["swing"] = f"error: {type(e).__name__}: {str(e)[:100]}"
         a_, f_ = qcalls["st"].get("active"), qcalls["st"].get("fired") or {}

@@ -132,6 +132,21 @@ def test_adding_to_one_leg_ends_the_pair():
     assert b["pairs"][0]["win"] == CE and b["pairs"][0]["qty"] == 65 and b["legs"][0]["action"] == "HOLD"
 
 
+def test_two_round_trips_of_65_are_not_the_partner_of_130():
+    """65 sold twice is two trades of 65, not one of 130; a pair already made that way is dropped."""
+    now, q = datetime(2026, 12, 28, 11, 20, tzinfo=IST), {PE: (30.0, 31.0, 30.0)}
+    od = [order(2, "BUY", "10:21"), order(1, "BUY", "10:36"), order(2, "BUY", "10:48"), order(1, "SELL", "10:54"), order(1, "BUY", "11:00"), order(1, "SELL", "11:12")]
+    br = {"orders_ok": True, "positions": [row("CE", 0, 170.0, realized=400.0), row("PE", 130, 40.0)], "orders": od}
+    assert LC.legs_from(br)[1][0]["sold_qty"] == [65, 65]
+    ce, pe = LC.legs_from(br)[1][0], LC.legs_from(br)[0][0]
+    bad = {**LC._new_pair(ce, pe, "2026-12-28"), "qty": 130, "win": CE, "sold": {CE: {"rs": 400.0, "at": None, "by": "you"}}}
+    for book in ({}, {"day": "2026-12-28", "legs": [], "pairs": [bad]}):
+        b, _ = LC.step(now, br, q, book, {**RULE, "loser": "hold"}, {"lines": [], "tilt": 0})
+        assert not b["pairs"] and [l["name"] for l in b["legs"]] == ["26000 PE"]
+    od = [order(1, "BUY", "10:36", 130), order(2, "BUY", "10:37", 130), order(1, "SELL", "10:54"), order(1, "SELL", "10:55")]        # sold in two pieces: still one trade
+    assert LC.legs_from({**br, "orders": od})[1][0]["sold_qty"] == [65, 130]
+
+
 def test_out_by_1515_and_the_pair_stop():
     p = pair()
     a = LC.plan_pair(p, {CE: 95.0, PE: 98.0}, RULE, "15:15")
