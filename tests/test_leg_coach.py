@@ -1,4 +1,5 @@
 """The position coach (backend/leg_coach.py): a straddle or strangle run as one trade, clear phone alerts, one voice with the exit plan."""
+import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -99,6 +100,36 @@ def test_a_leg_left_alone_says_the_same_sell_as_the_one_trade():
     assert b["legs"][0]["action"] == "SELL"
     b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 65, 133.0), row("PE", 65, 116.0)], "orders": od}, q, {}, RULE, {"lines": [], "tilt": 0}, None, {}, why)
     assert [l["action"] for l in b["legs"]] == ["HOLD", "HOLD"]     # a straddle with both legs open keeps its own rule
+
+
+def test_a_call_sold_and_bought_again_is_a_new_trade():
+    """28 Dec 2026: the coach sold a call bought again at 187 because the first one, bought at 157.50, had been a winner."""
+    rule, up = {**RULE, "loser": "hold"}, {"lines": [], "tilt": 0}
+    at = lambda h, m: datetime(2026, 12, 28, h, m, tzinfo=IST)                                                    # noqa: E731
+    od = [order(1, "BUY", "10:36"), order(2, "BUY", "10:21")]
+    b, _ = LC.step(at(10, 37), {"orders_ok": True, "positions": [row("CE", 65, 150.0), row("PE", 65, 45.0)], "orders": od}, {CE: (200.0, 201.0, 200.0), PE: (40.0, 41.0, 40.0)}, {}, rule, up)
+    assert b["pairs"][0]["win"] == CE and set(LC.both_open(b, "2026-12-28")) == {CE, PE}
+    od = od + [order(1, "SELL", "10:54"), order(1, "BUY", "11:00")]
+    two = {"orders_ok": True, "positions": [row("CE", 65, 190.0, realized=1600.0), row("PE", 65, 45.0)], "orders": od}
+    b, p = LC.step(at(11, 1), two, {CE: (175.0, 176.0, 175.0), PE: (32.0, 33.0, 32.0)}, b, rule, up)
+    assert b["pairs"][0]["win"] is None and b["pairs"][0]["entry"][CE] == 190.0 and b["pairs"][0]["peak"][CE] == 175.0
+    assert [l["action"] for l in b["legs"]] == ["HOLD", "HOLD"] and not [x for x in p if x[0].startswith("SELL")]
+    json.dumps(b)
+
+
+def test_adding_to_one_leg_ends_the_pair():
+    """The pair rule was tested on equal sizes: with 2 puts against 1 call each leg follows its own plan, and the one trade's SELL counts."""
+    rule, up, now = {**RULE, "loser": "hold"}, {"lines": [], "tilt": 0}, datetime(2026, 12, 28, 10, 50, tzinfo=IST)
+    q, od = {CE: (170.0, 171.0, 170.0), PE: (35.0, 36.0, 35.0)}, [order(1, "BUY", "10:36"), order(2, "BUY", "10:21")]
+    b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 65, 157.0), row("PE", 65, 45.0)], "orders": od}, q, {}, rule, up)
+    od = od + [order(2, "BUY", "10:48")]
+    b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 65, 157.0), row("PE", 130, 40.0)], "orders": od}, q, b, rule, up, None, {}, {PE: "against your rule"})
+    assert not b["pairs"] and {l["name"]: l["action"] for l in b["legs"]} == {"26000 CE": "HOLD", "26000 PE": "SELL"} and not LC.both_open(b, "2026-12-28")
+    od = od + [order(1, "SELL", "10:54")]                             # the call is sold in profit: 65 is not the partner of 130, and nothing divides by zero
+    b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 0, 180.0, realized=1500.0), row("PE", 130, 40.0)], "orders": od}, q, b, rule, up)
+    assert not b["pairs"]
+    b, _ = LC.step(now, {"orders_ok": True, "positions": [row("CE", 0, 180.0, realized=1500.0), row("PE", 65, 45.0)], "orders": [o for o in od if o["time"] != "10:48:00"]}, q, {}, rule, up)
+    assert b["pairs"][0]["win"] == CE and b["pairs"][0]["qty"] == 65 and b["legs"][0]["action"] == "HOLD"
 
 
 def test_out_by_1515_and_the_pair_stop():

@@ -1329,7 +1329,7 @@ def run() -> None:
         tc_, wrong_ = load("trade_call.json", {}), {}                   # the one trade says SELL for a leg against your rule or the 2-hour call: say it here too
         if tc_.get("day") == today and (now - datetime.fromisoformat(tc_["at"])).total_seconds() < 300:
             wrong_ = {f"NIFTY|{s_['expiry']}|{int(s_['strike'])}|{s_['kind']}": s_["why"] for s_ in (tc_.get("plan") or {}).get("steps") or []
-                      if s_.get("do") == "SELL" and not s_.get("on_stop") and s_.get("expiry")}
+                      if s_.get("do") == "SELL" and not s_.get("on_stop") and not s_.get("on_coach") and s_.get("expiry")}
         book_, pushes_ = LC.step(now, bs_, quotes, lc["book"], lc["rule"], eye_, qj_, adv_, wrong_)
         fl_ = [{"key": l_["key"], "name": l_["name"], "qty": l_["qty"], "avg": l_["avg"], "px": (quotes.get(l_["key"]) or (None, None, None))[0] or
                 (quotes.get(l_["key"]) or (None, None, None))[2]} for l_ in op_]
@@ -1822,7 +1822,7 @@ def run() -> None:
                         ch_, load("broker.json", {}), DX.overlay(load("exit_plan.json", {}), dx["st"], td_), px_, tc_hist[0] or None, st_, flow=fl_, ema=load("ema_vwap.json", {}),
                         trend=TDC.view(qcalls["st"], now), day_open=op_ or (mac["india"].get("nifty") or {}).get("open"),
                         quiet={l_.get("key") for l_ in wo["st"].get("legs") or []} if wo["st"].get("on") else set(),
-                        straddle={k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" and p_.get("day") == td_ and not p_.get("sold") for k_ in (p_["ce"], p_["pe"])})
+                        straddle=LC.both_open(lc["book"], td_))
         nf_ = (mo_ or {}).get("nifty") or {}
         if now.strftime("%H:%M") >= "15:31" and px_ and mo_.get("day") == td_:
             row_ = TC.score(st_, td_, nf_.get("prev"), op_, nf_.get("last"))

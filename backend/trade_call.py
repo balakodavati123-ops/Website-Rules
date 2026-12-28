@@ -263,8 +263,9 @@ def carry_why(kind: str, spot: float | None, day_open: float | None, hm: str, se
 
 def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, now: datetime, session: str, rule: dict | None = None,
          trend: dict | None = None, spot: float | None = None, day_open: float | None = None, quiet: set | None = None,
-         straddle: set | None = None, said: set | None = None) -> dict:
-    """straddle: the position keys of a call and a put held together: the pair rule (backend/leg_coach.py) runs those, not the direction.
+         straddle: dict | None = None, said: set | None = None) -> dict:
+    """straddle: {position key: the position coach's leg} for a call and a put held together: the pair rule (backend/leg_coach.py) runs those,
+    not the direction, so this card says what the coach says.
     said: the names your phone was told to SELL today because of the 2-hour call: they stay a SELL while you hold them."""
     if rule is not None:
         cs = rule_view(rule, cs)
@@ -294,8 +295,11 @@ def plan(cs: dict, chain: dict | None, broker: dict | None, exitb: dict | None, 
         if ad.get("action") == "SELL":
             steps.append({**base, "do": "SELL", "on_stop": True, "why": "exit plan: " + str(ad.get("why") or "")})
             freed += val
-        elif f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}" in (straddle or set()):
-            steps.append({**base, "do": "HOLD", "why": "one leg of your straddle or strangle: the position coach runs both legs together"})
+        elif f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}" in (straddle or {}):
+            leg = straddle[f"NIFTY|{p.get('expiry')}|{int(float(p.get('strike') or 0))}|{p.get('kind')}"] or {}
+            sell = leg.get("action") == "SELL"
+            steps.append({**base, "do": "SELL" if sell else "HOLD", "on_coach": True, "stop": leg.get("level_down"), "why": "one leg of your straddle or strangle: " + (leg.get("why") or "both legs are run together")})
+            freed += val if sell else 0
         elif wrong and (p["kind"] == "CE") == (wrong > 0):
             steps.append({**base, "do": "SELL", "on_trend": True, "why": f"it bets against the 2-hour call ({'up' if wrong < 0 else 'down'} since {trend['at']}, to {trend.get('against_until') or trend['until']}): "
                           "an option on the wrong side of it lost ₹416 a lot on average in the next two hours"})
@@ -555,7 +559,7 @@ def agents_vs_rule(rule: dict, voters: list[dict], macro: dict | None, ema: dict
 
 def build(now: datetime, macro: dict | None, fno_view: dict | None, decisions: dict | None, forecast: dict | None, ai: dict | None, chain: dict | None,
           broker: dict | None, exitb: dict | None, today_px: dict | None, hist: dict | None, st: dict, flow: dict | None = None, ema: dict | None = None,
-          trend: dict | None = None, day_open: float | None = None, quiet: set | None = None, straddle: set | None = None) -> dict:
+          trend: dict | None = None, day_open: float | None = None, quiet: set | None = None, straddle: dict | None = None) -> dict:
     macro, fv, ai = macro or {}, (fno_view or {}), ai or {}
     day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     nifty = macro.get("nifty") or {}

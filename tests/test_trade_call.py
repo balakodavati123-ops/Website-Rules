@@ -234,4 +234,7 @@ def test_a_sell_against_the_2_hour_call_stays_and_a_straddle_is_left_alone():
     assert s["do"] == "SELL" and s["on_trend"] and "down since 11:48, to 13:48" in s["why"]
     assert do(trend={**gone, "against": 0})["do"] == "HOLD" and do(trend={**gone, "against": -1})["do"] == "HOLD"
     assert do(trend={**gone, "against": 0}, said={s["name"]})["do"] == "SELL"                                                 # told once: a SELL until it is sold
-    assert do(trend=gone, straddle={"NIFTY|2026-12-29|25400|CE"})["do"] == "HOLD"
+    K = "NIFTY|2026-12-29|25400|CE"
+    assert do(trend=gone, straddle={K: {"action": "HOLD", "why": "let it run"}})["do"] == "HOLD"
+    s = do(trend=gone, straddle={K: {"action": "SELL", "why": "the top is in"}})                                               # the card repeats the coach: never HOLD against its SELL
+    assert s["do"] == "SELL" and s["on_coach"] and "the top is in" in s["why"]

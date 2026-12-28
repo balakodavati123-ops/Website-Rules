@@ -436,7 +436,10 @@ function ttDraw() {
   }
   const g = E('div', 'tt-g'), L = E('div', ''), R = E('div', '');
   /* the steps for your account */
-  (P.steps || []).forEach((s) => {
+  (P.steps || []).forEach((s0) => {
+    /* one voice: a sale the coach has called since this plan was built shows at once, and a straddle leg always repeats the coach */
+    const co = S.pc && S.pc.day === today() && String(S.pc.at) > String(T.at) && s0.expiry ? (S.pc.legs || []).find((l) => l.key === `NIFTY|${s0.expiry}|${Math.round(s0.strike)}|${s0.kind}`) : null;
+    const s = co && s0.do !== 'BUY' && (co.action === 'SELL' || s0.on_coach) ? { ...s0, do: co.action === 'SELL' ? 'SELL' : 'HOLD', why: co.why } : s0;
     const r = E('div', 'tt-st ' + s.do.toLowerCase()), nm = E('div', 'nm');
     nm.append(document.createTextNode(s.name + (s.lots ? ` · ${s.lots} lot${s.lots > 1 ? 's' : ''} (${fnum(s.qty)})` : s.qty ? ` · qty ${fnum(s.qty)}` : '')));
     nm.append(E('small', '', [s.why, s.do === 'BUY' && s.target ? `target ${fnum(s.target, 2)} · stop ${fnum(s.stop, 2)}` : s.do === 'HOLD' && s.stop ? `stop ${fnum(s.stop, 2)}${s.target ? ' · target ' + fnum(s.target, 2) : ''}` : ''].filter(Boolean).join(' · ')));

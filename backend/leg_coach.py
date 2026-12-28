@@ -66,7 +66,8 @@ def legs_from(broker: dict) -> tuple[list[dict], list[dict]]:
         leg = {"key": _key(r), "sid": r.get("security_id"), "kind": r["kind"], "strike": _f(r["strike"]), "expiry": r["expiry"], "qty": q,
                "avg": _f(r.get("avg")), "ltp": r.get("ltp"), "realized": _f(r.get("realized")), "name": f"{int(_f(r['strike']))} {r['kind']}"}
         buys, sells = _done(broker, leg["sid"], "BUY"), _done(broker, leg["sid"], "SELL")
-        leg.update(today=sum(x for _, x in buys) >= q if broker.get("orders_ok") else None, bought=buys[-1][0] if buys else None, sold=sells[-1][0] if sells else None)
+        leg.update(today=sum(x for _, x in buys) >= q if broker.get("orders_ok") else None, bought=buys[-1][0] if buys else None, sold=sells[-1][0] if sells else None,
+                   sold_qty=[sells[-1][1], sum(x for _, x in sells)] if sells else None)
         if q > 0:
             op.append(leg)
         elif q == 0 and leg["realized"]:
@@ -74,9 +75,28 @@ def legs_from(broker: dict) -> tuple[list[dict], list[dict]]:
     return op, shut
 
 
+def both_open(book: dict, today: str) -> dict:
+    """{position key: the coach's leg} for every pair with both legs still in your account: the trade card repeats the coach on these."""
+    if book.get("day") != today:
+        return {}
+    held = {}
+    for l in book.get("legs") or []:
+        if l.get("pair"):
+            held.setdefault(l["pair"], []).append(l)
+    return {l["key"]: l for legs in held.values() if len(legs) == 2 for l in legs}
+
+
 def _secs(t: str) -> int:
     h, m, s = (t.split(":") + ["0", "0"])[:3]
     return int(h) * 3600 + int(m) * 60 + int(float(s))
+
+
+def _new_trade(p: dict, legs: dict) -> list[str]:
+    """The legs of a pair that are no longer the trade the pair was made of: sold and bought again, added to, or sold in part. On 28 Dec 2026
+    a call bought at 157.50 was sold and bought again at 187; the coach still held the first trade's profit and best price against it."""
+    was = p.get("bought") or {}
+    return [k for k in (p["ce"], p["pe"]) if k in legs and (abs(legs[k]["avg"] - p["entry"][k]) > 0.05 or legs[k]["qty"] != p["qty"]
+                                                            or (was.get(k) and legs[k].get("bought") and legs[k]["bought"] != was[k]))]
 
 
 def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None = None) -> list[dict]:
@@ -84,7 +104,15 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None 
     and a leg whose partner was sold earlier today (rebuilt from the broker's day rows). A leg held from an earlier day (book["carried"])
     is never paired: the pair rule was tested on same-day pairs, so a carried leg follows its exit plan."""
     keys_open = {l["key"]: l for l in op}
-    pairs = [p for p in book.get("pairs") or [] if any(k in keys_open for k in (p["ce"], p["pe"])) and p.get("status") != "DONE"]
+    pairs = []
+    for p in book.get("pairs") or []:
+        if p.get("status") == "DONE" or not any(k in keys_open for k in (p["ce"], p["pe"])):
+            continue
+        new = _new_trade(p, keys_open)
+        for k in new:                                              # a new trade: its own buy price, best price and alerts
+            (book.get("sent") or {}).pop(k, None)
+        if not new:
+            pairs.append(p)
     used = {k for p in pairs for k in (p["ce"], p["pe"])} | set(book.get("carried") or [])   # legs held from an earlier day: exit plan
     free = [l for l in op if l["key"] not in used]
     for ce in sorted((l for l in free if l["kind"] == "CE"), key=lambda l: l["strike"]):
@@ -96,13 +124,13 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None 
     for l in op:                                                   # one leg open, its partner sold today: run the second half of the plan
         if l["key"] in used:
             continue
-        other = [s for s in shut if s["expiry"] == l["expiry"] and s["kind"] != l["kind"] and s["realized"] > 0
+        other = [s for s in shut if s["expiry"] == l["expiry"] and s["kind"] != l["kind"] and s["realized"] > 0 and (not s.get("sold_qty") or l["qty"] in s["sold_qty"])
                  and not (l.get("bought") and s.get("sold") and s["sold"] < l["bought"])]                      # sold before this one was bought: not its partner
         if other:
             s = min(other, key=lambda s: (abs(_secs(s["bought"]) - _secs(l["bought"])) if s.get("bought") and l.get("bought") else 0, -s["realized"]))
             ce, pe = (l, s) if l["kind"] == "CE" else (s, l)
             p = _new_pair(ce, pe, today)
-            p["win"] = s["key"]
+            p["win"], p["qty"] = s["key"], l["qty"]
             p["sold"] = {s["key"]: {"rs": round(s["realized"], 2), "at": None, "by": "you"}}
             pairs.append(p)
             used |= {l["key"], s["key"]}
@@ -111,7 +139,7 @@ def match_pairs(book: dict, op: list[dict], shut: list[dict], today: str | None 
 
 def _new_pair(ce: dict, pe: dict, today: str | None = None) -> dict:
     return {"id": f"{ce['key']}+{pe['key']}", "ce": ce["key"], "pe": pe["key"], "name": f"{ce['name']} + {pe['name']}", "expiry": ce["expiry"],
-            "qty": ce["qty"], "entry": {ce["key"]: ce["avg"], pe["key"]: pe["avg"]}, "peak": {}, "win": None, "sold": {}, "status": "OPEN", "day": today}
+            "qty": ce["qty"], "entry": {ce["key"]: ce["avg"], pe["key"]: pe["avg"]}, "bought": {l["key"]: l.get("bought") for l in (ce, pe)}, "peak": {}, "win": None, "sold": {}, "status": "OPEN", "day": today}
 
 
 # ----------------------------------------------------------------------------------------------------------------- the God's-eye view

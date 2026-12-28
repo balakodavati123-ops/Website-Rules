@@ -156,7 +156,7 @@ def strategist(R: dict, stocks: list[dict], rule: dict | None, mine: list[dict])
         against = -1 if o["kind"] == "CE" else 1
         if book == against or (sell_w if against < 0 else buy_w) >= 0.6:
             who = "sellers" if against < 0 else "buyers"
-            exits.append({"name": o["name"], "text": f"{who} in control against your {o['name']}: consider the exit", "why": R.get("why")})
+            exits.append({"name": o["name"], "text": f"{who} in control against your {o['name']}: a warning, the coach decides the sale", "why": R.get("why")})
     return {"call": call, "rule": rule.get("direction") if fired else "NONE", "book": book, "buy_w": round(buy_w, 3), "sell_w": round(sell_w, 3),
             "exit_watch": exits, "holding": [o["name"] for o in mine]}
 
