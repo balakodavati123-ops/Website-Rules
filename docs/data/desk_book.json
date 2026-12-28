@@ -7,10 +7,10 @@
    "label": "NIFTY long straddle \u00b7 12-29",
    "side": "LONG",
    "entry": -174.9,
-   "last": 13.0,
+   "last": 3.55,
    "qty": 1,
    "status": "OPEN",
-   "pnl_rs": 765.0,
+   "pnl_rs": 150.75,
    "exit": "",
    "why": "",
    "day": "2026-12-28",
@@ -25,7 +25,7 @@
      "strike": 25300.0,
      "kind": "CE",
      "entry": 51.5,
-     "last": 148.4,
+     "last": 134.65,
      "key": "NSE_FO|63920"
     },
     {
@@ -33,7 +33,7 @@
      "strike": 25300.0,
      "kind": "PE",
      "entry": 123.4,
-     "last": 39.5,
+     "last": 43.8,
      "key": "NSE_FO|63922"
     }
    ],
@@ -132,95 +132,6 @@
    },
    "fits_indmoney": true,
    "reason": "NIFTY 25,178 (-0.41% on the close). Debit 174.9 points; target 50% of it, stop 35% of it; out by 15:15"
-  },
-  {
-   "id": "K261228-235",
-   "desk": "EQUITY",
-   "strategy": "scalp_vwap_pullback_v2",
-   "label": "CARLINDIA short",
-   "side": "SHORT",
-   "entry": 508.5983,
-   "last": 508.95,
-   "qty": 78,
-   "status": "OPEN",
-   "pnl_rs": -72.95,
-   "exit": "",
-   "why": "",
-   "day": "2026-12-28",
-   "opened": "11:13:46",
-   "closed": "",
-   "ts": 1798436629.0456991,
-   "symbol": "CARLINDIA",
-   "stop": 510.55,
-   "target_px": 506.3,
-   "hold_min": 10,
-   "leverage": 5.0,
-   "margin_rs": 7934,
-   "horizon": "scalp",
-   "risk_class": "Scalp (1-minute bars)",
-   "reason": "short pullback to the 9-bar average on the 1-minute chart at 11:11: price below VWAP (511.16), averages stacked down, a strong bar on 1.9 times the usual volume. Stop 510.55, target 506.30, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.37%) away",
-   "thesis": {
-    "horizon": "scalp",
-    "headline": "CARLINDIA short",
-    "news": [
-     "US markets averaged +0.73% at the 24/12 close.",
-     "Asia averaged -0.72%."
-    ],
-    "data": [
-     "CARLINDIA at 508.60; 1-minute bars: close 508.95, VWAP 511.16, 9-bar average 509.76, 21-bar average 510.00, volume 1.9 times the 20-bar average.",
-     "Size 78 shares = Rs 39,671 of stock on about Rs 7,934 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
-    ],
-    "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
-    "why": [
-     "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
-     "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
-    ],
-    "numbers": [
-     [
-      "Entry",
-      "508.60",
-      "Price when the paper trade was opened"
-     ],
-     [
-      "Stop (exit if wrong)",
-      "510.55",
-      "Costs about \u20b9152"
-     ],
-     [
-      "Target (exit if right)",
-      "506.30",
-      "Earns about \u20b9179"
-     ],
-     [
-      "Reward for the risk",
-      "1.2 to 1",
-      "Target gain divided by stop loss"
-     ],
-     [
-      "Needs to be right",
-      "46% of the time",
-      "The win rate this reward-to-risk must beat to break even, before costs"
-     ],
-     [
-      "Capital tied up",
-      "\u20b97,934",
-      "8% of the account"
-     ],
-     [
-      "Round-trip charges",
-      "about Rs 38",
-      "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
-     ],
-     [
-      "Target against charges",
-      "4.8 times",
-      "The desk needs at least 3 times"
-     ]
-    ],
-    "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
-    "viability": "Needs \u20b97,934 to hold."
-   },
-   "instrument_key": "NSE_EQ|INE2PJK01022"
   }
  ],
  "seen": {
@@ -25481,7 +25392,37 @@
   "scalp|JPL|11:20": 1,
   "scalp|CANBK|11:20": 1,
   "scalp|SAIL|11:19": 1,
-  "scalp|GABRIEL|11:20": 1
+  "scalp|GABRIEL|11:20": 1,
+  "scalp|DRREDDY|11:20": 1,
+  "scalp|SAIL|11:21": 1,
+  "scalp|BANKINDIA|11:21": 1,
+  "scalp|SONACOMS|11:21": 1,
+  "scalp|JPL|11:21": 1,
+  "scalp|DRREDDY|11:21": 1,
+  "scalp|GABRIEL|11:22": 1,
+  "scalp|SAIL|11:22": 1,
+  "scalp|BANKINDIA|11:22": 1,
+  "scalp|JPL|11:22": 1,
+  "scalp|DRREDDY|11:22": 1,
+  "scalp|GABRIEL|11:23": 1,
+  "scalp|SAIL|11:23": 1,
+  "scalp|JPL|11:23": 1,
+  "scalp|DRREDDY|11:23": 1,
+  "scalp|GABRIEL|11:24": 1,
+  "scalp|BANKINDIA|11:23": 1,
+  "scalp|JPL|11:24": 1,
+  "scalp|CANBK|11:25": 1,
+  "scalp|GABRIEL|11:25": 1,
+  "scalp|SAIL|11:25": 1,
+  "scalp|BANKINDIA|11:25": 1,
+  "scalp|JPL|11:25": 1,
+  "scalp|DRREDDY|11:26": 1,
+  "scalp|ADANIPORTS|11:26": 1,
+  "scalp|GABRIEL|11:26": 1,
+  "scalp|APPLCONTNR|11:26": 1,
+  "scalp|SAIL|11:26": 1,
+  "scalp|BANKINDIA|11:26": 1,
+  "scalp|JPL|11:26": 1
  },
  "seq": 236,
  "rebased": true,
@@ -25569,7 +25510,8 @@
   "TECHM": 1798009490.908272,
   "SWIGGY": 1798010405.178075,
   "AXISBANK": 1798010673.734519,
-  "LTF": 1798436751.083552
+  "LTF": 1798436751.083552,
+  "CARLINDIA": 1798437237.751619
  },
  "streak": {
   "2026-11-19": 3,
@@ -25595,7 +25537,7 @@
   "2026-12-22": 4,
   "2026-12-23": 4,
   "2026-12-24": 3,
-  "2026-12-28": 1
+  "2026-12-28": 2
  },
  "straddle_sheet": {
   "day": "2026-12-28",
@@ -25730,7 +25672,7 @@
    19435.0,
    "09:15"
   ],
-  "cum": 1615770.0,
+  "cum": 1697150.0,
   "qbars": {
    "09:15": [
     25333.5,
@@ -26536,9 +26478,58 @@
     25414.0,
     25414.0,
     7800.0
+   ],
+   "11:23": [
+    25412.3,
+    25412.3,
+    25408.8,
+    25409.9,
+    32175.0
+   ],
+   "11:24": [
+    25406.4,
+    25410.0,
+    25406.3,
+    25410.0,
+    9490.0
+   ],
+   "11:25": [
+    25410.0,
+    25410.0,
+    25399.8,
+    25405.0,
+    5655.0
+   ],
+   "11:26": [
+    25405.0,
+    25405.0,
+    25397.5,
+    25403.8,
+    8125.0
+   ],
+   "11:27": [
+    25393.1,
+    25393.1,
+    25393.1,
+    25393.1,
+    6695.0
+   ],
+   "11:28": [
+    25390.0,
+    25393.0,
+    25390.0,
+    25393.0,
+    12480.0
+   ],
+   "11:29": [
+    25390.5,
+    25395.0,
+    25390.5,
+    25395.0,
+    6760.0
    ]
   },
-  "acted": "11:21",
+  "acted": "11:27",
   "rule_skips": [
    {
     "end": "09:30",
