@@ -4,6 +4,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 import exit_plan as EXT  # noqa: E402
@@ -12,6 +14,12 @@ import leg_coach as LC  # noqa: E402
 IST = timezone(timedelta(hours=5, minutes=30))
 RULE = {"win": 0.3, "trail": 0.1, "loser": "cost", "stop": None}
 CE, PE = "NIFTY|2026-12-15|26000|CE", "NIFTY|2026-12-15|26000|PE"
+
+
+@pytest.fixture(autouse=True)
+def the_pair_rule(monkeypatch):
+    """The pair rule is off for your positions since 28 Dec 2026 (tests/test_one_word.py); these tests keep it working for when it is turned on."""
+    monkeypatch.setattr(LC, "PAIRS", True)
 
 
 def row(kind, qty, avg, strike=26000, realized=0.0, sid=None):

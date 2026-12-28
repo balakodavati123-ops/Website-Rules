@@ -1308,8 +1308,8 @@ def run() -> None:
             save("way_out.json", wo["st"])
         if not op_ and any(p_.get("open") for p_ in (dx["st"].get("pos") or {}).values()):
             day_exit_pass(now, today, [], None)                         # all sold: the day exit closes its book
-        if not op_ and not any(p_.get("status") != "DONE" for p_ in lc["book"].get("pairs") or []):
-            return
+        if not op_ and not lc["book"].get("legs") and not any(p_.get("status") != "DONE" for p_ in lc["book"].get("pairs") or []):
+            return                                                      # all sold: one more pass empties the list
         if lc["rule"] is None:
             lc["rule"] = LC.load_rule(ROOT / "docs/models/leg_rule.json")
         ks_ = ["NSE_FO|" + str(l_["sid"]) for l_ in op_ if l_.get("sid")]
@@ -1322,7 +1322,7 @@ def run() -> None:
         qj_ = load("quantum.json", {})
         eye_ = LC.eye(load("order_books.json", {}), qj_, load("fno_chain.json", {}), (q_idx.get(IDX["nifty"]) or {}).get("last_price"), today)
         try:
-            day_exit_pass(now, today, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg", "today")}, "px": quotes[l_["key"]][0] or quotes[l_["key"]][2]} for l_ in op_],
+            day_exit_pass(now, today, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg", "today", "bought")}, "px": quotes[l_["key"]][0] or quotes[l_["key"]][2]} for l_ in op_],
                           (q_idx.get(IDX["nifty"]) or {}).get("last_price"))
         except Exception as e_:
             status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
@@ -1786,7 +1786,7 @@ def run() -> None:
         if fa_ and not FCALL.lock_why(fcall["params"], fa_.get("expiry") == now.strftime("%Y-%m-%d")):
             quiet_.add(f"NIFTY|{fa_['expiry']}|{fa_['strike']}|{fa_['kind']}")
         try:                                                            # NIFTY as read on the last pass of this loop, seconds ago
-            day_exit_pass(now, td_, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg", "today")}, "px": l_["ltp"]} for l_ in LC.legs_from(bs_)[0]],
+            day_exit_pass(now, td_, [{**{x_: l_[x_] for x_ in ("key", "name", "kind", "qty", "avg", "today", "bought")}, "px": l_["ltp"]} for l_ in LC.legs_from(bs_)[0]],
                           spot_ if ind_.get("day") == td_ else None)
         except Exception as e_:                                          # the exit plan still runs
             status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"

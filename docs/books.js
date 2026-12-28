@@ -101,7 +101,8 @@
     const PC = B.pc;
     if (PC && PC.day === (B.d || {}).day && (PC.legs || []).length) {   /* the position coach: one instruction per option you hold (backend/leg_coach.py) */
       const row = el('div', 'af-p'), f2 = (v) => '₹' + (+v).toFixed(2);
-      PC.legs.forEach((l) => {
+      PC.legs.forEach((l0) => {
+        const w = l0.action !== 'SELL' && typeof sellWord === 'function' ? sellWord(l0.key) : null, l = w ? { ...l0, action: 'SELL', why: w.why } : l0;
         const c = el('span', l.action === 'SELL' ? 'sell' : l.near ? 'near' : 'hold', `${l.action} ${l.name}${l.action === 'SELL' ? ' NOW' : ''}`);
         const lv = [l.level_up != null ? '↑ ' + f2(l.level_up) : '', l.level_down != null ? '↓ ' + f2(l.level_down) : ''].filter(Boolean).join(' ');
         if (lv && l.action !== 'SELL') c.append(el('i', '', lv));
@@ -170,8 +171,11 @@
     if (d) B.d = d;
     try { const q = typeof get === 'function' ? await get('quantum') : null; if (q) B.q = q; } catch (e) { }
     try { const pc = typeof get === 'function' ? await get('positions_coach') : null; if (pc) B.pc = pc; } catch (e) { }
-    const k = B.d ? [B.d.day, B.d.at, (B.q || {}).at, (B.pc || {}).at].join('|') : 'none';
+    paint();
+  }
+  function paint() {                                                              /* also every 2 seconds: a SELL on the plan card reaches the chips at once */
+    const k = B.d ? [B.d.day, B.d.at, (B.q || {}).at, (B.pc || {}).at, typeof sellWord === 'function' ? ((B.pc || {}).legs || []).map((l) => (sellWord(l.key) ? 1 : 0)).join('') : ''].join('|') : 'none';
     if (k !== B.key) { B.key = k; draw(); }
   }
-  let slow = 0; setInterval(() => { const hot = B.d && B.d.floor && B.d.floor.level && B.d.floor.level.level === 'CLOSE WATCH'; if (hot || ++slow % 2 === 0) tick(); }, 15000); setTimeout(tick, 1600);
+  let slow = 0; setInterval(() => { const hot = B.d && B.d.floor && B.d.floor.level && B.d.floor.level.level === 'CLOSE WATCH'; if (hot || ++slow % 2 === 0) tick(); }, 15000); setTimeout(tick, 1600); setInterval(() => { const tv = document.getElementById('t-co'); if (B.d && tv && !tv.hidden) paint(); }, 2000);
 })();

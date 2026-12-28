@@ -393,6 +393,12 @@ const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const dmy = (s) => { const d = String(s || ''); return d.length >= 10 ? +d.slice(8, 10) + ' ' + MON[+d.slice(5, 7) - 1] + (d.slice(0, 4) !== today().slice(0, 4) ? ' ' + d.slice(0, 4) : '') : d; };
 const ACT = { BUY: 'BUY', SWITCH: 'SWITCH', EXIT: 'SELL', HOLD: 'HOLD', WAIT: 'WAIT' };
 const RV = () => (window.FLW && window.FLW.verdict ? window.FLW.verdict() : null);   /* window.: brain.js has its own FLW (the flows study) */   /* the desk's only call: your rule (docs/flow.js) */
+/* One word per option you hold: when any desk's latest read says SELL (the coach, the plan card or the exit plan), every screen says SELL. */
+function sellWord(key) {
+  const d = today(), T = S.tc, st = T && T.day === d ? ((T.plan || {}).steps || []).find((x) => x.expiry && `NIFTY|${x.expiry}|${Math.round(x.strike)}|${x.kind}` === key) : null;
+  const co = S.pc && S.pc.day === d ? (S.pc.legs || []).find((l) => l.key === key) : null, ex = S.ex && String(S.ex.at || '').slice(0, 10) === d ? (S.ex.positions || []).find((p) => p.key === key) : null;
+  return co && co.action === 'SELL' ? { why: co.why } : st && st.do === 'SELL' ? { why: st.why } : ex && ex.open !== false && (ex.advice || {}).action === 'SELL' ? { why: ex.advice.why } : null;
+}
 function tcAge() { const T = S.tc; return T && T.at ? (Date.now() - Date.parse(T.at)) / 60000 : null; }
 function tcLine() {
   /* one line for other pages: what the one trade says now, with a link to Desk TV */
@@ -438,8 +444,7 @@ function ttDraw() {
   /* the steps for your account */
   (P.steps || []).forEach((s0) => {
     /* one voice: a sale the coach has called since this plan was built shows at once, and a straddle leg always repeats the coach */
-    const co = S.pc && S.pc.day === today() && String(S.pc.at) > String(T.at) && s0.expiry ? (S.pc.legs || []).find((l) => l.key === `NIFTY|${s0.expiry}|${Math.round(s0.strike)}|${s0.kind}`) : null;
-    const s = co && s0.do !== 'BUY' && (co.action === 'SELL' || s0.on_coach) ? { ...s0, do: co.action === 'SELL' ? 'SELL' : 'HOLD', why: co.why } : s0;
+    const co = s0.do === 'HOLD' && s0.expiry ? sellWord(`NIFTY|${s0.expiry}|${Math.round(s0.strike)}|${s0.kind}`) : null, s = co ? { ...s0, do: 'SELL', why: co.why } : s0;
     const r = E('div', 'tt-st ' + s.do.toLowerCase()), nm = E('div', 'nm');
     nm.append(document.createTextNode(s.name + (s.lots ? ` · ${s.lots} lot${s.lots > 1 ? 's' : ''} (${fnum(s.qty)})` : s.qty ? ` · qty ${fnum(s.qty)}` : '')));
     nm.append(E('small', '', [s.why, s.do === 'BUY' && s.target ? `target ${fnum(s.target, 2)} · stop ${fnum(s.stop, 2)}` : s.do === 'HOLD' && s.stop ? `stop ${fnum(s.stop, 2)}${s.target ? ' · target ' + fnum(s.target, 2) : ''}` : ''].filter(Boolean).join(' · ')));
@@ -919,8 +924,8 @@ function exDraw() {
   if (!P.length) h += '<div class="mut">No open NIFTY option in INDmoney right now. When you buy one, the desk sends its exit plan to your phone within a minute, then tells you when it turns green or red, checks it at 09:30, 13:00 and 14:45, and watches the stop and the time stop.</div>';
   P.forEach((p) => {
     const s = p.state || {}, o = p.odds || {}, ts = p.time_stop || {};
-    const co = S.pc && S.pc.day === today() ? (S.pc.legs || []).find((l) => l.key === p.key) : null;      /* one voice: the coach's SELL shows here too */
-    const fl = p.flip || {}, a = p.advice && co && co.action === 'SELL' && p.advice.action !== 'SELL' ? { ...p.advice, action: 'SELL', why: String(co.why || '').replace(/\.$/, ''), note: '' } : p.advice || null, net = p.pnl_net_rs;
+    const co = sellWord(p.key);      /* one voice: a SELL anywhere is a SELL here */
+    const fl = p.flip || {}, a = p.advice && co && p.advice.action !== 'SELL' ? { ...p.advice, action: 'SELL', why: String(co.why || '').replace(/\.$/, ''), note: '' } : p.advice || null, net = p.pnl_net_rs;
     h += `<div class="ex-pos"><div class="ex-t"><b>${p.name}</b>${net != null ? `<span class="ex-pill ${fl.state === 'green' || (!fl.state && net >= 0) ? 'g' : 'r'}">${(fl.state || (net >= 0 ? 'green' : 'red')).toUpperCase()} ${net >= 0 ? '+' : '−'}₹${fnum(Math.abs(Math.round(net)))} after charges</span>` : ''} <span class="mut">· ${fnum(p.qty)} qty · paid ${rs(p.avg)} · now ${rs(p.ltp)} · ${s.left} session${s.left === 1 ? '' : 's'} to expiry · ${Math.abs(s.otm)} pts ${s.itm ? 'in' : 'out of'} the money</span></div>`;
     if (a) h += `<div class="ex-rec ${a.action === 'SELL' ? 'sell' : a.action === 'HOLD' ? '' : 'caution'}"><span class="ex-act ${a.action === 'SELL' ? 'down' : a.action === 'HOLD' ? 'up' : ''}">${a.action}</span>${a.why}.${a.note ? `<div style="margin-top:3px">${a.note}</div>` : ''}` +
       ((a.conditions || []).length ? `<div class="mut" style="margin-top:6px">Market at ${a.at}: ${a.for} sign${a.for === 1 ? '' : 's'} for this ${p.kind}, ${a.against} against</div><ul class="ex-c">` +

@@ -2148,6 +2148,27 @@ These lean on a few days with many readings: counted per day, every one is right
 
 **The jump alert** (`backend/jump.py`): one phone message in the minute a jump completes, marked "heads-up, not a BUY". It says how far NIFTY has moved, whether the rule agrees, which option you hold it runs against, today's option price and the record above. At most one every 20 minutes; after the daily STOP, only when it runs against an option you hold. Each jump is followed on paper under the swing desk on Desk TV, so a live record builds up.
 
+## 4ai. One word per option you hold (added 28 Dec 2026)
+
+**What was wrong:** a call had hit its 30% stop and was a SELL. A put was bought a minute later, the position coach took the two for a straddle, and one screen went back to HOLD while the plan card said SELL.
+
+**The pair rule is off for your own positions.** `quant/run_pair_gap.py`, Dec 2020 to Dec 2026, a call and a put bought 0 to 60 minutes apart, real option prices, after costs:
+
+| Bought | As a pair | Each on its own exit | Worst 5% (pair / own exit) |
+|---|---|---|---|
+| Together | −₹354 | −₹233 | −₹3,186 / −₹2,424 |
+| 15 minutes apart | −₹315 | −₹198 | −₹3,225 / −₹2,744 |
+| 45 minutes apart | −₹147 | −₹50 | −₹2,958 / −₹2,811 |
+
+The pair rule did worse at all eight gaps, by ₹96 to ₹121 a trade (by ₹27 to ₹94 since Jul 2025). Holding both sides lost money either way. The daily paper straddle has its own rule and is unchanged.
+
+**How it works now**
+
+- **Every option you bought today has one exit** (`backend/day_exit.py`): 30% stop, half the gain once up 15%, NIFTY turning, out by 15:15. Carried options follow the exit plan.
+- **A stop that has been hit stays a SELL until you are out**, whatever else you buy.
+- **All screens repeat it:** if the coach, the plan card or the exit plan says SELL, Desk TV, the agent floor, the agents page and the exit card all say SELL.
+- `tests/test_one_word.py` plays 600 random days of buying and selling through the desks and fails if any two disagree.
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

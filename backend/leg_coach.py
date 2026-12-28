@@ -21,6 +21,8 @@ from pathlib import Path
 DEFAULT = {"win": 0.5, "trail": 0.2, "loser": "cost", "stop": None}
 GAP_MIN, CAP_DAY, REMIND_MIN, REMIND_N = 3, 12, 5, 3          # minutes between alerts on one leg, alerts a day per leg, SELL reminders
 OUT_HM = "15:15"
+PAIRS = False           # a call and a put you hold together: each follows its own exit. Run as a pair they made about ₹100 a trade less at every gap between
+                        # the two buys, with larger worst days (quant/run_pair_gap.py, 28 Dec 2026), and a stop already hit was turned back into a HOLD
 NEAR = 0.05                                                   # "get ready" when within 5% of a sell price
 
 
@@ -321,7 +323,7 @@ def step(now: datetime, broker: dict, quotes: dict, book: dict, rule: dict, eye_
         if v:
             px[l["key"]] = float(v)
             l["px"] = float(v)
-    pairs = match_pairs(book, op, shut, today)
+    pairs = match_pairs(book, op, shut, today) if PAIRS else []
     qh = {h.get("name"): h for h in (quantum or {}).get("held") or []} if (quantum or {}).get("day") == today else {}
     legs = {l["key"]: l for l in op}
     out_legs, pushes = [], []

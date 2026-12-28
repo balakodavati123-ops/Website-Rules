@@ -206,7 +206,8 @@ RULE = {"win": 0.3, "trail": 0.1, "loser": "hold", "stop": None}
 CE, PE = "NIFTY|2026-11-10|25000|CE", "NIFTY|2026-11-10|25000|PE"
 
 
-def test_a_pair_held_overnight_hands_its_leg_to_the_exit_plan_next_day():
+def test_a_pair_held_overnight_hands_its_leg_to_the_exit_plan_next_day(monkeypatch):
+    monkeypatch.setattr(LC, "PAIRS", True)                                 # off for your positions since 28 Dec 2026 (tests/test_one_word.py)
     b = _broker([_leg(25000, "CE", 100.0), _leg(25000, "PE", 100.0)])
     bk, _ = LC.step(_at("2026-11-03T09:30"), b, {CE: (100, 101, 100), PE: (100, 101, 100)}, {}, RULE, {}, None)
     assert len(bk["pairs"]) == 1 and bk["pairs"][0]["day"] == "2026-11-03"
@@ -221,7 +222,8 @@ def test_a_pair_held_overnight_hands_its_leg_to_the_exit_plan_next_day():
     assert not any("HOLD" in t for t, *_ in p)                        # no HOLD from yesterday's pair
 
 
-def test_legacy_pairs_without_a_day_end_at_once_and_carried_legs_are_not_paired_again():
+def test_legacy_pairs_without_a_day_end_at_once_and_carried_legs_are_not_paired_again(monkeypatch):
+    monkeypatch.setattr(LC, "PAIRS", True)                                 # off for your positions since 28 Dec 2026 (tests/test_one_word.py)
     old = LC._new_pair({"key": CE, "name": "25000 CE", "avg": 100.0, "qty": 50, "expiry": "2026-11-10"},
                        {"key": PE, "name": "25000 PE", "avg": 100.0, "qty": 50, "expiry": "2026-11-10"})
     bk = {"day": "2026-11-04", "pairs": [old], "sent": {}, "legs": []}

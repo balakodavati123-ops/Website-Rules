@@ -83,8 +83,11 @@ def step(st: dict | None, now: datetime, legs: list[dict], spot: float | None, t
             continue
         seen.add(k)
         side, p = (1 if l["kind"] == "CE" else -1), pos.get(k)
+        if p and not p.get("open") and abs(p["avg"] - avg) < 0.05 and p.get("qty") == float(l["qty"]) and p.get("bought") and p["bought"] == l.get("bought"):
+            p["open"] = True                                             # the same holding, out of sight for a while: what it was told stands
         if p is None or not p.get("open"):                               # new today, or bought again after it was sold
             p = pos[k] = {"key": k, "name": l["name"], "kind": l["kind"], "from": hm, "best": px, "best_spot": spot, "sell": None, "told_lock": None, "open": True}
+        p["bought"] = l.get("bought") or p.get("bought")
         p.update(qty=float(l["qty"]), avg=round(avg, 2), px=round(px, 2), best=round(max(p["best"], px), 2), spot=spot)
         if spot:
             p["best_spot"] = spot if p.get("best_spot") is None else max(p["best_spot"], spot) if side > 0 else min(p["best_spot"], spot)
