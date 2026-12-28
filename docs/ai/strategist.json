@@ -3,45 +3,45 @@
  "direction": "SIDEWAYS",
  "prob_up": 0.5,
  "open": {
-  "pts": 0.0,
-  "why": "World points are flat at -0.5, US stocks edged up in the Santa rally window, and there is no pre-open model yet, so I expect a roughly flat open."
+  "pts": 50.0,
+  "why": "GIFT Nifty is up about 100 and headlines say near 25,400, but the pre-open model says +0.2% (about +50) and GIFT-led gaps have come in around one-third of the signal, so I use about +50."
  },
  "close": {
-  "p50": 25310.0,
-  "low": 25145.0,
-  "high": 25445.0
+  "p50": 25330.0,
+  "low": 25180.0,
+  "high": 25500.0
  },
  "path": [
   {
    "t": "09:45",
-   "px": 25280.0
+   "px": 25330.0
   },
   {
    "t": "11:00",
-   "px": 25290.0
+   "px": 25328.0
   },
   {
    "t": "12:30",
-   "px": 25300.0
+   "px": 25330.0
   },
   {
    "t": "14:00",
-   "px": 25305.0
+   "px": 25330.0
   },
   {
    "t": "15:30",
-   "px": 25310.0
+   "px": 25330.0
   }
  ],
- "why": "Nifty last closed at 25,280.4, between the 25,000 put wall and the 25,500 call wall, with weekly expiry on 29 December. The desk model gives p_up 0.49 with a 25,340 median and a 25,145 to 25,445 range, and similar days are 47% up. US gains and a flat world-market read offset weak banks, so I expect a flat open and a narrow range.",
+ "why": "Both the pre-open model and GIFT Nifty point to a gap up, but Asia is weaker and the desk model gives no edge after the open (p_up 0.49, median 25,306). Gap direction has been right about 71% of days, while the first 30 minutes tend to fade the gap. With weekly expiry tomorrow and the 25,000 and 25,500 walls far apart, I expect a gap up and then a range.",
  "trade": "none",
  "watch": [
-  "Gap on resumption",
-  "25,000 put wall",
+  "GIFT Nifty vs actual open",
   "25,500 call wall",
-  "Bank Nifty"
+  "Bank cyber incidents",
+  "US chip curbs"
  ],
- "time": "25 Dec 15:51",
- "at": 1798194067.348995,
+ "time": "28 Dec 08:50",
+ "at": 1798428057.636358,
  "model": "Claude (your plan, scheduled)"
 }
