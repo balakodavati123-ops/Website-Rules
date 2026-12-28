@@ -20514,5 +20514,94 @@
    "viability": "Needs \u20b97,934 to hold."
   },
   "instrument_key": "NSE_EQ|INE2PJK01022"
+ },
+ {
+  "id": "K261228-237",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "LTF short",
+  "side": "SHORT",
+  "entry": 266.7466,
+  "last": 266.8033,
+  "qty": 149,
+  "status": "LOSS",
+  "pnl_rs": -46.07,
+  "exit": 266.8033,
+  "why": "time",
+  "day": "2026-12-28",
+  "opened": "11:43:58",
+  "closed": "11:54:03",
+  "ts": 1798438442.4917889,
+  "symbol": "LTF",
+  "stop": 267.5,
+  "target_px": 265.85,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7949,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 11:41: price below VWAP (267.48), averages stacked down, a strong bar on 2.6 times the usual volume. Stop 267.50, target 265.85, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.27%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "LTF short",
+   "news": [
+    "US markets averaged +0.73% at the 24/12 close.",
+    "Asia averaged -0.72%."
+   ],
+   "data": [
+    "LTF at 266.75; 1-minute bars: close 267.05, VWAP 267.48, 9-bar average 267.33, 21-bar average 267.43, volume 2.6 times the 20-bar average.",
+    "Size 149 shares = Rs 39,745 of stock on about Rs 7,949 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "266.75",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "267.50",
+     "Costs about \u20b9112"
+    ],
+    [
+     "Target (exit if right)",
+     "265.85",
+     "Earns about \u20b9134"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "46% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,949",
+     "8% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 38",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "3.6 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,949 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE498L01015"
  }
 ]

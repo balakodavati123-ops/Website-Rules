@@ -41,9 +41,34 @@
    "margin": null,
    "est_cost": 37.68,
    "status": "REJECTED"
+  },
+  "K261228-237": {
+   "id": "K261228-237",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "LTF",
+   "label": "LTF short",
+   "side": "SELL",
+   "qty": 149,
+   "entry": 266.7466,
+   "stop": 267.5,
+   "target": 265.85,
+   "created": "11:44:04",
+   "day": "2026-12-28",
+   "hold_min": 10,
+   "qty_sent": 149,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.6,
+   "status": "REJECTED"
   }
  },
  "events": [
+  {
+   "t": "11:44:04",
+   "text": "REJECTED LTF short: target is less than 1.2 times the risk"
+  },
   {
    "t": "11:13:50",
    "text": "REJECTED LTF short: target is less than 1.2 times the risk"
@@ -519,10 +544,6 @@
   {
    "t": "10:18:31",
    "text": "DRY SELL 24 ICICIBANK stop 1613.25 (gate closed)"
-  },
-  {
-   "t": "10:02:17",
-   "text": "DRY BUY 11 M&M stop 3511.65 (gate closed)"
   }
  ],
  "day": {
@@ -536,7 +557,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-28T11:29:27+05:30",
+ "updated_at": "2026-12-28T12:53:07+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,

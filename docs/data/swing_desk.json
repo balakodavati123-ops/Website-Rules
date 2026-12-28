@@ -1,18 +1,18 @@
 {
  "day": "2026-12-28",
  "now": {
-  "hm": "11:27",
-  "spot": 25355.5,
+  "hm": "12:50",
+  "spot": 25300.3,
   "turn": 77.6,
-  "side": 1,
-  "from": 25167.2,
-  "from_hm": "10:05",
-  "at": "10:18",
-  "best": 25373.3,
-  "flip": 25295.8,
+  "side": -1,
+  "from": 25373.3,
+  "from_hm": "11:22",
+  "at": "12:06",
+  "best": 25242.2,
+  "flip": 25319.8,
   "up_at": null,
   "down_at": null,
-  "turns": 1
+  "turns": 2
  },
  "active": null,
  "trades": [
@@ -30,14 +30,29 @@
    "exit_at": "10:23",
    "why": "LOCK",
    "rs": 601
+  },
+  {
+   "name": "25300 PE",
+   "side": "PUT",
+   "strike": 25300,
+   "kind": "PE",
+   "expiry": "2026-12-29",
+   "at": "12:07",
+   "entry": 65.3,
+   "best": 104.1,
+   "lot": 65,
+   "exit": 80.6,
+   "exit_at": "12:17",
+   "why": "LOCK",
+   "rs": 935
   }
  ],
- "today_rs": 601,
+ "today_rs": 1536,
  "live": {
-  "n": 2,
-  "won": 2,
-  "total_rs": 2190,
-  "avg_rs": 1095
+  "n": 3,
+  "won": 3,
+  "total_rs": 3125,
+  "avg_rs": 1042
  },
  "model": {
   "swing": {
@@ -139,18 +154,102 @@
   "from": "2020-12-29",
   "to": "2026-12-22"
  },
- "yours": [
-  {
-   "name": "25350 CE",
-   "from": "11:23",
-   "avg": 105.95,
-   "px": 100.9,
-   "best": 114.0,
-   "level": 74.17,
-   "level_why": "STOP",
-   "turn_at": 25294.4,
-   "gain_rs": -328,
-   "sell": null
+ "yours": [],
+ "jump": {
+  "day": "2026-12-28",
+  "list": [],
+  "live": {
+   "n": 0,
+   "won": 0,
+   "total_rs": 0
+  },
+  "tested": {
+   "rule_agrees": {
+    "n": 356,
+    "win_pct": 64.3,
+    "avg_rs": 333,
+    "median_rs": 471,
+    "worst_rs": -9292,
+    "without_best_10_rs": 67,
+    "average_day_rs": 8,
+    "before_jul_2025": {
+     "n": 270,
+     "win_pct": 64.1,
+     "avg_rs": 341
+    },
+    "since_jul_2025": {
+     "n": 86,
+     "win_pct": 65.1,
+     "avg_rs": 306
+    }
+   },
+   "rule_silent": {
+    "n": 924,
+    "win_pct": 53.2,
+    "avg_rs": -236,
+    "median_rs": 175,
+    "worst_rs": -9264,
+    "without_best_10_rs": -319,
+    "average_day_rs": -267,
+    "before_jul_2025": {
+     "n": 622,
+     "win_pct": 56.1,
+     "avg_rs": -136
+    },
+    "since_jul_2025": {
+     "n": 302,
+     "win_pct": 47.4,
+     "avg_rs": -444
+    }
+   },
+   "beforehand": {
+    "readings": 82899,
+    "big_move_followed_pct": 7.4,
+    "by_reading": {
+     "price score": {
+      "big_moves": 4737,
+      "right_side_pct": 50.1,
+      "spoke_pct": 73.3,
+      "right_side_pct_average_day": 45.4,
+      "big_move_followed_pct": 7.8
+     },
+     "option money": {
+      "big_moves": 2936,
+      "right_side_pct": 54.8,
+      "spoke_pct": 47.5,
+      "right_side_pct_average_day": 49.5,
+      "big_move_followed_pct": 7.5
+     },
+     "2-hour call": {
+      "big_moves": 1396,
+      "right_side_pct": 54.7,
+      "spoke_pct": 17.6,
+      "right_side_pct_average_day": 45.3,
+      "big_move_followed_pct": 9.6
+     },
+     "your rule": {
+      "big_moves": 1625,
+      "right_side_pct": 51.9,
+      "spoke_pct": 25.1,
+      "right_side_pct_average_day": 41.7,
+      "big_move_followed_pct": 7.8
+     },
+     "the 50 stocks": {
+      "big_moves": 3377,
+      "right_side_pct": 45.3,
+      "spoke_pct": 50.6,
+      "right_side_pct_average_day": 41.4,
+      "big_move_followed_pct": 8.1
+     },
+     "last 30 minutes": {
+      "big_moves": 3642,
+      "right_side_pct": 54.3,
+      "spoke_pct": 40.1,
+      "right_side_pct_average_day": 49.0,
+      "big_move_followed_pct": 10.9
+     }
+    }
+   }
   }
- ]
+ }
 }

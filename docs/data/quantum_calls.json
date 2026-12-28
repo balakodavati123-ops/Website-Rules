@@ -1,28 +1,58 @@
 {
  "day": "2026-12-28",
  "active": null,
- "calls": [],
- "today_rs": 0,
+ "calls": [
+  {
+   "day": "2026-12-28",
+   "at": "11:47",
+   "name": "25350 CE",
+   "key": "NSE_FO|63989",
+   "strike": 25350,
+   "kind": "CE",
+   "expiry": "2026-12-29",
+   "side": "CALL",
+   "entry": 89.4,
+   "stop": 62.58,
+   "target": 134.1,
+   "until": "13:47",
+   "lot": 65,
+   "status": "CLOSED",
+   "paper": true,
+   "why_paper": "the option has 1 day left (3 or more needed)",
+   "spot": 25333.2,
+   "score": 0.526,
+   "price": 0.504,
+   "options": 0.549,
+   "source": "2-hour call",
+   "now": 60.2,
+   "best": 93.55,
+   "exit": 60.2,
+   "exit_at": "12:12",
+   "why_out": "STOP",
+   "rs": -1955.3
+  }
+ ],
+ "today_rs": -1955.3,
  "record_line": "Tested on real option prices 2022-2026, after costs: 192 trades, 67% won, +\u20b9518 a lot on average; since Jul 2025 86 trades, 63% won, +\u20b9358. Without your rule or with under 3 days left it is paper only (all 828 trades: +\u20b9189)",
  "reading": {
-  "m": 131,
-  "hm": "11:27",
-  "spot": 25355.45,
-  "price": 0.643,
-  "options": 0.309,
-  "score": 0.476,
+  "m": 214,
+  "hm": "12:50",
+  "spot": 25300.35,
+  "price": 0.317,
+  "options": 0.141,
+  "score": 0.229,
   "side": 0,
   "parts": {
-   "day_pct": 0.3,
-   "open_pct": 0.3,
-   "avg_pct": 0.34,
-   "place": 0.91,
+   "day_pct": 0.08,
+   "open_pct": 0.08,
+   "avg_pct": 0.06,
+   "place": 0.65,
    "range15": 1.0,
-   "flow": 0.27,
-   "skew": -0.0373,
-   "skew_level": 0.25,
-   "skew_change": 0.04,
-   "writing30": 0.5
+   "flow": 0.05,
+   "skew": -0.0263,
+   "skew_level": 0.45,
+   "skew_change": 0.16,
+   "writing30": -0.44
   },
   "missing": []
  },
@@ -103,14 +133,79 @@
    0.668,
    0.315,
    25359.8
+  ],
+  [
+   "11:36",
+   0.387,
+   0.639,
+   0.135,
+   25356.9
+  ],
+  [
+   "11:46",
+   0.526,
+   0.504,
+   0.549,
+   25333.2
+  ],
+  [
+   "11:56",
+   0.552,
+   0.532,
+   0.573,
+   25339.8
+  ],
+  [
+   "12:06",
+   0.128,
+   0.062,
+   0.194,
+   25290.0
+  ],
+  [
+   "12:16",
+   0.191,
+   -0.016,
+   0.398,
+   25275.0
+  ],
+  [
+   "12:26",
+   0.204,
+   0.049,
+   0.359,
+   25287.1
+  ],
+  [
+   "12:36",
+   0.041,
+   0.095,
+   -0.014,
+   25295.8
+  ],
+  [
+   "12:46",
+   0.221,
+   0.35,
+   0.092,
+   25306.4
   ]
  ],
- "fired": null,
+ "fired": {
+  "at": "11:47",
+  "side": 1,
+  "score": 0.526,
+  "until": "13:47",
+  "buy": false,
+  "why_paper": "the option has 1 day left (3 or more needed)"
+ },
  "need": 0.5,
  "window": [
   "11:46",
   "13:59"
  ],
+ "days_left": 1,
+ "min_days": 3,
  "live": {
   "buy": {
    "n": 1,
@@ -119,10 +214,10 @@
    "avg_rs": 686.8
   },
   "paper": {
-   "n": 0,
+   "n": 1,
    "won": 0,
-   "total_rs": 0,
-   "avg_rs": null
+   "total_rs": -1955.3,
+   "avg_rs": -1955.3
   },
   "again": {
    "n": 2,
@@ -132,6 +227,23 @@
   }
  },
  "last": [
+  {
+   "day": "2026-12-28",
+   "at": "11:47",
+   "exit_at": "12:12",
+   "name": "25350 CE",
+   "expiry": "2026-12-29",
+   "side": "CALL",
+   "entry": 89.4,
+   "exit": 60.2,
+   "why_out": "STOP",
+   "rs": -1955.3,
+   "paper": true,
+   "why_paper": "the option has 1 day left (3 or more needed)",
+   "score": 0.526,
+   "spot": 25333.2,
+   "again": null
+  },
   {
    "day": "2026-12-24",
    "at": "13:48",
