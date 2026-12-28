@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-28T12:52:53+05:30",
+ "updated_at": "2026-12-28T15:45:58+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,762",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,742",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1762.3,
+   "avg_rs": -1741.8,
    "win_rate": 12.5,
    "dates": [
-    "2025-11-03",
-    "2026-01-19",
-    "2026-12-21",
-    "2023-08-17",
-    "2025-10-28"
+    "2026-07-06",
+    "2025-11-04",
+    "2025-03-19",
+    "2023-09-27",
+    "2023-08-17"
    ]
   },
   "features": {
@@ -21,11 +21,11 @@
    "vix_pct": 30.6,
    "rv_iv": 0.61,
    "gap": 0.0,
-   "vix_chg": 4.11,
+   "vix_chg": 2.45,
    "dte": 1,
    "prev_close": 25280.4
   },
-  "strike": 25300,
+  "strike": 25400,
   "expiry": "2026-12-29",
   "entry": "10:00",
   "target": 0.4,
@@ -52,35 +52,35 @@
    "win_rate": 15.3,
    "pf": 0.21
   },
-  "at": "12:52",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
-  "lean": 0,
-  "steps": 0,
-  "basis": "a flat market: at the money",
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.43%)",
   "confidence": "High",
   "news_support": 0,
-  "news_against": 0,
+  "news_against": 1,
   "reasons": [
-   "India VIX is up 4.1% since yesterday's close (12.66 to 13.18): the market is pricing bigger moves",
-   "the first 45 minutes covered 0.83% (high to low): the market is moving",
-   "market-wide news today: Israel is investing $67 million in a national photonic chip manufacturing facility - CTech; Oil falls as US push for direct talks with Iran reduces Middle East tensions - Reuters"
+   "the first 45 minutes covered 0.90% (high to low): the market is moving",
+   "NIFTY is +0.43% from its open by 10:00",
+   "market-wide news today: Sensex today | Stock Market Live: Sensex rises 300 pts, Nifty nears 25,350; Cyient DLM sha; Caught On Camera: Viral Videos Capture Moment US Strikes Cuba, Residents Report Hearing 'M"
   ],
   "go_signals": [
-   "India VIX is up 4.1% since yesterday's close (12.66 to 13.18): the market is pricing bigger moves",
-   "the first 45 minutes covered 0.83% (high to low): the market is moving",
-   "market-wide news today: Israel is investing $67 million in a national photonic chip manufacturing facility - CTech; Oil falls as US push for direct talks with Iran reduces Middle East tensions - Reuters"
+   "the first 45 minutes covered 0.90% (high to low): the market is moving",
+   "NIFTY is +0.43% from its open by 10:00",
+   "market-wide news today: Sensex today | Stock Market Live: Sensex rises 300 pts, Nifty nears 25,350; Cyient DLM sha; Caught On Camera: Viral Videos Capture Moment US Strikes Cuba, Residents Report Hearing 'M"
   ],
   "skip_signals": [],
   "news": {
    "strong": 0,
    "net": 0,
    "macro": [
-    "Israel is investing $67 million in a national photonic chip manufacturing facility - CTech",
-    "Oil falls as US push for direct talks with Iran reduces Middle East tensions - Reuters",
-    "Bank of India shares fall 10% in 10 days after 3rd cyber attack disclosure this month; sho"
+    "Sensex today | Stock Market Live: Sensex rises 300 pts, Nifty nears 25,350; Cyient DLM sha",
+    "Caught On Camera: Viral Videos Capture Moment US Strikes Cuba, Residents Report Hearing 'M",
+    "Cyient DLM shares tumble 20%; hit lower circuit limit on Q3 FY27 revenue growth guidance c"
    ],
    "mood": "mixed",
    "fc": -0.26
@@ -213,18 +213,10 @@
   }
  },
  "live": {
-  "n": 19,
+  "n": 20,
   "wins": 7,
-  "total_rs": 358,
+  "total_rs": -625,
   "trades": [
-   {
-    "id": "F261201-130",
-    "day": "2026-12-01",
-    "label": "NIFTY long straddle \u00b7 12-08",
-    "status": "LOSS",
-    "pnl_rs": -2189.25,
-    "why": "time"
-   },
    {
     "id": "F261202-137",
     "day": "2026-12-02",
@@ -311,6 +303,14 @@
     "label": "NIFTY long straddle \u00b7 12-29",
     "status": "WIN",
     "pnl_rs": 1213.5,
+    "why": "time"
+   },
+   {
+    "id": "F261228-234",
+    "day": "2026-12-28",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -983.5,
     "why": "time"
    }
   ]
