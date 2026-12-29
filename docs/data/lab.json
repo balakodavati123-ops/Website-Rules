@@ -1229,7 +1229,7 @@
    "desk": "FNO",
    "stage": "TESTED",
    "closed": 20,
-   "open": 0,
+   "open": 1,
    "net_rs": -625.0,
    "win_rate": 35.0,
    "since": "2026-11-19",
@@ -1588,47 +1588,47 @@
    "team": "scalp",
    "desk": "EQUITY",
    "stage": "INVESTIGATE",
-   "closed": 98,
-   "open": 0,
-   "net_rs": -7077.79,
-   "win_rate": 14.3,
+   "closed": 100,
+   "open": 2,
+   "net_rs": -7231.34,
+   "win_rate": 15.0,
    "since": "2026-11-27",
    "passed": 1,
    "checks": [
     {
      "name": "Enough trades",
      "ok": true,
-     "value": "98 closed",
+     "value": "100 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": false,
-     "value": "\u20b9-7,078",
+     "value": "\u20b9-7,231",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": false,
-     "value": "\u20b9-9,038",
+     "value": "\u20b9-9,231",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": false,
-     "value": "\u20b9-1,660 on the latest 30",
+     "value": "\u20b9-1,588 on the latest 30",
      "need": "the most recent 30% of trades still profitable"
     },
     {
      "name": "Beats chance",
      "ok": false,
-     "value": "targets 6 vs 44.9 by chance (z -7.88)",
+     "value": "targets 6 vs 45.8 by chance (z -7.99)",
      "need": "z of 1.0 or more"
     },
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "0 of 19 days",
+     "value": "0 of 20 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1639,8 +1639,8 @@
     }
    ],
    "lessons": [
-    "78 of 98 trades ended at the time.",
-    "Average win \u20b975 against average loss \u20b997."
+    "80 of 100 trades ended at the time.",
+    "Average win \u20b971 against average loss \u20b998."
    ]
   },
   {
@@ -1728,7 +1728,7 @@
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "28 Dec 15:51",
+  "last": "29 Dec 10:51",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

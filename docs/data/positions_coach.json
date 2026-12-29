@@ -1,96 +1,70 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "pairs": [],
- "sent": {
-  "NIFTY|2026-12-29|25250|CE": {
-   "last": "SELL",
-   "at": "11:11",
-   "n": 4,
-   "near": "HOLD|172.31",
-   "sell_n": 1
-  },
-  "NIFTY|2026-12-29|25350|CE": {
-   "last": "HOLD",
-   "at": "12:03",
-   "n": 1,
-   "near": null,
-   "sell_n": 0
-  },
-  "NIFTY|2026-12-29|25250|PE": {
-   "last": null,
-   "at": null,
-   "n": 0,
-   "near": null,
-   "sell_n": 0
-  }
- },
+ "sent": {},
  "carried": [
-  "NIFTY|2026-12-29|25400|CE",
-  "NIFTY|2026-12-29|25400|PE"
+  "NIFTY|2026-12-29|25250|PE",
+  "NIFTY|2026-12-29|25350|CE"
  ],
- "ended": [
-  "25400 CE + 25400 PE"
- ],
- "at": "2026-12-28T15:31:57+05:30",
+ "ended": [],
+ "at": "2026-12-29T11:37:14+05:30",
  "legs": [
   {
-   "key": "NIFTY|2026-12-29|25250|PE",
-   "sid": "63828",
+   "key": "NIFTY|2026-12-29|25400|PE",
+   "sid": "64020",
    "kind": "PE",
-   "strike": 25250.0,
+   "strike": 25400.0,
    "expiry": "2026-12-29",
    "qty": 65.0,
-   "avg": 31.45,
-   "ltp": 30.15,
-   "realized": 750.75,
-   "name": "25250 PE",
+   "avg": 142.75,
+   "ltp": 138.65,
+   "realized": 1842.75,
+   "name": "25400 PE",
    "today": true,
-   "bought": "14:45:39",
-   "sold": "12:14:03",
+   "bought": "11:37:01",
+   "sold": "11:31:51",
    "sold_qty": [
     65.0,
     0
    ],
-   "px": 30.4,
+   "px": 144.75,
    "pair": null,
-   "action": "SELL",
-   "why": "same-day options are sold by 15:15: carried overnight they lost the most (since 15:12)",
-   "urgent": true
+   "action": "HOLD",
+   "why": "sell at \u20b999.92 (30% below your price), or if NIFTY rises to 25,338; out by 15:15",
+   "urgent": false
   },
   {
-   "key": "NIFTY|2026-12-29|25350|CE",
-   "sid": "63989",
+   "key": "NIFTY|2027-01-05|25400|CE",
+   "sid": "44055",
    "kind": "CE",
-   "strike": 25350.0,
-   "expiry": "2026-12-29",
+   "strike": 25400.0,
+   "expiry": "2027-01-05",
    "qty": 65.0,
-   "avg": 83.8,
-   "ltp": 81.75,
-   "realized": -1829.75,
-   "name": "25350 CE",
+   "avg": 192.0,
+   "ltp": 122.85,
+   "realized": 0.0,
+   "name": "25400 CE",
    "today": true,
-   "bought": "14:47:41",
-   "sold": "14:45:18",
-   "sold_qty": [
-    65.0,
-    0
-   ],
-   "px": 82.25,
+   "bought": "10:01:01",
+   "sold": null,
+   "sold_qty": null,
+   "px": 121.1,
    "pair": null,
    "action": "SELL",
-   "why": "it was up 16% at \u20b997.05 and half of that gain is gone (since 14:58)",
+   "why": "NIFTY has come back 79 points from 25,406, its best level for this call since 10:01 (since 10:32)",
    "urgent": true
   }
  ],
  "eye": {
-  "tilt": 0,
-  "votes": 0,
+  "tilt": -1,
+  "votes": -2,
   "lines": [
-   "Heaviest stocks: nobody in control, order books -0.04",
-   "Your rule: NO TRADE \u00b7 order books: mixed",
-   "Options price \u00b10 pts for the rest of today"
+   "Heaviest stocks: sellers in control, order books -0.19",
+   "Your rule: BUY PUTS \u00b7 the order books agree",
+   "Quantum: NIFTY 25,140-25,372 at the close (8 in 10), middle 25,260",
+   "Options price \u00b1100 pts for the rest of today"
   ],
-  "spot": 25352.0
+  "spot": 25262.8
  },
  "rule": {
   "win": 0.3,

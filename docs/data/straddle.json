@@ -1,6 +1,316 @@
 {
- "updated_at": "2026-12-29T00:16:19+05:30",
- "today": {},
+ "updated_at": "2026-12-29T11:37:14+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,347",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1346.8,
+   "win_rate": 10.0,
+   "dates": [
+    "2024-08-23",
+    "2025-11-26",
+    "2026-12-23",
+    "2026-02-11",
+    "2024-09-27"
+   ]
+  },
+  "features": {
+   "vix": 12.95,
+   "vix_pct": 33.3,
+   "rv_iv": 0.65,
+   "gap": 0.04,
+   "vix_chg": 0.39,
+   "dte": 7,
+   "prev_close": 25390.65
+  },
+  "strike": 25250,
+  "expiry": "2027-01-05",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1370.8,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 490,
+   "avg_rs": -1692.7,
+   "win_rate": 15.3,
+   "pf": 0.21
+  },
+  "at": "11:37",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": -1,
+  "steps": 2,
+  "basis": "the morning's move from the open (-0.55%)",
+  "confidence": "High",
+  "news_support": 0,
+  "news_against": 0,
+  "reasons": [
+   "the first 45 minutes covered 0.65% (high to low): the market is moving",
+   "NIFTY is -0.55% from its open by 10:00",
+   "market-wide news today: Hubtown shares hit 10% lower circuit after notice from Investigating Officer; stock crashe; Crude oil prices fall as prospects of US-Iran talks offset supply risks"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.65% (high to low): the market is moving",
+   "NIFTY is -0.55% from its open by 10:00",
+   "market-wide news today: Hubtown shares hit 10% lower circuit after notice from Investigating Officer; stock crashe; Crude oil prices fall as prospects of US-Iran talks offset supply risks"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 0,
+   "net": 0,
+   "macro": [
+    "Hubtown shares hit 10% lower circuit after notice from Investigating Officer; stock crashe",
+    "Crude oil prices fall as prospects of US-Iran talks offset supply risks",
+    "Indian Seafarer Dies After Drone Attack On MV Ocean Freedom Carrying 17 Indians, Vessel Di"
+   ],
+   "mood": "mixed",
+   "fc": 0.0
+  }
+ },
+ "sheet": {
+  "day": "2026-12-29",
+  "at": "10:00",
+  "expiry": "2027-01-05",
+  "spot": 25411.6,
+  "sheet": [
+   {
+    "strike": 25300.0,
+    "cost": 346.05,
+    "call": 252.1,
+    "put": 93.95,
+    "be_up": 25646,
+    "be_dn": 24954,
+    "need_up_pct": 0.92,
+    "need_dn_pct": 1.8,
+    "net_delta": 0.3,
+    "spread_pct": 0.4,
+    "oi": 2062320,
+    "pop_expiry": 40.5,
+    "cost_vs_move": 0.87,
+    "score": 1.353,
+    "chosen": false
+   },
+   {
+    "strike": 25350.0,
+    "cost": 331.8,
+    "call": 220.65,
+    "put": 111.15,
+    "be_up": 25682,
+    "be_dn": 25018,
+    "need_up_pct": 1.06,
+    "need_dn_pct": 1.55,
+    "net_delta": 0.21,
+    "spread_pct": 0.4,
+    "oi": 699140,
+    "pop_expiry": 41.2,
+    "cost_vs_move": 0.83,
+    "score": 1.126,
+    "chosen": false
+   },
+   {
+    "strike": 25400.0,
+    "cost": 321.55,
+    "call": 190.65,
+    "put": 130.9,
+    "be_up": 25722,
+    "be_dn": 25078,
+    "need_up_pct": 1.22,
+    "need_dn_pct": 1.31,
+    "net_delta": 0.11,
+    "spread_pct": 0.3,
+    "oi": 2883985,
+    "pop_expiry": 42.2,
+    "cost_vs_move": 0.8,
+    "score": 0.89,
+    "chosen": true
+   },
+   {
+    "strike": 25450.0,
+    "cost": 316.95,
+    "call": 163.5,
+    "put": 153.45,
+    "be_up": 25767,
+    "be_dn": 25133,
+    "need_up_pct": 1.4,
+    "need_dn_pct": 1.1,
+    "net_delta": 0.01,
+    "spread_pct": 0.3,
+    "oi": 549055,
+    "pop_expiry": 43.0,
+    "cost_vs_move": 0.79,
+    "score": 0.95,
+    "chosen": false
+   },
+   {
+    "strike": 25500.0,
+    "cost": 315.6,
+    "call": 137.65,
+    "put": 177.95,
+    "be_up": 25816,
+    "be_dn": 25184,
+    "need_up_pct": 1.59,
+    "need_dn_pct": 0.89,
+    "net_delta": -0.09,
+    "spread_pct": 0.3,
+    "oi": 2847520,
+    "pop_expiry": 44.1,
+    "cost_vs_move": 0.79,
+    "score": 1.161,
+    "chosen": false
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": 0,
+   "steps": 0,
+   "basis": "a flat market: at the money",
+   "confidence": "High",
+   "news_support": 0,
+   "news_against": 0,
+   "reasons": [
+    "the first 45 minutes covered 0.53% (high to low): the market is moving",
+    "market-wide news today: US stock market today: Xerox share price jumps 35% despite Wall Street sell-off; rises 220; 35% Crash in Three Sessions: Cyient DLM shares extend losses after guidance cut"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.53% (high to low): the market is moving",
+    "market-wide news today: US stock market today: Xerox share price jumps 35% despite Wall Street sell-off; rises 220; 35% Crash in Three Sessions: Cyient DLM shares extend losses after guidance cut"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 0,
+    "net": 0,
+    "macro": [
+     "US stock market today: Xerox share price jumps 35% despite Wall Street sell-off; rises 220",
+     "35% Crash in Three Sessions: Cyient DLM shares extend losses after guidance cut",
+     "Sensex today | Stock Market Live: Markets open red as Hormuz tanker attacks lift crude abo"
+    ],
+    "mood": "mixed",
+    "fc": 0.0
+   }
+  }
+ },
+ "live": {
+  "n": 20,
+  "wins": 7,
+  "total_rs": -625,
+  "trades": [
+   {
+    "id": "F261202-137",
+    "day": "2026-12-02",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1890.25,
+    "why": "time"
+   },
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   },
+   {
+    "id": "F261216-178",
+    "day": "2026-12-16",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -206.75,
+    "why": "time"
+   },
+   {
+    "id": "F261217-184",
+    "day": "2026-12-17",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -1737.5,
+    "why": "time"
+   },
+   {
+    "id": "F261218-193",
+    "day": "2026-12-18",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -2095.0,
+    "why": "time"
+   },
+   {
+    "id": "F261221-199",
+    "day": "2026-12-21",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "WIN",
+    "pnl_rs": 375.0,
+    "why": "time"
+   },
+   {
+    "id": "F261222-207",
+    "day": "2026-12-22",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -2576.0,
+    "why": "time"
+   },
+   {
+    "id": "F261223-220",
+    "day": "2026-12-23",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -1204.5,
+    "why": "time"
+   },
+   {
+    "id": "F261224-229",
+    "day": "2026-12-24",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "WIN",
+    "pnl_rs": 1213.5,
+    "why": "time"
+   },
+   {
+    "id": "F261228-234",
+    "day": "2026-12-28",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -983.5,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-26 16:46",
   "data": {

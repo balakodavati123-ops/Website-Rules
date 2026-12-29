@@ -20736,5 +20736,183 @@
    "viability": "Needs \u20b97,949 to hold."
   },
   "instrument_key": "NSE_EQ|INE498L01015"
+ },
+ {
+  "id": "K261229-239",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "IREDA short",
+  "side": "SHORT",
+  "entry": 117.4965,
+  "last": 117.3635,
+  "qty": 340,
+  "status": "WIN",
+  "pnl_rs": 7.55,
+  "exit": 117.3635,
+  "why": "time",
+  "day": "2026-12-29",
+  "opened": "10:59:07",
+  "closed": "11:09:23",
+  "ts": 1798522150.8229854,
+  "symbol": "IREDA",
+  "stop": 117.9,
+  "target_px": 117.05,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7990,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "short pullback to the 9-bar average on the 1-minute chart at 10:57: price below VWAP (118.34), averages stacked down, a strong bar on 6.3 times the usual volume. Stop 117.90, target 117.05, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.28%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "IREDA short",
+   "news": [
+    "US markets averaged -0.22% at the 28/12 close.",
+    "Asia averaged +1.05%."
+   ],
+   "data": [
+    "IREDA at 117.50; 1-minute bars: close 117.50, VWAP 118.34, 9-bar average 117.71, 21-bar average 117.79, volume 6.3 times the 20-bar average.",
+    "Size 340 shares = Rs 39,949 of stock on about Rs 7,990 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "117.50",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "117.90",
+     "Costs about \u20b9137"
+    ],
+    [
+     "Target (exit if right)",
+     "117.05",
+     "Earns about \u20b9152"
+    ],
+    [
+     "Reward for the risk",
+     "1.1 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "47% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,990",
+     "8% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 38",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "4.0 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,990 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE202E01016"
+ },
+ {
+  "id": "K261229-240",
+  "desk": "EQUITY",
+  "strategy": "scalp_vwap_pullback_v2",
+  "label": "CARLINDIA long",
+  "side": "LONG",
+  "entry": 513.6527,
+  "last": 512.0476,
+  "qty": 77,
+  "status": "LOSS",
+  "pnl_rs": -161.1,
+  "exit": 512.0476,
+  "why": "time",
+  "day": "2026-12-29",
+  "opened": "11:09:47",
+  "closed": "11:20:00",
+  "ts": 1798522791.5728137,
+  "symbol": "CARLINDIA",
+  "stop": 511.8,
+  "target_px": 515.85,
+  "hold_min": 10,
+  "leverage": 5.0,
+  "margin_rs": 7910,
+  "horizon": "scalp",
+  "risk_class": "Scalp (1-minute bars)",
+  "reason": "long pullback to the 9-bar average on the 1-minute chart at 11:07: price above VWAP (511.00), averages stacked up, a strong bar on 2.7 times the usual volume. Stop 511.80, target 515.85, out after 10 minutes; the quant set the stop at least one standard deviation of 10-minute noise (0.35%) away",
+  "thesis": {
+   "horizon": "scalp",
+   "headline": "CARLINDIA long",
+   "news": [
+    "US markets averaged -0.22% at the 28/12 close.",
+    "Asia averaged +1.05%."
+   ],
+   "data": [
+    "CARLINDIA at 513.65; 1-minute bars: close 513.50, VWAP 511.00, 9-bar average 512.44, 21-bar average 512.07, volume 2.7 times the 20-bar average.",
+    "Size 77 shares = Rs 39,551 of stock on about Rs 7,910 of margin (5 times intraday leverage assumed unless the broker's master says otherwise)."
+   ],
+   "strategy": "A short intraday position taken in the direction a stock is already trending, on a shallow pullback, with the stop just beyond the pullback and the target 1.5 times as far.",
+   "why": [
+    "Used when price is on the right side of VWAP, the 9-bar average is stacked over the 21-bar average, and a strong bar on above-average volume ends a pullback to the 9-bar average: joining the trend after a dip gives a tight, well-defined stop.",
+    "The gateway checks the same stop-loss, risk, charges and margin rules before any real order."
+   ],
+   "numbers": [
+    [
+     "Entry",
+     "513.65",
+     "Price when the paper trade was opened"
+    ],
+    [
+     "Stop (exit if wrong)",
+     "511.80",
+     "Costs about \u20b9143"
+    ],
+    [
+     "Target (exit if right)",
+     "515.85",
+     "Earns about \u20b9169"
+    ],
+    [
+     "Reward for the risk",
+     "1.2 to 1",
+     "Target gain divided by stop loss"
+    ],
+    [
+     "Needs to be right",
+     "46% of the time",
+     "The win rate this reward-to-risk must beat to break even, before costs"
+    ],
+    [
+     "Capital tied up",
+     "\u20b97,910",
+     "8% of the account"
+    ],
+    [
+     "Round-trip charges",
+     "about Rs 38",
+     "Brokerage, STT, exchange fees, stamp duty and GST on one entry and one exit"
+    ],
+    [
+     "Target against charges",
+     "4.5 times",
+     "The desk needs at least 3 times"
+    ]
+   ],
+   "risk": "Out at the stop, the target, after 10 minutes, or by 15:10. Fails when: The pullback becomes a reversal, or the move stalls inside the 10-minute window. Charges (flat Rs 10 an order plus STT and fees) are a real drag on small trades.",
+   "viability": "Needs \u20b97,910 to hold."
+  },
+  "instrument_key": "NSE_EQ|INE2PJK01022"
  }
 ]

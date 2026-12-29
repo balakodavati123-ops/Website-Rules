@@ -1,6 +1,107 @@
 {
- "intents": {},
+ "intents": {
+  "K261229-239": {
+   "id": "K261229-239",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "IREDA",
+   "label": "IREDA short",
+   "side": "SELL",
+   "qty": 340,
+   "entry": 117.4965,
+   "stop": 117.9,
+   "target": 117.05,
+   "created": "10:59:12",
+   "day": "2026-12-29",
+   "hold_min": 10,
+   "qty_sent": 340,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.67,
+   "status": "REJECTED"
+  },
+  "K261229-240": {
+   "id": "K261229-240",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "CARLINDIA",
+   "label": "CARLINDIA long",
+   "side": "BUY",
+   "qty": 77,
+   "entry": 513.6527,
+   "stop": 511.8,
+   "target": 515.85,
+   "created": "11:09:53",
+   "day": "2026-12-29",
+   "hold_min": 10,
+   "qty_sent": 77,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.59,
+   "status": "REJECTED"
+  },
+  "K261229-241": {
+   "id": "K261229-241",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "ANJALILAB",
+   "label": "ANJALILAB long",
+   "side": "BUY",
+   "qty": 49,
+   "entry": 814.913,
+   "stop": 812.5,
+   "target": 817.8,
+   "created": "11:28:11",
+   "day": "2026-12-29",
+   "hold_min": 10,
+   "qty_sent": 49,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.71,
+   "status": "REJECTED"
+  },
+  "K261229-242": {
+   "id": "K261229-242",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "TATACONSUM",
+   "label": "TATACONSUM long",
+   "side": "BUY",
+   "qty": 36,
+   "entry": 1081.2162,
+   "stop": 1077.15,
+   "target": 1086.05,
+   "created": "11:30:18",
+   "day": "2026-12-29",
+   "hold_min": 10,
+   "qty_sent": 36,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.37,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "11:30:18",
+   "text": "REJECTED TATACONSUM long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "11:28:11",
+   "text": "REJECTED ANJALILAB long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "11:09:53",
+   "text": "REJECTED CARLINDIA long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "10:59:12",
+   "text": "REJECTED IREDA short: target is less than 1.2 times the risk"
+  },
   {
    "t": "11:44:04",
    "text": "REJECTED LTF short: target is less than 1.2 times the risk"
@@ -464,22 +565,6 @@
   {
    "t": "10:19:14",
    "text": "DRY SELL 3 DIVISLAB stop 11319.45 (gate closed)"
-  },
-  {
-   "t": "10:08:28",
-   "text": "DRY SELL 133 ITC stop 300.25 (gate closed)"
-  },
-  {
-   "t": "09:54:14",
-   "text": "DRY BUY 388 GOLDBEES stop 102.8 (gate closed)"
-  },
-  {
-   "t": "10:18:31",
-   "text": "DRY SELL 18 BHARTIARTL stop 2146.25 (gate closed)"
-  },
-  {
-   "t": "10:18:31",
-   "text": "DRY SELL 24 ICICIBANK stop 1613.25 (gate closed)"
   }
  ],
  "day": {
@@ -493,7 +578,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-29T05:56:21+05:30",
+ "updated_at": "2026-12-29T11:37:19+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,
