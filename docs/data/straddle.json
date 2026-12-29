@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-29T11:37:14+05:30",
+ "updated_at": "2026-12-29T15:45:58+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,347",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,324",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1346.8,
+   "avg_rs": -1324.4,
    "win_rate": 10.0,
    "dates": [
     "2024-08-23",
     "2025-11-26",
     "2026-12-23",
-    "2026-02-11",
-    "2024-09-27"
+    "2024-10-18",
+    "2026-02-11"
    ]
   },
   "features": {
@@ -21,7 +21,7 @@
    "vix_pct": 33.3,
    "rv_iv": 0.65,
    "gap": 0.04,
-   "vix_chg": 0.39,
+   "vix_chg": 0.85,
    "dte": 7,
    "prev_close": 25390.65
   },
@@ -52,37 +52,37 @@
    "win_rate": 15.3,
    "pf": 0.21
   },
-  "at": "11:37",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": -1,
   "steps": 2,
-  "basis": "the morning's move from the open (-0.55%)",
+  "basis": "the morning's move from the open (-0.50%)",
   "confidence": "High",
-  "news_support": 0,
+  "news_support": 1,
   "news_against": 0,
   "reasons": [
-   "the first 45 minutes covered 0.65% (high to low): the market is moving",
-   "NIFTY is -0.55% from its open by 10:00",
-   "market-wide news today: Hubtown shares hit 10% lower circuit after notice from Investigating Officer; stock crashe; Crude oil prices fall as prospects of US-Iran talks offset supply risks"
+   "the first 45 minutes covered 1.13% (high to low): the market is moving",
+   "NIFTY is -0.50% from its open by 10:00",
+   "market-wide news today: 'Barrels Beat Bullets': Crude Oil Prices May Crash 30% To $63 In 2027, PL Capital Says; Stock Market Today: Sensex Crashes Over 700 Points, Nifty 50 Below 25,200; Tata Consumer, "
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.65% (high to low): the market is moving",
-   "NIFTY is -0.55% from its open by 10:00",
-   "market-wide news today: Hubtown shares hit 10% lower circuit after notice from Investigating Officer; stock crashe; Crude oil prices fall as prospects of US-Iran talks offset supply risks"
+   "the first 45 minutes covered 1.13% (high to low): the market is moving",
+   "NIFTY is -0.50% from its open by 10:00",
+   "market-wide news today: 'Barrels Beat Bullets': Crude Oil Prices May Crash 30% To $63 In 2027, PL Capital Says; Stock Market Today: Sensex Crashes Over 700 Points, Nifty 50 Below 25,200; Tata Consumer, "
   ],
   "skip_signals": [],
   "news": {
-   "strong": 0,
+   "strong": 2,
    "net": 0,
    "macro": [
-    "Hubtown shares hit 10% lower circuit after notice from Investigating Officer; stock crashe",
-    "Crude oil prices fall as prospects of US-Iran talks offset supply risks",
-    "Indian Seafarer Dies After Drone Attack On MV Ocean Freedom Carrying 17 Indians, Vessel Di"
+    "'Barrels Beat Bullets': Crude Oil Prices May Crash 30% To $63 In 2027, PL Capital Says",
+    "Stock Market Today: Sensex Crashes Over 700 Points, Nifty 50 Below 25,200; Tata Consumer, ",
+    "Stock Market Live Updates: Sensex tumbles over 600 pts, Nifty below 25,200; PSU bank stock"
    ],
-   "mood": "mixed",
+   "mood": "bearish",
    "fc": 0.0
   }
  },
@@ -209,18 +209,10 @@
   }
  },
  "live": {
-  "n": 20,
-  "wins": 7,
-  "total_rs": -625,
+  "n": 21,
+  "wins": 8,
+  "total_rs": 403,
   "trades": [
-   {
-    "id": "F261202-137",
-    "day": "2026-12-02",
-    "label": "NIFTY long straddle \u00b7 12-08",
-    "status": "LOSS",
-    "pnl_rs": -1890.25,
-    "why": "time"
-   },
    {
     "id": "F261203-143",
     "day": "2026-12-03",
@@ -307,6 +299,14 @@
     "label": "NIFTY long straddle \u00b7 12-29",
     "status": "LOSS",
     "pnl_rs": -983.5,
+    "why": "time"
+   },
+   {
+    "id": "F261229-238",
+    "day": "2026-12-29",
+    "label": "NIFTY long straddle \u00b7 01-05",
+    "status": "WIN",
+    "pnl_rs": 1028.25,
     "why": "time"
    }
   ]
