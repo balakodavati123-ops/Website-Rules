@@ -4,12 +4,12 @@
  "prob_up": 0.5,
  "open": {
   "pts": 0.0,
-  "why": "World points are flat at -0.8 and US futures were mixed, with no pre-open model yet, so I expect a roughly flat open."
+  "why": "Pre-open model says -0.09% (about -23) while GIFT Nifty is mildly positive and headlines say a muted open near 25,400, so the signals cancel."
  },
  "close": {
   "p50": 25385.0,
-  "low": 25170.0,
-  "high": 25605.0
+  "low": 25230.0,
+  "high": 25505.0
  },
  "path": [
   {
@@ -33,15 +33,15 @@
    "px": 25385.0
   }
  ],
- "why": "Nifty closed at 25,390.65 between the 25,000 put wall and the 25,500 call wall on the last day of weekly expiry. The desk model gives p_up 0.50 with a 25,380 median and a wide 25,167 to 25,607 range, and similar days split evenly. With no clear signal and expiry pinning likely near the 25,400 strike, I expect a flat open and a range.",
+ "why": "The pre-open model leans slightly down while GIFT Nifty is mildly up and world-market points are positive, so I expect almost no gap. The desk model gives p_up 0.51 with a 25,370 median and similar days are 53% up, which is no edge. Weekly expiry should pin Nifty near the 25,400 strike, with resistance at 25,400, so I call a flat range.",
  "trade": "none",
  "watch": [
-  "25,400 strike",
+  "25,400 strike and resistance",
   "25,500 call wall",
-  "Expiry pinning",
-  "US futures"
+  "Closing auction",
+  "Brent crude"
  ],
- "time": "28 Dec 15:51",
- "at": 1798453281.263411,
+ "time": "29 Dec 08:50",
+ "at": 1798514454.442107,
  "model": "Claude (your plan, scheduled)"
 }
