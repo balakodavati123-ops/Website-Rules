@@ -1,49 +1,93 @@
 {
- "at": "15:45:58",
- "day": "2026-12-29",
+ "at": "10:21:10",
+ "day": "2026-12-30",
  "mode": {
-  "code": "MODE_2_VOLATILE",
-  "name": "Volatile",
-  "plain": "a normal, lively market",
-  "vix": 13.06
+  "code": "MODE_1_QUIET",
+  "name": "Quiet",
+  "plain": "a calm market with small, slow moves",
+  "vix": 12.63
  },
- "status": "Live read",
- "final": false,
+ "status": "Decided at 10:00 with NIFTY at 25,447",
+ "final": true,
  "prediction": {
-  "direction": "DOWN",
-  "headline": "NIFTY is more likely to fall than rise today",
-  "confidence": "High",
-  "spot": 25274.85,
+  "direction": "UP",
+  "headline": "More likely to rise than fall for the rest of today",
+  "confidence": "low",
+  "spot": 25423.9,
   "day_range": [
-   25192,
-   25610
+   25121,
+   25524
   ],
-  "close_range": null
+  "close_range": [
+   25240,
+   25608
+  ],
+  "basis": "NIFTY's own move so far; world markets are roughly neutral",
+  "measured": "In tests on 481 similar days (at 10:15), this was right 55 times in 100.",
+  "hit": 55.1,
+  "source": "all factors",
+  "desk_lean": "UP"
  },
  "why": [
-  "NIFTY is at 25,275, down 116 points (-0.46%) from yesterday's close of 25,391.",
-  "This morning it opened almost where it closed yesterday and has fallen 126 points since.",
-  "India VIX, the market's 'fear gauge', is 13.1. That points to a normal, lively market: NIFTY could move about 209 points up or down over the whole day.",
-  "In the last hour our news readers found 2 strong headlines: 1 good and 1 bad for the market.",
-  "Big news for the whole market today: 'Barrels Beat Bullets': Crude Oil Prices May Crash 30% To $63 In 2027, PL Capital Says.",
-  "Also: our forecast team's view is neutral and the morning news brief reads the mood as bearish.",
-  "This momentum read follows the move since this morning's open, which is falling, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts."
+  "NIFTY is at 25,424, up 149 points (+0.59%) from yesterday's close of 25,275.",
+  "Live call, all factors: more likely to rise than fall for the rest of today. NIFTY's own move so far; world markets are roughly neutral. In tests on 481 similar days (at 10:15), this was right 55 times in 100.",
+  "Hang Seng is up 0.9% since NIFTY's last close: on past days that has meant about +23 NIFTY points.",
+  "US dollar index is up 0.4% since NIFTY's last close: on past days that has meant about -16 NIFTY points.",
+  "Nikkei 225 is up 0.5% since NIFTY's last close: on past days that has meant about +16 NIFTY points.",
+  "Brent crude is down 3.2% ($86.02 a barrel) since NIFTY's last close: on past days that has meant about +11 NIFTY points. On the 135 days since 2022 with a move this big, NIFTY fell on 58% of them.",
+  "Gold is down 1.7% since NIFTY's last close. On the 73 days since 2022 when it fell 1.5% or more, NIFTY fell on 49% of them (average move +0.13%).",
+  "This morning it opened 47 points higher than yesterday's close and has risen 102 points since.",
+  "India VIX, the market's 'fear gauge', is 12.6 (down 4% since yesterday: traders expect smaller moves than before). That points to a calm market with small, slow moves: NIFTY could move about 201 points up or down over the whole day.",
+  "In the last hour our news readers found 4 strong headlines: 3 good and 1 bad for the market.",
+  "Big news for the whole market today: Cyient DLM shares crash 20% to hit lower circuit after guidance cut; analysts see further .",
+  "Also: our forecast team's view is neutral and the morning news brief reads the mood as mixed.",
+  "This momentum read follows the move since this morning's open, which is rising, so it expects more of the same today. It is context: only your rule (the 50 stocks and the option money) decides calls or puts.",
+  "The desk's 10:00 trade uses its own rule (the morning's move from the open): it tilts toward a rise."
  ],
  "plan": "Your rule leads every desk: an option is bought only on the side it says (calls when most of NIFTY's weight and the option money are bullish, puts when bearish), between 09:45 and 14:45. The desk that bought a call and a put together is off while your rule leads.",
- "trade": null,
+ "trade": {
+  "id": "F261230-243",
+  "label": "NIFTY long straddle \u00b7 01-05",
+  "status": "OPEN",
+  "pnl_rs": -1051.75,
+  "opened": "10:00:03",
+  "closed": "",
+  "why": ""
+ },
  "chart": {
   "levels": [
    {
-    "px": 25390.65,
+    "px": 25274.85,
     "label": "Yesterday's close",
     "kind": "ref"
    },
    {
-    "px": 25401.3,
+    "px": 25322.3,
     "label": "Today's open",
+    "kind": "ref"
+   },
+   {
+    "px": 25447.2,
+    "label": "Momentum read decided here (10:00)",
     "kind": "ref"
    }
   ],
-  "forecast": []
+  "forecast": [
+   {
+    "t": 1798624800,
+    "px": 25607.52,
+    "label": "Likely high by close"
+   },
+   {
+    "t": 1798624800,
+    "px": 25240.28,
+    "label": "Likely low by close"
+   },
+   {
+    "t": 1798623900,
+    "px": 25515.71,
+    "label": "Momentum read: up (context)"
+   }
+  ]
  }
 }

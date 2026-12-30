@@ -1,6 +1,322 @@
 {
- "updated_at": "2026-12-29T23:00:07+05:30",
- "today": {},
+ "updated_at": "2026-12-30T10:21:10+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,266",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1266.3,
+   "win_rate": 10.0,
+   "dates": [
+    "2024-07-26",
+    "2023-10-27",
+    "2024-09-27",
+    "2023-09-01",
+    "2025-11-19"
+   ]
+  },
+  "features": {
+   "vix": 13.1,
+   "vix_pct": 35.3,
+   "rv_iv": 0.61,
+   "gap": 0.19,
+   "vix_chg": -3.59,
+   "dte": 6,
+   "prev_close": 25274.85
+  },
+  "strike": 25400,
+  "expiry": "2027-01-05",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1370.8,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 490,
+   "avg_rs": -1692.7,
+   "win_rate": 15.3,
+   "pf": 0.21
+  },
+  "at": "10:21",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.40%)",
+  "confidence": "High",
+  "news_support": 1,
+  "news_against": 0,
+  "reasons": [
+   "the first 45 minutes covered 0.84% (high to low): the market is moving",
+   "NIFTY is +0.40% from its open by 10:00",
+   "4 strong news signals in the last hour",
+   "market-wide news today: Cyient DLM shares crash 20% to hit lower circuit after guidance cut; analysts see further ; Dixon Technologies Shares Plunge 10% After HKC JV Exit; Brokerages Split On Outlook"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.84% (high to low): the market is moving",
+   "NIFTY is +0.40% from its open by 10:00",
+   "4 strong news signals in the last hour",
+   "market-wide news today: Cyient DLM shares crash 20% to hit lower circuit after guidance cut; analysts see further ; Dixon Technologies Shares Plunge 10% After HKC JV Exit; Brokerages Split On Outlook"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 4,
+   "net": 2,
+   "macro": [
+    "Cyient DLM shares crash 20% to hit lower circuit after guidance cut; analysts see further ",
+    "Dixon Technologies Shares Plunge 10% After HKC JV Exit; Brokerages Split On Outlook",
+    "Sandisk shares have crashed 70% from their peak | Is it time to buy the dip?"
+   ],
+   "mood": "mixed",
+   "fc": 0.01
+  }
+ },
+ "sheet": {
+  "day": "2026-12-30",
+  "at": "10:00",
+  "expiry": "2027-01-05",
+  "spot": 25447.2,
+  "sheet": [
+   {
+    "strike": 25350.0,
+    "cost": 334.15,
+    "call": 248.65,
+    "put": 85.5,
+    "be_up": 25684,
+    "be_dn": 25016,
+    "need_up_pct": 0.93,
+    "need_dn_pct": 1.7,
+    "net_delta": 0.29,
+    "spread_pct": 0.3,
+    "oi": 1145040,
+    "pop_expiry": 39.2,
+    "cost_vs_move": 0.88,
+    "score": 0.98,
+    "chosen": true
+   },
+   {
+    "strike": 25400.0,
+    "cost": 317.0,
+    "call": 215.05,
+    "put": 101.95,
+    "be_up": 25717,
+    "be_dn": 25083,
+    "need_up_pct": 1.06,
+    "need_dn_pct": 1.43,
+    "net_delta": 0.2,
+    "spread_pct": 0.3,
+    "oi": 4861025,
+    "pop_expiry": 40.5,
+    "cost_vs_move": 0.84,
+    "score": 0.892,
+    "chosen": false
+   },
+   {
+    "strike": 25450.0,
+    "cost": 305.15,
+    "call": 184.3,
+    "put": 120.85,
+    "be_up": 25755,
+    "be_dn": 25145,
+    "need_up_pct": 1.21,
+    "need_dn_pct": 1.19,
+    "net_delta": 0.1,
+    "spread_pct": 0.2,
+    "oi": 4006470,
+    "pop_expiry": 42.0,
+    "cost_vs_move": 0.81,
+    "score": 0.818,
+    "chosen": false
+   },
+   {
+    "strike": 25500.0,
+    "cost": 298.15,
+    "call": 155.75,
+    "put": 142.4,
+    "be_up": 25798,
+    "be_dn": 25202,
+    "need_up_pct": 1.38,
+    "need_dn_pct": 0.96,
+    "net_delta": -0.01,
+    "spread_pct": 0.3,
+    "oi": 9252620,
+    "pop_expiry": 43.5,
+    "cost_vs_move": 0.79,
+    "score": 1.85,
+    "chosen": false
+   },
+   {
+    "strike": 25550.0,
+    "cost": 296.6,
+    "call": 130.0,
+    "put": 166.6,
+    "be_up": 25847,
+    "be_dn": 25253,
+    "need_up_pct": 1.57,
+    "need_dn_pct": 0.76,
+    "net_delta": -0.12,
+    "spread_pct": 0.3,
+    "oi": 1512615,
+    "pop_expiry": 44.9,
+    "cost_vs_move": 0.78,
+    "score": 1.897,
+    "chosen": false
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": 1,
+   "steps": 2,
+   "basis": "the morning's move from the open (+0.49%)",
+   "confidence": "High",
+   "news_support": 0,
+   "news_against": 0,
+   "reasons": [
+    "the first 45 minutes covered 0.84% (high to low): the market is moving",
+    "NIFTY is +0.49% from its open by 10:00",
+    "3 strong news signals in the last hour",
+    "market-wide news today: US-Cuba Tensions Escalate: Cuba Reportedly Weighs Military Retaliation After Strikes On Ha; Dixon Tech shares tank 10% after HKC JV called off; Investor meet at 10 am"
+   ],
+   "go_signals": [
+    "the first 45 minutes covered 0.84% (high to low): the market is moving",
+    "NIFTY is +0.49% from its open by 10:00",
+    "3 strong news signals in the last hour",
+    "market-wide news today: US-Cuba Tensions Escalate: Cuba Reportedly Weighs Military Retaliation After Strikes On Ha; Dixon Tech shares tank 10% after HKC JV called off; Investor meet at 10 am"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 3,
+    "net": 1,
+    "macro": [
+     "US-Cuba Tensions Escalate: Cuba Reportedly Weighs Military Retaliation After Strikes On Ha",
+     "Dixon Tech shares tank 10% after HKC JV called off; Investor meet at 10 am",
+     "Dixon Tech shares tank 12% after HKC JV called off; Investor meet at 10 am"
+    ],
+    "mood": "mixed",
+    "fc": 0.01
+   }
+  }
+ },
+ "live": {
+  "n": 21,
+  "wins": 8,
+  "total_rs": 403,
+  "trades": [
+   {
+    "id": "F261203-143",
+    "day": "2026-12-03",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -1835.0,
+    "why": "time"
+   },
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   },
+   {
+    "id": "F261216-178",
+    "day": "2026-12-16",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -206.75,
+    "why": "time"
+   },
+   {
+    "id": "F261217-184",
+    "day": "2026-12-17",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -1737.5,
+    "why": "time"
+   },
+   {
+    "id": "F261218-193",
+    "day": "2026-12-18",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -2095.0,
+    "why": "time"
+   },
+   {
+    "id": "F261221-199",
+    "day": "2026-12-21",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "WIN",
+    "pnl_rs": 375.0,
+    "why": "time"
+   },
+   {
+    "id": "F261222-207",
+    "day": "2026-12-22",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -2576.0,
+    "why": "time"
+   },
+   {
+    "id": "F261223-220",
+    "day": "2026-12-23",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -1204.5,
+    "why": "time"
+   },
+   {
+    "id": "F261224-229",
+    "day": "2026-12-24",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "WIN",
+    "pnl_rs": 1213.5,
+    "why": "time"
+   },
+   {
+    "id": "F261228-234",
+    "day": "2026-12-28",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -983.5,
+    "why": "time"
+   },
+   {
+    "id": "F261229-238",
+    "day": "2026-12-29",
+    "label": "NIFTY long straddle \u00b7 01-05",
+    "status": "WIN",
+    "pnl_rs": 1028.25,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-26 16:46",
   "data": {

@@ -1,4 +1,87 @@
 {
+ "F261230-243": {
+  "horizon": "daily",
+  "headline": "Buy 25,350 CE, Buy 25,350 PE \u00b7 NIFTY 2027-01-05",
+  "news": [
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%).",
+   "Oil Declines as Stockpile Surge Helps Counter Mideast Tensions (Mint)",
+   "Sona BLW shares rise 3% on \u20b9149 crore capex approval to expand reducer gear capacity (CNBC-TV18)",
+   "IOL Chemicals jumps nearly 2% after USFDA completes inspection at Barnala Facility with one observation (CNBC-TV18)",
+   "6 companies filed results or hold board meetings today."
+  ],
+  "data": [
+   "NIFTY 25,447, +0.68% on the previous close. India VIX 12.7.",
+   "Implied volatility at the money 11.4% a year. Over 6 days to 2027-01-05 that prices a one-standard-deviation move of about \u00b1372 points (\u00b11.5%), so the market gives roughly a 68% chance of finishing between 25,076 and 25,819.",
+   "Option positioning: put-to-call ratio 1.05, largest call open interest at 27,000 (a ceiling), largest put open interest at 25,400 (a floor), max pain 25,450.",
+   "Foreign institutions hold net -85,217 index futures, net +310,570 puts and -179,039 calls (NSE participant data, 2026-12-29).",
+   "Our forecast for today: Sideways (score +0.01); likely range 25,069 to 25,482.",
+   "Conditions at 10:00 (High confidence): the first 45 minutes covered 0.84% (high to low): the market is moving; NIFTY is +0.49% from its open by 10:00; 3 strong news signals in the last hour; market-wide news today: US-Cuba Tensions Escalate: Cuba Reportedly Weighs Military Retaliation After Strikes On Ha; Dixon Tech shares tank 10% after HKC JV called off; Investor meet at 10 am.",
+   "Strike leans 2 strikes up with the morning's move from the open (+0.49%): the call is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg.",
+   "The quant chose strike 25,350 from 5 strikes: cost 334.15 points, 0.88x the move the market expects; it pays beyond 25,684 up (0.93%) or 25,016 down (1.7%); calls and puts together delta 0.29; spreads up to 0.3%.",
+   "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+   "Today's range the options price: 25,276 to 25,614. The straddle pays beyond 25,684 up or 25,016 down: both are outside the range, so it needs a bigger move than the options expect today.",
+   "On your INDmoney account it would need Rs 21,479; you have Rs 5,372 free (90% of your F&O buying power): it would not fit today. Paper only.",
+   "The historical backtest disagrees with trading this every day: replayed on 921 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1246.9 a day (total Rs -1148390); the desk's live record decides from here.",
+   "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+   "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+   "Days like today (None most similar): None% won, average Rs None. ."
+  ],
+  "strategy": "Buy the at-the-money call and put.",
+  "why": [
+   "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+  ],
+  "numbers": [
+   [
+    "Net debit",
+    "334.1 points = \u20b921,720 per lot",
+    "What you receive (or pay) up front"
+   ],
+   [
+    "Most you can make",
+    "\u20b9480,819",
+    "At expiry, if everything goes right"
+   ],
+   [
+    "Most you can lose",
+    "\u20b921,421",
+    "At expiry, if everything goes wrong (fixed by the bought options)"
+   ],
+   [
+    "Break-even at expiry",
+    "25,016 and 25,684",
+    "Where the structure stops losing money"
+   ],
+   [
+    "Chance of profit at expiry",
+    "38%",
+    "From the options market's own implied volatility; not our edge, the market's odds"
+   ],
+   [
+    "Expected move to expiry",
+    "\u00b1372 points",
+    "6 days at 11.4% implied volatility"
+   ],
+   [
+    "Reward for the risk",
+    "22.45 to 1",
+    "Best case divided by worst case"
+   ],
+   [
+    "Margin the broker asks",
+    "\u20b921,479",
+    "21% of the account (Upstox margin calculator)"
+   ],
+   [
+    "Our exit levels",
+    "Take profit at \u20b910,860, cut at \u20b97,602",
+    "Rupees on one lot, before the exit rule below"
+   ]
+  ],
+  "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+  "viability": "One lot of 65 needs \u20b921,479 of margin, checked with the broker's calculator when the trade was booked."
+ },
  "K261229-242": {
   "horizon": "scalp",
   "headline": "TATACONSUM long",
@@ -12545,13 +12628,13 @@
   "horizon": "swing",
   "headline": "HAL long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 4,843.00, stop 4,600.85; 1 shares worth \u20b94,843.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12561,7 +12644,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9242",
-    "0.23% of the account"
+    "0.24% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -12571,13 +12654,13 @@
   "horizon": "swing",
   "headline": "HCLTECH long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 1,380.70, stop 1,311.66; 2 shares worth \u20b92,761.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12587,7 +12670,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9138",
-    "0.13% of the account"
+    "0.14% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -12597,13 +12680,13 @@
   "horizon": "swing",
   "headline": "KALYANKJIL long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 718.00, stop 689.28, target 861.60; 11 shares worth \u20b97,898.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12628,13 +12711,13 @@
   "horizon": "swing",
   "headline": "PAYTM long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 1,920.00, stop 1,843.20, target 2,304.00; 2 shares worth \u20b93,840.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12659,13 +12742,13 @@
   "horizon": "swing",
   "headline": "LAURUSLABS long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 2,400.00, stop 2,304.00, target 2,880.00; 1 shares worth \u20b92,400.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12690,13 +12773,13 @@
   "horizon": "swing",
   "headline": "SONACOMS long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 925.00, stop 888.00, target 1,110.00; 4 shares worth \u20b93,700.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12706,7 +12789,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9148",
-    "0.14% of the account"
+    "0.15% of the account"
    ],
    [
     "Reward at the target",
@@ -12721,13 +12804,13 @@
   "horizon": "swing",
   "headline": "PETRONET long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 332.00, stop 315.40, target 398.40; 11 shares worth \u20b93,652.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12752,13 +12835,13 @@
   "horizon": "swing",
   "headline": "PNB long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 141.70, stop 134.62; 26 shares worth \u20b93,684.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12778,13 +12861,13 @@
   "horizon": "swing",
   "headline": "PETRONET long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 332.00, stop 315.40; 11 shares worth \u20b93,652.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12804,13 +12887,13 @@
   "horizon": "swing",
   "headline": "SONACOMS long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 925.00, stop 878.75; 3 shares worth \u20b92,775.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12820,7 +12903,7 @@
    [
     "Risk if the stop is hit",
     "\u20b9139",
-    "0.13% of the account"
+    "0.14% of the account"
    ]
   ],
   "risk": "Exit at the stop, the target or the time stop in the rule.",
@@ -12830,13 +12913,13 @@
   "horizon": "swing",
   "headline": "MAHABANK long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 91.30, stop 86.73; 41 shares worth \u20b93,743.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12856,13 +12939,13 @@
   "horizon": "signal",
   "headline": "PNB long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 141.70, stop 136.08; 56 shares worth \u20b97,935.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12882,13 +12965,13 @@
   "horizon": "swing",
   "headline": "PNB long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 138.70, stop 131.76, target 166.44; 13 shares worth \u20b91,803.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
@@ -12913,13 +12996,13 @@
   "horizon": "swing",
   "headline": "GAIL long",
   "news": [
-   "US markets averaged -0.22% at the 28/12 close.",
-   "Asia averaged +1.05%.",
-   "Brent crude 88.98 (-2.00%)."
+   "US markets averaged -0.33% at the 29/12 close.",
+   "Asia averaged +0.79%.",
+   "Brent crude 86.47 (-4.08%)."
   ],
   "data": [
    "Entry 188.99, stop 179.54, target 226.79; 9 shares worth \u20b91,701.",
-   "Market tone this morning: Mixed. US markets averaged -0.22% at the 28/12 close. Asia averaged +1.05%."
+   "Market tone this morning: Mixed. US markets averaged -0.33% at the 29/12 close. Asia averaged +0.79%."
   ],
   "strategy": "",
   "why": [
