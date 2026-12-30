@@ -138,8 +138,9 @@ def your_options(broker: dict | None, audit: dict | None) -> list[dict]:
     return out
 
 
-def strategist(R: dict, stocks: list[dict], rule: dict | None, mine: list[dict]) -> dict:
-    """Your rule's call (unchanged), whether the books and the stock agents agree, and the exit watch on your options."""
+def strategist(R: dict, stocks: list[dict], rule: dict | None, mine: list[dict], buy: bool = True) -> dict:
+    """Your rule's call (unchanged), whether the books and the stock agents agree, and the exit watch on your options. buy: the one trade says BUY
+    on this side now; without it the word is the side only, so no screen says BUY while the plan card says wait."""
     W = sum(s["w"] for s in stocks) or 1
     buy_w, sell_w = sum(s["w"] for s in stocks if s["side"] > 0) / W, sum(s["w"] for s in stocks if s["side"] < 0) / W
     rule = rule or {}
@@ -148,7 +149,7 @@ def strategist(R: dict, stocks: list[dict], rule: dict | None, mine: list[dict])
     book = R.get("side") or 0
     if fired and rd:
         agree = "the order books agree" if book == rd else "the order books disagree" if book == -rd else "the order books are mixed"
-        call = ("BUY CALLS" if rd > 0 else "BUY PUTS") + " · " + agree
+        call = (("BUY " if buy else "") + ("CALLS" if rd > 0 else "PUTS") + ("" if buy else " side, no BUY yet")) + " · " + agree
     else:
         call = "NO TRADE" + (f" · order books: {R.get('verdict', '').lower()}" if R.get("verdict") else "")
     exits = []
@@ -163,13 +164,13 @@ def strategist(R: dict, stocks: list[dict], rule: dict | None, mine: list[dict])
 
 # ----------------------------------------------------------------------------------------------------------------- the floor
 def build(now: datetime, R: dict, heavy: list[tuple[str, float]], bars: dict, chain: dict | None, events: list | None, pulse: dict | None,
-          macro: dict | None, rule: dict | None, broker: dict | None, audit: dict | None, vix_chg: float | None = None) -> dict:
+          macro: dict | None, rule: dict | None, broker: dict | None, audit: dict | None, vix_chg: float | None = None, buy: bool = True) -> dict:
     wt = dict(heavy)
     stocks = [stock_agent(s, wt.get(s["sym"], 0.0)) for s in R.get("stocks") or []]
     vol = volume_agent(bars, [s for s, _ in heavy])
     news = news_agent(now, events, pulse, (macro or {}).get("caution"))
     gam = gamma_agent(now, chain)
-    st = strategist(R, stocks, rule, your_options(broker, audit))
+    st = strategist(R, stocks, rule, your_options(broker, audit), buy)
     why = []
     if gam.get("expiry_day"):
         why.append("expiry day")

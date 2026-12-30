@@ -2169,6 +2169,31 @@ The pair rule did worse at all eight gaps, by ₹96 to ₹121 a trade (by ₹27 
 - **All screens repeat it:** if the coach, the plan card or the exit plan says SELL, Desk TV, the agent floor, the agents page and the exit card all say SELL.
 - `tests/test_one_word.py` plays 600 random days of buying and selling through the desks and fails if any two disagree.
 
+## 4aj. The switch on days that turn round (added 30 Dec 2026)
+
+**What was wrong:** NIFTY went up to 25,496 at 09:47 and down to 25,027 at 15:02. Your rule was on calls in the morning and turned to puts at 12:15, but no message said "sell the calls, buy the puts": the 2-hour call had fired at 11:48, while your rule was silent, so its puts stayed on paper for the day.
+
+**Tested first.** `quant/run_switch.py`, real NIFTY option prices after costs, the exit of the 2-hour call, 3 or more days to expiry:
+
+| When your rule turns round during the day (09:46–14:06) | Days | Won | A lot | Since Jul 2025 |
+|---|---|---|---|---|
+| Buy the new side | 23 | 70% | +₹555 | 10 days, +₹723 |
+| Keep the old side | 23 | 22% | −₹1,030 | 10 days, −₹1,385 |
+| The day's first signal of your rule, bought on its own | 474 | 49% | −₹264 | 196 days, −₹265 |
+
+- **23 days is a small record.** Without its two best days the average is +₹311. Bought 1 to 10 minutes later it made ₹710 to ₹944; when the turn had to last 2 or 3 minutes first, ₹329 and ₹77. Two other ideas (the 2-hour reading turning, and both turning) did not hold up after July 2025 and are not used.
+- With under 3 days to expiry the new side lost ₹305 a lot, so then the desk only says what to sell.
+
+**Options against the market are a SELL half an hour earlier.** A reading of 0.50 or more between 11:16 and 11:45: an option against it won 38% and lost ₹452 a lot (448 days; ₹120 with no reading). It is no BUY yet.
+
+**How it works now**
+
+- **One message at the first turn of the day:** `SWITCH to PUTS: SELL ..., then BUY ...`, one lot, with target, stop and exit time (`backend/trend_call.py`). MOVE STOP and SELL follow by phone.
+- **After your daily STOP, with under 3 days left, or when you already hold the new side:** only what to sell.
+- **An option you buy against the turn** gets its own SELL within a minute or two.
+- **The plan card repeats the phone.** A BUY stays on the card for its ten minutes, also when your rule is silent for a moment. The agent floor no longer says BUY CALLS while the card says wait.
+- **Phone alerts:** a SELL or SWITCH that fails to go out is tried again for five minutes. BUY alerts kept back by the STOP are counted apart, no longer as "failed".
+
 ## 5. Strategies traders teach, where they fail, and the fix
 
 From public sources (Zerodha Varsity, Zerodha's *In The Money*, TradingView, Groww, StockCharts, and Quantsapp's public one-year NIFTY futures backtests with costs).

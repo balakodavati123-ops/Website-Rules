@@ -356,7 +356,7 @@ def run() -> None:
     ob_log: list = (ob_state.get("log") or []) if ob_state.get("day") == datetime.now(IST).strftime("%Y-%m-%d") else []
     chf, chf_at, chf_thread = OCH.Feed(), [0.0, 0.0], [None]             # the Charts page: real 1-minute candles of NIFTY and the options
     qdesk = {"bank": None, "min": "", "thread": None, "paper": load("quantum_paper.json", {}), "told": ""}   # the quantum desk (backend/quantum.py), once a minute
-    qmodel = TDC.load_model(ROOT / "docs/models/trend_call.json")           # the Quantum desk's BUY call: the 2-hour call (backend/trend_call.py)
+    qmodel = {**TDC.load_model(ROOT / "docs/models/trend_call.json"), "switch": TDC.load_model(ROOT / "docs/models/switch.json")}           # the Quantum desk's BUY call: the 2-hour call (backend/trend_call.py)
     qcalls = {"st": TDC.restore(load("trend_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d"), qmodel), "real": None}
     qpre = {"day": None, "base": None, "R": None, "stage": None, "conf": None, "src": None, "rec": None}   # the quantum desk's pre-open plan (backend/preopen_q.py)
     fcall = {"st": FCALL.restore(load("fast_call.json", {}), datetime.now(IST).strftime("%Y-%m-%d")), "params": None, "at": 0.0, "q_at": 0.0,
@@ -959,7 +959,7 @@ def run() -> None:
             vix_chg = (vq_["net_change"] / (vq_["last_price"] - vq_["net_change"]) * 100) if vq_.get("last_price") and vq_.get("net_change") is not None and vq_["last_price"] != vq_["net_change"] else None
             evs_ = EVT.build(now, mac["events"], {}, [], {}, None)
             floor = AF.build(now, R, OB.HEAVY, ob_bars, chain, evs_, load("news_pulse.json", {}), load("macro.json", {}), rule_now(now),
-                             load("broker.json", {}), load("audit_trail.json", {}), vix_chg)
+                             load("broker.json", {}), load("audit_trail.json", {}), vix_chg, any(s_.get("do") == "BUY" for s_ in ((load("trade_call.json", {}).get("plan") or {}).get("steps") or [])))
             ob_lvl[0] = floor["level"]["level"]
         except Exception as e:
             status["desks"]["floor"] = f"error: {str(e)[:100]}"
@@ -1101,7 +1101,7 @@ def run() -> None:
             skip_ |= set(lc["book"].get("carried") or []) - new_
         else:                                                           # the coach has not read today yet: what it last saw is carried
             skip_ |= {l_["key"] for l_ in lc["book"].get("legs") or []} - new_
-        for c_, on_ in ((qcalls["st"].get("active"), lambda c: not c.get("paper")), ((fcall["st"] or {}).get("active"), lambda c: not FCALL.lock_why(fcall["params"], c.get("expiry") == today))):
+        for c_, on_ in ((TDC.running(qcalls["st"]), lambda c: not c.get("paper")), ((fcall["st"] or {}).get("active"), lambda c: not FCALL.lock_why(fcall["params"], c.get("expiry") == today))):
             if c_ and on_(c_):
                 skip_.add(f"NIFTY|{c_['expiry']}|{c_['strike']}|{c_['kind']}")
         shape_ = lambda: (dx["st"].get("day"), {k_: p_.get("open") for k_, p_ in (dx["st"].get("pos") or {}).items()})        # noqa: E731
@@ -1140,7 +1140,8 @@ def run() -> None:
         fresh_ = len(mb_) >= now.hour * 60 + now.minute - 559              # NIFTY's minutes at most 4 minutes old
         rd_ = TDC.read(qcalls["st"], len(mb_) - 1, mb_, L_, prev, TDC.day_vol(cl_)) if fresh_ else None
         side_ = FA.side_of(rule_.get("direction")) if rule_.get("fire") else 0
-        qcalls["st"], ps_ = TDC.step(qcalls["st"], now, rd_, L_, ex_, side_, quote, (lot_of("NIFTY", ex_) if ex_ else 0) or 65, qmodel, QM.charges)
+        mine_ = [l_ for l_ in lc["book"].get("legs") or [] if l_.get("qty")] if lc["book"].get("day") == today else []
+        qcalls["st"], ps_ = TDC.step(qcalls["st"], now, rd_, L_, ex_, side_, quote, (lot_of("NIFTY", ex_) if ex_ else 0) or 65, qmodel, QM.charges, mine_, LG.stopped(lg["st"], today))
         for ti_, bo_, pr_, tg_ in ps_:
             N.push(ti_, bo_, pr_, tg_)
         save("trend_call.json", qcalls["st"])
@@ -1152,7 +1153,9 @@ def run() -> None:
                 swing_tick(now, today, mb_, L_, ex_, quote, side_)
             except Exception as e:
                 status["desks"]["swing"] = f"error: {type(e).__name__}: {str(e)[:100]}"
-        a_, f_ = qcalls["st"].get("active"), qcalls["st"].get("fired") or {}
+        a_, f_, w_ = qcalls["st"].get("active"), qcalls["st"].get("fired") or {}, qcalls["st"].get("switch") or {}
+        status["desks"]["switch"] = (f"your rule turned {'UP' if w_['side'] > 0 else 'DOWN'} at {w_['at']}: " + (f"{'paper ' if w_['call']['paper'] else ''}{w_['call']['name']} ₹{w_['call']['entry']} → ₹{w_['call'].get('exit') or w_['call'].get('now')} {w_['call']['status']}" if w_.get("call") else w_.get("why_paper") or "")
+                                     if w_ else f"your rule fired first {'UP' if qcalls['st']['rule_first']['side'] > 0 else 'DOWN'} at {qcalls['st']['rule_first']['at']}; watching for a turn" if qcalls["st"].get("rule_first") else "your rule has not fired today")
         status["desks"]["two_hour_call"] = ((f"{'paper ' if a_['paper'] else ''}{a_['side']} {a_['name']} from {a_['at']}, bought ₹{a_['entry']}, now ₹{a_.get('now')}" if a_ else
                                              f"fired {f_['at']}, {len(qcalls['st']['calls'])} trades done, reads {rd_['score']:+.2f}" if f_ and rd_ else f"fired {f_['at']}" if f_ else f"reading {rd_['score']:+.2f} (fires at ±{TDC.FIRE:.2f}, {TDC.WINDOW[0]}-{TDC.WINDOW[1]})" if rd_ else "waiting for data") +
                                             (f"; missing {', '.join(rd_['missing'])}" if rd_ and rd_["missing"] else ""))
@@ -1327,7 +1330,7 @@ def run() -> None:
         except Exception as e_:
             status["desks"]["day_exit"] = f"error: {type(e_).__name__}: {str(e_)[:80]}"
         adv_ = {p_["key"]: p_.get("advice") for p_ in DX.overlay(load("exit_plan.json", {}), dx["st"], today).get("positions") or []}
-        qa_ = (qcalls["st"] or {}).get("active")
+        qa_ = TDC.running(qcalls["st"])
         if qa_ and not qa_.get("paper"):                                # a paper-only call sends no SELL: your own plan speaks
             adv_[f"NIFTY|{qa_['expiry']}|{qa_['strike']}|{qa_['kind']}"] = {"action": "HOLD", "why": "quantum call: " + (f"SELL at ₹{qa_['target']:.2f} (target) or " if qa_.get("target") else "SELL ") + (f"₹{qa_['stop']:.2f} (stop), " if qa_.get("stop") else "") + f"by {qa_['until']}"}
         fa_ = (fcall["st"] or {}).get("active")
@@ -1779,7 +1782,7 @@ def run() -> None:
         if (lg["st"] or {}).get("day") == td_ and lg["st"].get("left") is not None:
             mkt_["loss_left"] = lg["st"]["left"]                       # what is left of today's loss limit, for each new plan's max loss
         quiet_ = {k_ for p_ in lc["book"].get("pairs") or [] if p_.get("status") != "DONE" and p_.get("day") == td_ for k_ in (p_["ce"], p_["pe"])}
-        qa_ = (qcalls["st"] or {}).get("active")
+        qa_ = TDC.running(qcalls["st"])
         if qa_ and not qa_.get("paper"):                                # a paper-only call sends no SELL: your own plan speaks
             quiet_.add(f"NIFTY|{qa_['expiry']}|{qa_['strike']}|{qa_['kind']}")
         fa_ = (fcall["st"] or {}).get("active")
@@ -1827,7 +1830,7 @@ def run() -> None:
         fl_ = rule_now(now)
         out_ = TC.build(now, mo_, load("fno_view.json", {}), load("decisions.json", {}), load("forecast.json", {}), ai_files[0].get("strategist"),
                         ch_, load("broker.json", {}), DX.overlay(load("exit_plan.json", {}), dx["st"], td_), px_, tc_hist[0] or None, st_, flow=fl_, ema=load("ema_vwap.json", {}),
-                        trend=TDC.view(qcalls["st"], now), day_open=op_ or (mac["india"].get("nifty") or {}).get("open"),
+                        trend=TDC.view(qcalls["st"], now, qmodel), day_open=op_ or (mac["india"].get("nifty") or {}).get("open"),
                         quiet={l_.get("key") for l_ in wo["st"].get("legs") or []} if wo["st"].get("on") else set(),
                         straddle=LC.both_open(lc["book"], td_))
         nf_ = (mo_ or {}).get("nifty") or {}
@@ -2367,11 +2370,16 @@ def run() -> None:
                 # alerts: every trade the desks open or close today; for options, one alert for each buy and each sell
                 al_ = told.setdefault("stats", {})
                 if al_.get("day") != today:
-                    al_.update({"day": today, "sent": 0, "failed": 0})
+                    al_.update({"day": today, "sent": 0, "failed": 0, "held": 0})
+                N.flush()                                                   # a SELL or SWITCH that did not go out is tried again
                 def _al(ti, bo, pr, tag):
                     if not N.enabled():
                         return False
-                    ok_ = N.push(ti, bo, pr, tag)
+                    r_ = N.send(ti, bo, pr, tag, again=False)              # not told = tried again on the next pass
+                    if r_ == "held":                                      # your daily STOP keeps every BUY back until tomorrow: done, not a failure
+                        al_["held"] = al_.get("held", 0) + 1
+                        return True
+                    ok_ = r_ == "sent"
                     al_["sent" if ok_ else "failed"] += 1
                     if ok_:
                         al_["last"] = f"{hhmm} {ti}"[:120]
@@ -2399,7 +2407,7 @@ def run() -> None:
                             ti, bo = f"EXIT: {t['label']}", f"Closed at {t.get('exit')} ({t.get('why')}). Result {t['pnl_rs']:+,.0f} rupees. Close your position if you took the trade."
                         if _al(ti, bo, 4, ("moneybag" if t["status"] == "WIN" else "stop_sign")):
                             told["closed"].append(t["id"])
-                status["alerts"] = {"on": N.enabled(), "sent_today": al_.get("sent", 0), "failed_today": al_.get("failed", 0), "last": al_.get("last", "")}
+                status["alerts"] = {"on": N.enabled(), "sent_today": al_.get("sent", 0), "failed_today": al_.get("failed", 0), "held_today": al_.get("held", 0), "waiting": len(N.QUEUE), "lost": N.STATS.get("lost", 0), "error": N.STATS.get("error"), "last": al_.get("last", "")}
                 save("notified.json", {**told, "open": told["open"][-300:], "closed": told["closed"][-300:]})
             except Exception as e:
                 info["plan"] = f"error: {str(e)[:100]}"

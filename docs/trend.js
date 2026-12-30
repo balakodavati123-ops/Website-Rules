@@ -28,6 +28,13 @@
   /* what the call says now: one word for the badge, one line under it */
   function verdict(Q, n) {
     if (!Q || Q.day !== n.day || (!Q.reading && n.hm > '15:30')) return { w: 'READS FROM 09:45', c: '', t: 'The next market day: read every minute, and it can fire from 11:46 to 13:59.' };
+    const w = Q.switch, wc = (w || {}).call;
+    if (w && n.hm <= '15:30' && n.hm <= w.until && !(Q.fired && Q.fired.at > w.at && Q.fired.buy)) {           /* your rule turned round today: what to sell and what to buy */
+      const dn = w.side < 0, nw = dn ? 'PUTS' : 'CALLS', old = dn ? 'calls' : 'puts', turned = `Your rule said ${old} at ${w.first.at} and turned to ${nw.toLowerCase()} at ${w.at}. `;
+      if (wc && w.buy && wc.status === 'OPEN') return { w: `⇄ SWITCH TO ${nw}`, c: dn ? 'down' : 'up', a: wc, t: `${turned}<b>Sell your ${old}</b>, buy 1 lot <b>NIFTY ${wc.name}</b> at ${px(wc.entry)} · target <b>${px(wc.target)}</b> · stop <b>${px(wc.stop)}</b>${wc.locked ? ' (half the gain locked)' : ''} · out by ${w.until}.` };
+      if (wc && w.buy) return { w: `⇄ SWITCH DONE ${rs(wc.rs)}`, c: wc.rs >= 0 ? 'lup' : 'ldown', t: `${turned}${wc.name} ${px(wc.entry)} at ${wc.at} → ${px(wc.exit)} at ${wc.exit_at}. ${old[0].toUpperCase() + old.slice(1)} stay a SELL to ${w.until}.` };
+      return { w: `⇄ SELL ${old.toUpperCase()} · NO BUY`, c: dn ? 'ldown' : 'lup', t: `${turned}<b>Sell your ${old}</b>. No new BUY: ${w.why_paper}.` };
+    }
     const a = Q.active, f = Q.fired, r = Q.reading, W = Q.window || ['11:46', '13:59'], last = (Q.calls || []).filter((c) => c.status === 'CLOSED').slice(-1)[0];
     const nx = (Q.model || {}).again || (MR || {}).again, nw = (nx || {}).after_a_win || {};
     const rec = nx && nx.n ? `Second trades after a BUY: ${nx.n} in the tests, ${Math.round(nx.win_pct)}% won, <b>${rs(nx.avg_rs)}</b> a lot${nw.n ? ` (${rs(nw.avg_rs)} when the first one won)` : ''}.` : '';
@@ -46,6 +53,7 @@
     }
     const few = Q.days_left != null && Q.min_days && Q.days_left < Q.min_days ? ` This week's option has ${Q.days_left} day${Q.days_left === 1 ? '' : 's'} left and a BUY needs ${Q.min_days} or more, so today it can only be on paper.` : '';
     if (!r) return { w: 'WAITING FOR DATA', c: '', t: 'NIFTY\'s minutes or the option chain are not in yet.' };
+    if (n.hm < W[0] && Q.early && Q.early.at <= n.hm) return { w: `${Q.early.side < 0 ? '▼ SELL CALLS' : '▲ SELL PUTS'} · NO BUY YET`, c: Q.early.side < 0 ? 'ldown' : 'lup', t: `It read ${sg(Q.early.score)} at ${Q.early.at}: ${Q.early.side < 0 ? 'calls' : 'puts'} held against it lost in the tests. A BUY can come from ${W[0]}.${few}` };
     if (n.hm < W[0]) return { w: `WAIT TO ${W[0]}`, c: '', t: `It reads ${sg(r.score)} now. Buys before ${W[0]} lost in the tests, so it does not fire earlier.${few}` };
     if (n.hm > W[1]) return { w: 'NO TRADE TODAY', c: '', t: `It never reached ±${(Q.need || 0.5).toFixed(2)} between ${W[0]} and ${W[1]}.` };
     return { w: 'NO TRADE YET', c: '', t: `It reads ${sg(r.score)}; it fires at ±${(Q.need || 0.5).toFixed(2)} with both scores on the same side. Next look on the next 10 minutes.${few}` };
@@ -73,7 +81,7 @@ ${R.map((r) => `<circle cx="${X(r[0]).toFixed(1)}" cy="${Y(r[1]).toFixed(1)}" r=
 
   function draw() {
     const box = document.getElementById('tv-trend'); if (!box) return;
-    const n = ist(), Q = D, today = Q && Q.day === n.day, r = today ? Q.reading : null, V = verdict(Q, n), M = (Q && Q.model && Q.model.buy ? Q.model : MR) || {}, L = (Q && Q.live) || {}, a = today && Q.active;
+    const n = ist(), Q = D, today = Q && Q.day === n.day, r = today ? Q.reading : null, V = verdict(Q, n), M = (Q && Q.model && Q.model.buy ? Q.model : MR) || {}, L = (Q && Q.live) || {}, a = V.a || (today && Q.active);
     box.className = 'q2' + (V.c === 'up' ? ' up' : V.c === 'down' ? ' down' : '');
     const top = el('div', 'q2-top');
     top.append(el('span', 'tv-k gold', 'Quantum desk · the 2-hour call'), el('span', 'q2-at', r ? `read at ${r.hm} IST, every minute` : 'market closed'));
@@ -84,7 +92,7 @@ ${R.map((r) => `<circle cx="${X(r[0]).toFixed(1)}" cy="${Y(r[1]).toFixed(1)}" r=
     const d2 = el('div', '', `<small>What it sees</small>` + (p ? `<div class="q2-t">NIFTY ${col(p.day_pct, sg(p.day_pct) + '%')} on the day, ${col(p.open_pct, sg(p.open_pct) + '%')} from the open, ${p.range15 > 0 ? 'above' : p.range15 < 0 ? 'below' : 'inside'} its first 15 minutes.<br>Option writers and volume ${col(p.flow, sg(p.flow))}, last 30 minutes ${col(p.writing30, sg(p.writing30))}.<br>Put protection ${p.skew_level + p.skew_change > 0.15 ? 'dearer' : p.skew_level + p.skew_change < -0.15 ? 'cheaper' : 'priced'} ${Math.abs(p.skew_level + p.skew_change) > 0.15 ? 'than usual' : 'as usual'}.</div>` : '<div class="q2-t">Fills in from 09:45 on a market day.</div>') + spark(today ? Q.reads : null, Q && Q.need));
     const b = M.buy || {}, u = b.unseen || {}, lv = L.buy || {}, lp = L.paper || {};
     const d3 = el('div', '', '<small>Its record</small>' + (b.n ? `<div class="q2-t"><b>Tested, real option prices, after costs:</b><br>${b.n} BUY calls, <b>${Math.round(b.win_pct)}%</b> won, average <b>${rs(b.avg_rs)}</b> a lot, about one a week.<br>Since Jul 2025: ${u.n}, <b>${Math.round(u.win_pct)}%</b> won, <b>${rs(u.avg_rs)}</b>.` : '<div class="q2-t">Loading the tested record.') +
-      `${b.n && nx2().n ? `<br>Second trades of a day: ${nx2().n}, <b>${Math.round(nx2().win_pct)}%</b> won, <b>${rs(nx2().avg_rs)}</b> a lot.` : ''}<br><b>Live since 23 Dec:</b> ${lv.n ? `${lv.n} BUY, ${lv.won} won, ${col(lv.total_rs, rs(lv.total_rs))}` : 'no BUY yet'}${lp.n ? ` · on paper ${lp.n}, ${lp.won} won, ${col(lp.total_rs, rs(lp.total_rs))}` : ''}.</div>`);
+      `${b.n && nx2().n ? `<br>Second trades of a day: ${nx2().n}, <b>${Math.round(nx2().win_pct)}%</b> won, <b>${rs(nx2().avg_rs)}</b> a lot.` : ''}${M.switch && M.switch.new_side ? `<br>Switch when your rule turns round: ${M.switch.new_side.n} days, <b>${Math.round(M.switch.new_side.win_pct)}%</b> won, <b>${rs(M.switch.new_side.avg_rs)}</b> a lot; keeping the old side <b>${rs(M.switch.old_side.avg_rs)}</b>. A small record.` : ''}<br><b>Live since 23 Dec:</b> ${lv.n ? `${lv.n} BUY, ${lv.won} won, ${col(lv.total_rs, rs(lv.total_rs))}` : 'no BUY yet'}${lp.n ? ` · on paper ${lp.n}, ${lp.won} won, ${col(lp.total_rs, rs(lp.total_rs))}` : ''}.</div>`);
     g.append(d1, d2, d3);
     const al = M.all || {}, ag = M.against || {}, dt = el('details', '', '<summary>How it works, and what the test does not prove</summary>');
     dt.append(el('p', '', 'From late morning NIFTY tends to keep going the day\'s way for another 2–3 hours: true in all 12 years from 2015 to 2026. The call adds up where NIFTY stands on the day (price) and what the option money does (writers, volume, the price of protection). The first one of the day at ±0.50 is the tested call; later ones run on paper.'),

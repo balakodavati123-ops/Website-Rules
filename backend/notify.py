@@ -3,8 +3,12 @@ Anyone who knows the topic name can read the alerts, so keep it private. Nothing
 from __future__ import annotations
 
 import os
+import time
 import urllib.request
 
+STATS: dict = {}                       # "late" / "lost": messages that went out on a later try, or never; "error": the last failure
+QUEUE: list = []                       # important messages that failed, waiting for flush()
+RETRY_S, KEEP_S = 20, 300
 HOLD = None     # set by the engine: HOLD(title) -> True to keep a phone alert back (your daily loss STOP holds every BUY alert)
 
 
@@ -13,17 +17,19 @@ def enabled() -> bool:
     return bool(os.environ.get("NTFY_TOPIC", "").strip())
 
 
-def push(title: str, body: str, priority: int = 3, tags: str = "", links: list[tuple[str, str]] | None = None) -> bool:
-    """links: up to three (label, url) buttons on the alert, e.g. Approve / Reject (they open the URL; nothing is approved by the tap alone)."""
+def send(title: str, body: str, priority: int = 3, tags: str = "", links: list[tuple[str, str]] | None = None, again: bool = True) -> str:
+    """"sent", "held" (kept back by today's STOP), "off" (alerts not set up) or "failed". A message of priority 4 or 5 that fails is tried again
+    by flush() for five minutes, so a SELL or a SWITCH is not lost to one bad minute of the network; again=False when the caller retries itself.
+    links: up to three (label, url) buttons on the alert, e.g. Approve / Reject (they open the URL; nothing is approved by the tap alone)."""
     if HOLD is not None:
         try:
             if HOLD(title):
-                return False
+                return "held"
         except Exception:
             pass
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
-        return False
+        return "off"
     try:
         h = {"Title": title.encode("ascii", "ignore").decode(), "Priority": str(priority), "User-Agent": "desk/1.0"}
         if tags:
@@ -32,9 +38,34 @@ def push(title: str, body: str, priority: int = 3, tags: str = "", links: list[t
             h["Actions"] = "; ".join(f"view, {lab}, {url}, clear=true" for lab, url in links[:3])
         req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"), headers=h, method="POST")
         urllib.request.urlopen(req, timeout=10).read()
-        return True
-    except Exception:
-        return False
+        return "sent"
+    except Exception as e:
+        STATS["error"] = f"{time.strftime('%H:%M', time.gmtime(time.time() + 19800))} {type(e).__name__}{' ' + str(e.code) if hasattr(e, 'code') else ''}"      # never the address: it holds the private topic
+        if again and priority >= 4:
+            QUEUE.append({"t": time.time(), "last": time.time(), "a": (title, body, priority, tags, links)})
+            del QUEUE[:-30]
+        return "failed"
+
+
+def push(title: str, body: str, priority: int = 3, tags: str = "", links: list[tuple[str, str]] | None = None) -> bool:
+    return send(title, body, priority, tags, links) == "sent"
+
+
+def flush() -> int:
+    """Once a pass: the important messages that failed, tried again every 20 seconds for five minutes. Returns how many went out."""
+    n, now = 0, time.time()
+    for q in list(QUEUE):
+        if now - q["last"] < RETRY_S:
+            continue
+        q["last"] = now
+        title, body, pr, tags, links = q["a"]
+        late = int(now - q["t"])
+        r = send(title, f"{body}\n(sent {late} seconds late: the alert service did not answer the first time)", pr, tags, links, again=False)
+        if r != "failed" or late >= KEEP_S:
+            QUEUE.remove(q)
+            STATS["late" if r == "sent" else "lost" if r == "failed" else "dropped"] = STATS.get("late" if r == "sent" else "lost" if r == "failed" else "dropped", 0) + 1
+            n += r == "sent"
+    return n
 
 
 def ticket(t: dict) -> tuple[str, str]:

@@ -580,7 +580,7 @@ setInterval(() => { if (!$('t-fno').hidden) bmDraw(); }, 30000);
 function alDraw() {
   const box = $('al-row'); if (!box) return; const A = (S.status || {}).alerts;
   if (!A) { box.textContent = ''; return; }
-  if (A.on) { box.innerHTML = `🔔 Phone alerts on · ${A.sent_today} sent today${A.failed_today ? ` · <span class="down">${A.failed_today} failed</span>` : ''}${A.last ? ' · last: ' + A.last : ''} · <a href="#fno" id="pa-go">set price and day high / low alerts →</a>`;
+  if (A.on) { box.innerHTML = `🔔 Phone alerts on · ${A.sent_today} sent today${A.failed_today ? ` · <span class="down">${A.failed_today} failed</span>` : ''}${A.held_today ? ` · ${A.held_today} BUY held back by your STOP` : ''}${A.lost ? ` · <span class="down">${A.lost} lost</span>` : ''}${A.last ? ' · last: ' + A.last : ''} · <a href="#fno" id="pa-go">set price and day high / low alerts →</a>`;
     const g = $('pa-go'); if (g) g.onclick = (e) => { e.preventDefault(); setTab('fno'); setTimeout(() => { const c = $('pa-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 200); }; return; }
   box.innerHTML = '🔕 <b>Phone alerts are off.</b> Every option buy and sell, your price alerts and the COO\'s messages (with Approve / Reject buttons) are sent to your phone once you add a GitHub secret <code>NTFY_TOPIC</code> (any long random name, e.g. balaji-desk-7q2x9) at <a href="https://github.com/balakodavati123-ops/Website-Rules/settings/secrets/actions/new" target="_blank" rel="noopener">repository secrets</a>, install the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app and subscribe to the same name.';
 }
@@ -606,7 +606,14 @@ function callBar(id, F, tag, after, pre) {
   const nav = $('nav'); if (!nav) return;
   let bar = $(id); if (!bar) { bar = E('div', 'fc'); bar.id = id; }
   if (after.nextSibling !== bar) after.parentNode.insertBefore(bar, after.nextSibling);
-  F = F && F.day === today() && !F.locked ? F : null; const a = F && F.active;                 /* locked: a call that lost in its test is followed on paper, off this bar */
+  F = F && F.day === today() && !F.locked ? F : null; const W = F && F.switch, wc = W && W.call && W.call.status === 'OPEN' && !W.call.paper ? W.call : null, a = wc || (F && F.active);
+  const hmN = new Date(Date.now() + 330 * 60000).toISOString().slice(11, 16);
+  if (W && !W.buy && hmN <= W.until && !(a && !a.paper)) {                                    /* your rule turned round and no BUY goes with it: what to sell */
+    const o = W.side < 0 ? 'CALLS' : 'PUTS';
+    bar.hidden = false; bar.className = 'fc ' + (W.side < 0 ? 'dn' : 'up');
+    bar.innerHTML = `<b>${tag} · ⇄ SELL YOUR ${o}</b><span>your rule turned to ${W.side < 0 ? 'puts' : 'calls'} at ${W.at}</span><span class="fc-n">No new BUY: ${W.why_paper}</span>`;
+    return bar;
+  }                 /* locked: a call that lost in its test is followed on paper, off this bar */
   if (a && a.paper) {
     const dn = a.side === 'PUT';
     bar.hidden = false; bar.className = 'fc pre';
@@ -619,7 +626,7 @@ function callBar(id, F, tag, after, pre) {
   if (a) {
     const dn = a.side === 'DOWN' || a.side === 'PUT', pnl = a.now != null ? (a.now - a.entry) * a.lot : null;
     bar.hidden = false; bar.className = 'fc ' + (dn ? 'dn' : 'up');
-    bar.innerHTML = `<b>${tag} · ${dn ? '▼ BUY PUT' : '▲ BUY CALL'}</b><span class="fc-t">${a.name} @ ₹${a.entry.toFixed(2)}</span>` +
+    bar.innerHTML = `<b>${tag} · ${wc ? `⇄ SELL ${dn ? 'CALLS' : 'PUTS'}, ` : dn ? '▼ ' : '▲ '}BUY ${dn ? 'PUT' : 'CALL'}</b><span class="fc-t">${a.name} @ ₹${a.entry.toFixed(2)}</span>` +
       `<span>${a.target ? `Target <b>₹${a.target.toFixed(2)}</b> · ` : ''}${a.stop ? `Stop <b>₹${a.stop.toFixed(2)}</b> · ` : 'No stop · '}Exit by <b>${a.until}</b></span>` +
       `<span class="fc-n">${a.at}${a.now != null ? ` · now ₹${a.now.toFixed(2)} ${rs(pnl)}` : ''}</span><span class="fc-r" title="${F.record_line || ''}">ⓘ</span>`;
     return bar;
