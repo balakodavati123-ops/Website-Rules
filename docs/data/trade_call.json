@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T16:03:32+05:30",
+ "at": "2026-12-30T21:46:11+05:30",
  "day": "2026-12-30",
  "session": "closed",
  "spot": 25078.65,
@@ -21,6 +21,16 @@
    "p_up": 0.5,
    "note": "right on direction 34% of 29 days",
    "unweighted": "its record is no better than a coin"
+  },
+  {
+   "name": "AI strategist (Claude, thinks it through each hour)",
+   "direction": "SIDEWAYS",
+   "hit": null,
+   "days": 0,
+   "weight": 0.0,
+   "p_up": 0.5,
+   "note": "Nifty closed at 25,078.65 after a full reversal, and the desk view has no edge at p_up 0.50. Its median close is 25,068 with a wide 10-90 range of 24,858 to 25,292. Headlines point to a muted New Year start and world markets add only a small signal. I expect a range day near the close, with the 25,2",
+   "unweighted": "no tested record yet"
   },
   {
    "name": "Similar past days (40 most alike since 2022)",
@@ -3464,12 +3474,64 @@
   "gap_right_pct": 71.4,
   "gap_big_right_pct": 84.2
  },
- "ai": null,
+ "ai": {
+  "day": "2026-12-31",
+  "time": "30 Dec 15:51",
+  "direction": "SIDEWAYS",
+  "prob_up": 0.5,
+  "open": {
+   "pts": 0.0,
+   "why": "No US or GIFT data in facts; headlines say muted start, so I assume a flat open."
+  },
+  "close": {
+   "p50": 25070.0,
+   "low": 24860.0,
+   "high": 25290.0
+  },
+  "path": [
+   {
+    "t": "09:15",
+    "px": 25078.0
+   },
+   {
+    "t": "09:45",
+    "px": 25075.0
+   },
+   {
+    "t": "11:00",
+    "px": 25068.0
+   },
+   {
+    "t": "12:30",
+    "px": 25070.0
+   },
+   {
+    "t": "14:00",
+    "px": 25072.0
+   },
+   {
+    "t": "15:30",
+    "px": 25070.0
+   }
+  ],
+  "why": "Nifty closed at 25,078.65 after a full reversal, and the desk view has no edge at p_up 0.50. Its median close is 25,068 with a wide 10-90 range of 24,858 to 25,292. Headlines point to a muted New Year start and world markets add only a small signal. I expect a range day near the close, with the 25,200 put wall as resistance.",
+  "trade": "none",
+  "watch": [
+   "25,200 put wall",
+   "25,000 support",
+   "GIFT Nifty at the open",
+   "Bank cyber news"
+  ]
+ },
  "trend": {
   "side": 0,
   "against": 0,
   "against_until": null,
+  "against_head": null,
+  "against_note": null,
+  "against_told": [],
   "buy": false,
+  "flip": false,
   "at": "11:48",
   "until": null,
   "late": null,
@@ -3756,6 +3818,13 @@
     "agrees": null
    },
    {
+    "name": "AI strategist (Claude, thinks it through each hour)",
+    "lean": "NONE",
+    "says": "Nifty closed at 25,078.65 after a full reversal, and the desk view has no edge at p_up 0.50. Its median close is 25,068 with a wide 10-90 range of 24,858 to 25,292.",
+    "record": "no tested record yet",
+    "agrees": null
+   },
+   {
     "name": "Similar past days (40 most alike since 2022)",
     "lean": "NONE",
     "says": "50% of them rose from here; tested right 51.4% of 933 days",
@@ -3765,7 +3834,7 @@
    {
     "name": "News shock watch",
     "lean": "DOWN",
-    "says": "WATCH: 71 shock headlines.",
+    "says": "WATCH: 99 shock headlines.",
     "record": "a warning, not a forecast: it does not say how far NIFTY falls",
     "agrees": null
    },
