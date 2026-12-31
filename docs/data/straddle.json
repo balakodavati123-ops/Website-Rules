@@ -1,6 +1,312 @@
 {
- "updated_at": "2026-12-31T03:28:23+05:30",
- "today": {},
+ "updated_at": "2026-12-31T14:49:23+05:30",
+ "today": {
+  "ok": false,
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,324",
+  "match": true,
+  "knn": {
+   "k": 40,
+   "avg_rs": -1324.2,
+   "win_rate": 17.5,
+   "dates": [
+    "2024-08-23",
+    "2026-12-18",
+    "2025-11-06",
+    "2026-12-09",
+    "2023-03-24"
+   ]
+  },
+  "features": {
+   "vix": 13.39,
+   "vix_pct": 41.7,
+   "rv_iv": 0.66,
+   "gap": 0.14,
+   "vix_chg": 0.52,
+   "dte": 5,
+   "prev_close": 25078.65
+  },
+  "strike": 25200,
+  "expiry": "2027-01-05",
+  "entry": "10:00",
+  "target": 0.4,
+  "stop": 0.3,
+  "rule": {
+   "entry": "10:00",
+   "expiry": "this week",
+   "strike": "at the money",
+   "strike_code": "atm",
+   "target": 0.4,
+   "stop": 0.3,
+   "exit_by": "15:15",
+   "filter": "all"
+  },
+  "train": {
+   "n": 738,
+   "avg_rs": -1370.8,
+   "win_rate": 17.2,
+   "pf": 0.26
+  },
+  "test": {
+   "n": 490,
+   "avg_rs": -1692.7,
+   "win_rate": 15.3,
+   "pf": 0.21
+  },
+  "at": "14:49",
+  "mode": "ceo"
+ },
+ "conditions": {
+  "go": true,
+  "lean": 1,
+  "steps": 2,
+  "basis": "the morning's move from the open (+0.26%)",
+  "confidence": "High",
+  "news_support": 0,
+  "news_against": 1,
+  "reasons": [
+   "the first 45 minutes covered 0.80% (high to low): the market is moving",
+   "market-wide news today: Stock Crash: Cupid shares extend losses with another 26% fall after biggest drop on record; AI stock selloff drives investors to China, India, and overlooked Asian sectors"
+  ],
+  "go_signals": [
+   "the first 45 minutes covered 0.80% (high to low): the market is moving",
+   "market-wide news today: Stock Crash: Cupid shares extend losses with another 26% fall after biggest drop on record; AI stock selloff drives investors to China, India, and overlooked Asian sectors"
+  ],
+  "skip_signals": [],
+  "news": {
+   "strong": 0,
+   "net": 0,
+   "macro": [
+    "Stock Crash: Cupid shares extend losses with another 26% fall after biggest drop on record",
+    "AI stock selloff drives investors to China, India, and overlooked Asian sectors",
+    "Aditya Halwasiya's individual stake in Cupid now worth less than \u20b910,000 crore after stock"
+   ],
+   "mood": "mixed",
+   "fc": -0.35
+  }
+ },
+ "sheet": {
+  "day": "2026-12-31",
+  "at": "10:00",
+  "expiry": "2027-01-05",
+  "spot": 25087.15,
+  "sheet": [
+   {
+    "strike": 25000.0,
+    "cost": 308.85,
+    "call": 218.85,
+    "put": 90.0,
+    "be_up": 25309,
+    "be_dn": 24691,
+    "need_up_pct": 0.88,
+    "need_dn_pct": 1.58,
+    "net_delta": 0.26,
+    "spread_pct": 0.3,
+    "oi": 2500810,
+    "pop_expiry": 40.2,
+    "cost_vs_move": 0.86,
+    "score": 1.291,
+    "chosen": false
+   },
+   {
+    "strike": 25050.0,
+    "cost": 295.8,
+    "call": 187.4,
+    "put": 108.4,
+    "be_up": 25346,
+    "be_dn": 24754,
+    "need_up_pct": 1.03,
+    "need_dn_pct": 1.33,
+    "net_delta": 0.16,
+    "spread_pct": 0.2,
+    "oi": 1261780,
+    "pop_expiry": 41.1,
+    "cost_vs_move": 0.83,
+    "score": 1.033,
+    "chosen": false
+   },
+   {
+    "strike": 25100.0,
+    "cost": 287.8,
+    "call": 157.55,
+    "put": 130.25,
+    "be_up": 25388,
+    "be_dn": 24812,
+    "need_up_pct": 1.2,
+    "need_dn_pct": 1.1,
+    "net_delta": 0.05,
+    "spread_pct": 0.2,
+    "oi": 6316830,
+    "pop_expiry": 42.1,
+    "cost_vs_move": 0.81,
+    "score": 0.881,
+    "chosen": true
+   },
+   {
+    "strike": 25150.0,
+    "cost": 286.2,
+    "call": 132.35,
+    "put": 153.85,
+    "be_up": 25436,
+    "be_dn": 24864,
+    "need_up_pct": 1.39,
+    "need_dn_pct": 0.89,
+    "net_delta": -0.06,
+    "spread_pct": 0.3,
+    "oi": 2939495,
+    "pop_expiry": 43.0,
+    "cost_vs_move": 0.8,
+    "score": 1.09,
+    "chosen": false
+   },
+   {
+    "strike": 25200.0,
+    "cost": 290.8,
+    "call": 109.8,
+    "put": 181.0,
+    "be_up": 25491,
+    "be_dn": 24909,
+    "need_up_pct": 1.61,
+    "need_dn_pct": 0.71,
+    "net_delta": -0.18,
+    "spread_pct": 0.2,
+    "oi": 6554275,
+    "pop_expiry": 43.9,
+    "cost_vs_move": 0.81,
+    "score": 1.34,
+    "chosen": false
+   }
+  ],
+  "conditions": {
+   "go": true,
+   "lean": 0,
+   "steps": 0,
+   "basis": "a flat market: at the money",
+   "confidence": "Normal",
+   "news_support": 0,
+   "news_against": 0,
+   "reasons": [
+    "market-wide news today: Trump imposes 15% tariff on refined copper imports from January 1 - Reuters; Stock Crash: Cupid shares extend losses with another 15% fall after biggest drop on record"
+   ],
+   "go_signals": [
+    "market-wide news today: Trump imposes 15% tariff on refined copper imports from January 1 - Reuters; Stock Crash: Cupid shares extend losses with another 15% fall after biggest drop on record"
+   ],
+   "skip_signals": [],
+   "news": {
+    "strong": 2,
+    "net": 0,
+    "macro": [
+     "Trump imposes 15% tariff on refined copper imports from January 1 - Reuters",
+     "Stock Crash: Cupid shares extend losses with another 15% fall after biggest drop on record",
+     "Hindustan Copper share price jumps nearly 10% after Trump imposes tariffs on copper import"
+    ],
+    "mood": "mixed",
+    "fc": -0.35
+   }
+  }
+ },
+ "live": {
+  "n": 22,
+  "wins": 9,
+  "total_rs": 2602,
+  "trades": [
+   {
+    "id": "F261204-148",
+    "day": "2026-12-04",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -3174.0,
+    "why": "time"
+   },
+   {
+    "id": "F261207-152",
+    "day": "2026-12-07",
+    "label": "NIFTY long straddle \u00b7 12-08",
+    "status": "LOSS",
+    "pnl_rs": -613.0,
+    "why": "time"
+   },
+   {
+    "id": "F261216-178",
+    "day": "2026-12-16",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -206.75,
+    "why": "time"
+   },
+   {
+    "id": "F261217-184",
+    "day": "2026-12-17",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -1737.5,
+    "why": "time"
+   },
+   {
+    "id": "F261218-193",
+    "day": "2026-12-18",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "LOSS",
+    "pnl_rs": -2095.0,
+    "why": "time"
+   },
+   {
+    "id": "F261221-199",
+    "day": "2026-12-21",
+    "label": "NIFTY long straddle \u00b7 12-22",
+    "status": "WIN",
+    "pnl_rs": 375.0,
+    "why": "time"
+   },
+   {
+    "id": "F261222-207",
+    "day": "2026-12-22",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -2576.0,
+    "why": "time"
+   },
+   {
+    "id": "F261223-220",
+    "day": "2026-12-23",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -1204.5,
+    "why": "time"
+   },
+   {
+    "id": "F261224-229",
+    "day": "2026-12-24",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "WIN",
+    "pnl_rs": 1213.5,
+    "why": "time"
+   },
+   {
+    "id": "F261228-234",
+    "day": "2026-12-28",
+    "label": "NIFTY long straddle \u00b7 12-29",
+    "status": "LOSS",
+    "pnl_rs": -983.5,
+    "why": "time"
+   },
+   {
+    "id": "F261229-238",
+    "day": "2026-12-29",
+    "label": "NIFTY long straddle \u00b7 01-05",
+    "status": "WIN",
+    "pnl_rs": 1028.25,
+    "why": "time"
+   },
+   {
+    "id": "F261230-243",
+    "day": "2026-12-30",
+    "label": "NIFTY long straddle \u00b7 01-05",
+    "status": "WIN",
+    "pnl_rs": 2198.25,
+    "why": "time"
+   }
+  ]
+ },
  "playbook": {
   "trained_at": "2026-12-26 16:46",
   "data": {

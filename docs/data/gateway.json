@@ -1,6 +1,132 @@
 {
- "intents": {},
+ "intents": {
+  "K261231-255": {
+   "id": "K261231-255",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "CUMMINSIND",
+   "label": "CUMMINSIND short",
+   "side": "SELL",
+   "qty": 9,
+   "entry": 4185.1628,
+   "stop": 4199.05,
+   "target": 4168.5,
+   "created": "12:23:48",
+   "day": "2026-12-31",
+   "hold_min": 10,
+   "qty_sent": 9,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 36.87,
+   "status": "REJECTED"
+  },
+  "K261231-256": {
+   "id": "K261231-256",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "POWERINDIA",
+   "label": "POWERINDIA long",
+   "side": "BUY",
+   "qty": 1,
+   "entry": 29615.922,
+   "stop": 29527.75,
+   "target": 29721.7,
+   "created": "12:27:08",
+   "day": "2026-12-31",
+   "hold_min": 10,
+   "qty_sent": 1,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 34.07,
+   "status": "REJECTED"
+  },
+  "K261231-257": {
+   "id": "K261231-257",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "BHEL",
+   "label": "BHEL long",
+   "side": "BUY",
+   "qty": 90,
+   "entry": 440.238,
+   "stop": 438.55,
+   "target": 442.25,
+   "created": "12:33:53",
+   "day": "2026-12-31",
+   "hold_min": 10,
+   "qty_sent": 90,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.62,
+   "status": "REJECTED"
+  },
+  "K261231-258": {
+   "id": "K261231-258",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "ATHERENERG",
+   "label": "ATHERENERG long",
+   "side": "BUY",
+   "qty": 19,
+   "entry": 2069.7139,
+   "stop": 2063.1,
+   "target": 2077.65,
+   "created": "12:38:21",
+   "day": "2026-12-31",
+   "hold_min": 10,
+   "qty_sent": 19,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.5,
+   "status": "REJECTED"
+  },
+  "K261231-259": {
+   "id": "K261231-259",
+   "agent": "scalp_vwap_pullback_v2",
+   "symbol": "AUBANK",
+   "label": "AUBANK long",
+   "side": "BUY",
+   "qty": 41,
+   "entry": 959.3918,
+   "stop": 956.35,
+   "target": 963.0,
+   "created": "12:45:13",
+   "day": "2026-12-31",
+   "hold_min": 10,
+   "qty_sent": 41,
+   "reasons": [
+    "target is less than 1.2 times the risk"
+   ],
+   "margin": null,
+   "est_cost": 37.51,
+   "status": "REJECTED"
+  }
+ },
  "events": [
+  {
+   "t": "12:45:13",
+   "text": "REJECTED AUBANK long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "12:38:21",
+   "text": "REJECTED ATHERENERG long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "12:33:53",
+   "text": "REJECTED BHEL long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "12:27:08",
+   "text": "REJECTED POWERINDIA long: target is less than 1.2 times the risk"
+  },
+  {
+   "t": "12:23:48",
+   "text": "REJECTED CUMMINSIND short: target is less than 1.2 times the risk"
+  },
   {
    "t": "13:22:35",
    "text": "REJECTED TRENT short: target is less than 1.2 times the risk"
@@ -460,26 +586,6 @@
   {
    "t": "10:56:42",
    "text": "DRY BUY 35 BAJFINANCE stop 1116.35 (gate closed)"
-  },
-  {
-   "t": "10:50:09",
-   "text": "DRY SELL 129 ITC stop 309.25 (gate closed)"
-  },
-  {
-   "t": "10:44:42",
-   "text": "DRY BUY 18 BHARTIARTL stop 2106.95 (gate closed)"
-  },
-  {
-   "t": "10:41:25",
-   "text": "DRY BUY 14 ADANIENT stop 2663.25 (gate closed)"
-  },
-  {
-   "t": "10:39:16",
-   "text": "DRY BUY 29 RELIANCE stop 1371.7 (gate closed)"
-  },
-  {
-   "t": "10:32:52",
-   "text": "DRY BUY 2 MARUTI stop 14001.15 (gate closed)"
   }
  ],
  "day": {
@@ -493,7 +599,7 @@
  "wanted": "dry",
  "blockers": [],
  "killed": false,
- "updated_at": "2026-12-31T09:08:34+05:30",
+ "updated_at": "2026-12-31T14:49:31+05:30",
  "caps": {
   "max_value": 40000.0,
   "risk": 250.0,

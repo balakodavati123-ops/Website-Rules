@@ -1,26 +1,26 @@
 {
- "at": "2026-12-31T09:07:42+05:30",
- "spot": 25094.8,
+ "at": "2026-12-31T14:49:23+05:30",
+ "spot": 25181.3,
  "rule": "Stop 40% below the plan price. No fixed target. At 15:15 on the session before expiry day, sell if the option is out of the money then; keep an in-the-money one with its stop. First seen on expiry day: stop 30% below, sell at +30%, out by 15:15.",
  "positions": [
   {
-   "key": "NIFTY|2027-01-05|25500|CE",
-   "name": "NIFTY 2027-01-05 25500 CE",
-   "security_id": "44091",
+   "key": "NIFTY|2027-01-05|25200|CE",
+   "name": "NIFTY 2027-01-05 25200 CE",
+   "security_id": "44002",
    "kind": "CE",
-   "strike": 25500.0,
+   "strike": 25200.0,
    "expiry": "2027-01-05",
    "qty": 65.0,
-   "avg": 175.9,
-   "ltp": 39.05,
-   "spot": 25078.7,
-   "ref": 175.9,
+   "avg": 156.5,
+   "ltp": 146.55,
+   "spot": 25181.3,
+   "ref": 156.5,
    "basis": "your buy price",
    "mode": "desk",
-   "made": "2026-12-30T09:36+05:30",
+   "made": "2026-12-31T13:32+05:30",
    "after_stop": null,
-   "stop_at": "2026-12-30T10:04+05:30",
-   "stop": 123.13,
+   "stop_at": null,
+   "stop": 109.55,
    "target": null,
    "time_stop": {
     "date": "2027-01-04",
@@ -28,10 +28,10 @@
     "rule": "sell if still out of the money"
    },
    "state": {
-    "left": 5,
+    "left": 4,
     "time": "afternoon",
-    "otm": 421,
-    "money": "OTM 350+",
+    "otm": 19,
+    "money": "ATM",
     "expiry_day": false,
     "itm": false
    },
@@ -39,110 +39,106 @@
    "ladder": [
     {
      "name": "stop",
-     "price": 123.13,
-     "pct": 215.3,
-     "touch": 100.0
+     "price": 109.55,
+     "pct": -25.2,
+     "touch": 89.2
     },
     {
      "name": "your buy price",
-     "price": 175.9,
-     "pct": 350.4,
-     "touch": null,
-     "before_stop": null
+     "price": 156.5,
+     "pct": 6.8,
+     "touch": 91.2,
+     "before_stop": 83.6
     },
     {
      "name": "+30% from now",
-     "price": 50.77,
+     "price": 190.52,
      "pct": 30.0,
-     "touch": 61.0,
-     "before_stop": null
+     "touch": 67.1,
+     "before_stop": 41.3
     },
     {
      "name": "+50% from now",
-     "price": 58.57,
+     "price": 219.83,
      "pct": 50.0,
-     "touch": 49.0,
-     "before_stop": null
+     "touch": 56.0,
+     "before_stop": 29.7
     },
     {
      "name": "+100% from now",
-     "price": 78.1,
+     "price": 293.1,
      "pct": 100.0,
-     "touch": 37.1,
-     "before_stop": null
+     "touch": 37.8,
+     "before_stop": 19.2
     },
     {
      "name": "+200% from now",
-     "price": 117.15,
+     "price": 439.65,
      "pct": 200.0,
-     "touch": 25.2,
-     "before_stop": null
+     "touch": 22.2,
+     "before_stop": 11.2
     }
    ],
-   "open": false,
+   "open": true,
    "day_exit": {
-    "key": "NIFTY|2027-01-05|25500|CE",
-    "name": "25500 CE",
+    "key": "NIFTY|2027-01-05|25200|CE",
+    "name": "25200 CE",
     "kind": "CE",
-    "from": "09:36",
-    "best": 186.4,
-    "best_spot": 25495.5,
-    "sell": {
-     "why": "TURN",
-     "hm": "10:04",
-     "px": 150.45,
-     "best": 186.4,
-     "spot": 25437.5,
-     "best_spot": 25495.5,
-     "n": 3,
-     "last": "10:24",
-     "text": "NIFTY has come back 58 points from 25,496, its best level for this call since 09:36"
-    },
+    "from": "13:32",
+    "best": 163.55,
+    "best_spot": 25211.35,
+    "sell": null,
     "told_lock": null,
     "open": true,
-    "bought": "09:36:04",
+    "bought": "13:31:42",
     "qty": 65.0,
-    "avg": 175.9,
-    "px": 42.05,
-    "spot": 25148.0,
-    "level": 123.13,
+    "avg": 156.5,
+    "px": 146.55,
+    "spot": 25181.35,
+    "level": 109.55,
     "level_why": "STOP",
-    "turn_at": 25438.7,
-    "gain_rs": -8700
+    "turn_at": 25156.3,
+    "gain_rs": -647
    },
-   "seen": "2026-12-30T16:02+05:30",
-   "cost_rs": 11433.5,
-   "pnl_rs": -8895.25,
-   "charges_rs": 57.14,
-   "pnl_net_rs": -8952.39,
+   "seen": "2026-12-31T14:49+05:30",
+   "cost_rs": 10172.5,
+   "pnl_rs": -646.75,
+   "charges_rs": 69.96,
+   "pnl_net_rs": -716.71,
    "odds": {
-    "n": 210,
-    "expires_worthless_pct": 84.3,
-    "settles_above_now_pct": 13.3,
-    "hold_avg_pct": -9.8,
+    "n": 225,
+    "expires_worthless_pct": 50.7,
+    "settles_above_now_pct": 34.2,
+    "hold_avg_pct": -2.9,
     "hold_median_pct": -100.0,
-    "median_best_pct": 48.3,
-    "halves_before_up50_pct": 59.0
+    "median_best_pct": 64.3,
+    "halves_before_up50_pct": 52.9
    },
-   "day_sold": "NIFTY has come back 58 points from 25,496, its best level for this call since 09:36",
-   "limit_left": -2808.12,
-   "stopped": true,
+   "day_sold": null,
+   "limit_left": 1212.19,
+   "stopped": false,
    "advice": {
-    "action": "SELL",
-    "why": "NIFTY has come back 58 points from 25,496, its best level for this call since 09:36 (since 10:04)",
-    "note": "The day exit has sold: buying more does not reset it.",
+    "action": "HOLD",
+    "why": "sell at \u20b9109.55 (30% below your price), or if NIFTY falls to 25,156; out by 15:15",
+    "note": "",
     "conditions": [
      {
       "sign": "NIFTY today",
-      "reading": "-0.78% (-196 pts)",
-      "vote": -1,
+      "reading": "+0.41% (+103 pts)",
+      "vote": 1,
       "record": "what has happened, not a forecast"
      },
      {
       "sign": "Since the open",
-      "reading": "-0.96% (-244 pts)",
-      "vote": -1,
+      "reading": "+0.27% (+68 pts)",
+      "vote": 1,
       "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Desk's live call",
+      "reading": "More likely to rise than fall for the rest of today",
+      "vote": 1,
+      "record": "In tests on 481 similar days (at 13:15), this was right 54 times in 100."
      },
      {
       "sign": "Pre-open lean for the day",
@@ -152,27 +148,185 @@
      },
      {
       "sign": "India VIX today",
-      "reading": "13.39 (+2.2%)",
+      "reading": "13.46 (+0.5%)",
       "vote": 0,
       "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
      },
      {
       "sign": "Caution mode",
-      "reading": "WATCH: a shock building down",
+      "reading": "HIGH: a shock building down",
       "vote": -1,
       "record": "headline and price alarm, no tested hit rate"
-     },
-     {
-      "sign": "Desk's trade setup today",
-      "reading": "bearish hedged_put at 14:18 (paper)",
-      "vote": -1,
-      "record": "new combined rule, scored live since 6 Dec"
      }
     ],
-    "for": 0,
-    "against": 5,
+    "for": 3,
+    "against": 2,
     "risks": [],
-    "at": "16:02",
+    "at": "14:49",
+    "back_to_cost": {
+     "price": 156.5,
+     "touch": 91.2,
+     "before_stop": 83.6
+    }
+   },
+   "flip": {
+    "day": "2026-12-31",
+    "n": 2,
+    "state": "red",
+    "band_rs": 100,
+    "told": "red",
+    "last": "2026-12-31T14:32+05:30"
+   },
+   "coach": {
+    "day": "2026-12-31",
+    "n": 0,
+    "checks": [
+     "14:45"
+    ],
+    "told": "HOLD"
+   }
+  },
+  {
+   "key": "NIFTY|2027-01-05|25500|CE",
+   "name": "NIFTY 2027-01-05 25500 CE",
+   "security_id": "44091",
+   "kind": "CE",
+   "strike": 25500.0,
+   "expiry": "2027-01-05",
+   "qty": 65.0,
+   "avg": 175.9,
+   "ltp": 38.6,
+   "spot": 25181.3,
+   "ref": 175.9,
+   "basis": "your buy price",
+   "mode": "desk",
+   "made": "2026-12-30T09:36+05:30",
+   "after_stop": null,
+   "stop_at": "2026-12-30T10:04+05:30",
+   "stop": 105.54,
+   "target": null,
+   "time_stop": {
+    "date": "2027-01-04",
+    "at": "15:15",
+    "rule": "sell if still out of the money"
+   },
+   "state": {
+    "left": 4,
+    "time": "afternoon",
+    "otm": 319,
+    "money": "OTM 250-350",
+    "expiry_day": false,
+    "itm": false
+   },
+   "odds_note": "",
+   "ladder": [
+    {
+     "name": "stop",
+     "price": 105.54,
+     "pct": 173.4,
+     "touch": 100.0
+    },
+    {
+     "name": "your buy price",
+     "price": 175.9,
+     "pct": 355.7,
+     "touch": null,
+     "before_stop": null
+    },
+    {
+     "name": "+30% from now",
+     "price": 50.18,
+     "pct": 30.0,
+     "touch": 61.6,
+     "before_stop": null
+    },
+    {
+     "name": "+50% from now",
+     "price": 57.9,
+     "pct": 50.0,
+     "touch": 50.9,
+     "before_stop": null
+    },
+    {
+     "name": "+100% from now",
+     "price": 77.2,
+     "pct": 100.0,
+     "touch": 38.8,
+     "before_stop": null
+    },
+    {
+     "name": "+200% from now",
+     "price": 115.8,
+     "pct": 200.0,
+     "touch": 24.6,
+     "before_stop": null
+    }
+   ],
+   "open": true,
+   "day_exit": null,
+   "seen": "2026-12-31T14:49+05:30",
+   "cost_rs": 11433.5,
+   "pnl_rs": -8924.5,
+   "charges_rs": 57.09,
+   "pnl_net_rs": -8981.59,
+   "odds": {
+    "n": 224,
+    "expires_worthless_pct": 82.6,
+    "settles_above_now_pct": 13.8,
+    "hold_avg_pct": -14.8,
+    "hold_median_pct": -100.0,
+    "median_best_pct": 53.7,
+    "halves_before_up50_pct": 57.1
+   },
+   "day_sold": "NIFTY has come back 58 points from 25,496, its best level for this call since 09:36",
+   "limit_left": 1212.19,
+   "stopped": true,
+   "advice": {
+    "action": "SELL",
+    "why": "the day exit said SELL (NIFTY has come back 58 points from 25,496, its best level for this call since 09:36); carrying it does not undo that",
+    "note": "",
+    "conditions": [
+     {
+      "sign": "NIFTY today",
+      "reading": "+0.41% (+103 pts)",
+      "vote": 1,
+      "record": "what has happened, not a forecast"
+     },
+     {
+      "sign": "Since the open",
+      "reading": "+0.27% (+68 pts)",
+      "vote": 1,
+      "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Desk's live call",
+      "reading": "More likely to rise than fall for the rest of today",
+      "vote": 1,
+      "record": "In tests on 481 similar days (at 13:15), this was right 54 times in 100."
+     },
+     {
+      "sign": "Pre-open lean for the day",
+      "reading": "DOWN (7 signs to 0)",
+      "vote": -1,
+      "record": "right 55.7% of 327 tested days (up days: 48.5%)"
+     },
+     {
+      "sign": "India VIX today",
+      "reading": "13.46 (+0.5%)",
+      "vote": 0,
+      "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
+     },
+     {
+      "sign": "Caution mode",
+      "reading": "HIGH: a shock building down",
+      "vote": -1,
+      "record": "headline and price alarm, no tested hit rate"
+     }
+    ],
+    "for": 3,
+    "against": 2,
+    "risks": [],
+    "at": "14:49",
     "back_to_cost": {
      "price": 175.9,
      "touch": null,
@@ -180,15 +334,15 @@
     }
    },
    "flip": {
-    "day": "2026-12-30",
-    "n": 2,
+    "day": "2026-12-31",
+    "n": 0,
     "state": "red",
     "band_rs": 100,
     "told": "red",
     "last": "2026-12-30T09:49+05:30"
    },
    "coach": {
-    "day": "2026-12-30",
+    "day": "2026-12-31",
     "n": 0,
     "checks": [
      "09:30",
@@ -207,15 +361,15 @@
    "expiry": "2027-01-05",
    "qty": 65.0,
    "avg": 157.5,
-   "ltp": 83.0,
-   "spot": 25078.7,
+   "ltp": 98.75,
+   "spot": 25181.3,
    "ref": 157.5,
    "basis": "your buy price",
    "mode": "desk",
    "made": "2026-12-30T11:24+05:30",
    "after_stop": null,
    "stop_at": "2026-12-30T12:11+05:30",
-   "stop": 110.25,
+   "stop": 94.5,
    "target": null,
    "time_stop": {
     "date": "2027-01-04",
@@ -223,10 +377,10 @@
     "rule": "sell if still out of the money"
    },
    "state": {
-    "left": 5,
+    "left": 4,
     "time": "afternoon",
-    "otm": 221,
-    "money": "OTM 150-250",
+    "otm": 119,
+    "money": "OTM 50-150",
     "expiry_day": false,
     "itm": false
    },
@@ -234,110 +388,87 @@
    "ladder": [
     {
      "name": "stop",
-     "price": 110.25,
-     "pct": 32.8,
-     "touch": 100.0
+     "price": 94.5,
+     "pct": -4.3,
+     "touch": 98.7
     },
     {
      "name": "your buy price",
      "price": 157.5,
-     "pct": 89.8,
-     "touch": 42.3,
+     "pct": 59.5,
+     "touch": 50.0,
      "before_stop": null
     },
     {
      "name": "+30% from now",
-     "price": 107.9,
+     "price": 128.38,
      "pct": 30.0,
-     "touch": 65.3,
+     "touch": 66.8,
      "before_stop": null
     },
     {
      "name": "+50% from now",
-     "price": 124.5,
+     "price": 148.12,
      "pct": 50.0,
-     "touch": 56.3,
+     "touch": 52.7,
      "before_stop": null
     },
     {
      "name": "+100% from now",
-     "price": 166.0,
+     "price": 197.5,
      "pct": 100.0,
-     "touch": 41.0,
+     "touch": 41.6,
      "before_stop": null
     },
     {
      "name": "+200% from now",
-     "price": 249.0,
+     "price": 296.25,
      "pct": 200.0,
-     "touch": 26.1,
+     "touch": 25.7,
      "before_stop": null
     }
    ],
-   "open": false,
-   "day_exit": {
-    "key": "NIFTY|2027-01-05|25300|CE",
-    "name": "25300 CE",
-    "kind": "CE",
-    "from": "11:24",
-    "best": 179.6,
-    "best_spot": 25296.55,
-    "sell": {
-     "why": "TURN",
-     "hm": "12:10",
-     "px": 145.9,
-     "best": 179.6,
-     "spot": 25235.25,
-     "best_spot": 25296.55,
-     "n": 3,
-     "last": "12:30",
-     "text": "NIFTY has come back 61 points from 25,297, its best level for this call since 11:24"
-    },
-    "told_lock": null,
-    "open": true,
-    "bought": "11:23:54",
-    "qty": 65.0,
-    "avg": 157.5,
-    "px": 90.0,
-    "spot": 25148.0,
-    "level": 110.25,
-    "level_why": "STOP",
-    "turn_at": 25239.8,
-    "gain_rs": -4388
-   },
-   "seen": "2026-12-30T16:02+05:30",
+   "open": true,
+   "day_exit": null,
+   "seen": "2026-12-31T14:49+05:30",
    "cost_rs": 10237.5,
-   "pnl_rs": -4842.5,
-   "charges_rs": 62.08,
-   "pnl_net_rs": -4904.58,
+   "pnl_rs": -3818.75,
+   "charges_rs": 64.04,
+   "pnl_net_rs": -3882.79,
    "odds": {
-    "n": 222,
-    "expires_worthless_pct": 72.5,
-    "settles_above_now_pct": 23.0,
-    "hold_avg_pct": -0.4,
+    "n": 226,
+    "expires_worthless_pct": 61.1,
+    "settles_above_now_pct": 28.3,
+    "hold_avg_pct": -4.1,
     "hold_median_pct": -100.0,
-    "median_best_pct": 58.3,
-    "halves_before_up50_pct": 55.4
+    "median_best_pct": 63.3,
+    "halves_before_up50_pct": 54.9
    },
    "day_sold": "NIFTY has come back 61 points from 25,297, its best level for this call since 11:24",
-   "limit_left": -2808.12,
+   "limit_left": 1212.19,
    "stopped": true,
    "advice": {
     "action": "SELL",
-    "why": "NIFTY has come back 61 points from 25,297, its best level for this call since 11:24 (since 12:10)",
-    "note": "The day exit has sold: buying more does not reset it.",
+    "why": "the day exit said SELL (NIFTY has come back 61 points from 25,297, its best level for this call since 11:24); carrying it does not undo that",
+    "note": "",
     "conditions": [
      {
       "sign": "NIFTY today",
-      "reading": "-0.78% (-196 pts)",
-      "vote": -1,
+      "reading": "+0.41% (+103 pts)",
+      "vote": 1,
       "record": "what has happened, not a forecast"
      },
      {
       "sign": "Since the open",
-      "reading": "-0.96% (-244 pts)",
-      "vote": -1,
+      "reading": "+0.27% (+68 pts)",
+      "vote": 1,
       "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Desk's live call",
+      "reading": "More likely to rise than fall for the rest of today",
+      "vote": 1,
+      "record": "In tests on 481 similar days (at 13:15), this was right 54 times in 100."
      },
      {
       "sign": "Pre-open lean for the day",
@@ -347,45 +478,40 @@
      },
      {
       "sign": "India VIX today",
-      "reading": "13.39 (+2.2%)",
+      "reading": "13.46 (+0.5%)",
       "vote": 0,
       "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
      },
      {
       "sign": "Caution mode",
-      "reading": "WATCH: a shock building down",
+      "reading": "HIGH: a shock building down",
       "vote": -1,
       "record": "headline and price alarm, no tested hit rate"
-     },
-     {
-      "sign": "Desk's trade setup today",
-      "reading": "bearish hedged_put at 14:18 (paper)",
-      "vote": -1,
-      "record": "new combined rule, scored live since 6 Dec"
      }
     ],
-    "for": 0,
-    "against": 5,
+    "for": 3,
+    "against": 2,
     "risks": [],
-    "at": "16:02",
+    "at": "14:49",
     "back_to_cost": {
      "price": 157.5,
-     "touch": 42.3,
+     "touch": 50.0,
      "before_stop": null
     }
    },
    "flip": {
-    "day": "2026-12-30",
-    "n": 3,
+    "day": "2026-12-31",
+    "n": 0,
     "state": "red",
     "band_rs": 100,
     "told": "red",
     "last": "2026-12-30T11:58+05:30"
    },
    "coach": {
-    "day": "2026-12-30",
-    "n": 1,
+    "day": "2026-12-31",
+    "n": 0,
     "checks": [
+     "09:30",
      "13:00",
      "14:45"
     ],
@@ -402,15 +528,15 @@
    "expiry": "2027-01-05",
    "qty": 65.0,
    "avg": 98.4,
-   "ltp": 69.2,
-   "spot": 25078.7,
+   "ltp": 79.75,
+   "spot": 25181.3,
    "ref": 98.4,
    "basis": "your buy price",
    "mode": "desk",
    "made": "2026-12-30T12:58+05:30",
    "after_stop": null,
    "stop_at": "2026-12-30T13:21+05:30",
-   "stop": 68.88,
+   "stop": 59.04,
    "target": null,
    "time_stop": {
     "date": "2027-01-04",
@@ -418,10 +544,10 @@
     "rule": "sell if still out of the money"
    },
    "state": {
-    "left": 5,
+    "left": 4,
     "time": "afternoon",
-    "otm": 271,
-    "money": "OTM 250-350",
+    "otm": 169,
+    "money": "OTM 150-250",
     "expiry_day": false,
     "itm": false
    },
@@ -429,110 +555,87 @@
    "ladder": [
     {
      "name": "stop",
-     "price": 68.88,
-     "pct": -0.5,
-     "touch": 99.9
+     "price": 59.04,
+     "pct": -26.0,
+     "touch": 94.0
     },
     {
      "name": "your buy price",
      "price": 98.4,
-     "pct": 42.2,
-     "touch": 57.4,
-     "before_stop": null
+     "pct": 23.4,
+     "touch": 68.8,
+     "before_stop": 46.6
     },
     {
      "name": "+30% from now",
-     "price": 89.96,
+     "price": 103.67,
      "pct": 30.0,
-     "touch": 64.4,
-     "before_stop": null
+     "touch": 64.2,
+     "before_stop": 39.3
     },
     {
      "name": "+50% from now",
-     "price": 103.8,
+     "price": 119.62,
      "pct": 50.0,
-     "touch": 53.0,
-     "before_stop": null
+     "touch": 53.1,
+     "before_stop": 28.5
     },
     {
      "name": "+100% from now",
-     "price": 138.4,
+     "price": 159.5,
      "pct": 100.0,
-     "touch": 38.4,
-     "before_stop": null
+     "touch": 39.8,
+     "before_stop": 18.3
     },
     {
      "name": "+200% from now",
-     "price": 207.6,
+     "price": 239.25,
      "pct": 200.0,
-     "touch": 26.5,
-     "before_stop": null
+     "touch": 26.1,
+     "before_stop": 12.5
     }
    ],
-   "open": false,
-   "day_exit": {
-    "key": "NIFTY|2027-01-05|25350|CE",
-    "name": "25350 CE",
-    "kind": "CE",
-    "from": "12:58",
-    "best": 98.7,
-    "best_spot": 25163.45,
-    "sell": {
-     "why": "TURN",
-     "hm": "13:21",
-     "px": 76.65,
-     "best": 98.7,
-     "spot": 25102.55,
-     "best_spot": 25163.45,
-     "n": 3,
-     "last": "13:41",
-     "text": "NIFTY has come back 61 points from 25,163, its best level for this call since 12:58"
-    },
-    "told_lock": null,
-    "open": true,
-    "bought": "12:57:41",
-    "qty": 65.0,
-    "avg": 98.4,
-    "px": 74.55,
-    "spot": 25148.0,
-    "level": 68.88,
-    "level_why": "STOP",
-    "turn_at": 25106.7,
-    "gain_rs": -1550
-   },
-   "seen": "2026-12-30T16:02+05:30",
+   "open": true,
+   "day_exit": null,
+   "seen": "2026-12-31T14:49+05:30",
    "cost_rs": 6396.0,
-   "pnl_rs": -1898.0,
-   "charges_rs": 58.65,
-   "pnl_net_rs": -1956.65,
+   "pnl_rs": -1212.25,
+   "charges_rs": 59.97,
+   "pnl_net_rs": -1272.22,
    "odds": {
-    "n": 219,
-    "expires_worthless_pct": 79.0,
-    "settles_above_now_pct": 16.9,
-    "hold_avg_pct": -1.4,
+    "n": 226,
+    "expires_worthless_pct": 72.6,
+    "settles_above_now_pct": 20.4,
+    "hold_avg_pct": -10.3,
     "hold_median_pct": -100.0,
-    "median_best_pct": 56.1,
-    "halves_before_up50_pct": 57.5
+    "median_best_pct": 60.6,
+    "halves_before_up50_pct": 54.9
    },
    "day_sold": "NIFTY has come back 61 points from 25,163, its best level for this call since 12:58",
-   "limit_left": -2808.12,
+   "limit_left": 1212.19,
    "stopped": true,
    "advice": {
     "action": "SELL",
-    "why": "NIFTY has come back 61 points from 25,163, its best level for this call since 12:58 (since 13:21)",
-    "note": "The day exit has sold: buying more does not reset it.",
+    "why": "the day exit said SELL (NIFTY has come back 61 points from 25,163, its best level for this call since 12:58); carrying it does not undo that",
+    "note": "",
     "conditions": [
      {
       "sign": "NIFTY today",
-      "reading": "-0.78% (-196 pts)",
-      "vote": -1,
+      "reading": "+0.41% (+103 pts)",
+      "vote": 1,
       "record": "what has happened, not a forecast"
      },
      {
       "sign": "Since the open",
-      "reading": "-0.96% (-244 pts)",
-      "vote": -1,
+      "reading": "+0.27% (+68 pts)",
+      "vote": 1,
       "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Desk's live call",
+      "reading": "More likely to rise than fall for the rest of today",
+      "vote": 1,
+      "record": "In tests on 481 similar days (at 13:15), this was right 54 times in 100."
      },
      {
       "sign": "Pre-open lean for the day",
@@ -542,46 +645,401 @@
      },
      {
       "sign": "India VIX today",
-      "reading": "13.39 (+2.2%)",
+      "reading": "13.46 (+0.5%)",
+      "vote": 0,
+      "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
+     },
+     {
+      "sign": "Caution mode",
+      "reading": "HIGH: a shock building down",
+      "vote": -1,
+      "record": "headline and price alarm, no tested hit rate"
+     }
+    ],
+    "for": 3,
+    "against": 2,
+    "risks": [],
+    "at": "14:49",
+    "back_to_cost": {
+     "price": 98.4,
+     "touch": 68.8,
+     "before_stop": 46.6
+    }
+   },
+   "flip": {
+    "day": "2026-12-31",
+    "n": 2,
+    "state": "red",
+    "band_rs": 100,
+    "told": "red",
+    "last": "2026-12-31T13:26+05:30"
+   },
+   "coach": {
+    "day": "2026-12-31",
+    "n": 0,
+    "checks": [
+     "09:30",
+     "13:00",
+     "14:45"
+    ],
+    "told": "SELL"
+   }
+  },
+  {
+   "key": "NIFTY|2027-01-05|25150|CE",
+   "name": "NIFTY 2027-01-05 25150 CE",
+   "security_id": "44000",
+   "kind": "CE",
+   "strike": 25150.0,
+   "expiry": "2027-01-05",
+   "qty": 65.0,
+   "avg": 167.0,
+   "ltp": 174.7,
+   "spot": 25181.3,
+   "ref": 167.0,
+   "basis": "your buy price",
+   "mode": "desk",
+   "made": "2026-12-31T10:09+05:30",
+   "after_stop": null,
+   "stop_at": "2026-12-31T10:32+05:30",
+   "stop": 206.6,
+   "target": null,
+   "time_stop": {
+    "date": "2027-01-04",
+    "at": "15:15",
+    "rule": "sell if still out of the money"
+   },
+   "state": {
+    "left": 4,
+    "time": "afternoon",
+    "otm": -31,
+    "money": "ATM",
+    "expiry_day": false,
+    "itm": true
+   },
+   "odds_note": "",
+   "ladder": [
+    {
+     "name": "stop",
+     "price": 206.6,
+     "pct": 18.3,
+     "touch": 100.0
+    },
+    {
+     "name": "+30% from now",
+     "price": 227.11,
+     "pct": 30.0,
+     "touch": 67.1,
+     "before_stop": null
+    },
+    {
+     "name": "+50% from now",
+     "price": 262.05,
+     "pct": 50.0,
+     "touch": 56.0,
+     "before_stop": null
+    },
+    {
+     "name": "+100% from now",
+     "price": 349.4,
+     "pct": 100.0,
+     "touch": 37.8,
+     "before_stop": null
+    },
+    {
+     "name": "+200% from now",
+     "price": 524.1,
+     "pct": 200.0,
+     "touch": 22.2,
+     "before_stop": null
+    }
+   ],
+   "open": true,
+   "day_exit": {
+    "key": "NIFTY|2027-01-05|25150|CE",
+    "name": "25150 CE",
+    "kind": "CE",
+    "from": "10:09",
+    "best": 246.2,
+    "best_spot": 25243.65,
+    "sell": {
+     "why": "TURN",
+     "hm": "10:31",
+     "px": 131.6,
+     "best": 165.45,
+     "spot": 25085.6,
+     "best_spot": 25143.3,
+     "n": 3,
+     "last": "10:51",
+     "text": "NIFTY has come back 58 points from 25,143, its best level for this call since 10:09"
+    },
+    "told_lock": null,
+    "open": true,
+    "bought": "10:08:12",
+    "qty": 65.0,
+    "avg": 167.0,
+    "px": 174.7,
+    "spot": 25181.35,
+    "level": 206.6,
+    "level_why": "LOCK",
+    "turn_at": 25188.7,
+    "gain_rs": 500
+   },
+   "seen": "2026-12-31T14:49+05:30",
+   "cost_rs": 10855.0,
+   "pnl_rs": 500.5,
+   "charges_rs": 73.77,
+   "pnl_net_rs": 426.73,
+   "odds": {
+    "n": 225,
+    "expires_worthless_pct": 50.7,
+    "settles_above_now_pct": 34.2,
+    "hold_avg_pct": -2.9,
+    "hold_median_pct": -100.0,
+    "median_best_pct": 64.3,
+    "halves_before_up50_pct": 52.9
+   },
+   "day_sold": "NIFTY has come back 58 points from 25,143, its best level for this call since 10:09",
+   "limit_left": 1212.19,
+   "stopped": true,
+   "advice": {
+    "action": "SELL",
+    "why": "NIFTY has come back 58 points from 25,143, its best level for this call since 10:09 (since 10:31)",
+    "note": "The day exit has sold: buying more does not reset it.",
+    "conditions": [
+     {
+      "sign": "NIFTY today",
+      "reading": "+0.41% (+103 pts)",
+      "vote": 1,
+      "record": "what has happened, not a forecast"
+     },
+     {
+      "sign": "Since the open",
+      "reading": "+0.27% (+68 pts)",
+      "vote": 1,
+      "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Desk's live call",
+      "reading": "More likely to rise than fall for the rest of today",
+      "vote": 1,
+      "record": "In tests on 481 similar days (at 13:15), this was right 54 times in 100."
+     },
+     {
+      "sign": "Pre-open lean for the day",
+      "reading": "DOWN (7 signs to 0)",
+      "vote": -1,
+      "record": "right 55.7% of 327 tested days (up days: 48.5%)"
+     },
+     {
+      "sign": "India VIX today",
+      "reading": "13.46 (+0.5%)",
+      "vote": 0,
+      "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
+     },
+     {
+      "sign": "Caution mode",
+      "reading": "HIGH: a shock building down",
+      "vote": -1,
+      "record": "headline and price alarm, no tested hit rate"
+     }
+    ],
+    "for": 3,
+    "against": 2,
+    "risks": [],
+    "at": "14:49",
+    "back_to_cost": null
+   },
+   "flip": {
+    "day": "2026-12-31",
+    "n": 3,
+    "state": "green",
+    "band_rs": 100,
+    "told": "green",
+    "last": "2026-12-31T14:16+05:30"
+   },
+   "coach": {
+    "day": "2026-12-31",
+    "n": 0,
+    "checks": [
+     "13:00",
+     "14:45"
+    ],
+    "told": "SELL"
+   }
+  },
+  {
+   "key": "NIFTY|2027-01-05|25150|PE",
+   "name": "NIFTY 2027-01-05 25150 PE",
+   "security_id": "44001",
+   "kind": "PE",
+   "strike": 25150.0,
+   "expiry": "2027-01-05",
+   "qty": 130.0,
+   "avg": 85.97,
+   "ltp": 94.95,
+   "spot": 25177.5,
+   "ref": 84.75,
+   "basis": "your buy price",
+   "mode": "desk",
+   "made": "2026-12-31T13:24+05:30",
+   "after_stop": {
+    "at": "2026-12-31T13:25+05:30",
+    "qty_was": 65.0,
+    "avg_was": 84.75
+   },
+   "stop_at": "2026-12-31T13:25+05:30",
+   "stop": 60.18,
+   "target": null,
+   "time_stop": {
+    "date": "2027-01-04",
+    "at": "15:15",
+    "rule": "sell if still out of the money"
+   },
+   "state": {
+    "left": 4,
+    "time": "afternoon",
+    "otm": 27,
+    "money": "ATM",
+    "expiry_day": false,
+    "itm": false
+   },
+   "odds_note": "",
+   "ladder": [
+    {
+     "name": "stop",
+     "price": 60.18,
+     "pct": -36.6,
+     "touch": 82.1
+    },
+    {
+     "name": "+30% from now",
+     "price": 123.44,
+     "pct": 30.0,
+     "touch": 67.1,
+     "before_stop": 52.1
+    },
+    {
+     "name": "+50% from now",
+     "price": 142.43,
+     "pct": 50.0,
+     "touch": 56.0,
+     "before_stop": 40.8
+    },
+    {
+     "name": "+100% from now",
+     "price": 189.9,
+     "pct": 100.0,
+     "touch": 37.8,
+     "before_stop": 26.5
+    },
+    {
+     "name": "+200% from now",
+     "price": 284.85,
+     "pct": 200.0,
+     "touch": 22.2,
+     "before_stop": 14.5
+    }
+   ],
+   "open": false,
+   "day_exit": {
+    "key": "NIFTY|2027-01-05|25150|PE",
+    "name": "25150 PE",
+    "kind": "PE",
+    "from": "13:24",
+    "best": 96.3,
+    "best_spot": 25177.45,
+    "sell": null,
+    "told_lock": null,
+    "open": true,
+    "bought": "13:24:46",
+    "qty": 130.0,
+    "avg": 85.97,
+    "px": 94.95,
+    "spot": 25177.45,
+    "level": 60.18,
+    "level_why": "STOP",
+    "turn_at": 25232.5,
+    "gain_rs": 1167
+   },
+   "seen": "2026-12-31T13:30+05:30",
+   "cost_rs": 11176.75,
+   "pnl_rs": 1166.75,
+   "charges_rs": 75.8,
+   "pnl_net_rs": 1090.95,
+   "odds": {
+    "n": 225,
+    "expires_worthless_pct": 50.7,
+    "settles_above_now_pct": 34.2,
+    "hold_avg_pct": -2.9,
+    "hold_median_pct": -100.0,
+    "median_best_pct": 64.3,
+    "halves_before_up50_pct": 52.9
+   },
+   "day_sold": null,
+   "limit_left": 5197.16,
+   "stopped": true,
+   "advice": {
+    "action": "SELL",
+    "why": "the plan's stop Rs 60.18 traded earlier; the tested plan is out of this trade even though the price came back; buying more after the stop does not reset it",
+    "note": "",
+    "conditions": [
+     {
+      "sign": "NIFTY today",
+      "reading": "+0.39% (+99 pts)",
+      "vote": -1,
+      "record": "what has happened, not a forecast"
+     },
+     {
+      "sign": "Since the open",
+      "reading": "+0.25% (+64 pts)",
+      "vote": -1,
+      "record": "a strong first hour carried on barely better than a coin toss (2022-26)"
+     },
+     {
+      "sign": "Desk's live call",
+      "reading": "More likely to rise than fall for the rest of today",
+      "vote": -1,
+      "record": "In tests on 481 similar days (at 13:15), this was right 54 times in 100."
+     },
+     {
+      "sign": "Pre-open lean for the day",
+      "reading": "DOWN (7 signs to 0)",
+      "vote": 1,
+      "record": "right 55.7% of 327 tested days (up days: 48.5%)"
+     },
+     {
+      "sign": "India VIX today",
+      "reading": "13.40 (+0.1%)",
       "vote": 0,
       "record": "rising VIX lifts the price of every bought option, falling VIX cheapens it"
      },
      {
       "sign": "Caution mode",
       "reading": "WATCH: a shock building down",
-      "vote": -1,
+      "vote": 1,
       "record": "headline and price alarm, no tested hit rate"
-     },
-     {
-      "sign": "Desk's trade setup today",
-      "reading": "bearish hedged_put at 14:18 (paper)",
-      "vote": -1,
-      "record": "new combined rule, scored live since 6 Dec"
      }
     ],
-    "for": 0,
-    "against": 5,
+    "for": 2,
+    "against": 3,
     "risks": [],
-    "at": "16:02",
-    "back_to_cost": {
-     "price": 98.4,
-     "touch": 57.4,
-     "before_stop": null
-    }
+    "at": "13:30",
+    "back_to_cost": null
    },
    "flip": {
-    "day": "2026-12-30",
-    "n": 0,
-    "state": "red",
+    "day": "2026-12-31",
+    "n": 1,
+    "state": "green",
     "band_rs": 100,
-    "told": "red"
+    "told": "green",
+    "last": "2026-12-31T13:28+05:30"
    },
    "coach": {
-    "day": "2026-12-30",
+    "day": "2026-12-31",
     "n": 0,
     "checks": [
-     "13:00",
-     "14:45"
+     "13:00"
     ],
     "told": "SELL"
    }
@@ -1292,7 +1750,8 @@
   ],
   "NIFTY|2027-01-05|25500|CE": [
    "plan:2026-12-30T09:36+05:30",
-   "stop:2026-12-30T09:36+05:30"
+   "stop:2026-12-30T09:36+05:30",
+   "open:2026-12-31"
   ],
   "NIFTY|2027-01-05|25500|PE": [
    "plan:2026-12-30T10:43+05:30"
@@ -1302,11 +1761,27 @@
   ],
   "NIFTY|2027-01-05|25300|CE": [
    "plan:2026-12-30T11:24+05:30",
-   "stop:2026-12-30T11:24+05:30"
+   "stop:2026-12-30T11:24+05:30",
+   "open:2026-12-31"
   ],
   "NIFTY|2027-01-05|25350|CE": [
    "plan:2026-12-30T12:58+05:30",
-   "stop:2026-12-30T12:58+05:30"
+   "stop:2026-12-30T12:58+05:30",
+   "open:2026-12-31"
+  ],
+  "NIFTY|2027-01-05|25150|CE": [
+   "plan:2026-12-31T10:09+05:30",
+   "stop:2026-12-31T10:09+05:30"
+  ],
+  "NIFTY|2027-01-05|25150|PE": [
+   "plan:2026-12-31T10:33+05:30",
+   "stop:2026-12-31T10:33+05:30",
+   "plan:2026-12-31T13:16+05:30",
+   "plan:2026-12-31T13:24+05:30",
+   "added:2026-12-31T13:25+05:30"
+  ],
+  "NIFTY|2027-01-05|25200|CE": [
+   "plan:2026-12-31T13:32+05:30"
   ]
  },
  "tested": {
