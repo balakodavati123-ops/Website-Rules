@@ -1,18 +1,18 @@
 {
- "updated_at": "2026-12-31T14:49:23+05:30",
+ "updated_at": "2026-12-31T15:45:56+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,324",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,374",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1324.2,
-   "win_rate": 17.5,
+   "avg_rs": -1373.5,
+   "win_rate": 15.0,
    "dates": [
     "2024-08-23",
-    "2026-12-18",
     "2025-11-06",
-    "2026-12-09",
+    "2026-12-18",
+    "2025-11-13",
     "2023-03-24"
    ]
   },
@@ -21,11 +21,11 @@
    "vix_pct": 41.7,
    "rv_iv": 0.66,
    "gap": 0.14,
-   "vix_chg": 0.52,
+   "vix_chg": -0.37,
    "dte": 5,
    "prev_close": 25078.65
   },
-  "strike": 25200,
+  "strike": 25300,
   "expiry": "2027-01-05",
   "entry": "10:00",
   "target": 0.4,
@@ -52,33 +52,35 @@
    "win_rate": 15.3,
    "pf": 0.21
   },
-  "at": "14:49",
+  "at": "15:45",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": 1,
   "steps": 2,
-  "basis": "the morning's move from the open (+0.26%)",
+  "basis": "the morning's move from the open (+0.78%)",
   "confidence": "High",
   "news_support": 0,
   "news_against": 1,
   "reasons": [
-   "the first 45 minutes covered 0.80% (high to low): the market is moving",
-   "market-wide news today: Stock Crash: Cupid shares extend losses with another 26% fall after biggest drop on record; AI stock selloff drives investors to China, India, and overlooked Asian sectors"
+   "the first 45 minutes covered 1.06% (high to low): the market is moving",
+   "NIFTY is +0.78% from its open by 10:00",
+   "market-wide news today: War and oil bruise markets; 2027 hinges on earnings; India bonds slide as US debt selloff compounds supply pain"
   ],
   "go_signals": [
-   "the first 45 minutes covered 0.80% (high to low): the market is moving",
-   "market-wide news today: Stock Crash: Cupid shares extend losses with another 26% fall after biggest drop on record; AI stock selloff drives investors to China, India, and overlooked Asian sectors"
+   "the first 45 minutes covered 1.06% (high to low): the market is moving",
+   "NIFTY is +0.78% from its open by 10:00",
+   "market-wide news today: War and oil bruise markets; 2027 hinges on earnings; India bonds slide as US debt selloff compounds supply pain"
   ],
   "skip_signals": [],
   "news": {
-   "strong": 0,
-   "net": 0,
+   "strong": 1,
+   "net": 1,
    "macro": [
-    "Stock Crash: Cupid shares extend losses with another 26% fall after biggest drop on record",
-    "AI stock selloff drives investors to China, India, and overlooked Asian sectors",
-    "Aditya Halwasiya's individual stake in Cupid now worth less than \u20b910,000 crore after stock"
+    "War and oil bruise markets; 2027 hinges on earnings",
+    "India bonds slide as US debt selloff compounds supply pain",
+    "Stock Crash: Cupid shares extend losses with another 30% fall after biggest drop on record"
    ],
    "mood": "mixed",
    "fc": -0.35
@@ -205,18 +207,10 @@
   }
  },
  "live": {
-  "n": 22,
-  "wins": 9,
-  "total_rs": 2602,
+  "n": 23,
+  "wins": 10,
+  "total_rs": 3490,
   "trades": [
-   {
-    "id": "F261204-148",
-    "day": "2026-12-04",
-    "label": "NIFTY long straddle \u00b7 12-08",
-    "status": "LOSS",
-    "pnl_rs": -3174.0,
-    "why": "time"
-   },
    {
     "id": "F261207-152",
     "day": "2026-12-07",
@@ -303,6 +297,14 @@
     "label": "NIFTY long straddle \u00b7 01-05",
     "status": "WIN",
     "pnl_rs": 2198.25,
+    "why": "time"
+   },
+   {
+    "id": "F261231-254",
+    "day": "2026-12-31",
+    "label": "NIFTY long straddle \u00b7 01-05",
+    "status": "WIN",
+    "pnl_rs": 888.5,
     "why": "time"
    }
   ]

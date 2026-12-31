@@ -22249,6 +22249,138 @@
   "instrument_key": "NSE_EQ|INE849A01020"
  },
  {
+  "id": "F261231-254",
+  "desk": "FNO",
+  "strategy": "long_straddle",
+  "label": "NIFTY long straddle \u00b7 01-05",
+  "side": "LONG",
+  "entry": -287.8,
+  "last": 14.9,
+  "qty": 1,
+  "status": "WIN",
+  "pnl_rs": 888.5,
+  "exit": 14.9,
+  "why": "time",
+  "day": "2026-12-31",
+  "opened": "10:00:11",
+  "closed": "15:15:01",
+  "ts": 1798691415.67018,
+  "expiry": "2027-01-05",
+  "lot": 65,
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25100.0,
+    "kind": "CE",
+    "entry": 157.55,
+    "last": 237.15,
+    "key": "NSE_FO|43995"
+   },
+   {
+    "side": "B",
+    "strike": 25100.0,
+    "kind": "PE",
+    "entry": 130.25,
+    "last": 65.55,
+    "key": "NSE_FO|43999"
+   }
+  ],
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "unit_base": 287.8,
+  "target_u": 143.9,
+  "stop_u": 100.73,
+  "risk_class": "High return \u00b7 high loss",
+  "max_gain_rs": null,
+  "max_loss_rs": 18707,
+  "margin_rs": 18804,
+  "margin_src": "Upstox margin calculator",
+  "thesis": {
+   "horizon": "daily",
+   "headline": "Buy 25,100 CE, Buy 25,100 PE \u00b7 NIFTY 2027-01-05",
+   "news": [
+    "US markets averaged -0.88% at the 30/12 close.",
+    "Asia averaged +0.10%.",
+    "Brent crude 86.97 (-2.69%).",
+    "Trump imposes 15% tariff on refined copper imports from January 2027 (BusinessLine)",
+    "Indian Stock Market In 2026: Nifty's Decade-Long Winning Run Faces An End, But These Stocks Defied The Sell-Off - NDTV Profit (GoogleNews)",
+    "Trump Imposes 15% Tariff On Copper For 2027, Doubles Duty To 30% In 2028 (NDTVProfit)",
+    "6 companies filed results or hold board meetings today."
+   ],
+   "data": [
+    "NIFTY 25,087, +0.03% on the previous close. India VIX 13.6.",
+    "Implied volatility at the money 12.0% a year. Over 5 days to 2027-01-05 that prices a one-standard-deviation move of about \u00b1351 points (\u00b11.4%), so the market gives roughly a 68% chance of finishing between 24,736 and 25,439.",
+    "Option positioning: put-to-call ratio 0.64, largest call open interest at 25,500 (a ceiling), largest put open interest at 24,000 (a floor), max pain 25,550.",
+    "Foreign institutions hold net -90,613 index futures, net +338,152 puts and -253,773 calls (NSE participant data, 2026-12-30).",
+    "Our forecast for today: Bearish (score -0.35); likely range 24,843 to 25,270.",
+    "Conditions at 10:00 (Normal confidence): market-wide news today: Trump imposes 15% tariff on refined copper imports from January 1 - Reuters; Stock Crash: Cupid shares extend losses with another 15% fall after biggest drop on record.",
+    "The quant chose strike 25,100 from 5 strikes: cost 287.8 points, 0.81x the move the market expects; it pays beyond 25,388 up (1.2%) or 24,812 down (1.1%); calls and puts together delta 0.05; spreads up to 0.2%.",
+    "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+    "Today's range the options price: 24,910 to 25,274. The straddle pays beyond 25,388 up or 24,812 down: both are outside the range, so it needs a bigger move than the options expect today.",
+    "On your INDmoney account it would need Rs 18,804; you have Rs 570 free (90% of your F&O buying power): it would not fit today. Paper only.",
+    "The historical backtest disagrees with trading this every day: replayed on 921 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1246.9 a day (total Rs -1148390); the desk's live record decides from here.",
+    "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+    "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+    "Days like today (None most similar): None% won, average Rs None. ."
+   ],
+   "strategy": "Buy the at-the-money call and put.",
+   "why": [
+    "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+   ],
+   "numbers": [
+    [
+     "Net debit",
+     "287.8 points = \u20b918,707 per lot",
+     "What you receive (or pay) up front"
+    ],
+    [
+     "Most you can make",
+     "\u20b9471,328",
+     "At expiry, if everything goes right"
+    ],
+    [
+     "Most you can lose",
+     "\u20b918,687",
+     "At expiry, if everything goes wrong (fixed by the bought options)"
+    ],
+    [
+     "Break-even at expiry",
+     "24,812 and 25,388",
+     "Where the structure stops losing money"
+    ],
+    [
+     "Chance of profit at expiry",
+     "41%",
+     "From the options market's own implied volatility; not our edge, the market's odds"
+    ],
+    [
+     "Expected move to expiry",
+     "\u00b1351 points",
+     "5 days at 12.0% implied volatility"
+    ],
+    [
+     "Reward for the risk",
+     "25.22 to 1",
+     "Best case divided by worst case"
+    ],
+    [
+     "Margin the broker asks",
+     "\u20b918,804",
+     "18% of the account (Upstox margin calculator)"
+    ],
+    [
+     "Our exit levels",
+     "Take profit at \u20b99,354, cut at \u20b96,547",
+     "Rupees on one lot, before the exit rule below"
+    ]
+   ],
+   "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+   "viability": "One lot of 65 needs \u20b918,804 of margin, checked with the broker's calculator when the trade was booked."
+  },
+  "fits_indmoney": false,
+  "reason": "NIFTY 25,087 (+0.03% on the close). Debit 287.8 points; target 50% of it, stop 35% of it; out by 15:15"
+ },
+ {
   "id": "K261231-255",
   "desk": "EQUITY",
   "strategy": "scalp_vwap_pullback_v2",

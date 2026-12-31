@@ -1228,35 +1228,35 @@
    "team": "intraday",
    "desk": "FNO",
    "stage": "TESTED",
-   "closed": 22,
-   "open": 1,
-   "net_rs": 2601.5,
-   "win_rate": 40.9,
+   "closed": 23,
+   "open": 0,
+   "net_rs": 3490.0,
+   "win_rate": 43.5,
    "since": "2026-11-19",
    "passed": 4,
    "checks": [
     {
      "name": "Enough trades",
      "ok": false,
-     "value": "22 closed",
+     "value": "23 closed",
      "need": "30 or more"
     },
     {
      "name": "Profit after charges",
      "ok": true,
-     "value": "\u20b92,602",
+     "value": "\u20b93,490",
      "need": "above \u20b90"
     },
     {
      "name": "Survives double costs",
      "ok": true,
-     "value": "\u20b9842",
+     "value": "\u20b91,650",
      "need": "above \u20b90 with one more round trip of charges per trade"
     },
     {
      "name": "Out of sample",
      "ok": true,
-     "value": "\u20b951 on the latest 7",
+     "value": "\u20b9564 on the latest 7",
      "need": "the most recent 30% of trades still profitable"
     },
     {
@@ -1268,7 +1268,7 @@
     {
      "name": "Profitable on most days",
      "ok": false,
-     "value": "9 of 22 days",
+     "value": "10 of 23 days",
      "need": "half the days or more, over 5+ days"
     },
     {
@@ -1279,8 +1279,8 @@
     }
    ],
    "lessons": [
-    "21 of 22 trades ended at the time.",
-    "Average win \u20b93,001 against average loss \u20b91,878."
+    "22 of 23 trades ended at the time.",
+    "Average win \u20b92,790 against average loss \u20b91,878."
    ]
   },
   {
@@ -1720,15 +1720,15 @@
  ],
  "rule": "Only APPROVED strategies may reach the execution gateway; passing is a prerequisite, not proof of future profit.",
  "review": {
-  "day": "2026-12-30",
-  "time": "30 Dec 15:51",
-  "text": "What worked: The Intraday desk's NIFTY long straddle made +2,198.25 on the big reversal day, the only closed trade there. Company total is +1,986.59, which matches the sum of Scalping -211.66 and Intraday +2,198.25.\nWhat did not: Scalping lost -211.66 over 10 trades, 4 wins. Only 2 hit target, and ANANDRATHI long stopped out for -205.42. The COO notes say targets hit 10 times against 63.3 expected by chance, so no edge so far. My morning gap call of +10 was wrong, as Nifty gapped up about 185 points, then fully reversed. It closed at 25,078.65, down 0.78%. The Nifty forecast has been right on direction only 34% of 29 days.\nWhat I am changing tomorrow: I keep small gap calls near the desk model and the pre-open model, and I will not lean on headline GIFT hints alone. The lab's long_breakout shows +12,003.75 but on only 5 closed trades, so it is not proof of an edge.\nWatch tomorrow: 25,200 put wall as resistance, 25,000 support, Fed minutes follow-through, and bank cyber incident news.",
+  "day": "2026-12-31",
+  "time": "31 Dec 15:51",
+  "text": "What worked: The Intraday desk's NIFTY long straddle made +888.50 on a day with an afternoon rally. Company total is +544.58, which matches Scalping -343.92 plus Intraday +888.50.\nWhat did not: Scalping lost -343.92 over 5 trades, with 1 win. Only POWERINDIA hit its target, while CUMMINSIND short lost -150.07 and BHEL long lost -147.85. The COO notes say targets hit 11 times against 65.6 expected by chance, so no edge so far. My morning DOWN call with a -45 gap was wrong, as Nifty opened higher. My close calls near 25,085 to 25,190 also missed, since Nifty closed at 25,309.9, up 0.92%, after a late rally. The Nifty forecast has been right on direction only 33% of 30 days.\nWhat I am changing tomorrow: I will keep gap calls small and close to the desk model, and I will not fade a late-day rally without data. The lab's long_breakout shows +12,003.75 but on only 5 closed trades, so it proves nothing yet.\nWatch tomorrow: 25,500 call wall, 25,000 put wall, bank outages and cyber news, and the copper tariff.",
   "model": "Claude (your plan, scheduled)"
  },
  "ai": {
   "on": true,
   "mode": "scheduled",
-  "last": "31 Dec 13:50",
+  "last": "31 Dec 15:51",
   "next": "every hour from 09:20 to 16:20 IST on weekdays",
   "models": {
    "analyst": "Claude (your plan, scheduled)"

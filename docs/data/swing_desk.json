@@ -1,34 +1,20 @@
 {
  "day": "2026-12-31",
  "now": {
-  "hm": "14:48",
-  "spot": 25188.4,
+  "hm": "15:30",
+  "spot": 25260.3,
   "turn": 55.0,
   "side": 1,
   "from": 25138.2,
   "from_hm": "13:33",
   "at": "14:19",
-  "best": 25212.5,
-  "flip": 25157.5,
+  "best": 25269.8,
+  "flip": 25214.8,
   "up_at": null,
   "down_at": null,
   "turns": 10
  },
- "active": {
-  "key": "NSE_FO|44002",
-  "name": "25200 CE",
-  "side": "CALL",
-  "strike": 25200,
-  "kind": "CE",
-  "expiry": "2027-01-05",
-  "at": "14:21",
-  "entry": 158.0,
-  "best": 163.55,
-  "best_spot": 25212.5,
-  "now": 144.0,
-  "level": 110.6,
-  "lot": 65
- },
+ "active": null,
  "trades": [
   {
    "name": "25100 CE",
@@ -119,14 +105,29 @@
    "exit_at": "13:41",
    "why": "LOCK",
    "rs": 652
+  },
+  {
+   "name": "25200 CE",
+   "side": "CALL",
+   "strike": 25200,
+   "kind": "CE",
+   "expiry": "2027-01-05",
+   "at": "14:21",
+   "entry": 158.0,
+   "best": 171.25,
+   "lot": 65,
+   "exit": 169.5,
+   "exit_at": "15:12",
+   "why": "TIME",
+   "rs": 675
   }
  ],
- "today_rs": -1211,
+ "today_rs": -536,
  "live": {
-  "n": 14,
-  "won": 8,
-  "total_rs": 17368,
-  "avg_rs": 1241
+  "n": 15,
+  "won": 9,
+  "total_rs": 18043,
+  "avg_rs": 1203
  },
  "model": {
   "swing": {
@@ -233,12 +234,12 @@
    "name": "25150 CE",
    "from": "10:09",
    "avg": 167.0,
-   "px": 177.3,
+   "px": 202.3,
    "best": 246.2,
    "level": 206.6,
    "level_why": "LOCK",
-   "turn_at": 25188.7,
-   "gain_rs": 670,
+   "turn_at": 25218.0,
+   "gain_rs": 2295,
    "sell": {
     "why": "TURN",
     "hm": "10:31",
@@ -255,13 +256,23 @@
    "name": "25200 CE",
    "from": "13:32",
    "avg": 156.5,
-   "px": 148.15,
-   "best": 163.55,
+   "px": 170.5,
+   "best": 177.0,
    "level": 109.55,
    "level_why": "STOP",
-   "turn_at": 25156.3,
-   "gain_rs": -543,
-   "sell": null
+   "turn_at": 25218.0,
+   "gain_rs": 910,
+   "sell": {
+    "why": "TIME",
+    "hm": "15:12",
+    "px": 171.25,
+    "best": 171.5,
+    "spot": 25243.9,
+    "best_spot": 25243.9,
+    "n": 2,
+    "last": "15:22",
+    "text": "same-day options are sold by 15:15: carried overnight they lost the most"
+   }
   }
  ],
  "jump": {
@@ -348,14 +359,18 @@
     "key": "NSE_FO|44002",
     "entry": 158.0,
     "lot": 65,
-    "now": 144.0,
-    "best": 0.0351
+    "now": 171.15,
+    "best": 0.0949,
+    "why": "TIME",
+    "exit": 171.15,
+    "exit_at": "15:15",
+    "rs": 782
    }
   ],
   "live": {
-   "n": 6,
-   "won": 3,
-   "total_rs": 4213
+   "n": 7,
+   "won": 4,
+   "total_rs": 4995
   },
   "tested": {
    "rule_agrees": {
