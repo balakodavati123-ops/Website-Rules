@@ -1,5 +1,5 @@
 {
- "at": "02:10:22",
+ "at": "07:51:48",
  "day": "2027-01-01",
  "session": "pre-open",
  "ref": {
@@ -8,37 +8,25 @@
  },
  "nifty": {
   "last": 25309.9,
-  "prev": 25078.65,
-  "chg_pct": 0.92,
-  "chg_pts": 231.2,
-  "source": "Upstox, real time"
+  "prev": 25149.35,
+  "chg_pct": 0.64,
+  "chg_pts": 160.6,
+  "source": "Yahoo Finance (delayed)"
  },
  "sensex": {
-  "last": 82249.19,
-  "prev": 81546.42,
-  "chg_pct": 0.86,
-  "chg_pts": 702.8,
-  "source": "Upstox, real time"
+  "last": 82115.24,
+  "prev": 81642.69,
+  "chg_pct": 0.58,
+  "chg_pts": 472.6,
+  "source": "Yahoo Finance (delayed)"
  },
- "banknifty": {
-  "last": 62959.55,
-  "prev": 62653.450000000004,
-  "open": 62587.75,
-  "high": 62959.55,
-  "low": 62260.05
- },
- "vix": {
-  "last": 13.37,
-  "prev": 13.389999999999999,
-  "open": 13.39,
-  "high": 13.8,
-  "low": 12.71
- },
+ "banknifty": null,
+ "vix": null,
  "implied": {
-  "nifty_pct": -0.116,
-  "nifty_pts": -29.1,
-  "sensex_pct": -0.114,
-  "sensex_pts": -93.1,
+  "nifty_pct": -0.114,
+  "nifty_pts": -28.7,
+  "sensex_pct": -0.112,
+  "sensex_pts": -91.7,
   "missing": [],
   "session_pct": null,
   "session_pts": null
@@ -48,61 +36,61 @@
   "horizon": "today, close to close",
   "headline": "More likely down than up today (before the open)",
   "basis": "Last night's US close and yesterday's crude, rupee, dollar and yields (the pre-open model)",
-  "hit": 61.3,
-  "tested_days": 75,
+  "hit": 54.7,
+  "tested_days": 338,
   "cut": "pre-open",
-  "confidence": "fair",
-  "measured": "Tested on 75 days in 2025-26: right on the day's direction 61 times in 100. It says little about the move after the open (47 in 100)."
+  "confidence": "low",
+  "measured": "Tested on 338 days in 2025-26: right on the day's direction 55 times in 100. It says little about the move after the open (47 in 100)."
  },
  "pre_open": {
-  "pct": -0.41,
+  "pct": -0.24,
   "direction": "DOWN",
-  "strong": true,
-  "hit": 61.3,
-  "tested_days": 75,
+  "strong": false,
+  "hit": 54.7,
+  "tested_days": 338,
   "open_to_close_hit": 47.0,
   "inputs": [
    {
     "key": "spx_lastnight",
     "name": "S&P 500 last night",
-    "chg_pct": -1.37,
+    "chg_pct": -0.9,
     "day": "2026-12-31",
-    "effect_pct": -0.26
-   },
-   {
-    "key": "vix_lastnight",
-    "name": "US VIX last night",
-    "chg_pct": 14.45,
-    "day": "2026-12-31",
-    "effect_pct": -0.1
-   },
-   {
-    "key": "ndx_lastnight",
-    "name": "Nasdaq last night",
-    "chg_pct": -1.59,
-    "day": "2026-12-31",
-    "effect_pct": -0.053
+    "effect_pct": -0.171
    },
    {
     "key": "dxy_yday",
     "name": "US dollar index yesterday",
-    "chg_pct": 0.39,
+    "chg_pct": 0.42,
     "day": "2026-12-31",
-    "effect_pct": -0.051
+    "effect_pct": -0.055
    },
    {
     "key": "us10y_yday",
     "name": "US 10-year yield yesterday",
-    "chg_pct": 2.59,
+    "chg_pct": 2.85,
     "day": "2026-12-31",
-    "effect_pct": 0.043
+    "effect_pct": 0.048
+   },
+   {
+    "key": "vix_lastnight",
+    "name": "US VIX last night",
+    "chg_pct": 5.17,
+    "day": "2026-12-31",
+    "effect_pct": -0.036
+   },
+   {
+    "key": "ndx_lastnight",
+    "name": "Nasdaq last night",
+    "chg_pct": -0.96,
+    "day": "2026-12-31",
+    "effect_pct": -0.032
    },
    {
     "key": "brent_yday",
     "name": "Brent crude yesterday",
-    "chg_pct": 3.4,
+    "chg_pct": 3.71,
     "day": "2026-12-31",
-    "effect_pct": -0.016
+    "effect_pct": -0.017
    },
    {
     "key": "usdinr_yday",
@@ -185,9 +173,9 @@
    "key": "brent",
    "name": "Brent crude",
    "symbol": "BZ=F",
-   "last": 90.16,
+   "last": 90.26,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": true,
    "beta": -0.0138,
    "effect_pct": -0.0,
@@ -197,37 +185,26 @@
    "stale": false,
    "via": null,
    "spark": [
-    90.16
+    90.26
    ],
-   "ref": 90.16
+   "ref": 90.26
   },
   {
    "key": "dxy",
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 107.46,
-   "chg_pct": 0.42,
-   "as_of": "01 Jan 01:52",
+   "last": 107.45,
+   "chg_pct": 0.41,
+   "as_of": "01 Jan 04:30",
    "weighted": true,
    "beta": -0.1694,
-   "effect_pct": -0.071,
-   "effect_pts": -17.9,
+   "effect_pct": -0.069,
+   "effect_pts": -17.4,
    "why": "A strong dollar pulls money out of emerging markets like India",
    "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    107.098,
-    107.022,
-    106.995,
-    106.965,
-    106.945,
-    107.009,
-    107.022,
-    106.981,
-    107.001,
-    107.041,
-    107.018,
     107.043,
     107.057,
     107.066,
@@ -263,8 +240,19 @@
     107.459,
     107.44,
     107.47,
+    107.47,
+    107.466,
+    107.5,
+    107.485,
+    107.486,
+    107.471,
+    107.473,
     107.461,
-    107.459
+    107.449,
+    107.449,
+    107.449,
+    107.447,
+    107.447
    ],
    "ref": 107.009
   },
@@ -272,9 +260,9 @@
    "key": "es",
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7308.25,
+   "last": 7306.0,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": true,
    "beta": 0.1578,
    "effect_pct": 0.0,
@@ -284,9 +272,9 @@
    "stale": false,
    "via": null,
    "spark": [
-    7308.25
+    7306.0
    ],
-   "ref": 7308.25
+   "ref": 7306.0
   },
   {
    "key": "n225",
@@ -426,9 +414,9 @@
    "key": "wti",
    "name": "WTI crude",
    "symbol": "CL=F",
-   "last": 80.7,
+   "last": 80.64,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -438,17 +426,17 @@
    "stale": false,
    "via": null,
    "spark": [
-    80.7
+    80.64
    ],
-   "ref": 80.7
+   "ref": 80.64
   },
   {
    "key": "gold",
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3587.8,
+   "last": 3588.9,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -458,17 +446,17 @@
    "stale": false,
    "via": null,
    "spark": [
-    3587.8
+    3588.9
    ],
-   "ref": 3587.8
+   "ref": 3588.9
   },
   {
    "key": "silver",
    "name": "Silver",
    "symbol": "SI=F",
-   "last": 42.66,
+   "last": 42.54,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -478,17 +466,17 @@
    "stale": false,
    "via": null,
    "spark": [
-    42.665
+    42.54
    ],
-   "ref": 42.665
+   "ref": 42.54
   },
   {
    "key": "copper",
    "name": "Copper",
    "symbol": "HG=F",
-   "last": 6.04,
+   "last": 6.03,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -498,9 +486,9 @@
    "stale": false,
    "via": null,
    "spark": [
-    6.035
+    6.026
    ],
-   "ref": 6.035
+   "ref": 6.026
   },
   {
    "key": "natgas",
@@ -508,7 +496,7 @@
    "symbol": "NG=F",
    "last": 2.7,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -518,9 +506,9 @@
    "stale": false,
    "via": null,
    "spark": [
-    2.696
+    2.697
    ],
-   "ref": 2.696
+   "ref": 2.697
   },
   {
    "key": "us10y",
@@ -593,9 +581,9 @@
    "key": "nq",
    "name": "Nasdaq futures",
    "symbol": "NQ=F",
-   "last": 27451.75,
+   "last": 27471.0,
    "chg_pct": 0.0,
-   "as_of": "01 Jan 01:34",
+   "as_of": "01 Jan 03:29",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -605,17 +593,17 @@
    "stale": false,
    "via": null,
    "spark": [
-    27451.75
+    27471.0
    ],
-   "ref": 27451.75
+   "ref": 27471.0
   },
   {
    "key": "vix_us",
    "name": "US fear index (VIX)",
    "symbol": "^VIX",
-   "last": 17.93,
-   "chg_pct": 1.53,
-   "as_of": "01 Jan 01:47",
+   "last": 17.69,
+   "chg_pct": 0.17,
+   "as_of": "01 Jan 02:45",
    "weighted": false,
    "beta": null,
    "effect_pct": null,
@@ -625,10 +613,6 @@
    "stale": false,
    "via": null,
    "spark": [
-    17.8,
-    17.75,
-    17.75,
-    17.63,
     17.6,
     17.66,
     17.72,
@@ -671,8 +655,12 @@
     18.44,
     18.16,
     18.09,
-    18.03,
-    17.93
+    17.86,
+    17.9,
+    17.89,
+    17.68,
+    17.69,
+    17.69
    ],
    "ref": 17.66
   },
@@ -739,16 +727,16 @@
     3606.2026,
     3611.0398,
     3610.9717,
-    3610.972
+    3610.9717
    ],
-   "ref": 3610.972
+   "ref": 3610.9717
   },
   {
    "key": "stoxx",
    "name": "Euro Stoxx 50",
    "symbol": "^STOXX50E",
    "last": 6300.81,
-   "chg_pct": -0.12,
+   "chg_pct": -0.0,
    "as_of": "31 Dec 22:30",
    "weighted": false,
    "beta": null,
@@ -808,24 +796,12 @@
     6300.8101,
     6300.81
    ],
-   "ref": 6308.3301
-  },
-  {
-   "key": "mcx_crude",
-   "name": "MCX crude (rupees)",
-   "symbol": "CRUDEOILM FUT 19 JAN 27",
-   "last": 7555.0,
-   "chg_pct": 4.54,
-   "as_of": "01 Jan 02:10",
-   "weighted": false,
-   "why": "Crude traded in India, live all day (Upstox); includes the rupee's move",
-   "note": "change since MCX's previous close (23:30)",
-   "stale": false
+   "ref": 6300.8101
   }
  ],
  "news_tone": {
-  "headlines": 5,
-  "bad": 3,
+  "headlines": 16,
+  "bad": 13,
   "good": 0
  },
  "caution": {
@@ -839,40 +815,64 @@
    }
   ],
   "headlines": [
-   "Dow Jones falls 500 points on hawkish Fed minutes, tech weakness amidst poor volumes",
-   "Oil and copper jump as Trump imposes tariffs, US stocks pull back - Reuters",
-   "NALCO to Hindustan Copper: Nifty Metal tanks 2.5%; what's driving it lower? - Business Standard",
-   "CUPID shares crash: \u20b928,550 crore gone in a month! 5 lessons for investors after a multibagger rally - Livemint"
+   "Gold heads for biggest annual drop since 2013 on hawkish Fed outlook",
+   "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+   "Brent slips to $86 even as oil heads for biggest annual gain in five years",
+   "Importing Gold? CBIC Revises Tariffs For Yellow Metal, Silver, Other Commodities"
   ],
-  "n_headlines": 5,
-  "text": "CAUTION: US 10-year yield +2.9%; 5 shock headlines today. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
+  "n_headlines": 16,
+  "text": "CAUTION: US 10-year yield +2.9%; 16 shock headlines today. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
  },
  "big_moves": [],
  "rupee_record": null,
  "india": null,
  "themes": [
   {
-   "key": "rates",
-   "label": "RBI, rates and inflation",
-   "count": 4,
-   "neg": 2,
+   "key": "us",
+   "label": "the US markets and the Fed",
+   "count": 9,
+   "neg": 8,
    "pos": 0,
    "latest": {
-    "headline": "Fed rate hike fears drag gold towards worst annual loss since 2013",
-    "source": "Mint",
-    "time": "01 Jan 00:39"
+    "headline": "Gold heads for biggest annual drop since 2013 on hawkish Fed outlook",
+    "source": "ET",
+    "time": "01 Jan 07:50"
    }
   },
   {
-   "key": "us",
-   "label": "the US markets and the Fed",
+   "key": "rates",
+   "label": "RBI, rates and inflation",
+   "count": 6,
+   "neg": 3,
+   "pos": 0,
+   "latest": {
+    "headline": "'Focus on price stability, impact of rate hike on growth low, economy robust': RBI governor Sanjay Malhot - The Times of India",
+    "source": "GoogleNews",
+    "time": "01 Jan 04:18"
+   }
+  },
+  {
+   "key": "geo",
+   "label": "war, attacks, shipping, sanctions and tariffs",
    "count": 3,
+   "neg": 3,
+   "pos": 0,
+   "latest": {
+    "headline": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+    "source": "ET",
+    "time": "01 Jan 07:45"
+   }
+  },
+  {
+   "key": "crude",
+   "label": "crude oil",
+   "count": 2,
    "neg": 2,
    "pos": 0,
    "latest": {
-    "headline": "Dow Jones falls 500 points on hawkish Fed minutes, tech weakness amidst poor volumes",
-    "source": "CNBC-TV18",
-    "time": "01 Jan 00:49"
+    "headline": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+    "source": "ET",
+    "time": "01 Jan 07:45"
    }
   },
   {
@@ -889,11 +889,11 @@
   }
  ],
  "reasons": [
-  "NIFTY is up 231 points (+0.92%) at 25,310 at its last close (31 Dec); Sensex +0.86%.",
-  "US dollar index is up 0.4% since NIFTY's last close: on past days that has meant about -18 NIFTY points.",
+  "NIFTY is up 161 points (+0.64%) at 25,310 at its last close (31 Dec); Sensex +0.58%.",
+  "US dollar index is up 0.4% since NIFTY's last close: on past days that has meant about -17 NIFTY points.",
   "The rupee is 0.13% weaker (93.58 per dollar) since NIFTY's last close: on past days that has meant about -11 NIFTY points.",
-  "India's own news today is mostly bad for the market: 3 bad and 0 good among 5 headlines on these themes (shown for context: headlines are not part of the tested call).",
-  "Today's headlines: 4 on RBI, rates and inflation, 3 on the US markets and the Fed, 1 on the rupee and the dollar. Latest on RBI, rates and inflation: \"Fed rate hike fears drag gold towards worst annual loss since 2013\"."
+  "India's own news today is mostly bad for the market: 13 bad and 0 good among 16 headlines on these themes (shown for context: headlines are not part of the tested call).",
+  "Today's headlines: 9 on the US markets and the Fed, 6 on RBI, rates and inflation, 3 on war, attacks, shipping, sanctions and tariffs, 2 on crude oil. Latest on the US markets and the Fed: \"Gold heads for biggest annual drop since 2013 on hawkish Fed outlook\"."
  ],
  "model": {
   "r2": 0.201,
@@ -901,7 +901,7 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "02:03:00",
+ "world_at": "07:51:49",
  "alerts": [
   {
    "key": "2027-01-01:us10y:+1",
