@@ -1,51 +1,51 @@
 {
  "day": "2027-01-01",
- "direction": "SIDEWAYS",
- "prob_up": 0.5,
+ "direction": "DOWN",
+ "prob_up": 0.42,
  "open": {
-  "pts": 0.0,
-  "why": "World markets add almost no signal in the facts, so I assume a flat open."
+  "pts": -90.0,
+  "why": "GIFT Nifty is down 100 to 160 points and the US-close model says -0.24%; I shrink toward the model."
  },
  "close": {
-  "p50": 25300.0,
-  "low": 25090.0,
-  "high": 25520.0
+  "p50": 25210.0,
+  "low": 25000.0,
+  "high": 25400.0
  },
  "path": [
   {
    "t": "09:15",
-   "px": 25310.0
+   "px": 25220.0
   },
   {
    "t": "09:45",
-   "px": 25305.0
+   "px": 25230.0
   },
   {
    "t": "11:00",
-   "px": 25300.0
+   "px": 25220.0
   },
   {
    "t": "12:30",
-   "px": 25298.0
+   "px": 25212.0
   },
   {
    "t": "14:00",
-   "px": 25300.0
+   "px": 25210.0
   },
   {
    "t": "15:30",
-   "px": 25300.0
+   "px": 25210.0
   }
  ],
- "why": "Nifty closed at 25,309.9 after a late rally, and the desk view has no edge at p_up 0.50. Its median close is 25,299 with a wide 10-90 range of 25,087 to 25,525. The call wall sits at 25,500 and the put wall at 25,000. With no overnight data in the facts I assume a flat open and a range day.",
+ "why": "The US-close model shows -0.24% and GIFT Nifty is down 100 to 160 points with Brent above $90, so I expect a gap down of about 90 points. The first 30 minutes usually fade the gap, which keeps my path close to the open. The desk view has no edge at p_up 0.486, but similar days were up only 38% and the median close is 25,215, so I lean down. The put wall at 25,000 is a floor.",
  "trade": "none",
  "watch": [
-  "25,500 call wall",
+  "GIFT Nifty and Brent at the open",
   "25,000 put wall",
-  "GIFT Nifty at the open",
-  "Bank outage and cyber news"
+  "25,300 prior close",
+  "US yields and dollar"
  ],
- "time": "31 Dec 15:51",
- "at": 1798712466.919358,
+ "time": "01 Jan 08:51",
+ "at": 1798773662.340304,
  "model": "Claude (your plan, scheduled)"
 }
