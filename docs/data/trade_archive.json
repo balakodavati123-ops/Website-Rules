@@ -22826,6 +22826,139 @@
   "instrument_key": "NSE_EQ|INE949L01017"
  },
  {
+  "id": "F270101-260",
+  "desk": "FNO",
+  "strategy": "long_straddle",
+  "label": "NIFTY long straddle \u00b7 01-05",
+  "side": "LONG",
+  "entry": -255.8,
+  "last": -41.25,
+  "qty": 1,
+  "status": "LOSS",
+  "pnl_rs": -2761.25,
+  "exit": -41.25,
+  "why": "time",
+  "day": "2027-01-01",
+  "opened": "10:00:02",
+  "closed": "15:15:01",
+  "ts": 1798777806.2866173,
+  "expiry": "2027-01-05",
+  "lot": 65,
+  "legs": [
+   {
+    "side": "B",
+    "strike": 25350.0,
+    "kind": "CE",
+    "entry": 82.75,
+    "last": 84.05,
+    "key": "NSE_FO|44043"
+   },
+   {
+    "side": "B",
+    "strike": 25350.0,
+    "kind": "PE",
+    "entry": 173.05,
+    "last": 130.5,
+    "key": "NSE_FO|44052"
+   }
+  ],
+  "horizon": "daily",
+  "underlying": "NIFTY",
+  "unit_base": 255.8,
+  "target_u": 127.9,
+  "stop_u": 89.53,
+  "risk_class": "High return \u00b7 high loss",
+  "max_gain_rs": null,
+  "max_loss_rs": 16627,
+  "margin_rs": 16562,
+  "margin_src": "Upstox margin calculator",
+  "thesis": {
+   "horizon": "daily",
+   "headline": "Buy 25,350 CE, Buy 25,350 PE \u00b7 NIFTY 2027-01-05",
+   "news": [
+    "US markets averaged -0.91% at the 31/12 close.",
+    "Asia averaged +0.36%.",
+    "Brent crude 90.26 (+3.71%).",
+    "Dividend, buyback record date today, 1st January 2027: IRCTC, Kama Holdings; check details, history (Mint)",
+    "Cybersecurity spending to rise as AI-powered attacks increase, say experts (CNBC-TV18)",
+    "Rupee falls 15 paise to 93.83 against US dollar, heads for ninth straight annual decline (CNBC-TV18)",
+    "6 companies filed results or hold board meetings today."
+   ],
+   "data": [
+    "NIFTY 25,240, -0.28% on the previous close. India VIX 13.4.",
+    "Implied volatility at the money 11.4% a year. Over 4 days to 2027-01-05 that prices a one-standard-deviation move of about \u00b1301 points (\u00b11.2%), so the market gives roughly a 68% chance of finishing between 24,939 and 25,541.",
+    "Option positioning: put-to-call ratio 0.84, largest call open interest at 25,500 (a ceiling), largest put open interest at 25,200 (a floor), max pain 25,350.",
+    "Foreign institutions hold net -99,489 index futures, net +296,131 puts and -203,413 calls (NSE participant data, 2026-12-31).",
+    "Our forecast for today: Bearish (score -0.23); likely range 25,077 to 25,513.",
+    "Conditions at 10:00 (Normal confidence): market-wide news today: Indian markets open 2027 on weak note, US-Iran tensions push crude above USD 90, drag Sens; Cupid shares: Up 7,600% in 5 years, multibagger stock crashes another 15% despite record Q.",
+    "Strike leans 2 strikes down with the gap (-0.41%): the put is in the money, so a continued move pays on that leg more than the other leg loses; a sharp turn the other way still pays through the other leg. The news or the forecast agrees (2).",
+    "The quant chose strike 25,350 from 5 strikes: cost 255.8 points, 0.84x the move the market expects; it pays beyond 25,606 up (1.45%) or 25,094 down (0.58%); calls and puts together delta -0.21; spreads up to 0.3%.",
+    "Exits (unchanged): take profit at 50% above the cost, stop at 35% below it, out by 15:15.",
+    "Today's range the options price: 25,062 to 25,427. The straddle pays beyond 25,606 up or 25,094 down: the range reaches it down.",
+    "On your INDmoney account it would need Rs 16,562; you have Rs 5,014 free (90% of your F&O buying power): it would not fit today. Paper only.",
+    "The historical backtest disagrees with trading this every day: replayed on 921 near-expiry days since 2022 with model prices from India VIX, this exact rule won 24.3% of days and averaged Rs -1246.9 a day (total Rs -1148390); the desk's live record decides from here.",
+    "Trained rule: buy at 10:00, after watching the first 45 minutes on this week's expiry, strike chosen by the quant, when movement days: VIX rising, a big gap or strong news (the CEO's rule).",
+    "Backtest 2022-2024 (15-minute bars, model prices from India VIX): None trades, None% won, average Rs None; out of sample 2025-2026: None trades, None% won, average Rs None.",
+    "Days like today (None most similar): None% won, average Rs None. ."
+   ],
+   "strategy": "Buy the at-the-money call and put.",
+   "why": [
+    "Used when a big move is plausible but its direction is not: either leg can pay for both. It loses if the index drifts, because time decay eats the premium."
+   ],
+   "numbers": [
+    [
+     "Net debit",
+     "255.8 points = \u20b916,627 per lot",
+     "What you receive (or pay) up front"
+    ],
+    [
+     "Most you can make",
+     "\u20b9482,698",
+     "At expiry, if everything goes right"
+    ],
+    [
+     "Most you can lose",
+     "\u20b916,388",
+     "At expiry, if everything goes wrong (fixed by the bought options)"
+    ],
+    [
+     "Break-even at expiry",
+     "25,094 and 25,606",
+     "Where the structure stops losing money"
+    ],
+    [
+     "Chance of profit at expiry",
+     "42%",
+     "From the options market's own implied volatility; not our edge, the market's odds"
+    ],
+    [
+     "Expected move to expiry",
+     "\u00b1301 points",
+     "4 days at 11.4% implied volatility"
+    ],
+    [
+     "Reward for the risk",
+     "29.45 to 1",
+     "Best case divided by worst case"
+    ],
+    [
+     "Margin the broker asks",
+     "\u20b916,562",
+     "16% of the account (Upstox margin calculator)"
+    ],
+    [
+     "Our exit levels",
+     "Take profit at \u20b98,314, cut at \u20b95,819",
+     "Rupees on one lot, before the exit rule below"
+    ]
+   ],
+   "risk": "Take profit at 50% of the debit, cut at 35%, and be flat by 15:15 whatever happens. Fails when: A quiet day. The cost of both options is the most you can lose.",
+   "viability": "One lot of 65 needs \u20b916,562 of margin, checked with the broker's calculator when the trade was booked."
+  },
+  "fits_indmoney": false,
+  "reason": "NIFTY 25,240 (-0.28% on the close). Debit 255.8 points; target 50% of it, stop 35% of it; out by 15:15"
+ },
+ {
   "id": "K270101-261",
   "desk": "EQUITY",
   "strategy": "scalp_vwap_pullback_v2",

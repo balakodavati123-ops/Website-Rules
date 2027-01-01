@@ -8,31 +8,7 @@
   "until": "13:20"
  },
  "day": "2027-01-01",
- "active": {
-  "day": "2027-01-01",
-  "at": "13:17",
-  "name": "25350 CE",
-  "key": "NSE_FO|44043",
-  "strike": 25350,
-  "kind": "CE",
-  "expiry": "2027-01-05",
-  "side": "CALL",
-  "entry": 107.6,
-  "stop": 75.32,
-  "target": 161.4,
-  "until": "15:17",
-  "lot": 65,
-  "status": "OPEN",
-  "paper": true,
-  "why_paper": "your rule is not firing with it",
-  "spot": 25325.35,
-  "score": 0.605,
-  "price": 0.648,
-  "options": 0.561,
-  "source": "2-hour call",
-  "now": 100.1,
-  "best": 110.15
- },
+ "active": null,
  "calls": [
   {
    "day": "2027-01-01",
@@ -63,24 +39,24 @@
  "today_rs": 0,
  "record_line": "Tested on real option prices 2022-2026, after costs: 192 trades, 67% won, +\u20b9518 a lot on average; since Jul 2025 86 trades, 63% won, +\u20b9358. Without your rule or with under 3 days left it is paper only (all 828 trades: +\u20b9189)",
  "reading": {
-  "m": 255,
-  "hm": "13:31",
-  "spot": 25319.95,
-  "price": 0.593,
-  "options": 0.23,
-  "score": 0.412,
+  "m": 372,
+  "hm": "15:28",
+  "spot": 25301.15,
+  "price": 0.469,
+  "options": 0.438,
+  "score": 0.453,
   "side": 0,
   "parts": {
-   "day_pct": 0.04,
-   "open_pct": 0.45,
-   "avg_pct": 0.17,
-   "place": 0.9,
+   "day_pct": -0.03,
+   "open_pct": 0.38,
+   "avg_pct": 0.09,
+   "place": 0.81,
    "range15": 1.0,
-   "flow": 0.21,
-   "skew": -0.0379,
-   "skew_level": 0.48,
-   "skew_change": -0.6,
-   "writing30": 1.0
+   "flow": 0.12,
+   "skew": 0.0387,
+   "skew_level": 1.0,
+   "skew_change": 0.25,
+   "writing30": 0.09
   },
   "missing": []
  },
@@ -245,6 +221,90 @@
    0.682,
    0.587,
    25333.0
+  ],
+  [
+   "13:36",
+   0.411,
+   0.367,
+   0.455,
+   25285.8
+  ],
+  [
+   "13:46",
+   0.305,
+   0.221,
+   0.388,
+   25264.0
+  ],
+  [
+   "13:56",
+   0.11,
+   0.084,
+   0.137,
+   25242.5
+  ],
+  [
+   "14:06",
+   0.086,
+   0.192,
+   -0.019,
+   25258.5
+  ],
+  [
+   "14:16",
+   -0.027,
+   0.228,
+   -0.281,
+   25263.8
+  ],
+  [
+   "14:26",
+   0.02,
+   0.289,
+   -0.25,
+   25273.0
+  ],
+  [
+   "14:36",
+   0.062,
+   0.28,
+   -0.156,
+   25271.5
+  ],
+  [
+   "14:46",
+   0.318,
+   0.356,
+   0.279,
+   25283.1
+  ],
+  [
+   "14:56",
+   0.395,
+   0.472,
+   0.317,
+   25300.8
+  ],
+  [
+   "15:06",
+   0.422,
+   0.422,
+   0.423,
+   25293.5
+  ],
+  [
+   "15:16",
+   0.385,
+   0.473,
+   0.297,
+   25301.5
+  ],
+  [
+   "15:26",
+   0.492,
+   0.469,
+   0.515,
+   25301.2
   ]
  ],
  "fired": {
@@ -270,10 +330,10 @@
    "avg_rs": 659.4
   },
   "paper": {
-   "n": 3,
+   "n": 4,
    "won": 2,
-   "total_rs": 2763.9,
-   "avg_rs": 921.3
+   "total_rs": 588.5,
+   "avg_rs": 147.1
   },
   "again": {
    "n": 4,
@@ -289,6 +349,24 @@
   }
  },
  "last": [
+  {
+   "day": "2027-01-01",
+   "at": "13:17",
+   "exit_at": "13:48",
+   "name": "25350 CE",
+   "expiry": "2027-01-05",
+   "side": "CALL",
+   "entry": 107.6,
+   "exit": 75.05,
+   "why_out": "STOP",
+   "rs": -2175.4,
+   "paper": true,
+   "why_paper": "your rule is not firing with it",
+   "score": 0.605,
+   "spot": 25325.35,
+   "again": null,
+   "switch": null
+  },
   {
    "day": "2026-12-31",
    "at": "13:28",

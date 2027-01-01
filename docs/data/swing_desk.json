@@ -1,18 +1,18 @@
 {
  "day": "2027-01-01",
  "now": {
-  "hm": "13:31",
-  "spot": 25320.0,
+  "hm": "15:28",
+  "spot": 25301.2,
   "turn": 57.8,
   "side": 1,
-  "from": 25174.0,
-  "from_hm": "09:36",
-  "at": "09:49",
-  "best": 25336.5,
-  "flip": 25278.7,
+  "from": 25226.7,
+  "from_hm": "13:53",
+  "at": "14:45",
+  "best": 25311.7,
+  "flip": 25253.9,
   "up_at": null,
   "down_at": null,
-  "turns": 1
+  "turns": 3
  },
  "active": null,
  "trades": [
@@ -30,14 +30,44 @@
    "exit_at": "10:13",
    "why": "LOCK",
    "rs": 475
+  },
+  {
+   "name": "25250 PE",
+   "side": "PUT",
+   "strike": 25250,
+   "kind": "PE",
+   "expiry": "2027-01-05",
+   "at": "13:46",
+   "entry": 99.4,
+   "best": 118.3,
+   "lot": 65,
+   "exit": 108.4,
+   "exit_at": "13:52",
+   "why": "LOCK",
+   "rs": 521
+  },
+  {
+   "name": "25300 CE",
+   "side": "CALL",
+   "strike": 25300,
+   "kind": "CE",
+   "expiry": "2027-01-05",
+   "at": "14:47",
+   "entry": 103.65,
+   "best": 114.7,
+   "lot": 65,
+   "exit": 108.75,
+   "exit_at": "15:12",
+   "why": "TIME",
+   "rs": 268
   }
  ],
- "today_rs": 475,
+ "today_rs": 1264,
  "live": {
-  "n": 16,
-  "won": 10,
-  "total_rs": 18518,
-  "avg_rs": 1157
+  "n": 18,
+  "won": 12,
+  "total_rs": 19307,
+  "avg_rs": 1073
  },
  "model": {
   "swing": {
@@ -142,15 +172,25 @@
  "yours": [
   {
    "name": "25350 CE",
-   "from": "12:40",
-   "avg": 103.25,
-   "px": 98.7,
-   "best": 112.05,
-   "level": 72.28,
-   "level_why": "STOP",
-   "turn_at": 25281.0,
-   "gain_rs": -296,
-   "sell": null
+   "from": "13:38",
+   "avg": 77.4,
+   "px": 76.55,
+   "best": 93.0,
+   "level": 85.2,
+   "level_why": "LOCK",
+   "turn_at": 25256.2,
+   "gain_rs": -111,
+   "sell": {
+    "why": "TURN",
+    "hm": "13:49",
+    "px": 65.4,
+    "best": 93.0,
+    "spot": 25227.65,
+    "best_spot": 25299.65,
+    "n": 3,
+    "last": "14:09",
+    "text": "NIFTY has come back 72 points from 25,300, its best level for this call since 13:38"
+   }
   }
  ],
  "jump": {
@@ -177,12 +217,34 @@
     "exit": 135.0,
     "exit_at": "10:13",
     "rs": 36
+   },
+   {
+    "m": 264,
+    "at": "13:41",
+    "side": -1,
+    "from": 25330.2,
+    "to": 25279.6,
+    "pts": -50.7,
+    "rule": 0,
+    "name": "25300 PE",
+    "strike": 25300,
+    "kind": "PE",
+    "expiry": "2027-01-05",
+    "key": "NSE_FO|44042",
+    "entry": 112.25,
+    "lot": 65,
+    "now": 129.3,
+    "best": 0.339,
+    "why": "LOCK",
+    "exit": 129.3,
+    "exit_at": "14:00",
+    "rs": 1042
    }
   ],
   "live": {
-   "n": 8,
-   "won": 5,
-   "total_rs": 5031
+   "n": 9,
+   "won": 6,
+   "total_rs": 6073
   },
   "tested": {
    "rule_agrees": {

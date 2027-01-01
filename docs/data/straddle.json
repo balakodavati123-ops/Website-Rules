@@ -1,13 +1,13 @@
 {
- "updated_at": "2027-01-01T13:33:08+05:30",
+ "updated_at": "2027-01-01T15:44:48+05:30",
  "today": {
   "ok": false,
-  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,124",
+  "why": "no straddle rule beat time decay and costs in training (2592 rules tested); on the 40 days most like today the trade averaged Rs -1,186",
   "match": true,
   "knn": {
    "k": 40,
-   "avg_rs": -1123.9,
-   "win_rate": 20.0,
+   "avg_rs": -1186.3,
+   "win_rate": 17.5,
    "dates": [
     "2025-04-04",
     "2026-08-07",
@@ -21,7 +21,7 @@
    "vix_pct": 40.1,
    "rv_iv": 0.86,
    "gap": -0.41,
-   "vix_chg": -0.3,
+   "vix_chg": 0.0,
    "dte": 4,
    "prev_close": 25309.9
   },
@@ -52,35 +52,33 @@
    "win_rate": 15.3,
    "pf": 0.21
   },
-  "at": "13:33",
+  "at": "15:44",
   "mode": "ceo"
  },
  "conditions": {
   "go": true,
   "lean": 1,
   "steps": 2,
-  "basis": "the morning's move from the open (+0.43%), which is reversing the gap",
+  "basis": "the morning's move from the open (+0.27%), which is reversing the gap",
   "confidence": "High",
   "news_support": 0,
   "news_against": 1,
   "reasons": [
    "the first 45 minutes covered 0.79% (high to low): the market is moving",
-   "NIFTY is +0.43% from its open by 10:00",
-   "market-wide news today: Stock Market Crash: What led to a sharp fall in Sensex and Nifty on Wednesday; Star Cement shares rally 14% after recent crash, biggest 1-day surge in over 5 years. What"
+   "market-wide news today: RBI Chief Sees Limited Hit to India\u2019s Growth From Rate Hike - Bloomberg; \u2018There is no preset monetary policy path\u2019: RBI governor on rate hikes, rupee and reforms -"
   ],
   "go_signals": [
    "the first 45 minutes covered 0.79% (high to low): the market is moving",
-   "NIFTY is +0.43% from its open by 10:00",
-   "market-wide news today: Stock Market Crash: What led to a sharp fall in Sensex and Nifty on Wednesday; Star Cement shares rally 14% after recent crash, biggest 1-day surge in over 5 years. What"
+   "market-wide news today: RBI Chief Sees Limited Hit to India\u2019s Growth From Rate Hike - Bloomberg; \u2018There is no preset monetary policy path\u2019: RBI governor on rate hikes, rupee and reforms -"
   ],
   "skip_signals": [],
   "news": {
    "strong": 0,
    "net": 0,
    "macro": [
-    "Stock Market Crash: What led to a sharp fall in Sensex and Nifty on Wednesday",
-    "Star Cement shares rally 14% after recent crash, biggest 1-day surge in over 5 years. What",
-    "Copper prices rally as new US tariffs on refined metal take effect in January 2027"
+    "RBI Chief Sees Limited Hit to India\u2019s Growth From Rate Hike - Bloomberg",
+    "\u2018There is no preset monetary policy path\u2019: RBI governor on rate hikes, rupee and reforms -",
+    "Newly listed small-cap pharma stock rebounds 18% after 10% crash in previous session | Wha"
    ],
    "mood": "mixed",
    "fc": -0.23
@@ -207,18 +205,10 @@
   }
  },
  "live": {
-  "n": 23,
+  "n": 24,
   "wins": 10,
-  "total_rs": 3490,
+  "total_rs": 729,
   "trades": [
-   {
-    "id": "F261207-152",
-    "day": "2026-12-07",
-    "label": "NIFTY long straddle \u00b7 12-08",
-    "status": "LOSS",
-    "pnl_rs": -613.0,
-    "why": "time"
-   },
    {
     "id": "F261216-178",
     "day": "2026-12-16",
@@ -305,6 +295,14 @@
     "label": "NIFTY long straddle \u00b7 01-05",
     "status": "WIN",
     "pnl_rs": 888.5,
+    "why": "time"
+   },
+   {
+    "id": "F270101-260",
+    "day": "2027-01-01",
+    "label": "NIFTY long straddle \u00b7 01-05",
+    "status": "LOSS",
+    "pnl_rs": -2761.25,
     "why": "time"
    }
   ]
