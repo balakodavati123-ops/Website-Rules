@@ -1,142 +1,80 @@
 {
- "at": "07:51:48",
+ "at": "13:32:58",
  "day": "2027-01-01",
- "session": "pre-open",
+ "session": "open",
  "ref": {
   "day": "2026-12-31",
   "label": "since NIFTY's close on 31 Dec (15:30)"
  },
  "nifty": {
-  "last": 25309.9,
-  "prev": 25149.35,
-  "chg_pct": 0.64,
-  "chg_pts": 160.6,
-  "source": "Yahoo Finance (delayed)"
+  "last": 25309.55,
+  "prev": 25309.9,
+  "chg_pct": -0.0,
+  "chg_pts": -0.3,
+  "source": "Upstox, real time"
  },
  "sensex": {
-  "last": 82115.24,
-  "prev": 81642.69,
-  "chg_pct": 0.58,
-  "chg_pts": 472.6,
-  "source": "Yahoo Finance (delayed)"
+  "last": 82272.35,
+  "prev": 82249.19,
+  "chg_pct": 0.03,
+  "chg_pts": 23.2,
+  "source": "Upstox, real time"
  },
- "banknifty": null,
- "vix": null,
+ "banknifty": {
+  "last": 62872.0,
+  "prev": 62959.55,
+  "open": 62603.45,
+  "high": 63005.0,
+  "low": 62404.15
+ },
+ "vix": {
+  "last": 13.3,
+  "prev": 13.370000000000001,
+  "open": 13.37,
+  "high": 13.73,
+  "low": 13.03
+ },
  "implied": {
-  "nifty_pct": -0.114,
-  "nifty_pts": -28.7,
-  "sensex_pct": -0.112,
-  "sensex_pts": -91.7,
-  "missing": [],
+  "nifty_pct": -0.133,
+  "nifty_pts": -33.7,
+  "sensex_pct": -0.131,
+  "sensex_pts": -108.1,
+  "missing": [
+   "US dollar index (not updating)",
+   "S&P 500 futures (not updating)"
+  ],
   "session_pct": null,
   "session_pts": null
  },
  "call": {
-  "direction": "DOWN",
-  "horizon": "today, close to close",
-  "headline": "More likely down than up today (before the open)",
-  "basis": "Last night's US close and yesterday's crude, rupee, dollar and yields (the pre-open model)",
-  "hit": 54.7,
-  "tested_days": 338,
-  "cut": "pre-open",
-  "confidence": "low",
-  "measured": "Tested on 338 days in 2025-26: right on the day's direction 55 times in 100. It says little about the move after the open (47 in 100)."
+  "direction": "SIDEWAYS",
+  "headline": "No clear direction for the rest of today",
+  "basis": "Neither world markets nor NIFTY's own move are strong enough to call",
+  "hit": null,
+  "tested_days": null,
+  "cut": "13:15",
+  "measured": "No tested edge right now.",
+  "horizon": "rest of today",
+  "confidence": null
  },
- "pre_open": {
-  "pct": -0.24,
-  "direction": "DOWN",
-  "strong": false,
-  "hit": 54.7,
-  "tested_days": 338,
-  "open_to_close_hit": 47.0,
-  "inputs": [
-   {
-    "key": "spx_lastnight",
-    "name": "S&P 500 last night",
-    "chg_pct": -0.9,
-    "day": "2026-12-31",
-    "effect_pct": -0.171
-   },
-   {
-    "key": "dxy_yday",
-    "name": "US dollar index yesterday",
-    "chg_pct": 0.42,
-    "day": "2026-12-31",
-    "effect_pct": -0.055
-   },
-   {
-    "key": "us10y_yday",
-    "name": "US 10-year yield yesterday",
-    "chg_pct": 2.85,
-    "day": "2026-12-31",
-    "effect_pct": 0.048
-   },
-   {
-    "key": "vix_lastnight",
-    "name": "US VIX last night",
-    "chg_pct": 5.17,
-    "day": "2026-12-31",
-    "effect_pct": -0.036
-   },
-   {
-    "key": "ndx_lastnight",
-    "name": "Nasdaq last night",
-    "chg_pct": -0.96,
-    "day": "2026-12-31",
-    "effect_pct": -0.032
-   },
-   {
-    "key": "brent_yday",
-    "name": "Brent crude yesterday",
-    "chg_pct": 3.71,
-    "day": "2026-12-31",
-    "effect_pct": -0.017
-   },
-   {
-    "key": "usdinr_yday",
-    "name": "Dollar in rupees yesterday",
-    "chg_pct": 0.01,
-    "day": "2026-12-31",
-    "effect_pct": -0.0
-   }
-  ]
- },
+ "pre_open": null,
  "factors": [
   {
    "key": "usdinr",
    "name": "Dollar in rupees",
    "symbol": "INR=X",
-   "last": 93.58,
-   "chg_pct": 0.13,
-   "as_of": "31 Dec 20:45",
+   "last": 93.635,
+   "chg_pct": 0.19,
+   "as_of": "01 Jan 13:32",
    "weighted": true,
    "beta": -0.3471,
-   "effect_pct": -0.045,
-   "effect_pts": -11.2,
+   "effect_pct": -0.065,
+   "effect_pts": -16.4,
    "why": "A weaker rupee drives foreign investors out and makes oil imports dearer",
    "note": null,
    "stale": false,
    "via": null,
    "spark": [
-    93.715,
-    93.68,
-    93.73,
-    93.745,
-    93.73,
-    93.6875,
-    93.68,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.675,
-    93.84,
     93.83,
     93.865,
     93.86,
@@ -165,7 +103,26 @@
     93.46,
     93.58,
     93.58,
-    93.58
+    93.65,
+    93.5375,
+    93.53,
+    93.5325,
+    93.51,
+    93.5475,
+    93.55,
+    93.5675,
+    93.645,
+    93.635,
+    93.63,
+    93.6525,
+    93.6475,
+    93.6375,
+    93.6475,
+    93.685,
+    93.6825,
+    93.655,
+    93.6425,
+    93.635
    ],
    "ref": 93.46
   },
@@ -174,16 +131,16 @@
    "name": "Brent crude",
    "symbol": "BZ=F",
    "last": 90.26,
-   "chg_pct": 0.0,
+   "chg_pct": -0.09,
    "as_of": "01 Jan 03:29",
    "weighted": true,
    "beta": -0.0138,
-   "effect_pct": -0.0,
-   "effect_pts": -0.0,
+   "effect_pct": 0.001,
+   "effect_pts": 0.3,
    "why": "India imports most of its oil: dearer crude widens the trade gap and lifts inflation",
-   "note": null,
+   "note": "live from MCX crude (Upstox), converted to dollars; Yahoo's Brent is not updating",
    "stale": false,
-   "via": null,
+   "via": "MCX",
    "spark": [
     90.26
    ],
@@ -199,10 +156,10 @@
    "weighted": true,
    "beta": -0.1694,
    "effect_pct": -0.069,
-   "effect_pts": -17.4,
+   "effect_pts": -17.5,
    "why": "A strong dollar pulls money out of emerging markets like India",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 04:30",
+   "stale": true,
    "via": null,
    "spark": [
     107.043,
@@ -268,8 +225,8 @@
    "effect_pct": 0.0,
    "effect_pts": 0.0,
    "why": "Wall Street's mood, live through the Indian day",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     7306.0
@@ -422,8 +379,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "US crude: confirms or questions Brent's move",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     80.64
@@ -442,8 +399,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Rises when investors run for safety",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     3588.9
@@ -462,8 +419,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Follows gold and industrial demand",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     42.54
@@ -482,8 +439,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Leads metal stocks; reads China's demand",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     6.026
@@ -502,8 +459,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Moves city gas and fertiliser companies",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     2.697
@@ -589,8 +546,8 @@
    "effect_pct": null,
    "effect_pts": null,
    "why": "Leads Indian IT stocks",
-   "note": null,
-   "stale": false,
+   "note": "no fresh price since 01 Jan 03:29",
+   "stale": true,
    "via": null,
    "spark": [
     27471.0
@@ -727,9 +684,9 @@
     3606.2026,
     3611.0398,
     3610.9717,
-    3610.9717
+    3610.972
    ],
-   "ref": 3610.9717
+   "ref": 3610.972
   },
   {
    "key": "stoxx",
@@ -797,12 +754,24 @@
     6300.81
    ],
    "ref": 6300.8101
+  },
+  {
+   "key": "mcx_crude",
+   "name": "MCX crude (rupees)",
+   "symbol": "CRUDEOILM FUT 19 JAN 27",
+   "last": 7580.0,
+   "chg_pct": 0.09,
+   "as_of": "01 Jan 13:32",
+   "weighted": false,
+   "why": "Crude traded in India, live all day (Upstox); includes the rupee's move",
+   "note": "change since MCX's previous close (23:30)",
+   "stale": false
   }
  ],
  "news_tone": {
-  "headlines": 16,
-  "bad": 13,
-  "good": 0
+  "headlines": 54,
+  "bad": 45,
+  "good": 2
  },
  "caution": {
   "level": "HIGH",
@@ -815,85 +784,347 @@
    }
   ],
   "headlines": [
-   "Gold heads for biggest annual drop since 2013 on hawkish Fed outlook",
-   "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
-   "Brent slips to $86 even as oil heads for biggest annual gain in five years",
-   "Importing Gold? CBIC Revises Tariffs For Yellow Metal, Silver, Other Commodities"
+   "Copper prices rally as new US tariffs on refined metal take effect in January 2027",
+   "Stock Market Today: Sensex, Nifty Fail To Ring In New Year With Cheers As Crude Prices Soar - ETV Bharat",
+   "Star Cement shares rally 14% after recent crash, biggest 1-day surge in over 5 years. What triggered the turnaround?",
+   "Stock Market Crash: What led to a sharp fall in Sensex and Nifty on Wednesday"
   ],
-  "n_headlines": 16,
-  "text": "CAUTION: US 10-year yield +2.9%; 16 shock headlines today. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
+  "n_headlines": 58,
+  "text": "CAUTION: US 10-year yield +2.9%; 58 shock headlines today. Shocks like this often hit Indian shares. Context for your rule: the desks buy only what your rule says, and it sees a real selloff in the 50 stocks and the option money as it happens."
  },
  "big_moves": [],
  "rupee_record": null,
- "india": null,
- "themes": [
-  {
-   "key": "us",
-   "label": "the US markets and the Fed",
-   "count": 9,
-   "neg": 8,
-   "pos": 0,
-   "latest": {
-    "headline": "Gold heads for biggest annual drop since 2013 on hawkish Fed outlook",
-    "source": "ET",
-    "time": "01 Jan 07:50"
-   }
+ "india": {
+  "breadth": {
+   "up": 20,
+   "down": 27,
+   "flat": 3,
+   "seen": 50
   },
+  "heavy": [
+   {
+    "symbol": "RELIANCE",
+    "name": "Reliance",
+    "chg_pct": -0.76,
+    "weight": 8.3,
+    "pts": -16.0
+   },
+   {
+    "symbol": "ICICIBANK",
+    "name": "ICICI Bank",
+    "chg_pct": 0.7,
+    "weight": 8.8,
+    "pts": 15.6
+   },
+   {
+    "symbol": "HDFCBANK",
+    "name": "HDFC Bank",
+    "chg_pct": -0.36,
+    "weight": 13.0,
+    "pts": -11.8
+   },
+   {
+    "symbol": "SBIN",
+    "name": "SBI",
+    "chg_pct": -1.36,
+    "weight": 3.2,
+    "pts": -11.0
+   },
+   {
+    "symbol": "AXISBANK",
+    "name": "Axis Bank",
+    "chg_pct": 1.24,
+    "weight": 3.0,
+    "pts": 9.4
+   },
+   {
+    "symbol": "INFY",
+    "name": "Infosys",
+    "chg_pct": -0.68,
+    "weight": 4.9,
+    "pts": -8.4
+   },
+   {
+    "symbol": "BHARTIARTL",
+    "name": "Bharti Airtel",
+    "chg_pct": 0.57,
+    "weight": 4.7,
+    "pts": 6.8
+   },
+   {
+    "symbol": "MARUTI",
+    "name": "Maruti",
+    "chg_pct": 1.44,
+    "weight": 1.8,
+    "pts": 6.6
+   },
+   {
+    "symbol": "ITC",
+    "name": "ITC",
+    "chg_pct": 0.56,
+    "weight": 3.5,
+    "pts": 5.0
+   },
+   {
+    "symbol": "TCS",
+    "name": "TCS",
+    "chg_pct": -0.64,
+    "weight": 2.9,
+    "pts": -4.7
+   },
+   {
+    "symbol": "HCLTECH",
+    "name": "HCL Tech",
+    "chg_pct": -1.22,
+    "weight": 1.4,
+    "pts": -4.3
+   },
+   {
+    "symbol": "LT",
+    "name": "L&T",
+    "chg_pct": 0.29,
+    "weight": 3.9,
+    "pts": 2.9
+   },
+   {
+    "symbol": "BAJFINANCE",
+    "name": "Bajaj Finance",
+    "chg_pct": -0.41,
+    "weight": 2.3,
+    "pts": -2.4
+   },
+   {
+    "symbol": "TITAN",
+    "name": "Titan",
+    "chg_pct": 0.7,
+    "weight": 1.3,
+    "pts": 2.3
+   },
+   {
+    "symbol": "HINDUNILVR",
+    "name": "HUL",
+    "chg_pct": 0.34,
+    "weight": 1.9,
+    "pts": 1.6
+   },
+   {
+    "symbol": "M&M",
+    "name": "M&M",
+    "chg_pct": 0.2,
+    "weight": 2.6,
+    "pts": 1.3
+   },
+   {
+    "symbol": "SUNPHARMA",
+    "name": "Sun Pharma",
+    "chg_pct": -0.22,
+    "weight": 1.6,
+    "pts": -0.9
+   },
+   {
+    "symbol": "ETERNAL",
+    "name": "Eternal",
+    "chg_pct": 0.18,
+    "weight": 1.7,
+    "pts": 0.8
+   },
+   {
+    "symbol": "KOTAKBANK",
+    "name": "Kotak Bank",
+    "chg_pct": -0.07,
+    "weight": 2.7,
+    "pts": -0.5
+   },
+   {
+    "symbol": "NTPC",
+    "name": "NTPC",
+    "chg_pct": 0.03,
+    "weight": 1.3,
+    "pts": 0.1
+   }
+  ],
+  "sectors": [
+   {
+    "name": "Oil marketers",
+    "chg_pct": -1.77,
+    "n": 3,
+    "of": [
+     "BPCL",
+     "HINDPETRO",
+     "IOC"
+    ],
+    "why": "hurt by dearer crude"
+   },
+   {
+    "name": "Oil producers",
+    "chg_pct": -0.85,
+    "n": 2,
+    "of": [
+     "ONGC",
+     "OIL"
+    ],
+    "why": "helped by dearer crude"
+   },
+   {
+    "name": "Paints and airlines",
+    "chg_pct": -0.1,
+    "n": 3,
+    "of": [
+     "ASIANPAINT",
+     "BERGEPAINT",
+     "INDIGO"
+    ],
+    "why": "crude is a big cost for them"
+   },
+   {
+    "name": "IT services",
+    "chg_pct": -0.69,
+    "n": 5,
+    "of": [
+     "TCS",
+     "INFY",
+     "HCLTECH",
+     "WIPRO",
+     "TECHM"
+    ],
+    "why": "earn in dollars: a weaker rupee helps"
+   },
+   {
+    "name": "Big banks",
+    "chg_pct": 0.03,
+    "n": 5,
+    "of": [
+     "HDFCBANK",
+     "ICICIBANK",
+     "SBIN",
+     "KOTAKBANK",
+     "AXISBANK"
+    ],
+    "why": "about a third of NIFTY; hurt by rate-hike fears and foreign selling"
+   },
+   {
+    "name": "Autos",
+    "chg_pct": 1.46,
+    "n": 5,
+    "of": [
+     "MARUTI",
+     "M&M",
+     "BAJAJ-AUTO",
+     "EICHERMOT",
+     "TMPV"
+    ],
+    "why": "fuel prices and loan rates"
+   },
+   {
+    "name": "Metals",
+    "chg_pct": -0.84,
+    "n": 4,
+    "of": [
+     "TATASTEEL",
+     "JSWSTEEL",
+     "HINDALCO",
+     "VEDL"
+    ],
+    "why": "China demand and the dollar"
+   },
+   {
+    "name": "Consumer staples",
+    "chg_pct": 0.88,
+    "n": 4,
+    "of": [
+     "HINDUNILVR",
+     "ITC",
+     "NESTLEIND",
+     "TATACONSUM"
+    ],
+    "why": "defensive: often hold up on bad days"
+   },
+   {
+    "name": "Pharma",
+    "chg_pct": -0.38,
+    "n": 3,
+    "of": [
+     "SUNPHARMA",
+     "CIPLA",
+     "DRREDDY"
+    ],
+    "why": "defensive, and earn in dollars"
+   }
+  ]
+ },
+ "themes": [
   {
    "key": "rates",
    "label": "RBI, rates and inflation",
-   "count": 6,
-   "neg": 3,
+   "count": 18,
+   "neg": 11,
    "pos": 0,
    "latest": {
-    "headline": "'Focus on price stability, impact of rate hike on growth low, economy robust': RBI governor Sanjay Malhot - The Times of India",
+    "headline": "RBI new rules from today: Cyber fraud compensation, recovery agents, SMS alerts and more - CNBC TV18",
     "source": "GoogleNews",
-    "time": "01 Jan 04:18"
-   }
-  },
-  {
-   "key": "geo",
-   "label": "war, attacks, shipping, sanctions and tariffs",
-   "count": 3,
-   "neg": 3,
-   "pos": 0,
-   "latest": {
-    "headline": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
-    "source": "ET",
-    "time": "01 Jan 07:45"
+    "time": "01 Jan 12:48"
    }
   },
   {
    "key": "crude",
    "label": "crude oil",
-   "count": 2,
-   "neg": 2,
+   "count": 17,
+   "neg": 15,
+   "pos": 2,
+   "latest": {
+    "headline": "Stock Market Today: Sensex, Nifty Fail To Ring In New Year With Cheers As Crude Prices Soar - ETV Bharat",
+    "source": "GoogleNews",
+    "time": "01 Jan 13:29"
+   }
+  },
+  {
+   "key": "geo",
+   "label": "war, attacks, shipping, sanctions and tariffs",
+   "count": 17,
+   "neg": 17,
    "pos": 0,
    "latest": {
-    "headline": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
-    "source": "ET",
-    "time": "01 Jan 07:45"
+    "headline": "Copper prices rally as new US tariffs on refined metal take effect in January 2027",
+    "source": "CNBC-TV18",
+    "time": "01 Jan 13:29"
+   }
+  },
+  {
+   "key": "us",
+   "label": "the US markets and the Fed",
+   "count": 15,
+   "neg": 14,
+   "pos": 0,
+   "latest": {
+    "headline": "US markets today: Why did Nasdaq, Dow Jones, S&P 500 end 2026 in the red? 3 key factors for Wall Street's sell-off",
+    "source": "Mint",
+    "time": "01 Jan 09:24"
    }
   },
   {
    "key": "rupee",
    "label": "the rupee and the dollar",
-   "count": 1,
-   "neg": 1,
+   "count": 6,
+   "neg": 5,
    "pos": 0,
    "latest": {
-    "headline": "Here's what could steer the Fed away from more rate hikes in 2027 - Forex Factory",
-    "source": "GoogleNews-Business",
-    "time": "01 Jan 00:09"
+    "headline": "\u2018There is no preset monetary policy path\u2019: RBI governor on rate hikes, rupee and reforms - CNBC TV18",
+    "source": "GoogleNews",
+    "time": "01 Jan 12:22"
    }
   }
  ],
  "reasons": [
-  "NIFTY is up 161 points (+0.64%) at 25,310 at its last close (31 Dec); Sensex +0.58%.",
-  "US dollar index is up 0.4% since NIFTY's last close: on past days that has meant about -17 NIFTY points.",
-  "The rupee is 0.13% weaker (93.58 per dollar) since NIFTY's last close: on past days that has meant about -11 NIFTY points.",
-  "India's own news today is mostly bad for the market: 13 bad and 0 good among 16 headlines on these themes (shown for context: headlines are not part of the tested call).",
-  "Today's headlines: 9 on the US markets and the Fed, 6 on RBI, rates and inflation, 3 on war, attacks, shipping, sanctions and tariffs, 2 on crude oil. Latest on the US markets and the Fed: \"Gold heads for biggest annual drop since 2013 on hawkish Fed outlook\"."
+  "NIFTY is up 0 points (-0.00%) at 25,310 so far today; Sensex +0.03%.",
+  "US dollar index is up 0.4% since NIFTY's last close: on past days that has meant about -18 NIFTY points.",
+  "The rupee is 0.19% weaker (93.64 per dollar) since NIFTY's last close: on past days that has meant about -16 NIFTY points.",
+  "Not updating right now (no fresh price from Yahoo): US dollar index, S&P 500 futures, WTI crude, Gold, Silver, Copper, Natural gas, Nasdaq futures. Their last known moves are used.",
+  "Inside NIFTY: 20 of the 50 stocks we can see are up and 27 are down.",
+  "Biggest movers by weight: Reliance -0.8% (about -16 points), ICICI Bank +0.7% (about +16 points), HDFC Bank -0.4% (about -12 points).",
+  "Sectors: Oil marketers -1.8% (hurt by dearer crude); Autos +1.5% (fuel prices and loan rates); Consumer staples +0.9% (defensive: often hold up on bad days).",
+  "India's own news today is mostly bad for the market: 45 bad and 2 good among 54 headlines on these themes (shown for context: headlines are not part of the tested call).",
+  "Today's headlines: 18 on RBI, rates and inflation, 17 on crude oil, 17 on war, attacks, shipping, sanctions and tariffs, 15 on the US markets and the Fed. Latest on RBI, rates and inflation: \"RBI new rules from today: Cyber fraud compensation, recovery agents, SMS alerts and more - CNBC TV18\".",
+  "World markets account for about -34 of NIFTY's -0 points today. That is most of the move."
  ],
  "model": {
   "r2": 0.201,
@@ -901,8 +1132,14 @@
   "from": "2022-01-04",
   "to": "2026-11-25"
  },
- "world_at": "07:51:49",
+ "world_at": "13:33:03",
  "alerts": [
+  {
+   "key": "2027-01-01:call:DOWN",
+   "at": "09:15",
+   "title": "Live call: NIFTY down",
+   "body": "More likely to fall than rise for the rest of today. NIFTY's own move so far; world markets are roughly neutral. In tests on 481 similar days (at 10:15), this was right 55 times in 100."
+  },
   {
    "key": "2027-01-01:us10y:+1",
    "at": "00:11",
